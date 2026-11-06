@@ -1,0 +1,1197 @@
+bpt_version: '1.1'
+name: ssa_3288
+form_version: null
+source_pdf: ssa-3288.pdf
+source_pdf_hash: 5e101b9ee0747a05bcbb768cdff4ffbd5e5ba774
+source_pages:
+- 1
+- 2
+- 3
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-06 19:07:24'
+fields:
+  full_nm:
+    x_petey_id: '2_1'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 19.41699981689453
+      - 100.4169921875
+      - 304.5830078125
+      - 116.14300537109375
+      widget_type: text
+      path: form1[0].BodyPage2[0].FullName_FLD[0]
+    description: 'Page 2 of 3 Consent for Release of Information You must complete
+      all required fields. We will not honor your request unless all required fields
+      are completed. (*Signifies a required field. **These are not mandatory fields
+      for the consent form to be acceptable. Please complete these fields in case
+      we need to contact you about the consent form). TO: Social Security Administration
+      * Full Name'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: full_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: full_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: full
+      suffix: nm
+  birth_dt:
+    x_petey_id: '2_2'
+    type: date
+    semantic_type: birth_date
+    widget:
+      page: 2
+      rect:
+      - 311.9179992675781
+      - 100.4169921875
+      - 430.5849914550781
+      - 114.73602294921875
+      widget_type: text
+      path: form1[0].BodyPage2[0].DOB_Date[0]
+    description: '* Date of Birth (M M/D D/Y Y Y Y)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MM/DD/YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: birth
+      suffix: dt
+  ssn:
+    x_petey_id: '2_3'
+    type: string
+    semantic_type: ssn
+    pattern: ^\d{3}-\d{2}-\d{4}$
+    widget:
+      page: 2
+      rect:
+      - 437.9159851074219
+      - 100.4169921875
+      - 592.5830078125
+      - 114.406982421875
+      widget_type: text
+      path: form1[0].BodyPage2[0].SSN_FLD[0]
+    description: '* Full Social Security Number'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      suffix: ssn
+  row_1_recipient_nm:
+    x_petey_id: '2_4'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 20.834999084472656
+      - 187.33599853515625
+      - 298.6659851074219
+      - 200.61602783203125
+      widget_type: text
+      path: form1[0].BodyPage2[0].NameOfPerOrOrg1_FLD[0]
+    description: 'I authorize the Social Security Administration to release information
+      or records about me to: Below is a table of 2 columns and 3 rows. Column headers
+      are *NAME OF PERSON OR ORGANIZATION: and *ADDRESS OF PERSON OR ORGANIZATION:
+      There are no row headers. Row 1 *NAME OF PERSON OR ORGANIZATION:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: row1_recipient_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: row_1_recipient_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; name -> nm'
+    x_petey_identifiers:
+      subject: row_1_recipient
+      suffix: nm
+  row_1_recipient_address_phone_nbr:
+    x_petey_id: '2_5'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 308.8349914550781
+      - 187.33599853515625
+      - 591.1649780273438
+      - 199.666015625
+      widget_type: text
+      path: form1[0].BodyPage2[0].AddressOfPerOrOrg1_FLD[0]
+    description: '*ADDRESS OF PERSON OR ORGANIZATION: ** PHONE NUMBER OF PERSON OR
+      ORGANIZATION:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      - -pattern
+      reason: The caption and tooltip say this line takes the address of the person
+        or organization and/or a phone number, so a strict phone semantic type and
+        pattern are wrong; plain string text.
+      before:
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+        description: '*ADDRESS OF PERSON OR ORGANIZATION: ** PHONE NUMBER OF PERSON
+          OR ORGANIZATION:'
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: row1_recipient_address_phone
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: row_1_recipient_address_phone_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; phone -> phone_nbr'
+    x_petey_identifiers:
+      subject: row_1_recipient_address_phone
+      suffix: nbr
+  row_2_recipient_nm:
+    x_petey_id: '2_6'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 20.834999084472656
+      - 205.33599853515625
+      - 298.6659851074219
+      - 217.666015625
+      widget_type: text
+      path: form1[0].BodyPage2[0].NameOfPerOrOrg2_FLD[0]
+    description: 'Row 2 *NAME OF PERSON OR ORGANIZATION:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: row2_recipient_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: row_2_recipient_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; name -> nm'
+    x_petey_identifiers:
+      subject: row_2_recipient
+      suffix: nm
+  row_2_recipient_address_phone_nbr:
+    x_petey_id: '2_7'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 308.8349914550781
+      - 205.33599853515625
+      - 591.1649780273438
+      - 217.666015625
+      widget_type: text
+      path: form1[0].BodyPage2[0].AddressOfPerOrOrg2_FLD[0]
+    description: '*ADDRESS OF PERSON OR ORGANIZATION: ** PHONE NUMBER OF PERSON OR
+      ORGANIZATION:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      - -pattern
+      reason: 'Same line type as row 1: holds address and/or phone, so the phone pattern
+        and semantic type must go.'
+      before:
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+        description: '*ADDRESS OF PERSON OR ORGANIZATION: ** PHONE NUMBER OF PERSON
+          OR ORGANIZATION:'
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: row2_recipient_address_phone
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: row_2_recipient_address_phone_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; phone -> phone_nbr'
+    x_petey_identifiers:
+      subject: row_2_recipient_address_phone
+      suffix: nbr
+  row_3_recipient_nm:
+    x_petey_id: '2_8'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 20.834999084472656
+      - 223.33599853515625
+      - 298.6659851074219
+      - 235.666015625
+      widget_type: text
+      path: form1[0].BodyPage2[0].NameOfPerOrOrg3_FLD[0]
+    description: 'Row 3 *NAME OF PERSON OR ORGANIZATION:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: row3_recipient_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: row_3_recipient_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; name -> nm'
+    x_petey_identifiers:
+      subject: row_3_recipient
+      suffix: nm
+  row_3_recipient_address_phone_nbr:
+    x_petey_id: '2_9'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 308.8349914550781
+      - 223.33599853515625
+      - 591.1649780273438
+      - 235.666015625
+      widget_type: text
+      path: form1[0].BodyPage2[0].AddressOfPerOrOrg3_FLD[0]
+    description: '*ADDRESS OF PERSON OR ORGANIZATION: ** PHONE NUMBER OF PERSON OR
+      ORGANIZATION:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      - -pattern
+      reason: Third address/phone line; free text, not strictly a phone number.
+      before:
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+        description: '*ADDRESS OF PERSON OR ORGANIZATION: ** PHONE NUMBER OF PERSON
+          OR ORGANIZATION:'
+      judged: 'kept: 0 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: row3_recipient_address_phone
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: row_3_recipient_address_phone_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; phone -> phone_nbr'
+    x_petey_identifiers:
+      subject: row_3_recipient_address_phone
+      suffix: nbr
+  release_reason_txt_1:
+    x_petey_id: '2_10'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 20.834999084472656
+      - 268.33599853515625
+      - 591.1649780273438
+      - 280.6659851074219
+      widget_type: text
+      path: form1[0].BodyPage2[0].IWantThisInfo1_FLD[0]
+    description: '*I want this information released because: We may charge a fee to
+      release information for non-program purposes. There is room for 2 reasons. Reason
+      1'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: release_reason_1
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: release_reason_1_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: reason -> reason_txt; number moved before the suffix'
+    x_petey_identifiers:
+      subject: release_reason
+      suffix: txt
+      iteration: '1'
+  release_reason_txt_2:
+    x_petey_id: '2_11'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 20.834999084472656
+      - 286.33599853515625
+      - 591.1649780273438
+      - 298.6659851074219
+      widget_type: text
+      path: form1[0].BodyPage2[0].IWantThisInfo2_FLD[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: release_reason_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: release_reason_2_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: reason -> reason_txt; number moved before the suffix'
+    x_petey_identifiers:
+      subject: release_reason
+      suffix: txt
+      iteration: '2'
+  verification_of_ssn_ind:
+    x_petey_id: '2_12'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 32.917999267578125
+      - 345.6000061035156
+      - 42.917999267578125
+      - 355.6000061035156
+      widget_type: checkbox
+      path: form1[0].BodyPage2[0].PleaseRelease_CB1[0]
+    description: '*Please release the following information selected from the list
+      below: Check at least one box. If requesting medical records, do not check both
+      boxes 7 and 8. We will not disclose records unless you include specific date
+      ranges where applicable. 1. Verification of Social Security Number'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: verification_of_ssn
+      suffix: ind
+  current_monthly_social_security_benefit_amt_ind:
+    x_petey_id: '2_13'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 32.917999267578125
+      - 363.6000061035156
+      - 42.917999267578125
+      - 373.6000061035156
+      widget_type: checkbox
+      path: form1[0].BodyPage2[0].PleaseRelease_CB2[0]
+    description: 2. Current monthly Social Security benefit amount
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: current_monthly_social_security_benefit_amt
+      suffix: ind
+  current_monthly_ssi_payment_amt_ind:
+    x_petey_id: '2_14'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 32.917999267578125
+      - 381.6000061035156
+      - 42.917999267578125
+      - 391.6000061035156
+      widget_type: checkbox
+      path: form1[0].BodyPage2[0].PleaseRelease_CB3[0]
+    description: 3. Current monthly Supplemental Security Income payment amount
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: current_monthly_ssi_payment_amt
+      suffix: ind
+  social_security_benefit_amounts_ind:
+    x_petey_id: '2_17'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 32.917999267578125
+      - 399.6000061035156
+      - 42.917999267578125
+      - 409.6000061035156
+      widget_type: checkbox
+      path: form1[0].BodyPage2[0].PleaseRelease_CB4[0]
+    description: 4. Social Security benefit amounts from date blank line to date blank
+      line.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: social_security_benefit_amounts
+      suffix: ind
+  social_security_benefit_amounts_from_dt:
+    x_petey_id: '2_15'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 241.33599853515625
+      - 398.8349914550781
+      - 316.6659851074219
+      - 411.1650085449219
+      widget_type: text
+      path: form1[0].BodyPage2[0].PleaseRelease41_Date[0]
+    description: My benefit or payment amounts from date
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MM/DD/YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: social_security_benefit_amounts_from
+      suffix: dt
+  social_security_benefit_amounts_to_dt:
+    x_petey_id: '2_16'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 362.8349914550781
+      - 398.8349914550781
+      - 438.1650085449219
+      - 411.1650085449219
+      widget_type: text
+      path: form1[0].BodyPage2[0].PleaseRelease42_Date[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MM/DD/YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: social_security_benefit_amounts_to
+      suffix: dt
+  ssi_payment_amounts_ind:
+    x_petey_id: '2_20'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 32.917999267578125
+      - 417.6000061035156
+      - 42.917999267578125
+      - 427.6000061035156
+      widget_type: checkbox
+      path: form1[0].BodyPage2[0].PleaseRelease_CB5[0]
+    description: 5. Supplemental Security Income payment amounts from date blank line
+      to date blank line From date
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: ssi_payment_amounts
+      suffix: ind
+  ssi_payment_amounts_from_dt:
+    x_petey_id: '2_18'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 317.8349914550781
+      - 416.8349914550781
+      - 393.1650085449219
+      - 429.1650085449219
+      widget_type: text
+      path: form1[0].BodyPage2[0].PleaseRelease51_Date[0]
+    description: 5. Supplemental Security Income payment amounts from date
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MM/DD/YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: ssi_payment_amounts_from
+      suffix: dt
+  ssi_payment_amounts_to_dt:
+    x_petey_id: '2_19'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 439.3340148925781
+      - 416.8349914550781
+      - 514.6640014648438
+      - 429.1650085449219
+      widget_type: text
+      path: form1[0].BodyPage2[0].PleaseRelease52_Date[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MM/DD/YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: ssi_payment_amounts_to
+      suffix: dt
+  medicare_entitlement_ind:
+    x_petey_id: '2_23'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 32.917999267578125
+      - 435.6000061035156
+      - 42.917999267578125
+      - 445.6000061035156
+      widget_type: checkbox
+      path: form1[0].BodyPage2[0].PleaseRelease_CB6[0]
+    description: 6. Medicare entitlement from date blank line to date blank line.
+      From date
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: medicare_entitlement
+      suffix: ind
+  medicare_entitlement_from_dt:
+    x_petey_id: '2_21'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 191.8350067138672
+      - 434.885986328125
+      - 267.1650085449219
+      - 447.21600341796875
+      widget_type: text
+      path: form1[0].BodyPage2[0].PleaseRelease61_Date[0]
+    description: 6. Medicare entitlement from date blank line to date blank line From
+      date
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MM/DD/YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: medicare_entitlement_from
+      suffix: dt
+  medicare_entitlement_to_dt:
+    x_petey_id: '2_22'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 310.7170104980469
+      - 434.8349914550781
+      - 386.0469970703125
+      - 447.1650085449219
+      widget_type: text
+      path: form1[0].BodyPage2[0].PleaseRelease62_Date[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MM/DD/YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: medicare_entitlement_to
+      suffix: dt
+  medical_records_ind:
+    x_petey_id: '2_26'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 32.917999267578125
+      - 453.6000061035156
+      - 42.917999267578125
+      - 463.6000061035156
+      widget_type: checkbox
+      path: form1[0].BodyPage2[0].PleaseRelease_CB7[0]
+    description: 7. Medical records from date blank line to date blank line. From
+      date
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: medical_records
+      suffix: ind
+  medical_records_from_dt:
+    x_petey_id: '2_24'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 169.33599853515625
+      - 452.8349914550781
+      - 244.66600036621094
+      - 465.1650085449219
+      widget_type: text
+      path: form1[0].BodyPage2[0].PleaseRelease71_Date[0]
+    description: 7. Medical records from date blank line to date blank line. From
+      date
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MM/DD/YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: medical_records_from
+      suffix: dt
+  medical_records_to_dt:
+    x_petey_id: '2_25'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 290.8349914550781
+      - 452.8349914550781
+      - 366.1650085449219
+      - 465.1650085449219
+      widget_type: text
+      path: form1[0].BodyPage2[0].PleaseRelease72_Date[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MM/DD/YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: medical_records_to
+      suffix: dt
+  complete_medical_records_ind:
+    x_petey_id: '2_27'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 32.917999267578125
+      - 471.6000061035156
+      - 42.917999267578125
+      - 481.6000061035156
+      widget_type: checkbox
+      path: form1[0].BodyPage2[0].PleaseRelease_CB8[0]
+    description: 8. Complete medical records
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: complete_medical_records
+      suffix: ind
+  other_records_ind:
+    x_petey_id: '2_28'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 32.917999267578125
+      - 487.4179992675781
+      - 42.917999267578125
+      - 497.4179992675781
+      widget_type: checkbox
+      path: form1[0].BodyPage2[0].PleaseRelease_CB9[0]
+    description: 9. Other Social Security record(s) (We will not honor a request for
+      "any and all records" or "the entire file." You must specify which records you
+      are seeking. For example, award/denial notices, benefit applications, appeals)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: other_records
+      suffix: ind
+  other_record_txt_1:
+    x_petey_id: '2_29'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 47.834999084472656
+      - 515.8349609375
+      - 591.1649780273438
+      - 528.1650390625
+      widget_type: text
+      path: form1[0].BodyPage2[0].PleaseRelease9_FLD1[0]
+    description: If Other is checked, enter record requesting - There is room for
+      2 entries. Record 1
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: other_record_1
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: other_record_1_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type); number moved before the suffix'
+    x_petey_identifiers:
+      subject: other_record
+      suffix: txt
+      iteration: '1'
+  other_record_txt_2:
+    x_petey_id: '2_30'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 47.834999084472656
+      - 533.8349609375
+      - 591.1649780273438
+      - 546.1649780273438
+      widget_type: text
+      path: form1[0].BodyPage2[0].PleaseRelease9_FLD2[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: other_record_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: other_record_2_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type); number moved before the suffix'
+    x_petey_identifiers:
+      subject: other_record
+      suffix: txt
+      iteration: '2'
+  signature:
+    x_petey_id: '2_31'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 75.47799682617188
+      - 604.4169921875
+      - 399.0840148925781
+      - 619.5830078125
+      widget_type: text
+      path: form1[0].BodyPage2[0].Signature_FLD[0]
+    description: I am the individual, to whom the requested information or record
+      applies, or the parent or legal guardian of a minor, or the legal guardian of
+      a legally incompetent adult. I declare under penalty of perjury (28 U.S.C §
+      1746) that I have examined all the information on this form and it is true and
+      correct to the best of my knowledge. I understand that anyone who knowingly
+      or willfully seeks or obtains access to records about another person under false
+      pretenses is punishable by a fine of up to $5,000. * Signature. A wet signature
+      is required. Complete the form, print and sign
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      suffix: signature
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:22'
+  signature_dt:
+    x_petey_id: '2_32'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 434.7879943847656
+      - 605.8350219726562
+      - 591.1649780273438
+      - 618.1649780273438
+      widget_type: text
+      path: form1[0].BodyPage2[0].SigDate_Date[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MM/DD/YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: signature
+      suffix: dt
+  address_txt:
+    x_petey_id: '2_33'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 2
+      rect:
+      - 75.21900177001953
+      - 623.8350219726562
+      - 397.6659851074219
+      - 636.1649780273438
+      widget_type: text
+      path: form1[0].BodyPage2[0].Address_FLD[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: address
+        type: string
+        semantic_type: street_address
+        pattern: null
+      to:
+        name: address_txt
+        type: string
+        semantic_type: street_address
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      subject: address
+      suffix: txt
+  daytime_phone_nbr:
+    x_petey_id: '2_34'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 2
+      rect:
+      - 486.5469970703125
+      - 623.8350219726562
+      - 591.1649780273438
+      - 636.1649780273438
+      widget_type: text
+      path: form1[0].BodyPage2[0].SignPhone_FLD[0]
+    description: '**Daytime Phone:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: daytime_phone
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: daytime_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: phone -> phone_nbr'
+    x_petey_identifiers:
+      subject: daytime_phone
+      suffix: nbr
+  relationship_txt:
+    x_petey_id: '2_35'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 251.21299743652344
+      - 641.8350219726562
+      - 397.6659851074219
+      - 654.1649780273438
+      widget_type: text
+      path: form1[0].BodyPage2[0].Relationship_FLD[0]
+    description: '**Relationship (if not the subject of the record):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: relationship
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: relationship_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: relationship -> relationship_txt'
+    x_petey_identifiers:
+      subject: relationship
+      suffix: txt
+  representative_daytime_phone_nbr:
+    x_petey_id: '2_36'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 2
+      rect:
+      - 486.5469970703125
+      - 641.8350219726562
+      - 591.1649780273438
+      - 654.1649780273438
+      widget_type: text
+      path: form1[0].BodyPage2[0].RelationPhone_FLD[0]
+    description: '**Daytime Phone:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: representative_daytime_phone
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: representative_daytime_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: phone -> phone_nbr'
+    x_petey_identifiers:
+      subject: representative_daytime_phone
+      suffix: nbr
+  witness_signature_1:
+    x_petey_id: '2_37'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 20.834999084472656
+      - 706.6849975585938
+      - 303.1650085449219
+      - 717.1649780273438
+      widget_type: text
+      path: form1[0].BodyPage2[0].SignWithness1_FLD[0]
+    description: Witnesses must sign this form ONLY if the above signature is by mark
+      (X). If signed by mark (X), two witnesses to the signing who know the signee
+      must sign below and provide their full addresses. Please print the signee's
+      name next to the mark (X) on the signature line above. 1.Signature of witness
+      A wet signature is required. Complete the form, print and sign
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: witness
+      suffix: signature
+      iteration: '1'
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:22'
+  witness_1_address_txt:
+    x_petey_id: '2_39'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 19.410999298095703
+      - 733.198974609375
+      - 304.5889892578125
+      - 772.5889892578125
+      widget_type: text
+      path: form1[0].BodyPage2[0].AddressWitness1_FLD[0]
+    description: Address (Number and street, City, State, and ZIP Code)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: witness_1_address
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: witness_1_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      block_prefix: witness
+      block_iteration: '1'
+      subject: address
+      suffix: txt
+  witness_signature_2:
+    x_petey_id: '2_38'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 308.8349914550781
+      - 706.6849975585938
+      - 591.1649780273438
+      - 717.1649780273438
+      widget_type: text
+      path: form1[0].BodyPage2[0].SignWithness2_FLD[0]
+    description: 2.Signature of witness A wet signature is required. Complete the
+      form, print and sign
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: witness
+      suffix: signature
+      iteration: '2'
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:22'
+  witness_2_address_txt:
+    x_petey_id: '2_40'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 307.4110107421875
+      - 732.7940063476562
+      - 592.5889892578125
+      - 772.5919799804688
+      widget_type: text
+      path: form1[0].BodyPage2[0].AddressWitness2_FLD[0]
+    description: Address(Number and street,City,State, and Zip Code)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:14:25'
+      from:
+        name: witness_2_address
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: witness_2_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      block_prefix: witness
+      block_iteration: '2'
+      subject: address
+      suffix: txt
+x_petey_page_check:
+  when: '2026-10-16 12:16:42'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 2
+  fields: 40
+  flagged: 2
+  unanswered: 0
+  record: runs/page_check/ssa_3288__a93983__05d16280.json
+x_petey_build:
+  basis: step2flat-3+env6af728|claude-sonnet-4-6|4
+  finder: step2flat-3+env6af728
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.3.4
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: ssa_3288_20261006_190842
+  blueprint: /home/user/petey-2/runs/judge_eval/work/ssa_3288.bpt
+  when: '2026-10-06 19:08:54'
+x_petey_run:
+  record: runs/judge_eval/form_runs/ssa_3288.json
+  status: converged_with_residue
+  stop: every flagged field already reviewed as it stands
+  stable: true
+  rounds: 3
+  review_rounds: 1
+  when: '2026-10-06 19:08:55'

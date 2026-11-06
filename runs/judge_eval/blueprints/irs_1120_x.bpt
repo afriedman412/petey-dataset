@@ -1,0 +1,1674 @@
+bpt_version: '1.1'
+name: irs_1120_x
+form_version: null
+source_pdf: f1120x.pdf
+source_pdf_hash: 1975424e9747e0169f90452af1e81f4e10805ea1
+source_pages:
+- 1
+- 2
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-06 21:52:19'
+fields:
+  tax_year_ending_dt:
+    x_petey_id: '1_1'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 1
+      rect:
+      - 482.3999938964844
+      - 60.22698974609375
+      - 576.0
+      - 72.00201416015625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].PgHeader[0].f1_1[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: tax_year_ending
+      suffix: dt
+  corporation_nm:
+    x_petey_id: '1_2'
+    type: string
+    semantic_type: organization_name
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 93.9990234375
+      - 460.04998779296875
+      - 108.0
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_2[0]
+    label_source: llm
+    description: Name of the corporation filing the amended return
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - description
+      reason: 'Caption ''Name'' on a corporate return: the box holds a business name,
+        not a person name.'
+      before:
+        type: string
+        semantic_type: person_name
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:05:42'
+      from:
+        name: corporation_name
+        type: string
+        semantic_type: organization_name
+        pattern: null
+      to:
+        name: corporation_nm
+        type: string
+        semantic_type: organization_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: corporation
+      suffix: nm
+  ein:
+    x_petey_id: '1_3'
+    type: string
+    semantic_type: ein
+    pattern: ^\d{2}-\d{7}$
+    widget:
+      page: 1
+      rect:
+      - 460.79998779296875
+      - 93.9990234375
+      - 576.0
+      - 108.0
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_3[0]
+    label_source: llm
+    x_petey_identifiers:
+      suffix: ein
+  address_line_1_txt:
+    x_petey_id: '1_4'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 118.0
+      - 460.04998779296875
+      - 132.00103759765625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_4[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: address_line_1
+      suffix: txt
+  room_unit_nbr:
+    x_petey_id: '1_5'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 460.79998779296875
+      - 118.0
+      - 576.0
+      - 132.00103759765625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_5[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:05:42'
+      from:
+        name: room_suite_no
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: room_unit_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: suite_no -> unit_nbr'
+    x_petey_identifiers:
+      subject: room_unit
+      suffix: nbr
+  city_nm:
+    x_petey_id: '1_6'
+    type: string
+    semantic_type: city
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 142.00103759765625
+      - 172.0500030517578
+      - 156.00201416015625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_6[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: city
+      suffix: nm
+  state_province_nm:
+    x_petey_id: '1_7'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 173.8000030517578
+      - 142.00103759765625
+      - 308.8500061035156
+      - 156.00201416015625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_7[0]
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=135
+    x_petey_identifiers:
+      subject: state_province
+      suffix: nm
+  country_nm:
+    x_petey_id: '1_8'
+    type: string
+    semantic_type: country_name
+    widget:
+      page: 1
+      rect:
+      - 310.6000061035156
+      - 142.00103759765625
+      - 380.8500061035156
+      - 156.00201416015625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_8[0]
+    label_source: llm
+    description: Country of the corporation's address as printed on the form
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - description
+      - -pattern
+      - name
+      reason: The caption is 'Country' and the 70pt free-text box takes a spelled-out
+        country name, not a 2-letter code; the _cd name and the 2-letter pattern misstate
+        the value.
+      before:
+        type: string
+        semantic_type: country_code
+        pattern: ^[A-Z]{2}$
+      old_name: country_cd
+      judged: 'kept: 1 -> 0'
+    x_petey_identifiers:
+      subject: country
+      suffix: nm
+  zip_foreign_cd:
+    x_petey_id: '1_9'
+    type: string
+    semantic_type: zip
+    pattern: ^\d{5}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 381.6000061035156
+      - 142.00103759765625
+      - 460.79998779296875
+      - 156.00201416015625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_9[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: zip_foreign
+      suffix: cd
+  phone_nbr:
+    x_petey_id: '1_10'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 460.79998779296875
+      - 142.00103759765625
+      - 576.0
+      - 156.00201416015625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_10[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:05:42'
+      from:
+        name: phone_no
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: no -> nbr'
+    x_petey_identifiers:
+      subject: phone
+      suffix: nbr
+  original_return_name_and_address_txt:
+    x_petey_id: '1_11'
+    type: string
+    semantic_type: name_and_address
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 165.9990234375
+      - 576.0
+      - 180.0
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_11[0]
+    label_source: llm
+    description: Name and address used on the original return, or 'Same' if unchanged
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - description
+      reason: Caption shows the box holds a full name-and-address block, not a person
+        name.
+      before:
+        type: string
+        semantic_type: person_name
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 13:43:13'
+      from:
+        name: original_return_name_and_address_txt
+        type: string
+        semantic_type: address_block
+        pattern: null
+      to:
+        name: original_return_name_and_address_txt
+        type: string
+        semantic_type: name_and_address
+        pattern: null
+      record: petey/semantic_types.py
+      by: claude
+      kind: type
+      why: 'a name with its mailing address in one box: the new name_and_address semantic
+        type (Andrew, 2026-10-16)'
+    x_petey_identifiers:
+      subject: original_return_name_and_address
+      suffix: txt
+  original_return_irs_center_nm:
+    x_petey_id: '1_12'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 172.8000030517578
+      - 180.0
+      - 576.0
+      - 204.00103759765625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_12[0]
+    label_source: llm
+    description: Internal Revenue Service Center where the original return was filed
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - description
+      reason: An IRS service center is a facility/location name, not a person name;
+        the name itself matches the caption.
+      before:
+        type: string
+        semantic_type: person_name
+      judged: 'kept: 1 -> 0'
+    x_petey_identifiers:
+      subject: original_return_irs_center
+      suffix: nm
+  reg_section_301_9100_election_desc_txt:
+    x_petey_id: '1_14'
+    type: string
+    semantic_type: description
+    widget:
+      page: 1
+      rect:
+      - 396.0
+      - 216.0
+      - 576.0
+      - 227.9990234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_13[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:05:42'
+      from:
+        name: reg_section_301_9100_election_desc
+        type: string
+        semantic_type: description
+        pattern: null
+      to:
+        name: reg_section_301_9100_election_desc_txt
+        type: string
+        semantic_type: description
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: desc -> desc_txt'
+    x_petey_identifiers:
+      subject: reg_section_301_9100_election_desc
+      suffix: txt
+  other_guidance_election_desc_txt:
+    x_petey_id: '1_16'
+    type: string
+    semantic_type: description
+    widget:
+      page: 1
+      rect:
+      - 396.0
+      - 240.00103759765625
+      - 576.0
+      - 252.0
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_14[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:05:42'
+      from:
+        name: other_guidance_election_desc
+        type: string
+        semantic_type: description
+        pattern: null
+      to:
+        name: other_guidance_election_desc_txt
+        type: string
+        semantic_type: description
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: desc -> desc_txt'
+    x_petey_identifiers:
+      subject: other_guidance_election_desc
+      suffix: txt
+  total_income_as_originally_reported_amt:
+    x_petey_id: '1_17'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 316.79998779296875
+      - 300.00201416015625
+      - 402.45001220703125
+      - 312.0010070800781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table1[0].Line1[0].f1_16[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total_income_as_originally_reported
+      suffix: amt
+      grid: p1-G1
+  total_income_net_change_amt:
+    x_petey_id: '1_18'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 403.20001220703125
+      - 300.00201416015625
+      - 488.8500061035156
+      - 312.0010070800781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table1[0].Line1[0].f1_17[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total_income_net_change
+      suffix: amt
+      grid: p1-G1
+  total_income_correct_amt:
+    x_petey_id: '1_19'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 300.00201416015625
+      - 576.0
+      - 312.0010070800781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table1[0].Line1[0].f1_18[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total_income_correct
+      suffix: amt
+      grid: p1-G1
+  total_deductions_as_originally_reported_amt:
+    x_petey_id: '1_20'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 316.79998779296875
+      - 312.0010070800781
+      - 402.45001220703125
+      - 324.0000305175781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table1[0].Line2[0].f1_19[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total_deductions_as_originally_reported
+      suffix: amt
+      grid: p1-G1
+  total_deductions_net_change_amt:
+    x_petey_id: '1_21'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 403.20001220703125
+      - 312.0010070800781
+      - 488.8500061035156
+      - 324.0000305175781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table1[0].Line2[0].f1_20[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total_deductions_net_change
+      suffix: amt
+      grid: p1-G1
+  total_deductions_correct_amt:
+    x_petey_id: '1_22'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 312.0010070800781
+      - 576.0
+      - 324.0000305175781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table1[0].Line2[0].f1_21[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total_deductions_correct
+      suffix: amt
+      grid: p1-G1
+  taxable_income_as_originally_reported_amt:
+    x_petey_id: '1_23'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 316.79998779296875
+      - 324.0000305175781
+      - 402.45001220703125
+      - 335.9990234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table1[0].Line3[0].f1_22[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: taxable_income_as_originally_reported
+      suffix: amt
+      grid: p1-G1
+  taxable_income_net_change_amt:
+    x_petey_id: '1_24'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 403.20001220703125
+      - 324.0000305175781
+      - 488.8500061035156
+      - 335.9990234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table1[0].Line3[0].f1_23[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: taxable_income_net_change
+      suffix: amt
+      grid: p1-G1
+  taxable_income_correct_amt:
+    x_petey_id: '1_25'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 324.0000305175781
+      - 576.0
+      - 335.9990234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table1[0].Line3[0].f1_24[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: taxable_income_correct
+      suffix: amt
+      grid: p1-G1
+  total_tax_as_originally_reported_amt:
+    x_petey_id: '1_26'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 316.79998779296875
+      - 335.9990234375
+      - 402.45001220703125
+      - 347.9980163574219
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table1[0].Line4[0].f1_25[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total_tax_as_originally_reported
+      suffix: amt
+      grid: p1-G1
+  total_tax_net_change_amt:
+    x_petey_id: '1_27'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 403.20001220703125
+      - 335.9990234375
+      - 488.8500061035156
+      - 347.9980163574219
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table1[0].Line4[0].f1_26[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total_tax_net_change
+      suffix: amt
+      grid: p1-G1
+  total_tax_correct_amt:
+    x_petey_id: '1_28'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 335.9990234375
+      - 576.0
+      - 347.9980163574219
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table1[0].Line4[0].f1_27[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total_tax_correct
+      suffix: amt
+      grid: p1-G1
+  prior_year_overpayment_credit_as_originally_reported_amt:
+    x_petey_id: '1_29'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 316.79998779296875
+      - 371.9990234375
+      - 402.45001220703125
+      - 383.9980163574219
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5a[0].f1_28[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: prior_year_overpayment_credit_as_originally_reported
+      suffix: amt
+      grid: p1-G2
+  prior_year_overpayment_credit_net_change_amt:
+    x_petey_id: '1_30'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 403.20001220703125
+      - 371.9990234375
+      - 488.8500061035156
+      - 383.9980163574219
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5a[0].f1_29[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: prior_year_overpayment_credit_net_change
+      suffix: amt
+      grid: p1-G2
+  prior_year_overpayment_credit_correct_amt:
+    x_petey_id: '1_31'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 371.9990234375
+      - 576.0
+      - 383.9980163574219
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5a[0].f1_30[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: prior_year_overpayment_credit_correct
+      suffix: amt
+      grid: p1-G2
+  estimated_tax_pmts_as_originally_reported_amt:
+    x_petey_id: '1_32'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 316.79998779296875
+      - 383.9980163574219
+      - 402.45001220703125
+      - 395.99700927734375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5b[0].f1_31[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: estimated_tax_pmts_as_originally_reported
+      suffix: amt
+      grid: p1-G2
+  estimated_tax_pmts_net_change_amt:
+    x_petey_id: '1_33'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 403.20001220703125
+      - 383.9980163574219
+      - 488.8500061035156
+      - 395.99700927734375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5b[0].f1_32[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: estimated_tax_pmts_net_change
+      suffix: amt
+      grid: p1-G2
+  estimated_tax_pmts_correct_amt:
+    x_petey_id: '1_34'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 383.9980163574219
+      - 576.0
+      - 395.99700927734375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5b[0].f1_33[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: estimated_tax_pmts_correct
+      suffix: amt
+      grid: p1-G2
+  form_4466_refund_as_originally_reported_amt:
+    x_petey_id: '1_35'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 316.79998779296875
+      - 395.99700927734375
+      - 402.45001220703125
+      - 407.99603271484375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5c[0].f1_34[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: form_4466_refund_as_originally_reported
+      suffix: amt
+      grid: p1-G2
+  form_4466_refund_net_change_amt:
+    x_petey_id: '1_36'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 403.20001220703125
+      - 395.99700927734375
+      - 488.8500061035156
+      - 407.99603271484375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5c[0].f1_35[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: form_4466_refund_net_change
+      suffix: amt
+      grid: p1-G2
+  form_4466_refund_correct_amt:
+    x_petey_id: '1_37'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 395.99700927734375
+      - 576.0
+      - 407.99603271484375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5c[0].f1_36[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: form_4466_refund_correct
+      suffix: amt
+      grid: p1-G2
+  net_estimated_tax_pmts_as_originally_reported_amt:
+    x_petey_id: '1_38'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 316.79998779296875
+      - 407.99603271484375
+      - 402.45001220703125
+      - 419.6180114746094
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5d[0].f1_37[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: net_estimated_tax_pmts_as_originally_reported
+      suffix: amt
+      grid: p1-G2
+  net_estimated_tax_pmts_net_change_amt:
+    x_petey_id: '1_39'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 403.20001220703125
+      - 407.99603271484375
+      - 488.8500061035156
+      - 419.6180114746094
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5d[0].f1_38[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: net_estimated_tax_pmts_net_change
+      suffix: amt
+      grid: p1-G2
+  net_estimated_tax_pmts_correct_amt:
+    x_petey_id: '1_40'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 407.99603271484375
+      - 576.0
+      - 419.6180114746094
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5d[0].f1_39[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: net_estimated_tax_pmts_correct
+      suffix: amt
+      grid: p1-G2
+  form_7004_tax_deposited_as_originally_reported_amt:
+    x_petey_id: '1_41'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 316.79998779296875
+      - 419.6180114746094
+      - 402.45001220703125
+      - 431.61700439453125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5e[0].f1_40[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: form_7004_tax_deposited_as_originally_reported
+      suffix: amt
+      grid: p1-G2
+  form_7004_tax_deposited_net_change_amt:
+    x_petey_id: '1_42'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 403.20001220703125
+      - 419.6180114746094
+      - 488.8500061035156
+      - 431.61700439453125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5e[0].f1_41[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: form_7004_tax_deposited_net_change
+      suffix: amt
+      grid: p1-G2
+  form_7004_tax_deposited_correct_amt:
+    x_petey_id: '1_43'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 419.6180114746094
+      - 576.0
+      - 431.61700439453125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5e[0].f1_42[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: form_7004_tax_deposited_correct
+      suffix: amt
+      grid: p1-G2
+  form_2439_credit_as_originally_reported_amt:
+    x_petey_id: '1_44'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 316.79998779296875
+      - 431.61700439453125
+      - 402.45001220703125
+      - 443.61602783203125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5f[0].f1_43[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: form_2439_credit_as_originally_reported
+      suffix: amt
+      grid: p1-G2
+  form_2439_credit_net_change_amt:
+    x_petey_id: '1_45'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 403.20001220703125
+      - 431.61700439453125
+      - 488.8500061035156
+      - 443.61602783203125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5f[0].f1_44[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: form_2439_credit_net_change
+      suffix: amt
+      grid: p1-G2
+  form_2439_credit_correct_amt:
+    x_petey_id: '1_46'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 431.61700439453125
+      - 576.0
+      - 443.61602783203125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5f[0].f1_45[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: form_2439_credit_correct
+      suffix: amt
+      grid: p1-G2
+  fuel_tax_and_other_refundable_credits_as_originally_reported_amt:
+    x_petey_id: '1_47'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 316.79998779296875
+      - 455.61602783203125
+      - 402.45001220703125
+      - 467.61700439453125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5g[0].f1_46[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: fuel_tax_and_other_refundable_credits_as_originally_reported
+      suffix: amt
+      grid: p1-G2
+  fuel_tax_and_other_refundable_credits_net_change_amt:
+    x_petey_id: '1_48'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 403.20001220703125
+      - 455.61602783203125
+      - 488.8500061035156
+      - 467.61700439453125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5g[0].f1_47[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: fuel_tax_and_other_refundable_credits_net_change
+      suffix: amt
+      grid: p1-G2
+  fuel_tax_and_other_refundable_credits_correct_amt:
+    x_petey_id: '1_49'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 455.61602783203125
+      - 576.0
+      - 467.61700439453125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Table2[0].Line5g[0].f1_48[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: fuel_tax_and_other_refundable_credits_correct
+      suffix: amt
+      grid: p1-G2
+  tax_paid_with_original_return_amt:
+    x_petey_id: '1_50'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 468.0000305175781
+      - 576.0
+      - 479.9990234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_49[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: tax_paid_with_original_return
+      suffix: amt
+  total_payments_and_credits_amt:
+    x_petey_id: '1_51'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 479.9990234375
+      - 576.0
+      - 491.9980163574219
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_50[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total_payments_and_credits
+      suffix: amt
+  original_return_overpayment_amt:
+    x_petey_id: '1_52'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 492.0010070800781
+      - 576.0
+      - 504.0000305175781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_51[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: original_return_overpayment
+      suffix: amt
+  net_payments_and_credits_amt:
+    x_petey_id: '1_53'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 504.0000305175781
+      - 576.0
+      - 515.9990234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_52[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: net_payments_and_credits
+      suffix: amt
+  tax_due_amt:
+    x_petey_id: '1_54'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 551.9990234375
+      - 576.0
+      - 563.998046875
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_53[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: tax_due
+      suffix: amt
+  overpayment_amt:
+    x_petey_id: '1_55'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 564.0010375976562
+      - 576.0
+      - 576.0
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_54[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: overpayment
+      suffix: amt
+  credited_to_estimated_tax_yr:
+    x_petey_id: '1_56'
+    type: string
+    semantic_type: year
+    pattern: ^\d{2}$
+    widget:
+      page: 1
+      rect:
+      - 280.79998779296875
+      - 576.0
+      - 302.3999938964844
+      - 587.9990234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_55[0]
+    label_source: llm
+    x_petey_retype:
+    - part_by_maxlen:2
+    description: Last two digits of the year the overpayment is credited to ('Credited
+      to 20__')
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - pattern
+      - description
+      reason: The 2-character box after the printed '20' holds the year suffix, not
+        an id part or a money amount; pattern and semantic type corrected.
+      before:
+        type: string
+        semantic_type: id_part
+        pattern: ^\d{1,2}$
+      judged: 'kept: 2 -> 1'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:05:42'
+      from:
+        name: credited_to_estimated_tax_year
+        type: string
+        semantic_type: year
+        pattern: ^\d{2}$
+      to:
+        name: credited_to_estimated_tax_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{2}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: year -> yr'
+    x_petey_identifiers:
+      subject: credited_to_estimated_tax
+      suffix: yr
+  credited_to_estimated_tax_amt:
+    x_petey_id: '1_57'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 360.0299987792969
+      - 576.0
+      - 417.6000061035156
+      - 587.9990234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_56[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: credited_to_estimated_tax
+      suffix: amt
+  refund_amt:
+    x_petey_id: '1_58'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 576.0
+      - 576.0
+      - 587.9990234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_57[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: refund
+      suffix: amt
+  officer_title_txt:
+    x_petey_id: '1_59'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 367.20001220703125
+      - 623.9990234375
+      - 576.0
+      - 636.0010375976562
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_58[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:05:42'
+      from:
+        name: officer_title
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: officer_title_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: officer_title
+      suffix: txt
+  preparer_nm:
+    x_petey_id: '1_61'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 94.5999984741211
+      - 658.0
+      - 244.0500030517578
+      - 672.0010375976562
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_59[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:05:38'
+      from:
+        name: preparer_nm
+        type: string
+        semantic_type: person_name
+        pattern: null
+      to:
+        name: preparer_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: person_name is no longer assigned (it changed nothing)
+    x_petey_identifiers:
+      subject: preparer
+      suffix: nm
+  preparer_signature:
+    x_petey_id: '1_67'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 246.88
+      - 657.34
+      - 403.75
+      - 671.09
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-01 16:37:10'
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-01 16:37:10'
+      geometry: selection
+      name_from: page text (above the box)
+      caption: Preparer’s signature
+    x_petey_identifiers:
+      suffix: signature
+      subject: preparer
+  date:
+    x_petey_id: '1_68'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 1
+      rect:
+      - 403.13
+      - 657.96
+      - 460.0
+      - 670.46
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-01 16:37:10'
+      geometry: selection
+      name_from: page text (above the box)
+      caption: Date
+    x_petey_identifiers:
+      subject: date
+  self_employed_ind:
+    x_petey_id: '1_60'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 490.0
+      - 653.25
+      - 498.0
+      - 661.25
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].c1_4[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: self_employed
+      suffix: ind
+  preparer_ptin:
+    x_petey_id: '1_62'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 518.4000244140625
+      - 658.0
+      - 576.0
+      - 672.0010375976562
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_60[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: preparer
+      suffix: ptin
+  preparer_firm_nm:
+    x_petey_id: '1_63'
+    type: string
+    semantic_type: organization_name
+    widget:
+      page: 1
+      rect:
+      - 141.11900329589844
+      - 672.0010375976562
+      - 467.25
+      - 684.0
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_61[0]
+    label_source: llm
+    description: Name of the paid preparer's firm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - description
+      reason: Caption "Firm's name" is an organization name, not a person name.
+      before:
+        type: string
+        semantic_type: person_name
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:05:42'
+      from:
+        name: preparer_firm_name
+        type: string
+        semantic_type: organization_name
+        pattern: null
+      to:
+        name: preparer_firm_nm
+        type: string
+        semantic_type: organization_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: preparer_firm
+      suffix: nm
+  preparer_firm_ein:
+    x_petey_id: '1_64'
+    type: string
+    semantic_type: ein
+    pattern: ^\d{2}-\d{7}$
+    widget:
+      page: 1
+      rect:
+      - 511.20001220703125
+      - 672.0010375976562
+      - 576.0
+      - 684.0
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_62[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: preparer_firm
+      suffix: ein
+  preparer_firm_address_txt:
+    x_petey_id: '1_65'
+    type: string
+    semantic_type: address_block
+    widget:
+      page: 1
+      rect:
+      - 149.61099243164062
+      - 684.0
+      - 467.25
+      - 695.9990234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_63[0]
+    label_source: llm
+    description: Address of the paid preparer's firm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - description
+      reason: Caption "Firm's address" holds a full address block; name is correct,
+        semantic type was too generic.
+      before:
+        type: string
+        semantic_type: text
+      judged: 'kept: 1 -> 0'
+    x_petey_identifiers:
+      subject: preparer_firm_address
+      suffix: txt
+  preparer_firm_phone_nbr:
+    x_petey_id: '1_66'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 511.20001220703125
+      - 684.0
+      - 576.0
+      - 695.9990234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_64[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:05:42'
+      from:
+        name: preparer_firm_phone_no
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: preparer_firm_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: no -> nbr'
+    x_petey_identifiers:
+      subject: preparer_firm_phone
+      suffix: nbr
+  carryback_claim_ind:
+    x_petey_id: '2_1'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 563.5989990234375
+      - 98.0
+      - 571.5989990234375
+      - 106.0
+      widget_type: checkbox
+      path: topmostSubform[0].Page2[0].c2_1[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: carryback_claim
+      suffix: ind
+  explanation_of_changes_txt:
+    x_petey_id: '2_2'
+    type: string
+    semantic_type: text
+    widget:
+      page: 2
+      rect:
+      - 36.0
+      - 108.0
+      - 576.0
+      - 731.9990234375
+      widget_type: text
+      path: topmostSubform[0].Page2[0].Pg2Entry[0].f2_1[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: explanation_of_changes
+      suffix: txt
+  reg_section_301_9100_election_ind:
+    x_petey_id: '1_13'
+    type: category
+    values:
+    - 'no'
+    - 'yes'
+    widgets:
+      'yes':
+        page: 1
+        rect:
+        - 511.20001220703125
+        - 206.0
+        - 519.2000122070312
+        - 214.0
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].c1_1[0]
+        on_state: '1'
+        caption: 'Yes'
+        x_petey_caption_source: page_text
+      'no':
+        page: 1
+        rect:
+        - 547.2000122070312
+        - 206.0
+        - 555.2000122070312
+        - 214.0
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].c1_1[1]
+        on_state: '2'
+        caption: 'No'
+        x_petey_caption_source: page_text
+    x_petey_identifiers:
+      subject: reg_section_301_9100_election_ind
+  other_guidance_election_ind:
+    x_petey_id: '1_15'
+    type: category
+    values:
+    - 'no'
+    - 'yes'
+    widgets:
+      'yes':
+        page: 1
+        rect:
+        - 511.20001220703125
+        - 229.998046875
+        - 519.2000122070312
+        - 237.998046875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].c1_2[0]
+        on_state: '1'
+        caption: 'Yes'
+        x_petey_caption_source: page_text
+      'no':
+        page: 1
+        rect:
+        - 547.2000122070312
+        - 229.998046875
+        - 555.2000122070312
+        - 237.998046875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].c1_2[1]
+        on_state: '2'
+        caption: 'No'
+        x_petey_caption_source: page_text
+    x_petey_identifiers:
+      subject: other_guidance_election_ind
+x_petey_emit_fixes:
+  wide_widget_short_pattern: 1
+  part_by_maxlen: 1
+x_petey_page_check:
+  when: '2026-10-16 12:07:28'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 1
+  - 2
+  fields: 68
+  flagged: 0
+  unanswered: 0
+  record: runs/page_check/irs_1120_x__716984__8a771ce7.json
+x_petey_build:
+  basis: step2flat-3+env6af728|claude-sonnet-4-6|4
+  finder: step2flat-3+env6af728
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.3.4
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: irs_1120_x_20261006_215743
+  blueprint: /home/user/petey-2/runs/judge_eval/work/irs_1120_x.bpt
+  when: '2026-10-06 21:58:15'
+x_petey_run:
+  record: runs/judge_eval/form_runs/irs_1120_x.json
+  status: converged_with_residue
+  stop: every flagged field already reviewed as it stands
+  stable: true
+  rounds: 5
+  review_rounds: 2
+  when: '2026-10-06 21:58:16'

@@ -1,0 +1,582 @@
+bpt_version: '1.1'
+name: identity_theft_affidavit
+form_version: null
+source_pdf: identity_theft_affidavit.pdf
+source_pdf_hash: 6ec1370fa6b4c44db7145fe424e8984265622715
+source_pages:
+- 1
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: claude-sonnet-4-6
+  geometry: acroform
+  labels: llm
+fields:
+  identity_theft:
+    x_petey_id: '1_29'
+    type: category
+    values:
+    - identity_theft_affecting_tax_records_ind
+    - identity_theft_at_risk_future_impact_ind
+    - potential_identity_theft_victim_ind
+    widgets:
+      identity_theft_affecting_tax_records_ind:
+        page: 1
+        rect:
+        - 14.399959564208984
+        - 166.69097900390625
+        - 35.34539794921875
+        - 184.58099365234375
+        widget_type: checkbox
+        path: IdentityTheft - Current Victim
+        on_state: X
+        caption: Please
+        x_petey_caption_source: page_text
+      identity_theft_at_risk_future_impact_ind:
+        page: 1
+        rect:
+        - 14.836309432983398
+        - 283.635986328125
+        - 35.890899658203125
+        - 300.3269958496094
+        widget_type: checkbox
+        path: IdentityTheft -Future Impact
+        on_state: X
+        caption: _____
+        x_petey_caption_source: page_text
+      potential_identity_theft_victim_ind:
+        page: 1
+        rect:
+        - 14.399959564208984
+        - 304.1449890136719
+        - 34.909000396728516
+        - 322.47198486328125
+        widget_type: checkbox
+        path: Identity Theft - Potential Victim
+        on_state: 'Yes'
+        caption: _____
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-31 14:59:04'
+      from:
+      - identity_theft::identity_theft_affecting_tax_records_ind
+      - identity_theft::identity_theft_at_risk_future_impact_ind
+      - potential_identity_theft_victim_ind
+    x_petey_identifiers:
+      subject: identity_theft
+  identity_theft_explanation_line1_txt:
+    x_petey_id: '1_2'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 13.4399995803833
+      - 187.67999267578125
+      - 595.5599365234375
+      - 210.47998046875
+      widget_type: text
+      path: '1'
+    label_source: llm
+    x_petey_identifiers:
+      subject: identity_theft_explanation_line1
+      suffix: txt
+  identity_theft_explanation_line2_txt:
+    x_petey_id: '1_3'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 13.4399995803833
+      - 211.55999755859375
+      - 595.5599365234375
+      - 234.3599853515625
+      widget_type: text
+      path: '2'
+    label_source: llm
+    x_petey_identifiers:
+      subject: identity_theft_explanation_line2
+      suffix: txt
+  identity_theft_explanation_line3_txt:
+    x_petey_id: '1_4'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 13.4399995803833
+      - 235.44000244140625
+      - 595.5599365234375
+      - 258.239990234375
+      widget_type: text
+      path: '3'
+    label_source: llm
+    x_petey_identifiers:
+      subject: identity_theft_explanation_line3
+      suffix: txt
+  identity_theft_explanation_line4_txt:
+    x_petey_id: '1_5'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 13.4399995803833
+      - 259.32000732421875
+      - 595.5599365234375
+      - 282.1199951171875
+      widget_type: text
+      path: '4'
+    label_source: llm
+    x_petey_identifiers:
+      subject: identity_theft_explanation_line4
+      suffix: txt
+  tax_years_impacted_txt:
+    x_petey_id: '1_8'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 14.616129875183105
+      - 351.70098876953125
+      - 272.4098815917969
+      - 373.70098876953125
+      widget_type: text
+      path: Text8
+    label_source: llm
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: tax_years_impacted_txt
+      reason: The caption 'Tax year(s) impacted and/or date the incident occurred
+        (if applicable or known)' primarily asks for tax years which are free-text
+        entries, not a structured date; '_txt' better fits a field that may hold one
+        or more years or a narrative date, making the proposed name more accurate
+        than t
+      model: claude-sonnet-4-6
+      contested: the classifier's caption for the box is not the text at the widget
+    description: Tax year(s) impacted by the identity theft (if applicable or known)
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - type
+      - description
+      - -semantic_type
+      - name
+      reason: The printed caption asks for the tax year(s) impacted (if applicable
+        or known), not a calendar date; the generated value '2019' is a year. A box
+        that may hold one or several years is free text, so the date type/iso_date
+        semantic and the '_dt' name are wrong.
+      before:
+        type: date
+        semantic_type: iso_date
+      old_name: tax_years_impacted_and_incident_dt
+      adjudicated: proposed
+      judged: 'kept: 0 -> 0'
+    x_petey_identifiers:
+      subject: tax_years_impacted
+      suffix: txt
+  last_tax_return_filed_yr:
+    x_petey_id: '1_9'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 366.31689453125
+      - 351.70098876953125
+      - 595.7919311523438
+      - 373.70098876953125
+      widget_type: text
+      path: Text9
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=229
+    x_petey_identifiers:
+      subject: last_tax_return_filed
+      suffix: yr
+  taxpayer_nm:
+    x_petey_id: '1_10'
+    type: string
+    semantic_type: person_name
+    widget:
+      page: 1
+      rect:
+      - 14.279990196228027
+      - 383.8799743652344
+      - 488.39990234375
+      - 412.67999267578125
+      widget_type: text
+      path: Taxpayers Last name First name Middle Initial
+    description: 'Taxpayer''s: Last name First name Middle Initial'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: taxpayer
+      suffix: nm
+  taxpayer_current_mailing_address_line_1_txt:
+    x_petey_id: '1_12'
+    type: string
+    semantic_type: first_name
+    widget:
+      page: 1
+      rect:
+      - 14.279990196228027
+      - 421.5599670410156
+      - 488.39990234375
+      - 450.3599853515625
+      widget_type: text
+      path: Taxpayers current mailing address
+    description: Taxpayer's first name
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_adjudication:
+      verdict: current
+      proposed: taxpayer_first_nm
+      reason: The caption 'Taxpayer's current mailing address' appears directly above
+        the outlined red box, and City/State/ZIP code fields appear below it, confirming
+        this box holds the street address line; the current name matches.
+      model: claude-sonnet-4-6
+      contested: the publisher's tooltip / path ("Taxpayer's current mailing address
+        Taxpayers current mailing address") and the caption ('First name') disagree
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - description
+      reason: The caption printed for this box is 'First name'; the publisher's tooltip/field
+        name ('Taxpayer's current mailing address') belongs to another box, so the
+        widget was placed wrong and the caption wins. Name, semantic type and description
+        must follow the first-name caption.
+      before:
+        type: string
+        semantic_type: street_address
+        description: Taxpayer's current mailing address
+      judged: 'kept: 3 -> 0'
+    x_petey_identifiers:
+      subject: taxpayer_current_mailing_address_line_1
+      suffix: txt
+  taxpayer_ssn_last4:
+    x_petey_id: '1_11'
+    type: string
+    semantic_type: id_part
+    pattern: ^\d{1,5}$
+    widget:
+      page: 1
+      rect:
+      - 504.18890380859375
+      - 404.17498779296875
+      - 578.0369262695312
+      - 436.656982421875
+      widget_type: text
+      path: Provide the last 4 digits of your Social Security Number SSN
+    description: Provide the last 4 digits of your Social Security Number (SSN)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: taxpayer_ssn_last4
+  taxpayer_current_mailing_city_nm:
+    x_petey_id: '1_13'
+    type: string
+    semantic_type: city
+    widget:
+      page: 1
+      rect:
+      - 12.789117813110352
+      - 464.0619812011719
+      - 162.78890991210938
+      - 486.0619812011719
+      widget_type: text
+      path: Text1
+    label_source: llm
+    x_petey_identifiers:
+      subject: taxpayer_current_mailing_city
+      suffix: nm
+  taxpayer_current_mailing_state_abbreviation_cd:
+    x_petey_id: '1_14'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 200.0579071044922
+      - 464.0619812011719
+      - 350.0578918457031
+      - 486.0619812011719
+      widget_type: text
+      path: Text2
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=150
+    x_petey_identifiers:
+      subject: taxpayer_current_mailing_state_abbreviation
+      suffix: cd
+  taxpayer_current_mailing_zip_cd:
+    x_petey_id: '1_15'
+    type: string
+    semantic_type: zip
+    pattern: ^\d{5}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 376.3658752441406
+      - 464.9759826660156
+      - 526.3659057617188
+      - 486.9759826660156
+      widget_type: text
+      path: Text3
+    label_source: llm
+    x_petey_identifiers:
+      subject: taxpayer_current_mailing_zip
+      suffix: cd
+  last_return_filed_address_line_1_txt:
+    x_petey_id: '1_16'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 1
+      rect:
+      - 13.4399995803833
+      - 501.77996826171875
+      - 595.5599365234375
+      - 524.5799560546875
+      widget_type: text
+      path: Address on last tax return filed Type NR if you are not required to file
+        a tax return
+    description: Address on last tax return filed (Type "NR" if you are not required
+      to file a tax return
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: last_return_filed_address_line_1
+      suffix: txt
+  last_return_filed_city_nm:
+    x_petey_id: '1_17'
+    type: string
+    semantic_type: city
+    widget:
+      page: 1
+      rect:
+      - 14.086480140686035
+      - 537.6329956054688
+      - 244.2819061279297
+      - 560.4329833984375
+      widget_type: text
+      path: City
+    label_source: llm
+    x_petey_identifiers:
+      subject: last_return_filed_city
+      suffix: nm
+  last_return_filed_state_abbreviation_cd:
+    x_petey_id: '1_18'
+    type: string
+    semantic_type: state_abbr
+    pattern: ^[A-Z]{2}$
+    widget:
+      page: 1
+      rect:
+      - 254.0369110107422
+      - 537.6329956054688
+      - 354.98590087890625
+      - 560.4329833984375
+      widget_type: text
+      path: State
+    label_source: llm
+    x_petey_identifiers:
+      subject: last_return_filed_state_abbreviation
+      suffix: cd
+  last_return_filed_zip_cd:
+    x_petey_id: '1_19'
+    type: string
+    semantic_type: zip
+    pattern: ^\d{5}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 387.5788879394531
+      - 538.5469970703125
+      - 506.94989013671875
+      - 561.3469848632812
+      widget_type: text
+      path: ZIP code
+    label_source: llm
+    x_petey_identifiers:
+      subject: last_return_filed_zip
+      suffix: cd
+  primary_language_english_txt:
+    x_petey_id: '1_20'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 11.450204849243164
+      - 576.4530029296875
+      - 315.67388916015625
+      - 599.2529907226562
+      widget_type: text
+      path: English
+    label_source: llm
+    x_petey_identifiers:
+      subject: primary_language_english
+      suffix: txt
+  primary_language_other_txt:
+    x_petey_id: '1_21'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 365.6868896484375
+      - 578.2799682617188
+      - 595.5599365234375
+      - 601.0799560546875
+      widget_type: text
+      path: Other  specify below
+    description: Other - specify below
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: primary_language_other
+      suffix: txt
+  primary_language_txt:
+    x_petey_id: '1_22'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 13.172969818115234
+      - 612.9929809570312
+      - 594.5629272460938
+      - 635.79296875
+      widget_type: text
+      path: Primary language
+    description: Primary language
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: primary_language
+      suffix: txt
+  taxpayer_signature:
+    x_petey_id: '1_23'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 17.018138885498047
+      - 660.2169799804688
+      - 230.29090881347656
+      - 702.2529907226562
+      widget_type: text
+      path: Signature1
+    label_source: llm
+    x_petey_identifiers:
+      subject: taxpayer
+      suffix: signature
+    x_petey_printed:
+      source: review
+      when: '2026-10-31 14:59:10'
+  signature_dt:
+    x_petey_id: '1_24'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 1
+      rect:
+      - 404.3748779296875
+      - 677.4819946289062
+      - 571.1138916015625
+      - 699.4819946289062
+      widget_type: text
+      path: DateSigned
+    label_source: llm
+    x_petey_identifiers:
+      subject: signature
+      suffix: dt
+  id_document:
+    x_petey_id: '1_30'
+    type: category
+    values:
+    - id_document_drivers_license_ind
+    - id_document_non_driver_id_ind
+    - id_document_social_security_card_ind
+    - id_document_passport_ind
+    widgets:
+      id_document_drivers_license_ind:
+        page: 1
+        rect:
+        - 87.6968002319336
+        - 743.5957641601562
+        - 105.6968002319336
+        - 761.5957641601562
+        widget_type: checkbox
+        path: Check Box4
+        on_state: 'Yes'
+        caption: Non Driver ID
+        x_petey_caption_source: page_text
+      id_document_non_driver_id_ind:
+        page: 1
+        rect:
+        - 177.2209014892578
+        - 742.6822509765625
+        - 195.2209014892578
+        - 760.6822509765625
+        widget_type: checkbox
+        path: Check Box5
+        on_state: 'Yes'
+        caption: Social Security Card
+        x_petey_caption_source: page_text
+      id_document_social_security_card_ind:
+        page: 1
+        rect:
+        - 281.36090087890625
+        - 743.5957641601562
+        - 299.36090087890625
+        - 761.5957641601562
+        widget_type: checkbox
+        path: Check Box6
+        on_state: 'Yes'
+      id_document_passport_ind:
+        page: 1
+        rect:
+        - 353.52789306640625
+        - 743.5957641601562
+        - 371.52789306640625
+        - 761.5957641601562
+        widget_type: checkbox
+        path: Check Box7
+        on_state: 'Yes'
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-31 14:59:25'
+      from:
+      - id_document_drivers_license_ind
+      - id_document_non_driver_id_ind
+      - id_document_social_security_card_ind
+      - id_document_passport_ind
+    x_petey_identifiers:
+      subject: id_document
+x_petey_dropped_widgets:
+  count: 1
+  widgets:
+  - path: submit
+    page: 1
+    reason: pushbutton
+    field_type: Button
+    tooltip: null
+x_petey_emit_fixes:
+  wide_widget_short_pattern: 2
+x_petey_build:
+  basis: step2flat-3|claude-sonnet-4-6|4
+  finder: step2flat-3
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.5.3
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: identity_theft_affidavit_20261001_193117
+  blueprint: runs/judge_eval/blueprints/identity_theft_affidavit.bpt
+  when: '2026-10-01 19:31:38'

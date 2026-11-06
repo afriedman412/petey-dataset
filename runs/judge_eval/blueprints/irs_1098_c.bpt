@@ -1,0 +1,642 @@
+bpt_version: '1.1'
+name: irs_1098_c
+form_version: null
+source_pdf: f1098c.pdf
+source_pdf_hash: ba06cf0ddcd6ad34255167ca25049a8034526737
+source_pages:
+- 1
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-06 22:35:47'
+fields:
+  calendar_yr:
+    x_petey_id: '1_6'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 417.6000061035156
+      - 108.0
+      - 446.3999938964844
+      - 116.9990234375
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].CopyHeader[0].CalendarYear[0].f1_1[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: calendar
+      suffix: yr
+  group_p1:
+    x_petey_id: '1_27'
+    type: category
+    values:
+    - void_ind
+    - corrected_ind
+    widgets:
+      void_ind:
+        page: 1
+        rect:
+        - 190.1999969482422
+        - 37.4990234375
+        - 199.1999969482422
+        - 46.4990234375
+        widget_type: checkbox
+        path: topmostSubform[0].CopyA[0].c1_1[0]
+        on_state: '1'
+        caption: VOID
+        x_petey_caption_source: page_text
+      corrected_ind:
+        page: 1
+        rect:
+        - 247.8000030517578
+        - 37.4990234375
+        - 256.79998779296875
+        - 46.4990234375
+        widget_type: checkbox
+        path: topmostSubform[0].CopyA[0].c1_1[1]
+        on_state: '2'
+        caption: CORRECTED
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 13:16:27'
+      from:
+      - void_ind
+      - corrected_ind
+    x_petey_identifiers:
+      subject: group_p1
+  donee_name_address_phone_txt:
+    x_petey_id: '1_4'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 52.400001525878906
+      - 67.9990234375
+      - 294.45001220703125
+      - 144.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_2[0]
+    label_source: llm
+    description: Donee's name, street address, city or town, state or province, country,
+      ZIP or foreign postal code, and telephone number
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - description
+      - -pattern
+      reason: The caption shows a multi-line name/address/phone block, not solely
+        a telephone number; the phone semantic_type and phone regex are wrong for
+        this box.
+      before:
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 13:18:43'
+      from:
+        name: donee_name_address_phone_txt
+        type: string
+        semantic_type: address_block
+        pattern: null
+      to:
+        name: donee_name_address_phone_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: runs/hand_review/je__irs_1098_c.json
+    x_petey_identifiers:
+      subject: donee_name_address_phone
+      suffix: txt
+  donee_tin:
+    x_petey_id: '1_11'
+    type: string
+    semantic_type: tin
+    pattern: ^\d{2,3}-\d{2,7}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 50.400001525878906
+      - 168.0
+      - 172.8000030517578
+      - 192.00201416015625
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_3[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: donee
+      suffix: tin
+  donor_tin:
+    x_petey_id: '1_12'
+    type: string
+    semantic_type: tin
+    pattern: ^\d{2,3}-\d{2,7}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 172.8000030517578
+      - 168.0
+      - 295.20001220703125
+      - 192.00201416015625
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_4[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: donor
+      suffix: tin
+  donor_nm:
+    x_petey_id: '1_14'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 52.400001525878906
+      - 203.9990234375
+      - 294.45001220703125
+      - 216.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_5[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:26'
+      from:
+        name: donor_nm
+        type: string
+        semantic_type: person_name
+        pattern: null
+      to:
+        name: donor_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: person_name is no longer assigned (it changed nothing)
+    x_petey_identifiers:
+      subject: donor
+      suffix: nm
+  donor_street_address_txt:
+    x_petey_id: '1_15'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 1
+      rect:
+      - 52.400001525878906
+      - 228.0
+      - 294.45001220703125
+      - 252.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_6[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: donor_street_address
+      suffix: txt
+  donor_city_state_zip_cd:
+    x_petey_id: '1_17'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 52.400001525878906
+      - 264.0
+      - 294.45001220703125
+      - 275.99798583984375
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_7[0]
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=242
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:35'
+      from:
+        name: donor_city_state_zip_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: donor_city_state_zip_cd
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: zip_txt -> zip_cd'
+    x_petey_identifiers:
+      subject: donor_city_state_zip
+      suffix: cd
+  contribution_dt:
+    x_petey_id: '1_3'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 1
+      rect:
+      - 295.20001220703125
+      - 59.9990234375
+      - 396.0
+      - 83.9990234375
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].RghtCol[0].f1_8[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: contribution
+      suffix: dt
+  odometer_mileage_txt:
+    x_petey_id: '1_5'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 295.20001220703125
+      - 95.9990234375
+      - 396.0
+      - 119.9990234375
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].RghtCol[0].f1_9[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:35'
+      from:
+        name: odometer_mileage
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: odometer_mileage_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: odometer_mileage
+      suffix: txt
+  vehicle_yr:
+    x_petey_id: '1_7'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 295.20001220703125
+      - 131.9990234375
+      - 345.6000061035156
+      - 144.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].RghtCol[0].f1_10[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: vehicle
+      suffix: yr
+  vehicle_make_txt:
+    x_petey_id: '1_8'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 346.6000061035156
+      - 131.9990234375
+      - 416.8500061035156
+      - 144.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].RghtCol[0].f1_11[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: vehicle_make
+      suffix: txt
+  vehicle_model_txt:
+    x_petey_id: '1_9'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 418.6000061035156
+      - 131.9990234375
+      - 496.04998779296875
+      - 144.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].RghtCol[0].f1_12[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: vehicle_model
+      suffix: txt
+  vehicle_identification_nbr:
+    x_petey_id: '1_10'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 295.20001220703125
+      - 156.0
+      - 496.79998779296875
+      - 191.9990234375
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].RghtCol[0].f1_13[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:35'
+      from:
+        name: vehicle_identification_num
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: vehicle_identification_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+    x_petey_identifiers:
+      subject: vehicle_identification
+      suffix: nbr
+  arms_length_transaction_ind:
+    x_petey_id: '1_13'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 312.79998779296875
+      - 193.99798583984375
+      - 320.79998779296875
+      - 201.99798583984375
+      widget_type: checkbox
+      path: topmostSubform[0].CopyA[0].RghtCol[0].c1_2[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: arms_length_transaction
+      suffix: ind
+  sale_dt:
+    x_petey_id: '1_16'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 1
+      rect:
+      - 295.20001220703125
+      - 227.9990234375
+      - 496.79998779296875
+      - 252.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].RghtCol[0].f1_14[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: sale
+      suffix: dt
+  gross_proceeds_from_sale_amt:
+    x_petey_id: '1_18'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 305.20001220703125
+      - 263.9990234375
+      - 495.79998779296875
+      - 275.99798583984375
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].RghtCol[0].f1_15[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: gross_proceeds_from_sale
+      suffix: amt
+  material_improvements_or_intervening_use_ind:
+    x_petey_id: '1_19'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 68.0
+      - 278.0
+      - 76.0
+      - 286.0
+      widget_type: checkbox
+      path: topmostSubform[0].CopyA[0].c1_3[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: material_improvements_or_intervening_use
+      suffix: ind
+  transfer_to_needy_individual_ind:
+    x_petey_id: '1_20'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 68.0
+      - 314.0
+      - 76.0
+      - 322.0
+      widget_type: checkbox
+      path: topmostSubform[0].CopyA[0].c1_4[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: transfer_to_needy_individual
+      suffix: ind
+  description_material_improvements_or_use_txt:
+    x_petey_id: '1_21'
+    type: string
+    semantic_type: description
+    widget:
+      page: 1
+      rect:
+      - 52.400001525878906
+      - 360.0
+      - 496.04998779296875
+      - 420.0010070800781
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].f1_16[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: description_material_improvements_or_use
+      suffix: txt
+  goods_or_services_val_amt:
+    x_petey_id: '1_23'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 83.3949966430664
+      - 456.0010070800781
+      - 495.79998779296875
+      - 468.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].f1_17[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: goods_or_services_val
+      suffix: amt
+  intangible_religious_benefits_ind:
+    x_petey_id: '1_24'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 485.6000061035156
+      - 478.0
+      - 493.6000061035156
+      - 486.0
+      widget_type: checkbox
+      path: topmostSubform[0].CopyA[0].c1_6[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: intangible_religious_benefits
+      suffix: ind
+  goods_or_services_description_txt:
+    x_petey_id: '1_25'
+    type: string
+    semantic_type: description
+    widget:
+      page: 1
+      rect:
+      - 52.400001525878906
+      - 492.0010070800781
+      - 496.04998779296875
+      - 540.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].f1_18[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: goods_or_services_description
+      suffix: txt
+  max_deduction_500_ind:
+    x_petey_id: '1_26'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 485.6000061035156
+      - 541.9990234375
+      - 493.6000061035156
+      - 549.9990234375
+      widget_type: checkbox
+      path: topmostSubform[0].CopyA[0].c1_7[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: max_deduction_500
+      suffix: ind
+  goods_or_services_provided:
+    x_petey_id: '1_22'
+    type: category
+    values:
+    - 'no'
+    - 'yes'
+    widgets:
+      'yes':
+        page: 1
+        rect:
+        - 449.6000061035156
+        - 422.0010070800781
+        - 457.6000061035156
+        - 430.0010070800781
+        widget_type: checkbox
+        path: topmostSubform[0].CopyA[0].c1_5[0]
+        on_state: '1'
+        caption: 'yes'
+        x_petey_caption_source: hand
+      'no':
+        page: 1
+        rect:
+        - 485.6000061035156
+        - 422.0010070800781
+        - 493.6000061035156
+        - 430.0010070800781
+        widget_type: checkbox
+        path: topmostSubform[0].CopyA[0].c1_5[1]
+        on_state: '2'
+        caption: 'no'
+        x_petey_caption_source: hand
+    x_petey_hand_edit:
+      when: '2026-10-16 13:16:04'
+      from:
+        name: goods_or_services_provided
+        type: category
+        semantic_type: null
+        pattern: null
+        options:
+          'yes': null
+          'no': null
+      to:
+        name: goods_or_services_provided
+        type: category
+        semantic_type: null
+        pattern: null
+        options:
+          'yes':
+            caption: 'yes'
+          'no':
+            caption: 'no'
+      record: runs/hand_review/je__irs_1098_c.json
+    x_petey_identifiers:
+      subject: goods_or_services_provided
+x_petey_copy_pages_log:
+  threshold: 0.85
+  canonical_pages:
+  - 1
+  dropped_as_copies:
+    2:
+      canonical: 1
+      similarity: 0.963
+    3:
+      canonical: 1
+      similarity: 0.963
+x_petey_emit_fixes:
+  wide_widget_short_pattern: 1
+x_petey_page_check:
+  when: '2026-10-16 13:28:13'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 1
+  fields: 25
+  flagged: 0
+  unanswered: 0
+  record: runs/page_check/irs_1098_c__b324a2__d842bca4.json
+x_petey_build:
+  basis: step2flat-3+env6af728|claude-sonnet-4-6|4
+  finder: step2flat-3+env6af728
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.3.4
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: irs_1098_c_20261006_223733
+  blueprint: /home/user/petey-2/runs/judge_eval/work/irs_1098_c.bpt
+  when: '2026-10-06 22:37:43'
+x_petey_run:
+  record: runs/judge_eval/form_runs/irs_1098_c.json
+  status: converged_with_residue
+  stop: every flagged field already reviewed as it stands
+  stable: true
+  rounds: 3
+  review_rounds: 1
+  when: '2026-10-06 22:37:44'

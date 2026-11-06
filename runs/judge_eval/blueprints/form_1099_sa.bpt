@@ -1,0 +1,417 @@
+bpt_version: '1.1'
+name: form_1099_sa
+form_version: null
+source_pdf: f1099sa.pdf
+source_pdf_hash: e3db4d290c45ad37e2aa54f869a1e630438c75e0
+source_pages:
+- 1
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-06 19:04:44'
+fields:
+  void:
+    x_petey_id: '1_16'
+    type: category
+    values:
+    - void_ind
+    - corrected_ind
+    widgets:
+      void_ind:
+        page: 1
+        rect:
+        - 187.1999969482422
+        - 25.0
+        - 197.1999969482422
+        - 35.0
+        widget_type: checkbox
+        path: Form1099-SA[0].CopyA[0].copyAheader[0].c1_1[0]
+        on_state: '1'
+        caption: VOID
+        x_petey_caption_source: page_text
+      corrected_ind:
+        page: 1
+        rect:
+        - 244.8000030517578
+        - 25.0
+        - 254.8000030517578
+        - 35.0
+        widget_type: checkbox
+        path: Form1099-SA[0].CopyA[0].copyAheader[0].c1_1[1]
+        on_state: '2'
+        caption: CORRECTED
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 11:58:46'
+      from:
+      - void_ind
+      - corrected_ind
+  payer_name_and_address_txt:
+    x_petey_id: '1_3'
+    type: string
+    semantic_type: name_and_address
+    widget:
+      page: 1
+      rect:
+      - 51.400001525878906
+      - 56.0
+      - 294.45001220703125
+      - 108.0
+      widget_type: text
+      path: Form1099-SA[0].CopyA[0].LeftColumn[0].f1_2[0]
+    label_source: llm
+    description: Trustee's/payer's name, street address, city or town, state or province,
+      country, ZIP or foreign postal code, and telephone number.
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - description
+      reason: Caption shows the box holds a full name-and-address block, not just
+        a business name; the name already says name_and_address, so only the semantic_type
+        needs correcting.
+      before:
+        type: string
+        semantic_type: business_name
+      judged: 'kept: 2 -> 1'
+    x_petey_hand_edit:
+      when: '2026-10-16 13:43:13'
+      from:
+        name: payer_name_and_address_txt
+        type: string
+        semantic_type: address_block
+        pattern: null
+      to:
+        name: payer_name_and_address_txt
+        type: string
+        semantic_type: name_and_address
+        pattern: null
+      record: petey/semantic_types.py
+      by: claude
+      kind: type
+      why: 'a name with its mailing address in one box: the new name_and_address semantic
+        type (Andrew, 2026-10-16)'
+  payer_tin:
+    x_petey_id: '1_5'
+    type: string
+    semantic_type: tin
+    pattern: ^\d{2,3}-\d{2,7}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 50.400001525878906
+      - 118.0
+      - 172.8000030517578
+      - 132.0009765625
+      widget_type: text
+      path: Form1099-SA[0].CopyA[0].LeftColumn[0].f1_3[0]
+    label_source: llm
+  recipient_tin:
+    x_petey_id: '1_6'
+    type: string
+    semantic_type: tin
+    pattern: ^\d{2,3}-\d{2,7}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 172.8000030517578
+      - 118.0
+      - 295.20001220703125
+      - 132.0009765625
+      widget_type: text
+      path: Form1099-SA[0].CopyA[0].LeftColumn[0].f1_4[0]
+    label_source: llm
+  recipient_nm:
+    x_petey_id: '1_9'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 51.400001525878906
+      - 142.0009765625
+      - 294.45001220703125
+      - 168.0009765625
+      widget_type: text
+      path: Form1099-SA[0].CopyA[0].LeftColumn[0].f1_5[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:52'
+      from:
+        name: recipient_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: recipient_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  recipient_street_address_txt:
+    x_petey_id: '1_13'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 1
+      rect:
+      - 51.400001525878906
+      - 178.0009765625
+      - 294.45001220703125
+      - 192.00201416015625
+      widget_type: text
+      path: Form1099-SA[0].CopyA[0].LeftColumn[0].f1_6[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:52'
+      from:
+        name: recipient_street_address
+        type: string
+        semantic_type: street_address
+        pattern: null
+      to:
+        name: recipient_street_address_txt
+        type: string
+        semantic_type: street_address
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+  recipient_city_state_zip_cd:
+    x_petey_id: '1_14'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 51.400001525878906
+      - 201.9990234375
+      - 294.45001220703125
+      - 216.0
+      widget_type: text
+      path: Form1099-SA[0].CopyA[0].LeftColumn[0].f1_7[0]
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=243
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:52'
+      from:
+        name: recipient_city_state_zip
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: recipient_city_state_zip_cd
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: zip -> zip_cd'
+  account_nbr:
+    x_petey_id: '1_15'
+    type: string
+    semantic_type: account_number
+    pattern: ^\d{8,17}$
+    widget:
+      page: 1
+      rect:
+      - 50.400001525878906
+      - 226.0
+      - 295.20001220703125
+      - 240.0009765625
+      widget_type: text
+      path: Form1099-SA[0].CopyA[0].LeftColumn[0].f1_8[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:52'
+      from:
+        name: account_number
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{8,17}$
+      to:
+        name: account_nbr
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{8,17}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  gross_distribution_amt:
+    x_petey_id: '1_7'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 307.20001220703125
+      - 119.9990234375
+      - 395.0
+      - 131.99798583984375
+      widget_type: text
+      path: Form1099-SA[0].CopyA[0].rightColumn[0].f1_9[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+  earnings_on_excess_contributions_amt:
+    x_petey_id: '1_8'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 408.0
+      - 119.9990234375
+      - 495.79998779296875
+      - 131.99798583984375
+      widget_type: text
+      path: Form1099-SA[0].CopyA[0].rightColumn[0].f1_10[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+  distribution_cd:
+    x_petey_id: '1_10'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 295.20001220703125
+      - 142.47601318359375
+      - 396.0
+      - 168.0009765625
+      widget_type: text
+      path: Form1099-SA[0].CopyA[0].rightColumn[0].f1_11[0]
+    label_source: llm
+  fmv_on_date_of_death_amt:
+    x_petey_id: '1_11'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 408.0
+      - 155.9990234375
+      - 495.79998779296875
+      - 167.99798583984375
+      widget_type: text
+      path: Form1099-SA[0].CopyA[0].rightColumn[0].f1_12[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+  calendar_yr:
+    x_petey_id: '1_4'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 417.6000061035156
+      - 96.0009765625
+      - 446.3999938964844
+      - 105.0
+      widget_type: text
+      path: Form1099-SA[0].CopyA[0].rightColumn[0].f1_1[0]
+    label_source: llm
+  account_type:
+    x_petey_id: '1_12'
+    type: category
+    values:
+    - hsa
+    - archer_msa
+    - ma_msa
+    widgets:
+      hsa:
+        page: 1
+        rect:
+        - 338.3999938964844
+        - 170.0
+        - 346.3999938964844
+        - 178.0
+        widget_type: checkbox
+        path: Form1099-SA[0].CopyA[0].rightColumn[0].c1_2[0]
+        on_state: '1'
+        caption: HSA
+        x_petey_caption_source: page_choice
+      archer_msa:
+        page: 1
+        rect:
+        - 338.3999938964844
+        - 185.0
+        - 346.3999938964844
+        - 193.0
+        widget_type: checkbox
+        path: Form1099-SA[0].CopyA[0].rightColumn[0].c1_2[1]
+        on_state: '2'
+        caption: Archer MSA
+        x_petey_caption_source: page_choice
+      ma_msa:
+        page: 1
+        rect:
+        - 338.3999938964844
+        - 203.0
+        - 346.3999938964844
+        - 211.0
+        widget_type: checkbox
+        path: Form1099-SA[0].CopyA[0].rightColumn[0].c1_2[2]
+        on_state: '3'
+        caption: MA MSA
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 11:59:03'
+      from:
+      - account_type::hsa
+      - account_type::archer_msa
+      - account_type::ma_msa
+x_petey_copy_pages_log:
+  threshold: 0.85
+  canonical_pages:
+  - 1
+  dropped_as_copies:
+    2:
+      canonical: 1
+      similarity: 0.941
+x_petey_emit_fixes:
+  wide_widget_short_pattern: 1
+x_petey_page_check:
+  when: '2026-10-16 12:00:29'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 1
+  fields: 14
+  flagged: 0
+  unanswered: 0
+  record: runs/page_check/form_1099_sa__f12e53__505ff2a3.json
+x_petey_build:
+  basis: step2flat-3+env6af728|claude-sonnet-4-6|4
+  finder: step2flat-3+env6af728
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.3.4
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: form_1099_sa_20261006_190607
+  blueprint: /home/user/petey-2/runs/judge_eval/work/form_1099_sa.bpt
+  when: '2026-10-06 19:06:14'
+x_petey_run:
+  record: runs/judge_eval/form_runs/form_1099_sa.json
+  status: converged_with_residue
+  stop: every flagged field already reviewed as it stands
+  stable: true
+  rounds: 3
+  review_rounds: 1
+  when: '2026-10-06 19:06:15'

@@ -1,0 +1,2345 @@
+bpt_version: '1.1'
+name: gse_1003_lender_loan_information
+form_version: null
+source_pdf: urla_lender_loan_information.pdf
+source_pdf_hash: e77cb4ce95982965dcd6a7cfcbeb27b57d650b2a
+source_pages:
+- 1
+- 2
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-06 18:51:21'
+fields:
+  borrower_1_nm:
+    x_petey_id: '1_55'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 110.63600158691406
+      - 719.4929809570312
+      - 326.8909912109375
+      - 730.58203125
+      widget_type: text
+      path: topmostSubform[0].#pageSet[0].PageArea1[0].L5\.Name[0]
+    description: 'Uniform Residential Loan Application-Lender Loan Information: Borrower
+      Name(s) (First, Middle, Last, Suffix)'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: borrower_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: borrower_1_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; first of a numbered set gets 1'
+  community_property_state:
+    x_petey_id: '1_56'
+    type: category
+    values:
+    - community_property_state_borrower_lives_ind
+    - community_property_state_property_is_in_ind
+    widgets:
+      community_property_state_borrower_lives_ind:
+        page: 1
+        rect:
+        - 49.28200149536133
+        - 136.23297119140625
+        - 57.32899856567383
+        - 144.280029296875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].prop_state[0].borrower[0].L1_Community1[0]
+        on_state: 'Yes'
+        caption: At least one borrower lives in a community property state.
+        x_petey_caption_source: page_choice
+      community_property_state_property_is_in_ind:
+        page: 1
+        rect:
+        - 49.28200149536133
+        - 147.177978515625
+        - 57.32899856567383
+        - 155.2249755859375
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].prop_state[0].property[0].L1_Community2[0]
+        on_state: 'Yes'
+        caption: The property is in a community property state.
+        x_petey_caption_source: page_choice
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-01 12:29:27'
+      from:
+      - community_property_state_borrower_lives_ind
+      - community_property_state_property_is_in_ind
+    x_petey_identifiers:
+      subject: community_property_state
+  leasehold_expiration_yr:
+    x_petey_id: '1_24'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 210.2570037841797
+      - 364.2349853515625
+      - 244.7969970703125
+      - 375.0350036621094
+      widget_type: text
+      path: topmostSubform[0].Page1[0].estate[0].leasehold[0].L2_Leasehold_Date_Year[0]
+    description: 'L2. Title Information: Estate Will be Held in, Leasehold Expiration
+      Date, year, four digits'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: leasehold_expiration_year
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: leasehold_expiration_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: year -> yr'
+    x_petey_entity:
+      name: leasehold_expiration
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-11-01 12:29:27'
+  leasehold_expiration_month:
+    x_petey_id: '1_22'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 160.45199584960938
+      - 364.2349853515625
+      - 182.26699829101562
+      - 375.0350036621094
+      widget_type: text
+      path: topmostSubform[0].Page1[0].estate[0].leasehold[0].L2_Leasehold_Date_Month[0]
+    description: 'L2. Title Information: Estate Will be Held in, Leasehold Expiration
+      Date, month, two digits'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_entity:
+      name: leasehold_expiration
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-11-01 12:29:27'
+  leasehold_expiration_day:
+    x_petey_id: '1_23'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 185.35499572753906
+      - 364.2349853515625
+      - 207.1699981689453
+      - 375.0350036621094
+      widget_type: text
+      path: topmostSubform[0].Page1[0].estate[0].leasehold[0].L2_Leasehold_Date_Day[0]
+    description: 'L2. Title Information: Estate Will be Held in, Leasehold Expiration
+      Date, day, two digits'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_entity:
+      name: leasehold_expiration
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-11-01 12:29:27'
+  agency_case_nbr:
+    x_petey_id: '1_2'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 474.6130065917969
+      - 49.6090087890625
+      - 569.885009765625
+      - 57.96002197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Agency_Case_No[0]
+    description: 'Uniform Residential Loan Application-Lender Loan Information: To
+      be completed by the Lender, Agency Case Number'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: agency_case_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: agency_case_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  lender_loan_nbr:
+    x_petey_id: '1_1'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 169.28500366210938
+      - 49.6090087890625
+      - 418.5010070800781
+      - 57.96002197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Lender_Loan_No[0]
+    description: 'Uniform Residential Loan Application-Lender Loan Information: To
+      be completed by the Lender, Lender Loan Number/Universal Loan Identifier'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: lender_loan_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: lender_loan_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  energy_improvement_lien_priority_ind:
+    x_petey_id: '1_12'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 310.45098876953125
+      - 218.219970703125
+      - 318.4989929199219
+      - 226.26800537109375
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].L1_Energy2[0]
+    description: 'L1. Property and Loan Information: Energy Improvement, Property
+      is currently subject to a lien that could take priority over the first mortgage
+      lien, such as a clean energy lien paid for through property taxes (e.g., the
+      Property Assessed Clean Energy program)'
+    x_petey_description_source: tooltip
+    label_source: llm
+  energy_improvement_finance_improvements_ind:
+    x_petey_id: '1_9'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 310.45098876953125
+      - 206.43597412109375
+      - 318.4989929199219
+      - 214.4840087890625
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].L1_Energy1[0]
+    description: 'L1. Property and Loan Information: Energy Improvement, Mortgage
+      loan will finance energy-related improvements'
+    x_petey_description_source: tooltip
+    label_source: llm
+  refinance_program_other_specify_txt:
+    x_petey_id: '1_7'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 452.85400390625
+      - 170.85498046875
+      - 550.1589965820312
+      - 181.655029296875
+      widget_type: text
+      path: topmostSubform[0].Page1[0].refinance_program[0].other[0].L1_Other[0]
+    description: 'L1. Property and Loan Information: Refinance Program, Other, Specify
+      Other Refinance Program'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: refinance_program_other_specify
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: refinance_program_other_specify_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  original_cost_of_lot_amt:
+    x_petey_id: '1_16'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 131.60400390625
+      - 240.84002685546875
+      - 242.50100708007812
+      - 251.6400146484375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L1_Lot_Cost[0]
+    description: 'L1. Property and Loan Information: Transaction Detail, Original
+      Cost of Lot'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  construction_improvement_costs_amt:
+    x_petey_id: '1_11'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 183.06700134277344
+      - 218.80902099609375
+      - 293.9639892578125
+      - 229.6090087890625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L1_Construct_Costs[0]
+    description: 'L1. Property and Loan Information: Transaction Detail, Construction/Improvement
+      Costs'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  lot_acquired_yr:
+    x_petey_id: '1_15'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 168.74899291992188
+      - 230.24102783203125
+      - 203.28900146484375
+      - 240.29498291015625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L1_Lot_Date_Year[0]
+    description: 'L1. Property and Loan Information: Transaction Detail, Date Lot
+      Acquired, year, four digits'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: lot_acquired_year
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: lot_acquired_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: year -> yr'
+    x_petey_entity:
+      name: lot_acquired
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-11-01 12:29:27'
+  lot_acquired_month:
+    x_petey_id: '1_13'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 118.94200134277344
+      - 230.24102783203125
+      - 140.7570037841797
+      - 239.969970703125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L1_Lot_Date_Month[0]
+    description: 'L1. Property and Loan Information: Transaction Detail, Lot Acquired
+      Date, month, two digits'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_entity:
+      name: lot_acquired
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-11-01 12:29:27'
+  lot_acquired_day:
+    x_petey_id: '1_14'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 143.8470001220703
+      - 230.24102783203125
+      - 165.66200256347656
+      - 239.969970703125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L1_Lot_Date_Day[0]
+    description: 'L1. Property and Loan Information: Transaction Detail, Lot Acquired
+      Date, day, two digits'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_entity:
+      name: lot_acquired
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-11-01 12:29:27'
+  refinance_title_currently_held_names_txt:
+    x_petey_id: '1_19'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 309.9599914550781
+      - 324.89300537109375
+      - 561.5469970703125
+      - 337.13299560546875
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L2_Title_Info2[0]
+    description: 'L2. Title Information: For Refinance, Title to the Property is Currently
+      Held in What Name(s)'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: refinance_title_currently_held_names
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: refinance_title_currently_held_names_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  title_will_be_held_names_txt:
+    x_petey_id: '1_18'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 49.46500015258789
+      - 324.7820129394531
+      - 301.0530090332031
+      - 337.0220031738281
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L2_Title_Info1[0]
+    description: 'L2. Title Information: Title to the Property Will be Held in What
+      Name(s)'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: title_will_be_held_names
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: title_will_be_held_names_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  balloon_term_months:
+    x_petey_id: '1_42'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 145.69000244140625
+      - 618.6959838867188
+      - 174.7760009765625
+      - 629.4959716796875
+      widget_type: text
+      path: topmostSubform[0].Page1[0].features[0].balloon[0].L3_Features2[0]
+    description: 'L3. Mortgage Loan Information: Loan Features, Balloon Term (months)'
+    x_petey_description_source: tooltip
+    label_source: llm
+  loan_features_balloon_ind:
+    x_petey_id: '1_41'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 49.28099822998047
+      - 620.072998046875
+      - 57.32899856567383
+      - 628.1209716796875
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].features[0].balloon[0].L3_Features1[0]
+    description: 'L3. Mortgage Loan Information: Loan Features, Balloon'
+    x_petey_description_source: tooltip
+    label_source: llm
+  interest_only_term_months:
+    x_petey_id: '1_45'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 186.43800354003906
+      - 629.6400146484375
+      - 215.5240020751953
+      - 640.4400024414062
+      widget_type: text
+      path: topmostSubform[0].Page1[0].features[0].interest_only[0].L3_Features4[0]
+    description: 'L3. Mortgage Loan Information: Loan Features, Interest Only Term
+      (months)'
+    x_petey_description_source: tooltip
+    label_source: llm
+  loan_features_interest_only_ind:
+    x_petey_id: '1_44'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 49.28099822998047
+      - 631.0150146484375
+      - 57.32899856567383
+      - 639.06298828125
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].features[0].interest_only[0].L3_Features3[0]
+    description: 'L3. Mortgage Loan Information: Loan Features, Interest Only'
+    x_petey_description_source: tooltip
+    label_source: llm
+  prepayment_penalty_term_months:
+    x_petey_id: '1_50'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 241.06700134277344
+      - 651.6710205078125
+      - 270.15301513671875
+      - 662.4710083007812
+      widget_type: text
+      path: topmostSubform[0].Page1[0].features[0].prepayment[0].L3_Features7[0]
+    description: 'L3. Mortgage Loan Information: Loan Features, Prepayment Penalty
+      Term (months)'
+    x_petey_description_source: tooltip
+    label_source: llm
+  loan_features_prepayment_penalty_ind:
+    x_petey_id: '1_49'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 49.28099822998047
+      - 653.0490112304688
+      - 57.32899856567383
+      - 661.0969848632812
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].features[0].prepayment[0].L3_Features6[0]
+    description: 'L3. Mortgage Loan Information: Loan Features, Prepayment Penalty'
+    x_petey_description_source: tooltip
+    label_source: llm
+  initial_buydown_rate_pct:
+    x_petey_id: '1_51'
+    type: number
+    semantic_type: percent
+    widget:
+      page: 1
+      rect:
+      - 270.14801025390625
+      - 662.68896484375
+      - 300.00201416015625
+      - 673.489013671875
+      widget_type: text
+      path: topmostSubform[0].Page1[0].features[0].temporary[0].L3_Features9[0]
+    description: 'L3. Mortgage Loan Information: Loan Features, Initial Buydown Rate
+      (percent)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz9.9999}
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: initial_buydown_rate_percent
+        type: number
+        semantic_type: percent
+        pattern: null
+      to:
+        name: initial_buydown_rate_pct
+        type: number
+        semantic_type: percent
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: percent -> pct'
+  loan_features_temporary_interest_rate_buydown_ind:
+    x_petey_id: '1_52'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 49.28099822998047
+      - 664.0640258789062
+      - 57.32899856567383
+      - 672.1119995117188
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].features[0].temporary[0].L3_Features8[0]
+    description: 'L3. Mortgage Loan Information: Loan Features, Temporary Interest
+      Rate Buydown'
+    x_petey_description_source: tooltip
+    label_source: llm
+  loan_features_other_explain_txt:
+    x_petey_id: '1_53'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 120.12699890136719
+      - 673.6309814453125
+      - 296.4700012207031
+      - 684.4310302734375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].features[0].other[0].L3_Features11[0]
+    description: 'L3. Mortgage Loan Information: Loan Features, Other, Explain Other
+      Features'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: loan_features_other_explain
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: loan_features_other_explain_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  loan_features_other_ind:
+    x_petey_id: '1_54'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 49.28099822998047
+      - 675.009033203125
+      - 57.32899856567383
+      - 683.0570068359375
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].features[0].other[0].L3_Features10[0]
+    description: 'L3. Mortgage Loan Information: Loan Features, Other'
+    x_petey_description_source: tooltip
+    label_source: llm
+  loan_features_negative_amortization_ind:
+    x_petey_id: '1_47'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 49.28200149536133
+      - 642.0339965820312
+      - 57.32899856567383
+      - 650.0809936523438
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].features[0].negative[0].L3_Features5[0]
+    description: 'L3. Mortgage Loan Information: Loan Features, Negative Amortization'
+    x_petey_description_source: tooltip
+    label_source: llm
+  adjustable_rate_subsequent_adjustment_period_months:
+    x_petey_id: '1_38'
+    type: number
+    widget:
+      page: 1
+      rect:
+      - 186.48599243164062
+      - 593.6400146484375
+      - 235.5709991455078
+      - 604.4400024414062
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L3_Ad_Rate2[0]
+    description: 'L3. Mortgage Loan Information: If Adjustable Rate, Subsequent Adjustment
+      Period (months)'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      reason: Caption '(months)' is a count of months, not a percentage; drop the
+        incorrect percent semantic_type. Name and numeric type already match the box.
+      before:
+        type: number
+        semantic_type: percent
+        description: 'L3. Mortgage Loan Information: If Adjustable Rate, Subsequent
+          Adjustment Period (months)'
+      judged: 'kept: 0 -> 0'
+  adjustable_rate_initial_period_months:
+    x_petey_id: '1_37'
+    type: number
+    widget:
+      page: 1
+      rect:
+      - 209.25599670410156
+      - 582.6950073242188
+      - 258.34100341796875
+      - 593.4949951171875
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L3_Ad_Rate1[0]
+    description: 'L3. Mortgage Loan Information: If Adjustable Rate, Initial Period
+      Prior to First Adjustment (months)'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      reason: Caption 'Initial Period Prior to First Adjustment (months)' is a month
+        count, not a percent; remove the percent semantic_type.
+      before:
+        type: number
+        semantic_type: percent
+        description: 'L3. Mortgage Loan Information: If Adjustable Rate, Initial Period
+          Prior to First Adjustment (months)'
+      judged: 'kept: 0 -> 0'
+  amortization_type_other_explain_txt:
+    x_petey_id: '1_33'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 205.66799926757812
+      - 546.6959838867188
+      - 300.2030029296875
+      - 557.7850341796875
+      widget_type: text
+      path: topmostSubform[0].Page1[0].amortization[0].other[0].L3_Amortization_Other[0]
+    description: 'L3. Mortgage Loan Information: Amortization Type, Other, Explain
+      Other Amortization Type'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: amortization_type_other_explain
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: amortization_type_other_explain_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  mortgage_type_applied_for_other_specify_txt:
+    x_petey_id: '1_30'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 172.51400756835938
+      - 515.448974609375
+      - 291.5830078125
+      - 526.2490234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].mortgage[0].other[0].L3_Mortgage_Other[0]
+    description: 'L3. Mortgage Loan Information: Mortgage Type Applied For, Other,
+      Specify Other Mortgage Type Applied For'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: mortgage_type_applied_for_other_specify
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: mortgage_type_applied_for_other_specify_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  proposed_monthly_payment_other_amt:
+    x_petey_id: '1_48'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 491.4620056152344
+      - 647.6400146484375
+      - 556.9219970703125
+      - 658.4400024414062
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L3_Payment8[0]
+    description: 'L3. Mortgage Loan Information: Proposed Monthly Payment for Property,
+      Other'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  proposed_monthly_payment_association_project_dues_amt:
+    x_petey_id: '1_46'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 491.4620056152344
+      - 633.6710205078125
+      - 556.9219970703125
+      - 644.4710083007812
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L3_Payment7[0]
+    description: 'L3. Mortgage Loan Information: Proposed Monthly Payment for Property,
+      Association/Project Dues (Condo, Co-Op, PUD)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  proposed_monthly_payment_mortgage_insurance_amt:
+    x_petey_id: '1_43'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 491.4620056152344
+      - 619.6309814453125
+      - 556.9219970703125
+      - 630.4310302734375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L3_Payment6[0]
+    description: 'L3. Mortgage Loan Information: Proposed Monthly Payment for Property,
+      Mortgage Insurance'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  proposed_monthly_payment_property_taxes_amt:
+    x_petey_id: '1_40'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 491.4620056152344
+      - 605.2369995117188
+      - 556.9219970703125
+      - 616.0369873046875
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L3_Payment5[0]
+    description: 'L3. Mortgage Loan Information: Proposed Monthly Payment for Property,
+      Property Taxes'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  proposed_monthly_payment_supplemental_property_insurance_amt:
+    x_petey_id: '1_39'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 491.4620056152344
+      - 591.2479858398438
+      - 556.9219970703125
+      - 602.0479736328125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L3_Payment4[0]
+    description: 'L3. Mortgage Loan Information: Proposed Monthly Payment for Property,
+      Supplemental Property Insurance'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  proposed_monthly_payment_homeowners_insurance_amt:
+    x_petey_id: '1_36'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 491.4620056152344
+      - 577.281005859375
+      - 556.9219970703125
+      - 588.0809936523438
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L3_Payment3[0]
+    description: 'L3. Mortgage Loan Information: Proposed Monthly Payment for Property,
+      Homeowner’s Insurance'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  proposed_monthly_payment_subordinate_liens_amt:
+    x_petey_id: '1_35'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 491.4620056152344
+      - 563.3179931640625
+      - 556.9219970703125
+      - 574.1179809570312
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L3_Payment2[0]
+    description: 'L3. Mortgage Loan Information: Proposed Monthly Payment for Property,
+      Subordinate Lien(s) (P & I)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  proposed_monthly_payment_first_mortgage_amt:
+    x_petey_id: '1_34'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 491.4620056152344
+      - 549.2999877929688
+      - 556.9219970703125
+      - 560.0999755859375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L3_Payment1[0]
+    description: 'L3. Mortgage Loan Information: Proposed Monthly Payment for Property,
+      First Mortgage (P & I)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  loan_term_months:
+    x_petey_id: '1_31'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 352.5450134277344
+      - 515.375
+      - 397.7349853515625
+      - 526.1749877929688
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L3_Terms2[0]
+    description: 'L3. Mortgage Loan Information: Terms of Loan, Loan Term (months)'
+    x_petey_description_source: tooltip
+    label_source: llm
+  note_rate_pct:
+    x_petey_id: '1_28'
+    type: number
+    semantic_type: percent
+    widget:
+      page: 1
+      rect:
+      - 352.5249938964844
+      - 503.42498779296875
+      - 397.9729919433594
+      - 514.2249755859375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].L3_Terms1[0]
+    description: 'L3. Mortgage Loan Information: Terms of Loan, Note Rate (percent)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz9.9999}
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: note_rate_percent
+        type: number
+        semantic_type: percent
+        pattern: null
+      to:
+        name: note_rate_pct
+        type: number
+        semantic_type: percent
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: percent -> pct'
+  borrower_2_nm:
+    x_petey_id: '2_13'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 110.63600158691406
+      - 719.4929809570312
+      - 326.8909912109375
+      - 730.58203125
+      widget_type: text
+      path: topmostSubform[0].#pageSet[0].PageArea1[1].L5\.Name[0]
+    description: 'Uniform Residential Loan Application-Lender Loan Information: Borrower
+      Name(s) (First, Middle, Last, Suffix)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: text
+      join: page_instance
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: borrower_name_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: borrower_2_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; number moved before the suffix'
+  discount_points_amt:
+    x_petey_id: '2_7'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 493.7070007324219
+      - 245.30499267578125
+      - 566.385009765625
+      - 256.39398193359375
+      widget_type: text
+      path: topmostSubform[0].Page2[0].L4G[0]
+    description: 'L4. Qualifying the Borrower: Due from Borrower(s), G. Discount Points'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  borrower_closing_costs_amt:
+    x_petey_id: '2_6'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 493.7070007324219
+      - 223.6309814453125
+      - 566.385009765625
+      - 234.719970703125
+      widget_type: text
+      path: topmostSubform[0].Page2[0].L4F[0]
+    description: 'L4. Qualifying the Borrower: Due from Borrower(s), F. Borrower Closing
+      Costs (including Prepaid and Initial Escrow Payments)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  credit_cards_and_other_debts_paid_off_amt:
+    x_petey_id: '2_5'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 493.7070007324219
+      - 202.7509765625
+      - 566.385009765625
+      - 213.551025390625
+      widget_type: text
+      path: topmostSubform[0].Page2[0].L4E[0]
+    description: 'L4. Qualifying the Borrower: Due from Borrower(s), E. Credit Cards
+      and Other Debts Paid Off (See Table 2c. Liabilities — Credit Cards, Other Debts,
+      and Leases that You Owe)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  refinance_mortgage_balance_paid_off_amt:
+    x_petey_id: '2_4'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 493.7070007324219
+      - 170.280029296875
+      - 566.385009765625
+      - 181.08001708984375
+      widget_type: text
+      path: topmostSubform[0].Page2[0].L4D[0]
+    description: 'L4. Qualifying the Borrower: Due from Borrower(s), D. For Refinance:
+      Balance of Mortgage Loans on the Property to be paid off in the Transaction
+      (See Table 3a. Property You Own)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  land_amt:
+    x_petey_id: '2_3'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 493.7070007324219
+      - 138.5999755859375
+      - 566.385009765625
+      - 149.68902587890625
+      widget_type: text
+      path: topmostSubform[0].Page2[0].L4C[0]
+    description: 'L4. Qualifying the Borrower: Due from Borrower(s), C. Land (if acquired
+      separately)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  improvements_renovations_repairs_amt:
+    x_petey_id: '2_2'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 493.7070007324219
+      - 116.85498046875
+      - 566.385009765625
+      - 127.9439697265625
+      widget_type: text
+      path: topmostSubform[0].Page2[0].L4B[0]
+    description: 'L4. Qualifying the Borrower: Due from Borrower(s), B. Improvements,
+      Renovations, and Repairs'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  sales_contract_price_amt:
+    x_petey_id: '2_1'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 493.7070007324219
+      - 95.18499755859375
+      - 566.385009765625
+      - 106.27398681640625
+      widget_type: text
+      path: topmostSubform[0].Page2[0].L4A[0]
+    description: 'L4. Qualifying the Borrower: Due from Borrower(s), A. Sales Contract
+      Price'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  other_credits_amt:
+    x_petey_id: '2_12'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 493.7070007324219
+      - 447.625
+      - 566.385009765625
+      - 458.42498779296875
+      widget_type: text
+      path: topmostSubform[0].Page2[0].L4M[0]
+    description: 'L4. Qualifying the Borrower: Total Credits, M. Other Credits, (Enter
+      the sum of all other credits — Borrower Paid Fees, Earnest Money, Employer Assisted
+      Housing, Lease Purchase Fund, Lot Equity, Relocation Funds, Sweat Equity, Trade
+      Equity, Other)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  seller_credits_amt:
+    x_petey_id: '2_11'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 493.7070007324219
+      - 415.94500732421875
+      - 566.385009765625
+      - 427.03399658203125
+      widget_type: text
+      path: topmostSubform[0].Page2[0].L4L[0]
+    description: 'L4. Qualifying the Borrower: Total Credits, L. Seller Credits, (Enter
+      the amount of Borrower(s) costs paid by the property seller)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  other_new_mortgage_loans_amt:
+    x_petey_id: '2_10'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 493.7070007324219
+      - 357.0320129394531
+      - 566.385009765625
+      - 367.8320007324219
+      widget_type: text
+      path: topmostSubform[0].Page2[0].L4J[0]
+    description: 'L4. Qualifying the Borrower: Total Mortgage Loans, J. Other New
+      Mortgage Loans on the Property the Borrower(s) is Buying or Refinancing (See
+      Table 4b. Other New Mortgage Loans on the Property You are Buying or Refinancing)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  financed_mortgage_insurance_amt:
+    x_petey_id: '2_9'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 345.9540100097656
+      - 325.2950134277344
+      - 422.3080139160156
+      - 336.0950012207031
+      widget_type: text
+      path: topmostSubform[0].Page2[0].L4I2[0]
+    description: 'L4. Qualifying the Borrower: Total Mortgage Loans, I. Loan Amount,
+      Financed Mortgage Insurance (or Mortgage Insurance Equivalent) Amount'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+  loan_amt_excluding_financed_mortgage_insurance_amt:
+    x_petey_id: '2_8'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 405.86199951171875
+      - 314.7049865722656
+      - 469.3609924316406
+      - 325.5050048828125
+      widget_type: text
+      path: topmostSubform[0].Page2[0].L4I1[0]
+    description: 'L4. Qualifying the Borrower: Total Mortgage Loans, I. Loan Amount,
+      Loan Amount Excluding Financed Mortgage Insurance (or Mortgage Insurance Equivalent)'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:20'
+      from:
+        name: loan_amt_excluding_financed_mortgage_insurance
+        type: number
+        semantic_type: money
+        pattern: null
+      to:
+        name: loan_amt_excluding_financed_mortgage_insurance_amt
+        type: number
+        semantic_type: money
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_amt (type)'
+  transaction_detail:
+    x_petey_id: '1_8'
+    type: category
+    values:
+    - conversion_of_contract_for_deed_or_land_contract
+    - renovation
+    - construction_conversion_to_permanent
+    widgets:
+      conversion_of_contract_for_deed_or_land_contract:
+        page: 1
+        rect:
+        - 49.28200149536133
+        - 176.1929931640625
+        - 57.32899856567383
+        - 184.239990234375
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].transaction[0].conversion[0].L1_TransDetail1[0]
+        on_state: 'Yes'
+        caption: Conversion of Contract for Deed or Land Contract
+        x_petey_caption_source: page_choice
+      renovation:
+        page: 1
+        rect:
+        - 49.28200149536133
+        - 187.2080078125
+        - 57.32899856567383
+        - 195.2550048828125
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].transaction[0].renovation[0].L1_TransDetail2[0]
+        on_state: 'Yes'
+        caption: Renovation
+        x_petey_caption_source: page_text
+      construction_conversion_to_permanent:
+        page: 1
+        rect:
+        - 49.28200149536133
+        - 198.22698974609375
+        - 57.32899856567383
+        - 206.27398681640625
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].transaction[0].permanent[0].L1_TransDetail3[0]
+        on_state: 'Yes'
+        caption: Construction-Conversion/Construction-to-Permanent
+        x_petey_caption_source: page_text
+    description: 'L1. Property and Loan Information: Transaction Detail, Conversion
+      of Contract for Deed or Land Contract'
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:02:53'
+      from:
+      - transaction_detail::conversion_of_contract_for_deed_or_land_contract
+      - transaction_detail::renovation
+      - transaction_detail::construction_conversion_to_permanent
+  construction_single_closing_ind:
+    x_petey_id: '1_10'
+    type: category
+    widgets:
+      single_closing:
+        page: 1
+        rect:
+        - 58.03099822998047
+        - 208.82501220703125
+        - 66.43299865722656
+        - 217.22698974609375
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].transaction[0].permanent[0].closings[0].single[0].L1_Single_Close[0]
+        on_state: '1'
+        caption: Single-Closing
+        x_petey_caption_source: page_text
+      two_closing:
+        page: 1
+        rect:
+        - 130.56399536132812
+        - 208.989013671875
+        - 138.96600341796875
+        - 217.3909912109375
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].transaction[0].permanent[0].closings[0].two[0].L1_Two_Close[0]
+        on_state: '1'
+        caption: Two-Closing
+        x_petey_caption_source: page_text
+    description: 'L1. Property and Loan Information: Transaction Detail, Construction-Conversion/Construction-to-Permanent,
+      Single-Closing'
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: construction_single_closing_ind
+      reason: The red box is a single checkbox next to 'Single-Closing' caption; a
+        filer checks or leaves it blank, making it a boolean indicator (_ind), not
+        a multi-value category field.
+      model: claude-sonnet-4-6
+      contested: no caption could be verified at the widget
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - type
+      - semantic_type
+      - -values
+      - name
+      reason: The widget is a single checkbox whose publisher name (L1_Single_Close)
+        and tooltip mark only the Single-Closing option; the Two-Closing box is a
+        separate widget, so this is an indicator, not a multi-value category.
+      before:
+        type: category
+        values:
+        - single_closing
+        - two_closing
+        description: 'L1. Property and Loan Information: Transaction Detail, Construction-Conversion/Construction-to-Permanent,
+          Single-Closing'
+      old_name: construction_closing_type
+      adjudicated: proposed
+      judged: 'kept: 0 -> 0'
+    values:
+    - single_closing
+    - two_closing
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:16'
+      from:
+        name: construction_single_closing_ind
+        type: boolean
+        semantic_type: indicator
+        pattern: null
+      to:
+        name: construction_single_closing_ind
+        type: category
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: a group of 2 options is one of (category), not boolean
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:02:53'
+      from:
+      - construction_single_closing_ind::single_closing
+      - construction_single_closing_ind::two_closing
+  refinance_type:
+    x_petey_id: '1_4'
+    type: category
+    values:
+    - cash_out
+    - limited_cash_out
+    - no_cash_out
+    widgets:
+      no_cash_out:
+        page: 1
+        rect:
+        - 310.1730041503906
+        - 136.05401611328125
+        - 318.57501220703125
+        - 144.45599365234375
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].refinance[0].no[0].L1_no_cash_out[0]
+        on_state: '1'
+        caption: No Cash Out
+        x_petey_caption_source: page_text
+      limited_cash_out:
+        page: 1
+        rect:
+        - 310.1730041503906
+        - 148.00799560546875
+        - 318.57501220703125
+        - 156.40997314453125
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].refinance[0].limited[0].L1_limited_cash_out[0]
+        on_state: '1'
+        caption: Limited Cash Out
+        x_petey_caption_source: page_text
+      cash_out:
+        page: 1
+        rect:
+        - 310.1730041503906
+        - 160.02899169921875
+        - 318.57501220703125
+        - 168.4310302734375
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].refinance[0].yes[0].L1_cash_out[0]
+        on_state: '1'
+        caption: Cash Out
+        x_petey_caption_source: page_text
+    description: 'L1. Property and Loan Information: Refinance Type, No Cash Out'
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+  project_type:
+    x_petey_id: '1_17'
+    type: category
+    values:
+    - condominium
+    - cooperative
+    - planned_unit_development_pud
+    - property_not_located_in_project
+    widgets:
+      condominium:
+        page: 1
+        rect:
+        - 110.28800201416016
+        - 261.583984375
+        - 118.33599853515625
+        - 269.63201904296875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].project_type[0].condo[0].L1_Type1[0]
+        on_state: 'Yes'
+        caption: Condominium
+        x_petey_caption_source: page_text
+      cooperative:
+        page: 1
+        rect:
+        - 193.85299682617188
+        - 261.583984375
+        - 201.9010009765625
+        - 269.63201904296875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].project_type[0].coop[0].L1_Type2[0]
+        on_state: 'Yes'
+        caption: Cooperative
+        x_petey_caption_source: page_text
+      planned_unit_development_pud:
+        page: 1
+        rect:
+        - 268.4700012207031
+        - 261.583984375
+        - 276.51800537109375
+        - 269.63201904296875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].project_type[0].pud[0].L1_Type3[0]
+        on_state: 'Yes'
+        caption: Planned Unit Development (PUD)
+        x_petey_caption_source: page_choice
+      property_not_located_in_project:
+        page: 1
+        rect:
+        - 422.635009765625
+        - 261.583984375
+        - 430.6830139160156
+        - 269.63201904296875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].project_type[0].not_in[0].L1_Type4[0]
+        on_state: 'Yes'
+        caption: Property is not located in a project
+        x_petey_caption_source: page_choice
+    description: 'L1. Property and Loan Information: Project Type, Condominium'
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:02:53'
+      from:
+      - project_type::condominium
+      - project_type::cooperative
+      - project_type::planned_unit_development_pud
+      - project_type::property_not_located_in_project
+  estate_held_in:
+    x_petey_id: '1_20'
+    type: category
+    values:
+    - fee_simple
+    - leasehold
+    widgets:
+      fee_simple:
+        page: 1
+        rect:
+        - 49.00299835205078
+        - 354.41900634765625
+        - 57.404998779296875
+        - 362.8210144042969
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].estate[0].fee[0].L2_estate_fee[0]
+        on_state: '1'
+        caption: Fee Simple
+        x_petey_caption_source: page_text
+      leasehold:
+        page: 1
+        rect:
+        - 49.00299835205078
+        - 365.4339904785156
+        - 57.404998779296875
+        - 373.83599853515625
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].estate[0].leasehold[0].L2_estate_leasehold[0]
+        on_state: '1'
+        caption: Leasehold Expiration Date
+        x_petey_caption_source: page_text
+    description: 'L2. Title Information: Estate Will be Held in, Fee Simple'
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+  manner_title_held_sole_ownership_ind:
+    x_petey_id: '1_25'
+    type: category
+    widgets:
+      sole_ownership:
+        page: 1
+        rect:
+        - 49.00299835205078
+        - 391.42498779296875
+        - 57.404998779296875
+        - 399.8269958496094
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].title_held[0].sole[0].L2_held_sole[0]
+        on_state: '1'
+        caption: Sole Ownership
+        x_petey_caption_source: page_text
+      joint_tenancy_with_right_of_survivorship:
+        page: 1
+        rect:
+        - 142.05299377441406
+        - 391.42498779296875
+        - 150.4550018310547
+        - 399.8269958496094
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].title_held[0].joint[0].L2_held_joint[0]
+        on_state: '1'
+        caption: Joint Tenancy with Right of Survivorship
+        x_petey_caption_source: page_text
+      life_estate:
+        page: 1
+        rect:
+        - 49.00299835205078
+        - 402.4429931640625
+        - 57.404998779296875
+        - 410.8450012207031
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].title_held[0].life[0].L2_held_estate[0]
+        on_state: '1'
+        caption: Life Estate
+        x_petey_caption_source: page_text
+      tenancy_by_the_entirety:
+        page: 1
+        rect:
+        - 142.05299377441406
+        - 402.4429931640625
+        - 150.4550018310547
+        - 410.8450012207031
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].title_held[0].entirety[0].L2_held_entirety[0]
+        on_state: '1'
+        caption: Tenancy by the Entirety
+        x_petey_caption_source: page_text
+      tenancy_in_common:
+        page: 1
+        rect:
+        - 49.00299835205078
+        - 413.385009765625
+        - 57.404998779296875
+        - 421.7869873046875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].title_held[0].common[0].L2_held_common[0]
+        on_state: '1'
+        caption: Tenancy in Common
+        x_petey_caption_source: page_text
+      other:
+        page: 1
+        rect:
+        - 142.05299377441406
+        - 413.385009765625
+        - 150.4550018310547
+        - 421.7869873046875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].title_held[0].other[0].L2_held_other[0]
+        on_state: '1'
+        caption: Other
+        x_petey_caption_source: page_text
+    description: 'L2. Title Information: Manner in Which Title Will be Held, Sole
+      Ownership'
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: manner_title_held_sole_ownership_ind
+      reason: The outlined box is the radio/checkbox next to 'Sole Ownership' under
+        'Manner in Which Title Will be Held' — a single boolean indicator, not a category
+        list, so the _ind suffix in the proposed name fits better.
+      model: claude-sonnet-4-6
+      contested: no caption could be verified at the widget
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - type
+      - semantic_type
+      - -values
+      - name
+      reason: Single checkbox L2_held_sole corresponds only to the Sole Ownership
+        option; the other five manners have their own boxes, so the category list
+        has no widgets here.
+      before:
+        type: category
+        values:
+        - joint_tenancy_with_right_of_survivorship
+        - life_estate
+        - other
+        - sole_ownership
+        - tenancy_by_the_entirety
+        - tenancy_in_common
+        description: 'L2. Title Information: Manner in Which Title Will be Held, Sole
+          Ownership'
+      old_name: manner_title_held
+      adjudicated: proposed
+      judged: 'kept: 0 -> 0'
+    values:
+    - sole_ownership
+    - joint_tenancy_with_right_of_survivorship
+    - life_estate
+    - tenancy_by_the_entirety
+    - tenancy_in_common
+    - other
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:16'
+      from:
+        name: manner_title_held_sole_ownership_ind
+        type: boolean
+        semantic_type: indicator
+        pattern: null
+      to:
+        name: manner_title_held_sole_ownership_ind
+        type: category
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: a group of 6 options is one of (category), not boolean
+  trust_information:
+    x_petey_id: '1_21'
+    type: category
+    values:
+    - inter_vivos_living_trust
+    - land_trust
+    widgets:
+      inter_vivos_living_trust:
+        page: 1
+        rect:
+        - 308.65301513671875
+        - 355.0880126953125
+        - 317.05499267578125
+        - 363.489990234375
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].trust[0].living[0].L2_trust_living[0]
+        on_state: '1'
+        caption: Title Will be Held by an Inter Vivos (Living) Trust
+        x_petey_caption_source: page_choice
+      land_trust:
+        page: 1
+        rect:
+        - 308.65301513671875
+        - 365.5610046386719
+        - 317.05499267578125
+        - 373.9630126953125
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].trust[0].land[0].L2_trust_land[0]
+        on_state: '1'
+        caption: Title Will be Held by a Land Trust
+        x_petey_caption_source: page_choice
+    description: 'L2. Title Information: Trust Information, Title Will be Held by
+      an Inter Vivos (Living) Trust'
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:02:53'
+      from:
+      - trust_information::inter_vivos_living_trust
+      - trust_information::land_trust
+  indian_country_land_tenure:
+    x_petey_id: '1_26'
+    type: category
+    values:
+    - alaska_native_corporation_land
+    - fee_simple_on_reservation
+    - individual_trust_land_allotted_restricted
+    - tribal_trust_land_off_reservation
+    - tribal_trust_land_on_reservation
+    widgets:
+      fee_simple_on_reservation:
+        page: 1
+        rect:
+        - 308.65301513671875
+        - 390.8699951171875
+        - 317.05499267578125
+        - 399.2720031738281
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].indian_country[0].fee[0].L2_indian_fee[0]
+        on_state: '1'
+        caption: Fee Simple On a Reservation
+        x_petey_caption_source: page_text
+      individual_trust_land_allotted_restricted:
+        page: 1
+        rect:
+        - 308.65301513671875
+        - 401.7770080566406
+        - 317.05499267578125
+        - 410.1789855957031
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].indian_country[0].individual[0].L2_indian_individual[0]
+        on_state: '1'
+        caption: Individual Trust Land (Allotted/Restricted)
+        x_petey_caption_source: page_text
+      tribal_trust_land_on_reservation:
+        page: 1
+        rect:
+        - 308.65301513671875
+        - 412.2510070800781
+        - 317.05499267578125
+        - 420.65301513671875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].indian_country[0].on[0].L2_indian_tribal_on[0]
+        on_state: '1'
+        caption: Tribal Trust Land On a Reservation
+        x_petey_caption_source: page_text
+      tribal_trust_land_off_reservation:
+        page: 1
+        rect:
+        - 308.65301513671875
+        - 423.1619873046875
+        - 317.05499267578125
+        - 431.5639953613281
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].indian_country[0].off[0].L2_indian_tribal_off[0]
+        on_state: '1'
+        caption: Tribal Trust Land Off Reservation
+        x_petey_caption_source: page_text
+      alaska_native_corporation_land:
+        page: 1
+        rect:
+        - 308.65301513671875
+        - 435.2690124511719
+        - 317.05499267578125
+        - 443.6709899902344
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].indian_country[0].alaska[0].L2_indian_alaska[0]
+        on_state: '1'
+        caption: Alaska Native Corporation Land
+        x_petey_caption_source: page_text
+    description: 'L2. Title Information: Indian Country Land Tenure, Fee Simple On
+      a Reservation'
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+  mortgage_lien_type:
+    x_petey_id: '1_29'
+    type: category
+    values:
+    - first_lien
+    - subordinate_lien
+    widgets:
+      first_lien:
+        page: 1
+        rect:
+        - 452.87701416015625
+        - 504.6239929199219
+        - 461.27899169921875
+        - 513.0260009765625
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].lien[0].first[0].L3_lien_first[0]
+        on_state: '1'
+        caption: First Lien
+        x_petey_caption_source: page_text
+      subordinate_lien:
+        page: 1
+        rect:
+        - 452.87701416015625
+        - 516.6489868164062
+        - 461.27899169921875
+        - 525.051025390625
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].lien[0].sub[0].L3_lien_sub[0]
+        on_state: '1'
+        caption: Subordinate Lien
+        x_petey_caption_source: page_text
+    description: 'L3. Mortgage Loan Information: Mortgage Lien Type, First Lien'
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+  refinance_program:
+    x_petey_id: '1_5'
+    type: category
+    values:
+    - full_documentation
+    - interest_rate_reduction
+    - other
+    - streamlined_without_appraisal
+    widgets:
+      full_documentation:
+        page: 1
+        rect:
+        - 417.5090026855469
+        - 136.052978515625
+        - 425.9110107421875
+        - 144.45501708984375
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].refinance_program[0].full[0].L1_ref_full[0]
+        on_state: '1'
+        caption: Full Documentation
+        x_petey_caption_source: page_text
+      interest_rate_reduction:
+        page: 1
+        rect:
+        - 417.5090026855469
+        - 148.00799560546875
+        - 425.9110107421875
+        - 156.40997314453125
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].refinance_program[0].interest[0].L1_ref_interest[0]
+        on_state: '1'
+        caption: Interest Rate Reduction
+        x_petey_caption_source: page_text
+      streamlined_without_appraisal:
+        page: 1
+        rect:
+        - 417.5090026855469
+        - 160.1929931640625
+        - 425.5840148925781
+        - 168.26800537109375
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].refinance_program[0].streamlined[0].L1_ref_streamlined[0]
+        on_state: '1'
+        caption: Streamlined without Appraisal
+        x_petey_caption_source: page_text
+      other:
+        page: 1
+        rect:
+        - 417.5090026855469
+        - 172.218017578125
+        - 425.5840148925781
+        - 180.29302978515625
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].refinance_program[0].other[0].L1_ref_other[0]
+        on_state: '1'
+        caption: Other
+        x_petey_caption_source: page_text
+    description: 'L1. Property and Loan Information: Refinance Program, Full Documentation'
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+  amortization_type:
+    x_petey_id: '1_32'
+    type: category
+    values:
+    - fixed_rate
+    - other
+    - adjustable_rate
+    widgets:
+      fixed_rate:
+        page: 1
+        rect:
+        - 49.00299835205078
+        - 547.89501953125
+        - 57.404998779296875
+        - 556.2969970703125
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].amortization[0].fixed[0].L3_amor_fixed[0]
+        on_state: '1'
+        caption: Fixed Rate
+        x_petey_caption_source: page_text
+      other:
+        page: 1
+        rect:
+        - 135.03199768066406
+        - 548.0390014648438
+        - 143.4340057373047
+        - 556.4409790039062
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].amortization[0].other[0].L3_amor_other[0]
+        on_state: '1'
+        caption: 'Other (explain):'
+        x_petey_caption_source: page_choice
+      adjustable_rate:
+        page: 1
+        rect:
+        - 49.00299835205078
+        - 558.8389892578125
+        - 57.404998779296875
+        - 567.240966796875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].amortization[0].adjustable[0].L3_amor_adj[0]
+        on_state: '1'
+        caption: Adjustable Rate
+        x_petey_caption_source: page_text
+    description: 'L3. Mortgage Loan Information: Amortization Type, Fixed Rate'
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:02:53'
+      from:
+      - amortization_type::fixed_rate
+      - amortization_type::other
+      - amortization_type::adjustable_rate
+  mortgage_type_conventional_ind:
+    x_petey_id: '1_27'
+    type: category
+    widgets:
+      conventional:
+        page: 1
+        rect:
+        - 49.00199890136719
+        - 504.6239929199219
+        - 57.40399932861328
+        - 513.0260009765625
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].mortgage[0].conventional[0].L3_mortgage_conv[0]
+        on_state: '1'
+        caption: Conventional
+        x_petey_caption_source: page_text
+      usda_rd:
+        page: 1
+        rect:
+        - 135.031005859375
+        - 504.7430114746094
+        - 143.43299865722656
+        - 513.14501953125
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].mortgage[0].usda_rd[0].L3_mortgage_USDA[0]
+        on_state: '1'
+        caption: USDA-RD
+        x_petey_caption_source: page_text
+      fha:
+        page: 1
+        rect:
+        - 49.00199890136719
+        - 516.6489868164062
+        - 57.40399932861328
+        - 525.051025390625
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].mortgage[0].fha[0].L3_mortgage_FHA[0]
+        on_state: '1'
+        caption: FHA
+        x_petey_caption_source: page_text
+      va:
+        page: 1
+        rect:
+        - 89.64800262451172
+        - 516.6489868164062
+        - 98.05000305175781
+        - 525.051025390625
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].mortgage[0].va[0].L3_mortgage_VA[0]
+        on_state: '1'
+        caption: VA
+        x_petey_caption_source: page_text
+      other:
+        page: 1
+        rect:
+        - 135.031005859375
+        - 516.9599609375
+        - 143.43299865722656
+        - 525.3619995117188
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].mortgage[0].other[0].L3_mortgage_other[0]
+        on_state: '1'
+        caption: 'Other:'
+        x_petey_caption_source: page_choice
+    description: 'L3. Mortgage Loan Information: Mortgage Type Applied For, Conventional'
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: mortgage_type_conventional_ind
+      reason: The red-outlined box is a single checkbox next to 'Conventional' under
+        'Mortgage Type Applied For'; a filer checks or leaves it blank, making it
+        a boolean indicator, which mortgage_type_conventional_ind captures correctly.
+      model: claude-sonnet-4-6
+      contested: no caption could be verified at the widget
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - type
+      - semantic_type
+      - -values
+      - name
+      reason: Checkbox L3_mortgage_conv is only the Conventional option; FHA, VA,
+        USDA-RD and Other are separate checkboxes, so this box is a boolean indicator.
+      before:
+        type: category
+        values:
+        - conventional
+        - fha
+        - other
+        - usda_rd
+        - va
+        description: 'L3. Mortgage Loan Information: Mortgage Type Applied For, Conventional'
+      old_name: mortgage_type_applied_for
+      adjudicated: proposed
+      judged: 'kept: 0 -> 0'
+    values:
+    - conventional
+    - usda_rd
+    - fha
+    - va
+    - other
+    x_petey_hand_edit:
+      when: '2026-10-16 12:01:16'
+      from:
+        name: mortgage_type_conventional_ind
+        type: boolean
+        semantic_type: indicator
+        pattern: null
+      to:
+        name: mortgage_type_conventional_ind
+        type: category
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: a group of 5 options is one of (category), not boolean
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:02:53'
+      from:
+      - mortgage_type_conventional_ind::conventional
+      - mortgage_type_conventional_ind::usda_rd
+      - mortgage_type_conventional_ind::fha
+      - mortgage_type_conventional_ind::va
+      - mortgage_type_conventional_ind::other
+x_petey_dedup_log:
+  duplicate_labels_reassigned: 1
+  collisions:
+  - original_label: borrower_name
+    assigned_label: borrower_name_2
+    page: 2
+    rect:
+    - 110.63600158691406
+    - 719.4929809570312
+    - 326.8909912109375
+    - 730.58203125
+x_petey_dropped_widgets:
+  count: 8
+  widgets:
+  - path: topmostSubform[0].Page1[0].L3_Payment9[0]
+    page: 1
+    reason: caption
+    field_type: Text
+    tooltip: Proposed Monthly Payment for Property, Total
+    caption: '0.00'
+  - path: topmostSubform[0].Page2[0].L4_Due_From_Borrowers[0]
+    page: 2
+    reason: caption
+    field_type: Text
+    tooltip: H. Total Due From Borrower(s) (A thru G)
+    caption: '0.00'
+  - path: topmostSubform[0].Page2[0].L4_Total_Funds[0]
+    page: 2
+    reason: caption
+    field_type: Text
+    tooltip: 'Cash From/To the Borrower (Line H minus Line K and Line N). NOTE: This
+      amount does not include reserves or other funds that may be required by the
+      Lender to be verified.'
+    caption: '0.00'
+  - path: topmostSubform[0].Page2[0].L4_MortgageLoans[0]
+    page: 2
+    reason: caption
+    field_type: Text
+    tooltip: Calculation, K + N
+    caption: '0.00'
+  - path: topmostSubform[0].Page2[0].L4_Due[0]
+    page: 2
+    reason: caption
+    field_type: Text
+    tooltip: H. Total Due From Borrower(s) (A thru G)
+    caption: '0.00'
+  - path: topmostSubform[0].Page2[0].L4N[0]
+    page: 2
+    reason: caption
+    field_type: Text
+    tooltip: N. TOTAL CREDITS (Total of L and M)
+    caption: '0.00'
+  - path: topmostSubform[0].Page2[0].L4K[0]
+    page: 2
+    reason: caption
+    field_type: Text
+    tooltip: K. TOTAL MORTGAGE LOANS (Total of I and J)
+    caption: '0.00'
+  - path: topmostSubform[0].Page2[0].L4I3[0]
+    page: 2
+    reason: caption
+    field_type: Text
+    tooltip: I. Loan Amount
+    caption: '0.00'
+x_petey_emit_fixes:
+  description_from_tooltip: 12
+x_petey_page_check:
+  when: '2026-10-16 12:04:18'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 1
+  - 2
+  fields: 68
+  flagged: 3
+  unanswered: 0
+  record: runs/page_check/gse_1003_lender_loan_information__6f96e9__a38ef9b9.json
+x_petey_build:
+  basis: step2flat-3+env6af728|claude-sonnet-4-6|4
+  finder: step2flat-3+env6af728
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.3.4
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: gse_1003_lender_loan_information_20261006_185418
+  blueprint: /home/user/petey-2/runs/judge_eval/work/gse_1003_lender_loan_information.bpt
+  when: '2026-10-06 18:54:41'
+x_petey_run:
+  record: runs/judge_eval/form_runs/gse_1003_lender_loan_information.json
+  status: converged_with_residue
+  stop: no rule fix and no review edit
+  stable: true
+  rounds: 3
+  review_rounds: 2
+  when: '2026-10-06 18:54:51'

@@ -1,0 +1,1239 @@
+bpt_version: '1.1'
+name: f4506t
+form_version: null
+source_pdf: f4506t.pdf
+source_pdf_hash: 775d1ed213855aa30e36e1c826852f46e7e66617
+source_pages:
+- 1
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-15 11:47:30'
+fields:
+  taxpayer_nm:
+    x_petey_id: '1_1'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 172.79998779296875
+      - 302.3999938964844
+      - 187.20001220703125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_1[0]
+    description: Page 1. 1a. Name shown on tax return. If a joint return, enter the
+      name shown first.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: taxpayer_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: taxpayer_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: taxpayer
+      suffix: nm
+  taxpayer_ssn:
+    x_petey_id: '1_2'
+    type: string
+    semantic_type: ssn
+    pattern: ^\d{3}-\d{2}-\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 302.3999938964844
+      - 172.79998779296875
+      - 576.0
+      - 187.20001220703125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_2[0]
+    description: 1b. First social security number on tax return, individual taxpayer
+      identification number, or employer identification number (see instructions).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: taxpayer
+      suffix: ssn
+  spouse_nm:
+    x_petey_id: '1_3'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 198.0
+      - 302.3999938964844
+      - 223.20001220703125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_3[0]
+    description: 2a. If a joint return, enter spouse's name shown on tax return.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: spouse_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: spouse_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: spouse
+      suffix: nm
+  spouse_ssn:
+    x_petey_id: '1_4'
+    type: string
+    semantic_type: ssn
+    pattern: ^\d{3}-\d{2}-\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 302.3999938964844
+      - 208.79998779296875
+      - 576.0
+      - 223.20001220703125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_4[0]
+    description: 2b. Second social security number or individual taxpayer identification
+      number if joint tax return.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: spouse
+      suffix: ssn
+  current_name_address_txt:
+    x_petey_id: '1_5'
+    type: string
+    semantic_type: name_and_address
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 234.0
+      - 576.0
+      - 248.4000244140625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_5[0]
+    description: 3. Current name, address (including apt., room, suite, or inmate
+      no.), city, state, and ZIP code (see instructions).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      reason: The caption shows this single wide box takes a name plus street, city,
+        state and ZIP, i.e. an address block, so the semantic type should be address;
+        the name already says name-and-address and stays.
+      before:
+        type: string
+        semantic_type: text
+        description: 3. Current name, address (including apt., room, suite, or inmate
+          no.), city, state, and ZIP code (see instructions).
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 13:43:13'
+      from:
+        name: current_name_address_txt
+        type: string
+        semantic_type: address
+        pattern: null
+      to:
+        name: current_name_address_txt
+        type: string
+        semantic_type: name_and_address
+        pattern: null
+      record: petey/semantic_types.py
+      by: claude
+      kind: type
+      why: 'a name with its mailing address in one box: the new name_and_address semantic
+        type (Andrew, 2026-10-16)'
+    x_petey_identifiers:
+      subject: current_name_address
+      suffix: txt
+  previous_address_txt:
+    x_petey_id: '1_6'
+    type: string
+    semantic_type: address
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 259.20001220703125
+      - 576.0
+      - 273.60003662109375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_6[0]
+    description: 4. Previous address shown on the last return filed if different from
+      line 3 (see instructions).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      reason: Line 4 is a full previous address (street, city, state, ZIP) in one
+        wide box, so the semantic type is address rather than generic text; the name
+        already matches what is written there.
+      before:
+        type: string
+        semantic_type: text
+        description: 4. Previous address shown on the last return filed if different
+          from line 3 (see instructions).
+      judged: 'kept: 1 -> 0'
+    x_petey_identifiers:
+      subject: previous_address
+      suffix: txt
+  customer_file_nbr:
+    x_petey_id: '1_7'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 284.4000244140625
+      - 576.0
+      - 298.8000183105469
+      widget_type: text
+      path: topmostSubform[0].Page1[0].customer_file_number[0]
+    description: 5. Customer file number (if applicable). Input up to 10 numeric characters
+      (see instructions).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: customer_file_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: customer_file_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      subject: customer_file
+      suffix: nbr
+  tax_form_nbr:
+    x_petey_id: '1_8'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 140.39999389648438
+      - 334.8000183105469
+      - 255.60000610351562
+      - 345.6000061035156
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_8[0]
+    description: 'Note: Effective July 2019, the I R S will mail tax transcript requests
+      only to your address of record. See What’s New under Future Developments on
+      Page 2 for additional information. 6. Transcript requested. Enter the tax form
+      number here (1040, 1065, 1120, etc.) and check the appropriate box below. Enter
+      only one tax form number per request.'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: tax_form_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: tax_form_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      subject: tax_form
+      suffix: nbr
+  return_transcript_ind:
+    x_petey_id: '1_9'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 568.0
+      - 392.0000305175781
+      - 576.0
+      - 400.0000305175781
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].c1_1[0]
+    description: 6a. Return Transcript, which includes most of the line items of a
+      tax return as filed with the IRS. A tax return transcript does not reflect changes
+      made to the account after the return is processed. Tax return transcripts for
+      individuals are available for the Form 1040 series. A list of the tax return
+      transcripts that are available for a business can be found at www.irs.gov/businesses/get-a-business-tax-transcript.
+      Return transcripts are available for the current year and returns processed
+      during the prior 3 processing years. Most requests will be processed within
+      10 business days.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: return_transcript
+      suffix: ind
+  account_transcript_ind:
+    x_petey_id: '1_10'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 568.0
+      - 428.0000305175781
+      - 576.0
+      - 436.0000305175781
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].c1_1[1]
+    description: 6b. Account Transcript, which contains information on the financial
+      status of the account, such as payments made on the account, penalty assessments,
+      and adjustments made by you or the I R S after the return was filed. Return
+      information is limited to items such as tax liability and estimated tax payments.
+      Account transcripts are available for most returns. Most requests will be processed
+      within 10 business days.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: account_transcript
+      suffix: ind
+  record_of_account_ind:
+    x_petey_id: '1_11'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 568.0
+      - 453.20001220703125
+      - 576.0
+      - 461.20001220703125
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].c1_1[2]
+    description: 6c. Record of Account, which provides the most detailed information
+      as it is a combination of the Return Transcript and the Account Transcript.
+      Available for current year and 3 prior tax years. Most requests will be processed
+      within 10 business days.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: record_of_account
+      suffix: ind
+  verification_of_nonfiling_ind:
+    x_petey_id: '1_12'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 568.0
+      - 478.8310241699219
+      - 576.0
+      - 486.8310241699219
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].c1_1[3]
+    description: 7. Verification of Nonfiling, which is proof from the I R S that
+      you did not file a return for the year. Current year requests are only available
+      after June fifteenth. There are no availability restrictions on prior year requests.
+      Most requests will be processed within 10 business days.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: verification_of_nonfiling
+      suffix: ind
+  form_w2_1099_series_transcript_ind:
+    x_petey_id: '1_13'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 568.0
+      - 532.4000244140625
+      - 576.0
+      - 540.4000244140625
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].c1_1[4]
+    description: 8. Form W-2, Form 1099 series, Form 1098 series, or Form 5498 series
+      transcript. The I R S can provide a transcript that includes data from these
+      information returns. State or local information is not included with the Form
+      W-2 information. The I R S may be able to provide this transcript information
+      for up to 10 years. Information for the current year is generally not available
+      until the year after it is filed with the I R S. For example, W-2 information
+      for 2016, filed in 2017, will likely not be available from the I R S until 2018.
+      If you need W-2 information for retirement purposes, you should contact the
+      Social Security Administration at 1-800-772-1213. Most requests will be processed
+      within 10 business days. Caution. If you need a copy of Form W-2 or Form 1099,
+      you should first contact the payer. To get a copy of the Form W-2 or Form 1099
+      filed with your return, you must use Form 4506 and request a copy of your return,
+      which includes all attachments.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: form_w2_1099_series_transcript
+      suffix: ind
+  taxpayer_nm_2:
+    x_petey_id: '1_29'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 64.80000305175781
+      - 586.800048828125
+      - 86.4000015258789
+      - 597.6000366210938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_15[0]
+    description: '9. Year or period requested. Enter the end date of the tax year
+      or period requested in mm/dd/yyyy format. This may be a calendar year, fiscal
+      year or quarter. Enter each quarter requested for quarterly returns. Example:
+      Enter 12/31/2018 for a calendar year 2018 Form 1040 transcript. 2 digit month.'
+    label_source: twin
+    x_petey_added:
+      source: field_add
+      when: '2026-10-31 14:23:02'
+      geometry: widget
+      name_from: 'twin: sibling path'
+      caption: year or
+      page_class: date
+    x_petey_identifiers:
+      iteration: '2'
+      suffix: nm
+      subject: taxpayer
+    x_petey_entity:
+      name: tax_period_end
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-11-03 00:06:31'
+  signatory_attestation_ind:
+    x_petey_id: '1_26'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 36.400001525878906
+      - 663.800048828125
+      - 44.400001525878906
+      - 671.800048828125
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].c1_6[0]
+    description: Caution. Do not sign this form unless all applicable lines have been
+      completed. Signature of taxpayer(s). I declare that I am either the taxpayer
+      whose name is shown on line 1a or 2a, or a person authorized to obtain the tax
+      information requested. If the request applies to a joint return, at least one
+      spouse must sign. If signed by a corporate officer, partner, one percent or
+      more shareholder, partner, managing member, guardian, tax matters partner, executor,
+      receiver, administrator, trustee, or party other than the taxpayer, I certify
+      that I have the authority to execute Form 4506-T on behalf of the taxpayer.
+      Note. For transcripts being sent to a third party, this form must be received
+      within 120 days of the signature date. Signatory attests that he/she has read
+      the attestation clause and upon so reading declares that he/she has the authority
+      to sign the Form 4506-T. See instructions.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: signatory_attestation
+      suffix: ind
+  phone_number_of_taxpayer_on_line:
+    x_petey_id: '1_30'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 64.38
+      - 683.59
+      - 343.75
+      - 699.84
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-03 00:06:36'
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-03 00:06:36'
+      geometry: selection
+      name_from: classifier caption
+      caption: Phone number of taxpayer on line 1a or 2a
+      page_class: phone
+      entity: applicant
+    x_petey_identifiers:
+      part: line
+      subject: phone_number_of_taxpayer_on
+  phone_number_of_taxpayer_on_line_2:
+    x_petey_id: '1_31'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 348.13
+      - 684.21
+      - 436.88
+      - 697.34
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-03 00:07:02'
+      geometry: selection
+      name_from: classifier caption
+      caption: Phone number of taxpayer on line 1a or 2a
+      page_class: phone
+      entity: applicant
+    x_petey_identifiers:
+      subject: phone_number_of_taxpayer_on_line_2
+  taxpayer_phone_nbr:
+    x_petey_id: '1_27'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 439.20001220703125
+      - 684.0
+      - 576.0
+      - 698.4000244140625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_13[0]
+    description: Sign Here. Phone number of taxpayer on line 1a or 2a.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: taxpayer_phone_num
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: taxpayer_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+    x_petey_identifiers:
+      subject: taxpayer_phone
+      suffix: nbr
+  title_txt:
+    x_petey_id: '1_28'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 65.4489974975586
+      - 709.2000122070312
+      - 576.0
+      - 723.6000366210938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_14[0]
+    description: Signature of taxpayer on line 1a or 2a (see instructions).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_adjudication:
+      verdict: current
+      proposed: taxpayer_signature
+      reason: The caption directly below the outlined box reads 'Title (if line 1a
+        above is a corporation, partnership, estate, or trust)', which matches the
+        current name 'title'; the Signature line caption is above the box and belongs
+        to a different (upper) field.
+      model: claude-sonnet-4-6
+      contested: the page check says the name or type does not fit the box
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      reason: The caption printed for this box is 'Signature (see instructions)';
+        the title line sits below it, so the publisher's tooltip was placed one line
+        off and the name must follow the caption.
+      before:
+        type: string
+        description: Title (if line 1a above is a corporation, partnership, estate,
+          or trust).
+      judged: 'kept: 2 -> 2'
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: title
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: title_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: title
+      suffix: txt
+  date:
+    x_petey_id: '1_32'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 1
+      rect:
+      - 66.88
+      - 730.46
+      - 343.75
+      - 746.71
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-03 00:07:02'
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-03 00:07:02'
+      geometry: selection
+      name_from: classifier caption
+      caption: Date
+      page_class: date
+    x_petey_identifiers:
+      subject: date
+  date_2:
+    x_petey_id: '1_33'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 1
+      rect:
+      - 348.13
+      - 732.34
+      - 575.0
+      - 744.84
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-03 00:07:02'
+      geometry: selection
+      name_from: classifier caption
+      caption: Date
+      page_class: date
+    x_petey_identifiers:
+      subject: date_2
+  tax_period_end_day_1:
+    x_petey_id: '1_15'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 93.5999984741211
+      - 586.800048828125
+      - 114.80599975585938
+      - 597.6000366210938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_16[0]
+    description: 9. 2 digit day.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: tax_period_end_day
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: tax_period_end_1_day
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: first of a numbered set gets 1'
+    x_petey_identifiers:
+      subject: tax_period_end
+      suffix: day
+      iteration: '1'
+    x_petey_entity:
+      name: tax_period_end
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-11-03 00:06:31'
+  tax_period_end_yr_1:
+    x_petey_id: '1_16'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 122.4000015258789
+      - 586.800048828125
+      - 151.1999969482422
+      - 597.6000366210938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_17[0]
+    description: 9. 4 digit year.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: tax_period_end_year
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: tax_period_end_1_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: year -> yr; first of a numbered set gets 1'
+    x_petey_identifiers:
+      subject: tax_period_end
+      suffix: yr
+      iteration: '1'
+    x_petey_entity:
+      name: tax_period_end
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-11-03 00:06:31'
+  tax_period_end_month_2:
+    x_petey_id: '1_17'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 158.39999389648438
+      - 586.800048828125
+      - 180.0
+      - 597.6000366210938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_18[0]
+    description: 9. 2 digit month.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: tax_period_end_month_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: tax_period_end_2_month
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number moved before the suffix'
+    x_petey_identifiers:
+      subject: tax_period_end
+      suffix: month
+      iteration: '2'
+    x_petey_entity:
+      name: tax_period_end_2
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-10-31 14:23:25'
+  tax_period_end_day_2:
+    x_petey_id: '1_18'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 187.1999969482422
+      - 586.800048828125
+      - 208.406005859375
+      - 597.6000366210938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_19[0]
+    description: 9. 2 digit day.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: tax_period_end_day_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: tax_period_end_2_day
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number moved before the suffix'
+    x_petey_identifiers:
+      subject: tax_period_end
+      suffix: day
+      iteration: '2'
+    x_petey_entity:
+      name: tax_period_end_2
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-10-31 14:23:25'
+  tax_period_end_yr_2:
+    x_petey_id: '1_19'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 216.0
+      - 586.800048828125
+      - 244.8000030517578
+      - 597.6000366210938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_20[0]
+    description: 9. 4 digit year.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: tax_period_end_year_2
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: tax_period_end_2_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: year -> yr; number moved before the suffix'
+    x_petey_identifiers:
+      subject: tax_period_end
+      suffix: yr
+      iteration: '2'
+    x_petey_entity:
+      name: tax_period_end_2
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-10-31 14:23:25'
+  tax_period_end_month_3:
+    x_petey_id: '1_20'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 252.0
+      - 586.800048828125
+      - 273.6000061035156
+      - 597.6000366210938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_21[0]
+    description: 9. 2 digit month.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: tax_period_end_month_3
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: tax_period_end_3_month
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number moved before the suffix'
+    x_petey_identifiers:
+      subject: tax_period_end
+      suffix: month
+      iteration: '3'
+    x_petey_entity:
+      name: tax_period_end_3
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-10-31 14:23:25'
+  tax_period_end_day_3:
+    x_petey_id: '1_21'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 280.79998779296875
+      - 586.800048828125
+      - 302.0060119628906
+      - 597.6000366210938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_22[0]
+    description: 9. 2 digit day.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: tax_period_end_day_3
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: tax_period_end_3_day
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number moved before the suffix'
+    x_petey_identifiers:
+      subject: tax_period_end
+      suffix: day
+      iteration: '3'
+    x_petey_entity:
+      name: tax_period_end_3
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-10-31 14:23:25'
+  tax_period_end_yr_3:
+    x_petey_id: '1_22'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 309.6000061035156
+      - 586.800048828125
+      - 338.3999938964844
+      - 597.6000366210938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_23[0]
+    description: 9. 4 digit year.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: tax_period_end_year_3
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: tax_period_end_3_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: year -> yr; number moved before the suffix'
+    x_petey_identifiers:
+      subject: tax_period_end
+      suffix: yr
+      iteration: '3'
+    x_petey_entity:
+      name: tax_period_end_3
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-10-31 14:23:25'
+  tax_period_end_month_4:
+    x_petey_id: '1_23'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 345.6000061035156
+      - 586.800048828125
+      - 367.20001220703125
+      - 597.6000366210938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_24[0]
+    description: 9. 2 digit month.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: tax_period_end_month_4
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: tax_period_end_4_month
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number moved before the suffix'
+    x_petey_identifiers:
+      subject: tax_period_end
+      suffix: month
+      iteration: '4'
+    x_petey_entity:
+      name: tax_period_end_4
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-10-31 14:23:25'
+  tax_period_end_day_4:
+    x_petey_id: '1_24'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 374.3999938964844
+      - 586.800048828125
+      - 395.6059875488281
+      - 597.6000366210938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_25[0]
+    description: 9. 2 digit day.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: tax_period_end_day_4
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: tax_period_end_4_day
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number moved before the suffix'
+    x_petey_identifiers:
+      subject: tax_period_end
+      suffix: day
+      iteration: '4'
+    x_petey_entity:
+      name: tax_period_end_4
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-10-31 14:23:25'
+  tax_period_end_yr_4:
+    x_petey_id: '1_25'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 403.20001220703125
+      - 586.800048828125
+      - 432.0
+      - 597.6000366210938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_26[0]
+    description: 9. 4 digit year.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 12:15:52'
+      from:
+        name: tax_period_end_year_4
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: tax_period_end_4_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: year -> yr; number moved before the suffix'
+    x_petey_identifiers:
+      subject: tax_period_end
+      suffix: yr
+      iteration: '4'
+    x_petey_entity:
+      name: tax_period_end_4
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-10-31 14:23:25'
+x_petey_dedup_log:
+  duplicate_labels_reassigned: 9
+  collisions:
+  - original_label: tax_period_end_month
+    assigned_label: tax_period_end_month_2
+    page: 1
+    rect:
+    - 158.39999389648438
+    - 586.800048828125
+    - 180.0
+    - 597.6000366210938
+  - original_label: tax_period_end_day
+    assigned_label: tax_period_end_day_2
+    page: 1
+    rect:
+    - 187.1999969482422
+    - 586.800048828125
+    - 208.406005859375
+    - 597.6000366210938
+  - original_label: tax_period_end_year
+    assigned_label: tax_period_end_year_2
+    page: 1
+    rect:
+    - 216.0
+    - 586.800048828125
+    - 244.8000030517578
+    - 597.6000366210938
+  - original_label: tax_period_end_month
+    assigned_label: tax_period_end_month_3
+    page: 1
+    rect:
+    - 252.0
+    - 586.800048828125
+    - 273.6000061035156
+    - 597.6000366210938
+  - original_label: tax_period_end_day
+    assigned_label: tax_period_end_day_3
+    page: 1
+    rect:
+    - 280.79998779296875
+    - 586.800048828125
+    - 302.0060119628906
+    - 597.6000366210938
+  - original_label: tax_period_end_year
+    assigned_label: tax_period_end_year_3
+    page: 1
+    rect:
+    - 309.6000061035156
+    - 586.800048828125
+    - 338.3999938964844
+    - 597.6000366210938
+  - original_label: tax_period_end_month
+    assigned_label: tax_period_end_month_4
+    page: 1
+    rect:
+    - 345.6000061035156
+    - 586.800048828125
+    - 367.20001220703125
+    - 597.6000366210938
+  - original_label: tax_period_end_day
+    assigned_label: tax_period_end_day_4
+    page: 1
+    rect:
+    - 374.3999938964844
+    - 586.800048828125
+    - 395.6059875488281
+    - 597.6000366210938
+  - original_label: tax_period_end_year
+    assigned_label: tax_period_end_year_4
+    page: 1
+    rect:
+    - 403.20001220703125
+    - 586.800048828125
+    - 432.0
+    - 597.6000366210938
+x_petey_dropped_widgets:
+  count: 1
+  widgets:
+  - path: topmostSubform[0].Page1[0].hyperlink[0]
+    page: 1
+    reason: pushbutton
+    field_type: Button
+    tooltip: www.irs.gov/businesses/get-a-business-tax-transcript
+x_petey_page_check:
+  when: '2026-10-15 12:18:33'
+  model: claude-opus-5
+  prompt: 2ddd7670
+  pages:
+  - 1
+  fields: 28
+  flagged: 5
+  unanswered: 0
+  record: runs/page_check/f4506t__673481__c48167d7.json
+x_petey_build:
+  basis: step2flat-3|claude-sonnet-4-6|4
+  finder: step2flat-3
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.5.3
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: f4506t_20261015_114951
+  blueprint: /Users/user/Documents/code/petey-2/runs/judge_eval/work/f4506t.bpt
+  when: '2026-10-15 11:50:01'
+x_petey_run:
+  record: runs/judge_eval/form_runs/f4506t.json
+  status: converged_with_residue
+  stop: every flagged field already reviewed as it stands
+  stable: true
+  rounds: 4
+  review_rounds: 1
+  when: '2026-10-15 11:50:01'

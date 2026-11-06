@@ -1,0 +1,771 @@
+bpt_version: '1.1'
+name: irs_5498_sa
+form_version: null
+source_pdf: f5498sa.pdf
+source_pdf_hash: 4c0edd709cc4afa67292a0297cad85a1f7b7de56
+source_pages:
+- 1
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-06 19:05:48'
+fields:
+  calendar_yr:
+    x_petey_id: '1_11'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 417.6000061035156
+      - 95.0
+      - 446.3999938964844
+      - 103.9990234375
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].CopyHeader[0].f1_1[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: calendar
+      suffix: yr
+  void_or_corrected:
+    x_petey_id: '1_28'
+    type: category
+    values:
+    - void_ind
+    - corrected_ind
+    widgets:
+      void_ind:
+        page: 1
+        rect:
+        - 187.1999969482422
+        - 24.5
+        - 197.1999969482422
+        - 34.5
+        widget_type: checkbox
+        path: topmostSubform[0].CopyA[0].c1_1[0]
+        on_state: '1'
+        caption: VOID
+        x_petey_caption_source: page_text
+      corrected_ind:
+        page: 1
+        rect:
+        - 244.8000030517578
+        - 24.5
+        - 254.8000030517578
+        - 34.5
+        widget_type: checkbox
+        path: topmostSubform[0].CopyA[0].c1_1[1]
+        on_state: '2'
+        caption: CORRECTED
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 11:58:51'
+      from:
+      - void_ind
+      - corrected_ind
+    x_petey_hand_edit:
+      when: '2026-10-25 22:46:41'
+      from:
+        name: void
+        type: category
+        semantic_type: null
+        pattern: null
+      to:
+        name: void_or_corrected
+        type: category
+        semantic_type: null
+        pattern: null
+      record: runs/hand_review/je__irs_5498_sa.json
+    x_petey_identifiers:
+      subject: void_or_corrected
+  trustee_nm:
+    x_petey_id: '1_3'
+    type: string
+    semantic_type: organization_name
+    widget:
+      page: 1
+      rect:
+      - 52.400001525878906
+      - 46.0
+      - 294.20001220703125
+      - 60.0009765625
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_2[0]
+    label_source: llm
+    description: Trustee's or custodian's name as printed on the form (a business/institution
+      name)
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - description
+      reason: The printed caption "TRUSTEE'S name" identifies an institution, not
+        an individual; the name is correct but person_name is the wrong semantic type.
+      before:
+        type: string
+        semantic_type: person_name
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: trustee_name
+        type: string
+        semantic_type: organization_name
+        pattern: null
+      to:
+        name: trustee_nm
+        type: string
+        semantic_type: organization_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      block_prefix: trustee
+      suffix: nm
+  trustee_street_address_txt:
+    x_petey_id: '1_4'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 1
+      rect:
+      - 52.400001525878906
+      - 70.0009765625
+      - 229.64999389648438
+      - 84.00201416015625
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_3[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: trustee_street_address
+        type: string
+        semantic_type: street_address
+        pattern: null
+      to:
+        name: trustee_street_address_txt
+        type: string
+        semantic_type: street_address
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      block_prefix: trustee
+      suffix: txt
+      subject: street_address
+  trustee_apt_room_nbr:
+    x_petey_id: '1_5'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 230.39999389648438
+      - 70.0009765625
+      - 295.20001220703125
+      - 84.00201416015625
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_4[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: trustee_apt_room_no
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: trustee_apt_room_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: no -> nbr'
+    x_petey_identifiers:
+      block_prefix: trustee
+      suffix: nbr
+      subject: apt_room
+  trustee_city_nm:
+    x_petey_id: '1_6'
+    type: string
+    semantic_type: city
+    widget:
+      page: 1
+      rect:
+      - 52.400001525878906
+      - 93.9990234375
+      - 136.0500030517578
+      - 108.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_5[0]
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: trustee
+      suffix: nm
+      subject: city
+  trustee_state_cd:
+    x_petey_id: '1_7'
+    type: string
+    semantic_type: state_abbr
+    pattern: ^[A-Z]{2}$
+    widget:
+      page: 1
+      rect:
+      - 137.8000030517578
+      - 93.9990234375
+      - 193.64999389648438
+      - 108.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_6[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: trustee_state_abbreviation_cd
+        type: string
+        semantic_type: state_abbr
+        pattern: ^[A-Z]{2}$
+      to:
+        name: trustee_state_cd
+        type: string
+        semantic_type: state_abbr
+        pattern: ^[A-Z]{2}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: state_abbreviation_cd -> state_cd'
+    x_petey_identifiers:
+      block_prefix: trustee
+      suffix: cd
+      subject: state
+  trustee_country_cd:
+    x_petey_id: '1_8'
+    type: string
+    semantic_type: country_code
+    pattern: ^[A-Z]{2}$
+    widget:
+      page: 1
+      rect:
+      - 195.39999389648438
+      - 93.9990234375
+      - 229.64999389648438
+      - 108.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_7[0]
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: trustee
+      suffix: cd
+      subject: country
+  trustee_zip_cd:
+    x_petey_id: '1_9'
+    type: string
+    semantic_type: zip
+    pattern: ^\d{5}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 230.39999389648438
+      - 93.9990234375
+      - 295.20001220703125
+      - 108.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_8[0]
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: trustee
+      suffix: cd
+      subject: zip
+  trustee_phone_nbr:
+    x_petey_id: '1_12'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 122.4000015258789
+      - 108.0
+      - 295.20001220703125
+      - 119.9990234375
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_9[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: trustee_phone_num
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: trustee_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+    x_petey_identifiers:
+      subject: trustee_phone
+      suffix: nbr
+  trustee_tin:
+    x_petey_id: '1_14'
+    type: string
+    semantic_type: tin
+    pattern: ^\d{2,3}-\d{2,7}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 50.400001525878906
+      - 129.9990234375
+      - 172.8000030517578
+      - 144.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_10[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: trustee
+      suffix: tin
+  participant_tin:
+    x_petey_id: '1_15'
+    type: string
+    semantic_type: tin
+    pattern: ^\d{2,3}-\d{2,7}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 172.8000030517578
+      - 129.9990234375
+      - 295.20001220703125
+      - 144.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_11[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: participant
+      suffix: tin
+  participant_nm:
+    x_petey_id: '1_16'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 52.400001525878906
+      - 154.0
+      - 294.45001220703125
+      - 168.0009765625
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_12[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: participant_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: participant_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      block_prefix: participant
+      suffix: nm
+  participant_street_address_txt:
+    x_petey_id: '1_18'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 1
+      rect:
+      - 52.400001525878906
+      - 178.0009765625
+      - 229.64999389648438
+      - 192.00201416015625
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_13[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: participant_street_address
+        type: string
+        semantic_type: street_address
+        pattern: null
+      to:
+        name: participant_street_address_txt
+        type: string
+        semantic_type: street_address
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      block_prefix: participant
+      suffix: txt
+      subject: street_address
+  participant_apt_room_nbr:
+    x_petey_id: '1_19'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 230.39999389648438
+      - 178.0009765625
+      - 295.20001220703125
+      - 192.00201416015625
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_14[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: participant_apt_room_no
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: participant_apt_room_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: no -> nbr'
+    x_petey_identifiers:
+      block_prefix: participant
+      suffix: nbr
+      subject: apt_room
+  participant_city_nm:
+    x_petey_id: '1_22'
+    type: string
+    semantic_type: city
+    widget:
+      page: 1
+      rect:
+      - 52.400001525878906
+      - 201.9990234375
+      - 136.0500030517578
+      - 216.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_15[0]
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: participant
+      suffix: nm
+      subject: city
+  participant_state_cd:
+    x_petey_id: '1_23'
+    type: string
+    semantic_type: state_abbr
+    pattern: ^[A-Z]{2}$
+    widget:
+      page: 1
+      rect:
+      - 137.8000030517578
+      - 201.9990234375
+      - 193.64999389648438
+      - 216.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_16[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: participant_state_abbreviation_cd
+        type: string
+        semantic_type: state_abbr
+        pattern: ^[A-Z]{2}$
+      to:
+        name: participant_state_cd
+        type: string
+        semantic_type: state_abbr
+        pattern: ^[A-Z]{2}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: state_abbreviation_cd -> state_cd'
+    x_petey_identifiers:
+      block_prefix: participant
+      suffix: cd
+      subject: state
+  participant_country_cd:
+    x_petey_id: '1_24'
+    type: string
+    semantic_type: country_code
+    pattern: ^[A-Z]{2}$
+    widget:
+      page: 1
+      rect:
+      - 195.39999389648438
+      - 201.9990234375
+      - 229.64999389648438
+      - 216.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_17[0]
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: participant
+      suffix: cd
+      subject: country
+  participant_zip_cd:
+    x_petey_id: '1_25'
+    type: string
+    semantic_type: zip
+    pattern: ^\d{5}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 230.39999389648438
+      - 201.9990234375
+      - 295.20001220703125
+      - 216.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_18[0]
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: participant
+      suffix: cd
+      subject: zip
+  account_nbr:
+    x_petey_id: '1_27'
+    type: string
+    semantic_type: account_number
+    pattern: ^\d{8,17}$
+    widget:
+      page: 1
+      rect:
+      - 50.400001525878906
+      - 226.0
+      - 295.20001220703125
+      - 240.0009765625
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].LeftCol[0].f1_19[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: account_num
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{8,17}$
+      to:
+        name: account_nbr
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{8,17}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+    x_petey_identifiers:
+      subject: account
+      suffix: nbr
+  archer_msa_contributions_amt:
+    x_petey_id: '1_10'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 309.6000061035156
+      - 96.0009765625
+      - 394.0
+      - 108.0
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].RightCol[0].f1_20[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: archer_msa_contributions
+      suffix: amt
+  total_contributions_amt:
+    x_petey_id: '1_13'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 309.6000061035156
+      - 119.9990234375
+      - 494.79998779296875
+      - 131.99798583984375
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].RightCol[0].f1_21[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total_contributions
+      suffix: amt
+  total_subsequent_yr_contributions_amt:
+    x_petey_id: '1_17'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 309.6000061035156
+      - 155.9990234375
+      - 494.79998779296875
+      - 167.99798583984375
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].RightCol[0].f1_22[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total_subsequent_yr_contributions
+      suffix: amt
+  rollover_contributions_amt:
+    x_petey_id: '1_20'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 309.6000061035156
+      - 191.9990234375
+      - 395.25
+      - 203.99798583984375
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].RightCol[0].Box4_ReadOrder[0].f1_23[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: rollover_contributions
+      suffix: amt
+  fair_market_value_amt:
+    x_petey_id: '1_21'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 410.3999938964844
+      - 191.9990234375
+      - 494.79998779296875
+      - 203.99798583984375
+      widget_type: text
+      path: topmostSubform[0].CopyA[0].RightCol[0].f1_24[0]
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: fair_market_value
+      suffix: amt
+  account_type:
+    x_petey_id: '1_26'
+    type: category
+    values:
+    - hsa
+    - archer_msa
+    - ma_msa
+    widgets:
+      hsa:
+        page: 1
+        rect:
+        - 352.79998779296875
+        - 206.0
+        - 360.79998779296875
+        - 214.0
+        widget_type: checkbox
+        path: topmostSubform[0].CopyA[0].RightCol[0].c1_2[0]
+        on_state: '1'
+        caption: HSA
+        x_petey_caption_source: page_choice
+      archer_msa:
+        page: 1
+        rect:
+        - 352.79998779296875
+        - 217.9990234375
+        - 360.79998779296875
+        - 225.9990234375
+        widget_type: checkbox
+        path: topmostSubform[0].CopyA[0].RightCol[0].c1_2[1]
+        on_state: '2'
+        caption: Archer MSA
+        x_petey_caption_source: page_text
+      ma_msa:
+        page: 1
+        rect:
+        - 352.79998779296875
+        - 229.99798583984375
+        - 360.79998779296875
+        - 237.99798583984375
+        widget_type: checkbox
+        path: topmostSubform[0].CopyA[0].RightCol[0].c1_2[2]
+        on_state: '3'
+        caption: MA MSA
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 11:59:09'
+      from:
+      - account_type::hsa
+      - account_type::archer_msa
+      - account_type::ma_msa
+    x_petey_identifiers:
+      subject: account_type
+x_petey_copy_pages_log:
+  threshold: 0.85
+  canonical_pages:
+  - 1
+  dropped_as_copies:
+    2:
+      canonical: 1
+      similarity: 0.9
+x_petey_page_check:
+  when: '2026-10-16 12:00:40'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 1
+  fields: 26
+  flagged: 0
+  unanswered: 0
+  record: runs/page_check/irs_5498_sa__8a7fa3__b62a20b5.json
+x_petey_build:
+  basis: step2flat-3+env6af728|claude-sonnet-4-6|4
+  finder: step2flat-3+env6af728
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.3.4
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: irs_5498_sa_20261006_190725
+  blueprint: /home/user/petey-2/runs/judge_eval/work/irs_5498_sa.bpt
+  when: '2026-10-06 19:07:39'
+x_petey_run:
+  record: runs/judge_eval/form_runs/irs_5498_sa.json
+  status: converged_with_residue
+  stop: every flagged field already reviewed as it stands
+  stable: true
+  rounds: 4
+  review_rounds: 1
+  when: '2026-10-06 19:07:40'

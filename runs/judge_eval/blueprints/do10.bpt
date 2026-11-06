@@ -1,0 +1,1769 @@
+bpt_version: '1.1'
+name: do10
+form_version: null
+source_pdf: do10.pdf
+source_pdf_hash: 5c44fd19152e8cc71efe81685ce12b546864a5b7
+source_pages:
+- 1
+- 2
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: claude-sonnet-4-6
+  geometry: acroform
+  labels: llm
+fields:
+  taxpayer_nm:
+    x_petey_id: '1_1'
+    type: string
+    semantic_type: person_name
+    widget:
+      page: 1
+      rect:
+      - 46.18080139160156
+      - 105.3800048828125
+      - 462.02301025390625
+      - 117.6199951171875
+      widget_type: text
+      path: taxpayers name
+    description: taxpayers name
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: taxpayer
+      suffix: nm
+  taxpayer_ein_ssn_ptin:
+    x_petey_id: '1_2'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 470.0
+      - 105.3800048828125
+      - 563.5999755859375
+      - 117.6199951171875
+      widget_type: text
+      path: taxpayers ssn
+    description: Taxpayer's EIN, SSN, or PTIN
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      - -semantic_type
+      - -pattern
+      - name
+      reason: The caption printed for this box is "Taxpayer's EIN/SSN/PTIN", so the
+        box accepts any of three identifier types; the ssn semantic_type and strict
+        SSN pattern are wrong and the name must say EIN/SSN/PTIN.
+      before:
+        type: string
+        semantic_type: ssn
+        pattern: ^\d{3}-\d{2}-\d{4}$
+        description: taxpayers ssn
+      old_name: taxpayer_ssn
+      judged: 'kept: 1 -> 0'
+    x_petey_identifiers:
+      block_prefix: taxpayer
+      suffix: ptin
+      subject: ein_ssn
+  taxpayer_address_city_state_zip:
+    x_petey_id: '1_3'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 46.18080139160156
+      - 125.56201171875
+      - 462.02398681640625
+      - 137.802001953125
+      widget_type: text
+      path: taxpayers address city state zip
+    description: taxpayers address city state zip
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=416
+    x_petey_identifiers:
+      block_prefix: taxpayer
+      subject: address_city_state_zip
+  taxpayer_phone_nbr:
+    x_petey_id: '1_4'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 470.0
+      - 125.56097412109375
+      - 563.5999755859375
+      - 137.801025390625
+      widget_type: text
+      path: ein / ssn / ptin
+    description: Taxpayer's area code and phone number
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: taxpayer_phone_number
+      reason: The caption printed directly above the outlined box is 'Area Code &
+        Phone Number', so a filer writes a phone number here, matching taxpayer_phone_number,
+        not ein_ssn_ptin.
+      model: claude-sonnet-4-6
+      contested: the publisher's tooltip / path ('ein / ssn / ptin ein / ssn / ptin')
+        and the caption ('Area Code & Phone Number') disagree
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - pattern
+      - description
+      - name
+      reason: The caption printed for this box is "Area Code & Phone Number"; the
+        publisher mis-placed the EIN/SSN/PTIN widget. The caption wins, and the identifier
+        box is covered by taxpayer_ein_ssn_ptin.
+      before:
+        type: string
+        semantic_type: ssn
+        pattern: ^\d{3}-\d{2}-\d{4}$
+        description: ein / ssn / ptin
+      old_name: ein_ssn_ptin
+      adjudicated: proposed
+      judged: 'kept: 4 -> 0'
+    x_petey_identifiers:
+      block_prefix: taxpayer
+      subject: phone
+      suffix: nbr
+    x_petey_hand_edit:
+      when: '2026-10-25 15:03:19'
+      from:
+        name: taxpayer_phone_number
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+        identifiers: null
+      to:
+        name: taxpayer_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT3: the type''s parts'
+  taxpayer_foreign_address_city_state_zip:
+    x_petey_id: '1_5'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 45.37710189819336
+      - 145.656982421875
+      - 425.5740051269531
+      - 157.89697265625
+      widget_type: text
+      path: Taxpayer foreign address city state zip
+    description: Taxpayer foreign address city state zip
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=380
+    x_petey_identifiers:
+      block_prefix: taxpayer
+      subject: foreign_address_city_state_zip
+  taxpayer_email_address:
+    x_petey_id: '1_6'
+    type: string
+    semantic_type: email
+    pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    widget:
+      page: 1
+      rect:
+      - 428.8240051269531
+      - 145.67901611328125
+      - 571.2880249023438
+      - 157.91900634765625
+      widget_type: text
+      path: taxpayers email address
+    description: taxpayers email address
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: taxpayer
+      subject: email_address
+  spouse_nm:
+    x_petey_id: '1_7'
+    type: string
+    semantic_type: person_name
+    widget:
+      page: 1
+      rect:
+      - 46.18080139160156
+      - 165.198974609375
+      - 461.4639892578125
+      - 177.43902587890625
+      widget_type: text
+      path: spouses name
+    description: spouse's name
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: spouse
+      suffix: nm
+  spouse_ein_ssn_ptin:
+    x_petey_id: '1_8'
+    type: string
+    semantic_type: ssn
+    pattern: ^\d{3}-\d{2}-\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 470.0
+      - 165.7440185546875
+      - 563.5999755859375
+      - 177.9840087890625
+      widget_type: text
+      path: spouses ssn
+    description: spouse's ssn
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: spouse
+      subject: ein_ssn
+      suffix: ptin
+    x_petey_hand_edit:
+      when: '2026-10-25 15:03:23'
+      from:
+        name: spouse_ssn
+        type: string
+        semantic_type: ssn
+        pattern: ^\d{3}-\d{2}-\d{4}$
+        identifiers: null
+      to:
+        name: spouse_ein_ssn_ptin
+        type: string
+        semantic_type: ssn
+        pattern: ^\d{3}-\d{2}-\d{4}$
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT3: the type''s parts'
+  spouse_address_city_state_zip:
+    x_petey_id: '1_9'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 46.18080139160156
+      - 185.10302734375
+      - 461.4230041503906
+      - 197.343017578125
+      widget_type: text
+      path: Spouses if diffeerent - address city state zip
+    description: Spouses if diffeerent - address city state zip
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=415
+    x_petey_identifiers:
+      block_prefix: spouse
+      subject: address_city_state_zip
+  spouse_phone_nbr:
+    x_petey_id: '1_10'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 470.0
+      - 185.3800048828125
+      - 563.5999755859375
+      - 197.6199951171875
+      widget_type: text
+      path: phone number
+    description: phone number
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: spouse
+      subject: phone
+      suffix: nbr
+    x_petey_hand_edit:
+      when: '2026-10-25 15:03:23'
+      from:
+        name: phone_number
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+        identifiers: null
+      to:
+        name: spouse_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT3: the type''s parts'
+  spouse_foreign_address_city_state_zip:
+    x_petey_id: '1_11'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 46.18080139160156
+      - 205.10302734375
+      - 426.177001953125
+      - 217.343017578125
+      widget_type: text
+      path: Spouses - foreign address city state zip
+    description: Spouses - foreign address city state zip
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=380
+    x_petey_identifiers:
+      block_prefix: spouse
+      subject: foreign_address_city_state_zip
+  spouse_email_address:
+    x_petey_id: '1_12'
+    type: string
+    semantic_type: email
+    pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    widget:
+      page: 1
+      rect:
+      - 428.8240051269531
+      - 205.75799560546875
+      - 571.2880249023438
+      - 217.99798583984375
+      widget_type: text
+      path: spouses email address
+    description: spouses email address
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: spouse
+      subject: email_address
+  representative1_nm_and_title:
+    x_petey_id: '1_13'
+    type: string
+    semantic_type: person_name
+    widget:
+      page: 1
+      rect:
+      - 46.735198974609375
+      - 268.20697021484375
+      - 425.97900390625
+      - 280.4469909667969
+      widget_type: text
+      path: representatives name and title
+    description: representative's name and title
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representative1
+      subject: nm_and_title
+  representative1_phone_nbr:
+    x_petey_id: '1_14'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 428.8399963378906
+      - 268.20697021484375
+      - 498.1809997558594
+      - 280.4469909667969
+      widget_type: text
+      path: reps phone number
+    description: First representative's EIN, SSN, or PTIN
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: representative1_ein_ssn_ptin
+      reason: The caption directly above the outlined box reads 'EIN/SSN/PTIN', indicating
+        a filer would enter the representative's tax identification number, not a
+        phone number.
+      model: claude-sonnet-4-6
+      contested: the publisher's tooltip / path ("representative's phone number reps
+        phone number") and the caption ('EIN/SSN/PTIN') disagree
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      - -semantic_type
+      - -pattern
+      reason: The caption printed for this box is "EIN/SSN/PTIN", not a phone number;
+        the widgets in this block are shifted, so the name, phone semantic_type and
+        phone pattern must go.
+      before:
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+        description: representative's phone number
+      judged: 'kept: 4 -> 3'
+    x_petey_identifiers:
+      block_prefix: representative1
+      subject: phone
+      suffix: nbr
+    x_petey_hand_edit:
+      when: '2026-10-25 15:03:07'
+      from:
+        name: representative1_phone_number
+        type: string
+        semantic_type: null
+        pattern: null
+        identifiers: null
+      to:
+        name: representative1_phone_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT1: the type''s parts'
+  representative1_fax_nbr:
+    x_petey_id: '1_15'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 500.4330139160156
+      - 268.20697021484375
+      - 570.7730102539062
+      - 280.4469909667969
+      widget_type: text
+      path: reps fax number
+    description: representative's fax number
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representative1
+      subject: fax
+      suffix: nbr
+    x_petey_hand_edit:
+      when: '2026-10-25 15:03:07'
+      from:
+        name: representative1_fax_number
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+        identifiers: null
+      to:
+        name: representative1_fax_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT1: the type''s parts'
+  representative1_address:
+    x_petey_id: '1_16'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 46.735198974609375
+      - 287.8429870605469
+      - 498.0740051269531
+      - 300.0830078125
+      widget_type: text
+      path: reps address
+    description: representative's address
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representative1
+      subject: address
+  representative1_ein_ssn_ptin:
+    x_petey_id: '1_17'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 500.4360046386719
+      - 287.8420104980469
+      - 570.7730102539062
+      - 300.0820007324219
+      widget_type: text
+      path: representative's ein / ssn / ptin
+    description: First representative's fax number
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: representative1_fax_number
+      reason: The caption directly above the outlined box reads 'Fax Number', indicating
+        a filer would enter a fax number here, matching the proposed name 'representative1_fax_number'.
+      model: claude-sonnet-4-6
+      contested: the publisher's tooltip / path ("representative's ein / ssn / ptin
+        representative's ein / ssn / ptin") and the caption ('Fax Number') disagree
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - pattern
+      - description
+      reason: The caption printed for this box is "Fax Number"; it holds a phone-shaped
+        value, so the ssn typing is wrong and the identifier name belongs to the box
+        above.
+      before:
+        type: string
+        semantic_type: ssn
+        pattern: ^\d{3}-\d{2}-\d{4}$
+        description: representative's ein / ssn / ptin
+      judged: 'kept: 4 -> 3'
+    x_petey_identifiers:
+      block_prefix: representative1
+      suffix: ptin
+      subject: ein_ssn
+  representative1_city_state_zip:
+    x_petey_id: '1_18'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 46.735198974609375
+      - 308.0249938964844
+      - 426.3800048828125
+      - 320.2650146484375
+      widget_type: text
+      path: reps city state zip
+    description: representative's city state zip
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=380
+    x_petey_identifiers:
+      block_prefix: representative1
+      subject: city_state_zip
+  representative1_email_address:
+    x_petey_id: '1_19'
+    type: string
+    semantic_type: email
+    pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    widget:
+      page: 1
+      rect:
+      - 428.8389892578125
+      - 308.02301025390625
+      - 571.6640014648438
+      - 320.26300048828125
+      widget_type: text
+      path: representative's email
+    description: representative's email
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representative1
+      subject: email_address
+  representative2_nm_and_title:
+    x_petey_id: '1_20'
+    type: string
+    semantic_type: person_name
+    widget:
+      page: 1
+      rect:
+      - 46.735198974609375
+      - 328.2049865722656
+      - 425.97900390625
+      - 340.44500732421875
+      widget_type: text
+      path: reps name and title 2
+    description: representative's name and title 2
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representative2
+      subject: nm_and_title
+  representative2_phone_nbr:
+    x_petey_id: '1_21'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 428.8389892578125
+      - 328.2070007324219
+      - 498.1830139160156
+      - 340.4469909667969
+      widget_type: text
+      path: reps phone number 2
+    description: Second representative's EIN, SSN, or PTIN
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: representative2_ein_ssn_ptin
+      reason: The caption printed directly above the red-outlined box is 'EIN/SSN/PTIN',
+        so a filer would enter the representative's tax identification number, matching
+        the proposed name 'representative2_ein_ssn_ptin'.
+      model: claude-sonnet-4-6
+      contested: the publisher's tooltip / path ("representative's phone number 2
+        reps phone number 2") and the caption ('EIN/SSN/PTIN') disagree
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      - -semantic_type
+      - -pattern
+      reason: The caption printed for this box is "EIN/SSN/PTIN"; same one-box shift
+        as the first representative block, so phone semantic_type and pattern are
+        wrong.
+      before:
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+        description: representative's phone number 2
+      judged: 'kept: 4 -> 3'
+    x_petey_identifiers:
+      block_prefix: representative2
+      subject: phone
+      suffix: nbr
+    x_petey_hand_edit:
+      when: '2026-10-25 15:03:11'
+      from:
+        name: representative2_phone_number
+        type: string
+        semantic_type: null
+        pattern: null
+        identifiers: null
+      to:
+        name: representative2_phone_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT1: the type''s parts'
+  representative2_fax_nbr:
+    x_petey_id: '1_22'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 500.4360046386719
+      - 328.2070007324219
+      - 570.7760009765625
+      - 340.4469909667969
+      widget_type: text
+      path: reps fax number 2
+    description: representative's fax number 2
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representative2
+      subject: fax
+      suffix: nbr
+    x_petey_hand_edit:
+      when: '2026-10-25 15:03:11'
+      from:
+        name: representative2_fax_number
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+        identifiers: null
+      to:
+        name: representative2_fax_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT1: the type''s parts'
+  representative2_address:
+    x_petey_id: '1_23'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 46.735198974609375
+      - 347.8429870605469
+      - 498.4739990234375
+      - 360.0830078125
+      widget_type: text
+      path: reps address 2
+    description: representative's address 2
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representative2
+      subject: address
+  representative2_ein_ssn_ptin:
+    x_petey_id: '1_24'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 500.4360046386719
+      - 348.1709899902344
+      - 570.7730102539062
+      - 360.4110107421875
+      widget_type: text
+      path: representative's ein / ssn / ptin2
+    description: Second representative's fax number
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: representative2_fax_number
+      reason: The caption printed directly above the outlined box reads 'Fax Number',
+        so a filer would write a fax number there, matching the proposed name 'representative2_fax_number'.
+      model: claude-sonnet-4-6
+      contested: the publisher's tooltip / path ("representative's ein / ssn / ptin2
+        representative's ein / ssn / ptin2") and the caption ('Fax Number') disagree
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - pattern
+      - description
+      reason: The caption printed for this box is "Fax Number"; it holds a phone value,
+        not an SSN, and the identifier name moves to the preceding box.
+      before:
+        type: string
+        semantic_type: ssn
+        pattern: ^\d{3}-\d{2}-\d{4}$
+        description: representative's ein / ssn / ptin2
+      judged: 'kept: 4 -> 3'
+    x_petey_identifiers:
+      block_prefix: representative2
+      suffix: ptin
+      subject: ein_ssn
+  representative2_city_state_zip:
+    x_petey_id: '1_25'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 46.735198974609375
+      - 368.0249938964844
+      - 425.5790100097656
+      - 380.2650146484375
+      widget_type: text
+      path: reps city state zip 2
+    description: representative's city state zip 2
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=379
+    x_petey_identifiers:
+      block_prefix: representative2
+      subject: city_state_zip
+  representative2_email_address:
+    x_petey_id: '1_26'
+    type: string
+    semantic_type: email
+    pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    widget:
+      page: 1
+      rect:
+      - 428.8389892578125
+      - 368.0249938964844
+      - 571.3060302734375
+      - 380.2650146484375
+      widget_type: text
+      path: representative's email2
+    description: representative's email2
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representative2
+      subject: email_address
+  tax_matters_coverage:
+    x_petey_id: '1_52'
+    type: category
+    values:
+    - all_tax_types_ind
+    - all_tax_years_ind
+    widgets:
+      all_tax_types_ind:
+        page: 1
+        rect:
+        - 47.020301818847656
+        - 401.40399169921875
+        - 54.220401763916016
+        - 408.60400390625
+        widget_type: checkbox
+        path: Receive and inspect my confidential tax information
+        on_state: 'Yes'
+        caption: All Tax Types (if not all list those applicable below)
+        x_petey_caption_source: page_choice
+      all_tax_years_ind:
+        page: 1
+        rect:
+        - 357.5929870605469
+        - 401.4119873046875
+        - 364.7929992675781
+        - 408.61199951171875
+        widget_type: checkbox
+        path: sign agreements consents or other documents on my behalf
+        on_state: 'Yes'
+        caption: All Tax Years (if not all list those applicable below)
+        x_petey_caption_source: page_choice
+    label_source: llm
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-25 15:05:28'
+      from:
+      - all_tax_types_ind
+      - all_tax_years_ind
+      name_from: labeler
+    x_petey_identifiers:
+      subject: tax_matters_coverage
+  tax_type_1:
+    x_petey_id: '1_29'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 47.030399322509766
+      - 426.1390075683594
+      - 395.510009765625
+      - 439.3479919433594
+      widget_type: text
+      path: tax type
+    label_source: llm
+    x_petey_identifiers:
+      subject: tax_type
+      iteration: '1'
+      grid: p1-G1
+  tax_year_or_periods_1:
+    x_petey_id: '1_30'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 397.40899658203125
+      - 426.1390075683594
+      - 570.208984375
+      - 439.10101318359375
+      widget_type: text
+      path: tax year or periods
+    description: tax year or periods
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=173
+    x_petey_identifiers:
+      subject: tax_year_or_periods
+      iteration: '1'
+      grid: p1-G1
+  tax_type_2:
+    x_petey_id: '1_31'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 47.02949905395508
+      - 442.82000732421875
+      - 395.510009765625
+      - 455.7799987792969
+      widget_type: text
+      path: tax type 2
+    label_source: llm
+    x_petey_identifiers:
+      subject: tax_type
+      iteration: '2'
+      grid: p1-G1
+  tax_year_or_periods_2:
+    x_petey_id: '1_32'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 397.33599853515625
+      - 443.572998046875
+      - 570.135986328125
+      - 456.5329895019531
+      widget_type: text
+      path: tax year or periods 2
+    description: tax year or periods 2
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=173
+    x_petey_identifiers:
+      subject: tax_year_or_periods
+      iteration: '2'
+      grid: p1-G1
+  tax_type_3:
+    x_petey_id: '1_34'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 47.212398529052734
+      - 459.1300048828125
+      - 395.6919860839844
+      - 472.3380126953125
+      widget_type: text
+      path: tax type3
+    label_source: llm
+    x_petey_identifiers:
+      subject: tax_type
+      iteration: '3'
+      grid: p1-G1
+  tax_year_or_periods_3:
+    x_petey_id: '1_33'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 397.59100341796875
+      - 458.72900390625
+      - 570.3909912109375
+      - 471.6910095214844
+      widget_type: text
+      path: tax year or periods3
+    description: tax year or periods3
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=173
+    x_petey_identifiers:
+      subject: tax_year_or_periods
+      iteration: '3'
+      grid: p1-G1
+  tax_type_4:
+    x_petey_id: '1_35'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 47.21149826049805
+      - 475.4100036621094
+      - 395.6919860839844
+      - 488.3699951171875
+      widget_type: text
+      path: tax type 4
+    label_source: llm
+    x_petey_identifiers:
+      subject: tax_type
+      iteration: '4'
+      grid: p1-G1
+  tax_year_or_periods_4:
+    x_petey_id: '1_36'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 397.51800537109375
+      - 476.1629943847656
+      - 570.3179931640625
+      - 489.12298583984375
+      widget_type: text
+      path: tax year or periods 4
+    description: tax year or periods 4
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=173
+    x_petey_identifiers:
+      subject: tax_year_or_periods
+      iteration: '4'
+      grid: p1-G1
+  tax_type_5:
+    x_petey_id: '1_37'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 47.212398529052734
+      - 490.72900390625
+      - 395.6919860839844
+      - 503.93798828125
+      widget_type: text
+      path: tax type5
+    label_source: llm
+    x_petey_identifiers:
+      subject: tax_type
+      iteration: '5'
+      grid: p1-G1
+  tax_year_or_periods_5:
+    x_petey_id: '1_38'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 397.59100341796875
+      - 490.72900390625
+      - 570.3909912109375
+      - 503.6910095214844
+      widget_type: text
+      path: tax year or periods5
+    description: tax year or periods5
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=173
+    x_petey_identifiers:
+      subject: tax_year_or_periods
+      iteration: '5'
+      grid: p1-G1
+  tax_type_6:
+    x_petey_id: '1_39'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 47.21149826049805
+      - 507.4100036621094
+      - 395.6919860839844
+      - 520.3699951171875
+      widget_type: text
+      path: tax type 6
+    label_source: llm
+    x_petey_identifiers:
+      subject: tax_type
+      iteration: '6'
+      grid: p1-G1
+  tax_year_or_periods_6:
+    x_petey_id: '1_40'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 397.51800537109375
+      - 507.1629943847656
+      - 570.3179931640625
+      - 520.1229858398438
+      widget_type: text
+      path: tax year or periods 6
+    description: tax year or periods 6
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - wide_widget_short_pattern:width=173
+    x_petey_identifiers:
+      subject: tax_year_or_periods
+      iteration: '6'
+      grid: p1-G1
+  authorized_acts:
+    x_petey_id: '1_51'
+    type: multi_category
+    values:
+    - all_tax_types_ind_2
+    - all_tax_years_ind_2
+    - represent_in_tax_matters_ind
+    - perform_any_act_ind
+    widgets:
+      all_tax_types_ind_2:
+        page: 1
+        rect:
+        - 51.29119873046875
+        - 562.7340087890625
+        - 58.4911994934082
+        - 569.9340209960938
+        widget_type: checkbox
+        path: Receive and inspect my confidential tax information
+        on_state: 'Yes'
+        caption: Receive and inspect my confidential tax information.
+        x_petey_caption_source: page_choice
+      all_tax_years_ind_2:
+        page: 1
+        rect:
+        - 314.37298583984375
+        - 562.416015625
+        - 321.572998046875
+        - 569.615966796875
+        widget_type: checkbox
+        path: sign agreements consents or other documents on my behalf
+        on_state: 'Yes'
+        caption: Sign agreements, consents or other documents on my behalf.
+        x_petey_caption_source: page_choice
+      represent_in_tax_matters_ind:
+        page: 1
+        rect:
+        - 51.262001037597656
+        - 575.5809936523438
+        - 58.46200180053711
+        - 582.781005859375
+        widget_type: checkbox
+        path: Present me in tax matters before the department
+        on_state: 'Yes'
+        caption: Represent me in tax matters before the department.
+        x_petey_caption_source: page_choice
+      perform_any_act_ind:
+        page: 1
+        rect:
+        - 314.29998779296875
+        - 575.2830200195312
+        - 321.5
+        - 582.4830322265625
+        widget_type: checkbox
+        path: perform any act that I can perform with respect to the tax matter listed
+          above
+        on_state: 'Yes'
+        caption: Perform any act that I can perform with respect to the tax matter
+          listed above.
+        x_petey_caption_source: page_choice
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-25 15:04:16'
+      from:
+      - all_tax_types_ind_2
+      - all_tax_years_ind_2
+      - group_p1::represent_in_tax_matters_ind
+      - group_p1::perform_any_act_ind
+      renamed_from: group_p1
+      name_from: labeler
+    label_source: llm
+    x_petey_identifiers:
+      subject: authorized_acts
+  list_specific_additions_or_deletions_ind:
+    x_petey_id: '1_43'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 48.43629837036133
+      - 599.1539916992188
+      - 55.63629913330078
+      - 606.35400390625
+      widget_type: checkbox
+      path: List any specific additions or deletions to the acts that are otherwise
+        authorized in this power of attorney
+    description: List any specific additions or deletions to the acts that are otherwise
+      authorized in this power of attorney
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: list_specific_additions_or_deletions
+      suffix: ind
+  specific_additions_or_deletions_1:
+    x_petey_id: '1_44'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 47.136199951171875
+      - 609.552001953125
+      - 569.7109985351562
+      - 622.511962890625
+      widget_type: text
+      path: list any specific additions or deletions to the acts
+    description: list any specific additions or deletions to the acts
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: specific_additions_or_deletions
+      iteration: '1'
+  specific_additions_or_deletions_2:
+    x_petey_id: '1_45'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 46.95439910888672
+      - 625.0960083007812
+      - 570.6840209960938
+      - 638.0560302734375
+      widget_type: text
+      path: list any specific additions or deletions to the acts2
+    description: list any specific additions or deletions to the acts2
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: specific_additions_or_deletions
+      iteration: '2'
+  do_not_revoke_prior_poa_ind:
+    x_petey_id: '1_46'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 48.12480163574219
+      - 689.7039794921875
+      - 55.324798583984375
+      - 696.904296875
+      widget_type: checkbox
+      path: Check here if you do not wish to revoke a prior do-10
+    description: Check here if you do not wish to revoke a prior do-10
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: do_not_revoke_prior_poa
+      suffix: ind
+  retained_representative1_nm_and_title:
+    x_petey_id: '1_47'
+    type: string
+    semantic_type: person_name
+    widget:
+      page: 1
+      rect:
+      - 48.34560012817383
+      - 709.8770751953125
+      - 442.07501220703125
+      - 722.8370971679688
+      widget_type: text
+      path: reps name and title 3
+    description: representative's name and title 3
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: retained_representative1_nm_and_title
+  retained_representative1_ein_ssn_ptin:
+    x_petey_id: '1_48'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 453.68499755859375
+      - 709.8411254882812
+      - 562.9769897460938
+      - 722.8010864257812
+      widget_type: text
+      path: representative's ein / ssn / ptin3
+    description: Retained representative's EIN, SSN, or PTIN
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      - -semantic_type
+      - -pattern
+      reason: Caption "EIN/SSN/PTIN" allows an EIN or PTIN as well as an SSN, so the
+        ssn semantic_type and SSN-only pattern are wrong; the name is already correct.
+      before:
+        type: string
+        semantic_type: ssn
+        pattern: ^\d{3}-\d{2}-\d{4}$
+        description: representative's ein / ssn / ptin3
+      judged: 'kept: 1 -> 0'
+    x_petey_identifiers:
+      subject: retained_representative1_ein_ssn
+      suffix: ptin
+  retained_representative2_nm_and_title:
+    x_petey_id: '1_49'
+    type: string
+    semantic_type: person_name
+    widget:
+      page: 1
+      rect:
+      - 48.84560012817383
+      - 729.8770751953125
+      - 442.57501220703125
+      - 742.8370971679688
+      widget_type: text
+      path: reps name and title 4
+    description: representative's name and title 4
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: retained_representative2_nm_and_title
+  retained_representative2_ein_ssn_ptin:
+    x_petey_id: '1_50'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 454.18499755859375
+      - 729.8411254882812
+      - 563.4769897460938
+      - 742.8010864257812
+      widget_type: text
+      path: representative's ein / ssn / ptin4
+    description: Second retained representative's EIN, SSN, or PTIN
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      - -semantic_type
+      - -pattern
+      reason: 'Same caption "EIN/SSN/PTIN": the box is not SSN-only, so the ssn semantic_type
+        and pattern must be dropped while the name stands.'
+      before:
+        type: string
+        semantic_type: ssn
+        pattern: ^\d{3}-\d{2}-\d{4}$
+        description: representative's ein / ssn / ptin4
+      judged: 'kept: 1 -> 0'
+    x_petey_identifiers:
+      subject: retained_representative2_ein_ssn
+      suffix: ptin
+  signature_1:
+    x_petey_id: '2_1'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 64.08609771728516
+      - 67.2659912109375
+      - 259.3009948730469
+      - 83.10601806640625
+      widget_type: text
+      path: signature
+    label_source: llm
+    x_petey_identifiers:
+      suffix: signature
+      iteration: '1'
+    x_petey_hand_edit:
+      when: '2026-10-25 15:04:38'
+      from:
+        name: signature
+        type: string
+        semantic_type: null
+        pattern: null
+        identifiers: null
+      to:
+        name: signature_1
+        type: string
+        semantic_type: null
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT2: the type''s parts'
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:17'
+  printed_nm_1:
+    x_petey_id: '2_2'
+    type: string
+    semantic_type: person_name
+    widget:
+      page: 2
+      rect:
+      - 272.0509948730469
+      - 70.8699951171875
+      - 458.3320007324219
+      - 83.1099853515625
+      widget_type: text
+      path: printed name
+    description: printed name
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: printed
+      suffix: nm
+      iteration: '1'
+    x_petey_hand_edit:
+      when: '2026-10-25 15:04:38'
+      from:
+        name: printed_nm
+        type: string
+        semantic_type: person_name
+        pattern: null
+        identifiers: null
+      to:
+        name: printed_nm_1
+        type: string
+        semantic_type: person_name
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT2: the type''s parts'
+  date1_dt_1:
+    x_petey_id: '2_3'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 470.1780090332031
+      - 70.8699951171875
+      - 560.1430053710938
+      - 83.1099853515625
+      widget_type: text
+      path: date1
+    label_source: llm
+    x_petey_identifiers:
+      subject: date1
+      suffix: dt
+      iteration: '1'
+    x_petey_hand_edit:
+      when: '2026-10-25 15:04:38'
+      from:
+        name: date1_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+        identifiers: null
+      to:
+        name: date1_dt_1
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT2: the type''s parts'
+  signature_2:
+    x_petey_id: '2_4'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 63.68009948730469
+      - 91.87701416015625
+      - 258.8949890136719
+      - 107.71697998046875
+      widget_type: text
+      path: signature2
+    label_source: llm
+    x_petey_identifiers:
+      suffix: signature
+      iteration: '2'
+    x_petey_hand_edit:
+      when: '2026-10-25 15:04:38'
+      from:
+        name: signature2
+        type: string
+        semantic_type: null
+        pattern: null
+        identifiers: null
+      to:
+        name: signature_2
+        type: string
+        semantic_type: null
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT2: the type''s parts'
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:17'
+  printed_nm_2:
+    x_petey_id: '2_5'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 272.6960144042969
+      - 95.21502685546875
+      - 458.97601318359375
+      - 107.45501708984375
+      widget_type: text
+      path: printed name2
+    description: printed name2
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: printed
+      suffix: nm
+      iteration: '2'
+    x_petey_hand_edit:
+      when: '2026-10-25 15:04:38'
+      from:
+        name: printed_nm2
+        type: string
+        semantic_type: null
+        pattern: null
+        identifiers: null
+      to:
+        name: printed_nm_2
+        type: string
+        semantic_type: null
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT2: the type''s parts'
+  date1_dt_2:
+    x_petey_id: '2_6'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 470.5870056152344
+      - 95.2440185546875
+      - 561.2269897460938
+      - 107.4840087890625
+      widget_type: text
+      path: date2
+    label_source: llm
+    x_petey_identifiers:
+      subject: date1
+      suffix: dt
+      iteration: '2'
+    x_petey_hand_edit:
+      when: '2026-10-25 15:04:38'
+      from:
+        name: date2_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+        identifiers: null
+      to:
+        name: date1_dt_2
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT2: the type''s parts'
+  representatives_1_signature:
+    x_petey_id: '2_7'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 65.38780212402344
+      - 139.33599853515625
+      - 260.6029968261719
+      - 155.176025390625
+      widget_type: text
+      path: representatives signature
+    description: representatives signature
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representatives
+      block_iteration: '1'
+      suffix: signature
+      grid: p2-G1
+    x_petey_hand_edit:
+      when: '2026-10-25 15:05:02'
+      from:
+        name: representatives_1_signature
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: signature_3
+        type: string
+        semantic_type: null
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'grids: standardize column 1 of p2-G1 (position 1: signature_N (your pick))'
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:17'
+  representatives_1_printed_nm:
+    x_petey_id: '2_8'
+    type: string
+    semantic_type: person_name
+    widget:
+      page: 2
+      rect:
+      - 271.3529968261719
+      - 142.6729736328125
+      - 457.63299560546875
+      - 154.91302490234375
+      widget_type: text
+      path: representatives printed name
+    description: representatives printed name
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representatives
+      block_iteration: '1'
+      subject: printed
+      suffix: nm
+      grid: p2-G1
+    x_petey_hand_edit:
+      when: '2026-10-25 15:04:43'
+      from:
+        name: representatives_1_printed_nm
+        type: string
+        semantic_type: person_name
+        pattern: null
+      to:
+        name: printed_nm_3
+        type: string
+        semantic_type: person_name
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'grids: standardize every position of p2-G1 (position 2: printed_nm_N (fits
+        the caption ''(Printed Name)'' (0.99)); position 3: date1_dt_N (fits the caption
+        ''(Date)'' ()'
+  representatives_1_date1_dt:
+    x_petey_id: '2_9'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 470.0379943847656
+      - 143.00701904296875
+      - 559.3280029296875
+      - 155.24700927734375
+      widget_type: text
+      path: date3
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representatives
+      block_iteration: '1'
+      subject: date1
+      suffix: dt
+      grid: p2-G1
+    x_petey_hand_edit:
+      when: '2026-10-25 15:04:43'
+      from:
+        name: representatives_1_date1_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      to:
+        name: date1_dt_3
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'grids: standardize every position of p2-G1 (position 2: printed_nm_N (fits
+        the caption ''(Printed Name)'' (0.99)); position 3: date1_dt_N (fits the caption
+        ''(Date)'' ()'
+  representatives_2_date1_dt:
+    x_petey_id: '2_12'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 470.4460144042969
+      - 167.1240234375
+      - 559.7369995117188
+      - 179.364013671875
+      widget_type: text
+      path: date4
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representatives
+      block_iteration: '2'
+      subject: date1
+      suffix: dt
+      grid: p2-G1
+    x_petey_hand_edit:
+      when: '2026-10-25 15:04:43'
+      from:
+        name: representatives_2_date1_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      to:
+        name: date1_dt_4
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'grids: standardize every position of p2-G1 (position 2: printed_nm_N (fits
+        the caption ''(Printed Name)'' (0.99)); position 3: date1_dt_N (fits the caption
+        ''(Date)'' ()'
+  representatives_2_printed_nm:
+    x_petey_id: '2_11'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 271.58599853515625
+      - 167.39898681640625
+      - 457.86700439453125
+      - 179.63897705078125
+      widget_type: text
+      path: representatives printed name2
+    description: representatives printed name2
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representatives
+      block_iteration: '2'
+      subject: printed
+      suffix: nm
+      grid: p2-G1
+    x_petey_hand_edit:
+      when: '2026-10-25 15:04:43'
+      from:
+        name: representatives_2_printed_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: printed_nm_4
+        type: string
+        semantic_type: null
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'grids: standardize every position of p2-G1 (position 2: printed_nm_N (fits
+        the caption ''(Printed Name)'' (0.99)); position 3: date1_dt_N (fits the caption
+        ''(Date)'' ()'
+  representatives_2_signature:
+    x_petey_id: '2_10'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 65.09590148925781
+      - 163.06097412109375
+      - 260.3110046386719
+      - 178.9010009765625
+      widget_type: text
+      path: representatives signature2
+    description: representatives signature2
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: representatives
+      block_iteration: '2'
+      suffix: signature
+      grid: p2-G1
+    x_petey_hand_edit:
+      when: '2026-10-25 15:05:02'
+      from:
+        name: representatives_2_signature
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: signature_4
+        type: string
+        semantic_type: null
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'grids: standardize column 1 of p2-G1 (position 1: signature_N (your pick))'
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:17'
+x_petey_emit_fixes:
+  wide_widget_short_pattern: 12
+  description_from_tooltip: 2
+x_petey_build:
+  basis: step2flat-3|claude-sonnet-4-6|4
+  finder: step2flat-3
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.5.3
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: do10_20261001_145557
+  blueprint: runs/judge_eval/blueprints/do10.bpt
+  when: '2026-10-01 14:56:44'

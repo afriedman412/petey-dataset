@@ -1,0 +1,3100 @@
+bpt_version: '1.1'
+name: opm_sf_2809
+form_version: null
+source_pdf: sf2809.pdf
+source_pdf_hash: 5df47bcb35fa996a7037cd7f9179965f16b2d774
+source_pages:
+- 17
+- 18
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-07 01:48:45'
+fields:
+  enrollee_nm_1:
+    x_petey_id: '17_1'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 31.01930046081543
+      - 83.46002197265625
+      - 233.52000427246094
+      - 100.0150146484375
+      widget_type: text
+      path: ' Name. Name'
+    description: Enter enrollee's last name, first name, and middle initial.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: enrollee_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: enrollee_1_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; first of a numbered set gets 1'
+    x_petey_identifiers:
+      block_prefix: enrollee
+      iteration: '1'
+      suffix: nm
+  enrollee_ssn:
+    x_petey_id: '17_2'
+    type: string
+    semantic_type: ssn
+    pattern: ^\d{3}-\d{2}-\d{4}$
+    widget:
+      page: 17
+      rect:
+      - 244.77000427246094
+      - 82.7249755859375
+      - 330.2699890136719
+      - 100.5889892578125
+      widget_type: text
+      path: ' SS. SS'
+    description: Enter enrollee's social security number.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: enrollee
+      suffix: ssn
+  enrollee_birth_dt_1:
+    x_petey_id: '17_3'
+    type: date
+    semantic_type: birth_date
+    widget:
+      page: 17
+      rect:
+      - 335.16400146484375
+      - 82.76300048828125
+      - 445.7969970703125
+      - 101.06298828125
+      widget_type: text
+      path: ' DOB. DOB'
+    description: Enter enrollee's date of birth. Enter a two digit month and day and
+      a four digit year.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: enrollee_birth_dt
+        type: date
+        semantic_type: birth_date
+        pattern: null
+      to:
+        name: enrollee_birth_1_dt
+        type: date
+        semantic_type: birth_date
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: first of a numbered set gets 1'
+    x_petey_identifiers:
+      subject: enrollee_birth
+      suffix: dt
+      iteration: '1'
+  enrollee_sex:
+    x_petey_id: '17_4'
+    type: category
+    values:
+    - Male
+    - Female
+    widgets:
+      Male:
+        page: 17
+        rect:
+        - 449.81298828125
+        - 89.73699951171875
+        - 462.0409851074219
+        - 101.96502685546875
+        widget_type: radiobutton
+        path: Sex1
+        on_state: Male
+        caption: M
+        x_petey_caption_source: page_choice
+      Female:
+        page: 17
+        rect:
+        - 479.37200927734375
+        - 89.677001953125
+        - 491.6000061035156
+        - 101.905029296875
+        widget_type: radiobutton
+        path: Sex1
+        on_state: Female
+        caption: F
+        x_petey_caption_source: page_choice
+    description: Select whether the enrollee is male or female.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - enrollee_sex::Male
+      - enrollee_sex::Female
+    x_petey_identifiers:
+      block_prefix: enrollee
+      subject: sex
+  enrollee_married_ind:
+    x_petey_id: '17_5'
+    type: category
+    values:
+    - 'Yes'
+    - 'No'
+    widgets:
+      'Yes':
+        page: 17
+        rect:
+        - 515.864990234375
+        - 90.03399658203125
+        - 528.093017578125
+        - 102.26202392578125
+        widget_type: radiobutton
+        path: Married1
+        on_state: 'Yes'
+        caption: 'Yes'
+      'No':
+        page: 17
+        rect:
+        - 551.3720092773438
+        - 90.0050048828125
+        - 563.5999755859375
+        - 102.23199462890625
+        widget_type: radiobutton
+        path: Married1
+        on_state: 'No'
+        caption: 'No'
+    description: Select yes if the enrolle is married, no if not.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_identifiers:
+      subject: enrollee_married_ind
+  enrollee_mailing_address_txt:
+    x_petey_id: '17_7'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 18.667600631713867
+      - 118.3380126953125
+      - 327.5459899902344
+      - 159.8289794921875
+      widget_type: text
+      path: ' address 1. address 1'
+    description: Enter enrollee's home mailing address including zip code. Enter apartment
+      number if applicable.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: enrollee_mailing_address
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: enrollee_mailing_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      subject: enrollee_mailing_address
+      suffix: txt
+  enrollee_medicare_beneficiary_nbr:
+    x_petey_id: '17_6'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 451.8970031738281
+      - 110.885009765625
+      - 594.572998046875
+      - 130.552001953125
+      widget_type: text
+      path: '  medical claim.  medical claim'
+    description: Enter the enrollee's Medicare Beneficiary Identifier.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: enrollee_medicare_beneficiary_id
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: enrollee_medicare_beneficiary_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: id -> nbr'
+    x_petey_identifiers:
+      subject: enrollee_medicare_beneficiary
+      suffix: nbr
+  enrollee_covered_by_other_insurance_ind:
+    x_petey_id: '17_9'
+    type: category
+    values:
+    - 'Yes'
+    - 'No'
+    widgets:
+      'Yes':
+        page: 17
+        rect:
+        - 329.15399169921875
+        - 149.89501953125
+        - 341.3819885253906
+        - 162.12298583984375
+        widget_type: radiobutton
+        path: OtherInsurance1
+        on_state: 'Yes'
+        caption: Yes, indicate in item 10 below.
+        x_petey_caption_source: page_choice
+      'No':
+        page: 17
+        rect:
+        - 479.6990051269531
+        - 149.89501953125
+        - 491.927001953125
+        - 162.12298583984375
+        widget_type: radiobutton
+        path: OtherInsurance1
+        on_state: 'No'
+        caption: 'No'
+    description: Select Yes and indicate in item 10 if the enrollee is covered by
+      insurance other than Medicare, no if not.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - enrollee_covered_by_other_insurance_ind::Yes
+      - enrollee_covered_by_other_insurance_ind::No
+    x_petey_identifiers:
+      block_prefix: enrollee
+      subject: covered_by_other_insurance_ind
+  enrollee_other_insurance_nm:
+    x_petey_id: '17_12'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 220.33399963378906
+      - 171.3380126953125
+      - 448.29400634765625
+      - 184.8380126953125
+      widget_type: text
+      path: ' Policy number. Insurance Name'
+    description: Enter the name of the other insurance the enrollee has.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      reason: Caption 'Name of other insurance:' is an insurance company/plan name,
+        not a person_name; drop the wrong semantic_type, name and string type are
+        right.
+      before:
+        type: string
+        semantic_type: person_name
+        description: Enter the name of the other insurance the enrollee has.
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: enrollee_other_insurance_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: enrollee_other_insurance_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      block_prefix: enrollee
+      suffix: nm
+      subject: other_insurance
+  enrollee_other_insurance_policy_nbr:
+    x_petey_id: '17_10'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 503.35699462890625
+      - 170.552001953125
+      - 588.1079711914062
+      - 184.052001953125
+      widget_type: text
+      path: ' Policy number. Policy number'
+    description: Enter the policy number for the other insurance the enrollee has.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: enrollee_other_insurance_policy_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: enrollee_other_insurance_policy_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      block_prefix: enrollee
+      suffix: nbr
+      subject: other_insurance_policy
+  enrollee_email_address_txt:
+    x_petey_id: '17_13'
+    type: string
+    semantic_type: email
+    pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    widget:
+      page: 17
+      rect:
+      - 33.150001525878906
+      - 221.0880126953125
+      - 328.6510009765625
+      - 239.823974609375
+      widget_type: text
+      path: 11 email address
+    description: Enter the email address for the enrollee.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: enrollee_email_address
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      to:
+        name: enrollee_email_address_txt
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      subject: enrollee_email_address
+      suffix: txt
+  enrollee_phone_nbr:
+    x_petey_id: '17_14'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 17
+      rect:
+      - 342.9490051269531
+      - 220.52899169921875
+      - 560.0
+      - 240.573974609375
+      widget_type: text
+      path: ' Preferred telephone number. Preferred telephone number'
+    description: Enter the preferred telephone number, including area code, for the
+      enrollee.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: enrollee_phone_number
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: enrollee_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      subject: enrollee_phone
+      suffix: nbr
+  family_member_nm_1:
+    x_petey_id: '17_15'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 27.912900924682617
+      - 250.7039794921875
+      - 230.41400146484375
+      - 269.0040283203125
+      widget_type: text
+      path: 13. FM1 Name
+    description: Enter first family member's last name, first name, and middle initial.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_1_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_1_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: family_member
+      suffix: nm
+      iteration: '1'
+  family_member_ssn_1:
+    x_petey_id: '17_16'
+    type: string
+    semantic_type: ssn
+    pattern: ^\d{3}-\d{2}-\d{4}$
+    widget:
+      page: 17
+      rect:
+      - 244.51300048828125
+      - 251.49298095703125
+      - 324.76300048828125
+      - 269.24798583984375
+      widget_type: text
+      path: 14. SS
+    description: Enter social security number of the first family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: family_member
+      suffix: ssn
+      iteration: '1'
+  family_member_1_birth_dt:
+    x_petey_id: '17_17'
+    type: date
+    semantic_type: birth_date
+    widget:
+      page: 17
+      rect:
+      - 343.76300048828125
+      - 251.8800048828125
+      - 442.614013671875
+      - 268.97998046875
+      widget_type: text
+      path: 15. DOB
+    description: Enter the date of birth for the first family member. Enter a two
+      digit month and day and a four digit year.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '1'
+      subject: birth
+      suffix: dt
+  family_member_1_sex:
+    x_petey_id: '17_19'
+    type: category
+    values:
+    - Male
+    - Female
+    widgets:
+      Male:
+        page: 17
+        rect:
+        - 456.06500244140625
+        - 257.86199951171875
+        - 468.2929992675781
+        - 270.09002685546875
+        widget_type: radiobutton
+        path: Sex2
+        on_state: Male
+        caption: M
+        x_petey_caption_source: page_choice
+      Female:
+        page: 17
+        rect:
+        - 486.17401123046875
+        - 257.86199951171875
+        - 498.4020080566406
+        - 270.09002685546875
+        widget_type: radiobutton
+        path: Sex2
+        on_state: Female
+        caption: F
+        x_petey_caption_source: page_choice
+    description: Select whether the first family member is male or female.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - family_member_1_sex::Male
+      - family_member_1_sex::Female
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '1'
+      subject: sex
+  family_member_1_relationship_cd:
+    x_petey_id: '17_18'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 521.2210083007812
+      - 253.64898681640625
+      - 593.4110107421875
+      - 268.78497314453125
+      widget_type: text
+      path: ' relation. relation'
+    description: Enter the relationship code for the first family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '1'
+      subject: relationship
+      suffix: cd
+  family_member_1_address_txt:
+    x_petey_id: '17_20'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 30.929500579833984
+      - 283.70599365234375
+      - 326.4309997558594
+      - 326.0060119628906
+      widget_type: text
+      path: 18. address FM1
+    description: Enter the address of the first family member, if different from the
+      enrollee.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_1_address
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_1_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '1'
+      subject: address
+      suffix: txt
+  family_member_1_medicare_beneficiary_nbr:
+    x_petey_id: '17_21'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 460.9049987792969
+      - 280.9339904785156
+      - 595.1420288085938
+      - 299.6700134277344
+      widget_type: text
+      path: 20.  medicare claim
+    description: Enter the Medicare Beneficiary Identifier for the first family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_1_medicare_beneficiary_id
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_1_medicare_beneficiary_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: id -> nbr'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '1'
+      subject: medicare_beneficiary
+      suffix: nbr
+  family_member_1_covered_by_other_insurance_ind:
+    x_petey_id: '17_23'
+    type: category
+    values:
+    - 'Yes'
+    - 'No'
+    widgets:
+      'Yes':
+        page: 17
+        rect:
+        - 330.7850036621094
+        - 317.20098876953125
+        - 343.01300048828125
+        - 329.4289855957031
+        widget_type: radiobutton
+        path: OtherInsurance2
+        on_state: 'Yes'
+        caption: Yes, indicate in item 22 below.
+        x_petey_caption_source: page_choice
+      'No':
+        page: 17
+        rect:
+        - 480.3489990234375
+        - 317.20098876953125
+        - 492.57598876953125
+        - 329.4289855957031
+        widget_type: radiobutton
+        path: OtherInsurance2
+        on_state: 'No'
+        caption: 'No'
+    description: Select Yes and indicate in item 22 if the first family member is
+      covered by insurance other than Medicare, no if not.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - family_member_1_covered_by_other_insurance_ind::Yes
+      - family_member_1_covered_by_other_insurance_ind::No
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '1'
+      subject: covered_by_other_insurance_ind
+  family_member_1_other_insurance_nm:
+    x_petey_id: '17_26'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 221.97900390625
+      - 339.7019958496094
+      - 446.2030029296875
+      - 353.2019958496094
+      widget_type: text
+      path: 22. Insurance Name
+    description: Enter the name of the other insurance the first family member has.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      reason: Insurance plan/company name, not a person name; the name itself is correct
+        per page_check's own proposal.
+      before:
+        type: string
+        semantic_type: person_name
+        description: Enter the name of the other insurance the first family member
+          has.
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_1_other_insurance_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_1_other_insurance_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '1'
+      subject: other_insurance
+      suffix: nm
+  family_member_1_other_insurance_policy_nbr:
+    x_petey_id: '17_24'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 505.8489990234375
+      - 338.9150085449219
+      - 589.8499755859375
+      - 352.4150085449219
+      widget_type: text
+      path: 22. Policy number
+    description: Enter the policy number for the other insurance the first family
+      member has.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_1_other_insurance_policy_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_1_other_insurance_policy_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '1'
+      subject: other_insurance_policy
+      suffix: nbr
+  family_member_1_email_address_txt:
+    x_petey_id: '17_27'
+    type: string
+    semantic_type: email
+    pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    widget:
+      page: 17
+      rect:
+      - 32.467201232910156
+      - 388.1579895019531
+      - 327.9679870605469
+      - 406.8940124511719
+      widget_type: text
+      path: 23 email address
+    description: Enter the email address for the first family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_1_email_address
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      to:
+        name: family_member_1_email_address_txt
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '1'
+      subject: email_address
+      suffix: txt
+  family_member_1_phone_nbr:
+    x_petey_id: '17_28'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 17
+      rect:
+      - 339.6189880371094
+      - 395.3580017089844
+      - 589.8330078125
+      - 407.1130065917969
+      widget_type: text
+      path: 24. FM! phone
+    description: Enter the preferred telephone number, including area code, for the
+      first family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_1_phone_number
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: family_member_1_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '1'
+      subject: phone
+      suffix: nbr
+  family_member_nm_2:
+    x_petey_id: '17_29'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 25.99250030517578
+      - 417.927001953125
+      - 228.4929962158203
+      - 436.22698974609375
+      widget_type: text
+      path: 25 FM2 Name
+    description: Enter second family member's last name, first name, and middle initial.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_2_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_2_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: family_member
+      suffix: nm
+      iteration: '2'
+  family_member_ssn_2:
+    x_petey_id: '17_30'
+    type: string
+    semantic_type: ssn
+    pattern: ^\d{3}-\d{2}-\d{4}$
+    widget:
+      page: 17
+      rect:
+      - 243.15699768066406
+      - 418.71600341796875
+      - 323.4070129394531
+      - 436.47100830078125
+      widget_type: text
+      path: 26 SSN FM2
+    description: Enter social security number of the second family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: family_member
+      suffix: ssn
+      iteration: '2'
+  family_member_2_birth_dt:
+    x_petey_id: '17_31'
+    type: date
+    semantic_type: birth_date
+    widget:
+      page: 17
+      rect:
+      - 346.6029968261719
+      - 418.4360046386719
+      - 445.4540100097656
+      - 437.1719970703125
+      widget_type: text
+      path: 27. DOB
+    description: Enter date of birth for the second family member. Enter a two digit
+      month and day and a four digit year.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '2'
+      subject: birth
+      suffix: dt
+  family_member_2_sex:
+    x_petey_id: '17_33'
+    type: category
+    values:
+    - Male
+    - Female
+    widgets:
+      Male:
+        page: 17
+        rect:
+        - 455.7980041503906
+        - 425.6510009765625
+        - 468.0260009765625
+        - 437.8789978027344
+        widget_type: radiobutton
+        path: Sex3
+        on_state: Male
+        caption: M
+        x_petey_caption_source: page_choice
+      Female:
+        page: 17
+        rect:
+        - 485.5799865722656
+        - 425.6510009765625
+        - 497.8080139160156
+        - 437.8789978027344
+        widget_type: radiobutton
+        path: Sex3
+        on_state: Female
+        caption: F
+        x_petey_caption_source: page_choice
+    description: Select whether the second family member is male or female.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - family_member_2_sex::Male
+      - family_member_2_sex::Female
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '2'
+      subject: sex
+  family_member_2_relationship_cd:
+    x_petey_id: '17_32'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 522.375
+      - 418.3009948730469
+      - 593.2570190429688
+      - 436.7099914550781
+      widget_type: text
+      path: 29. relation
+    description: Enter the relationship code for the second family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '2'
+      subject: relationship
+      suffix: cd
+  family_member_2_address_txt:
+    x_petey_id: '17_34'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 30.721599578857422
+      - 452.3039855957031
+      - 326.2229919433594
+      - 494.60400390625
+      widget_type: text
+      path: 30 address FM2
+    description: Enter the address of the second family member, if different from
+      the enrollee.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_2_address
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_2_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '2'
+      subject: address
+      suffix: txt
+  family_member_2_medicare_beneficiary_nbr:
+    x_petey_id: '17_35'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 460.73699951171875
+      - 449.1310119628906
+      - 593.6649780273438
+      - 466.885986328125
+      widget_type: text
+      path: 32.  medicare claim
+    description: Enter the Medicare Beneficiary Identifier for the second family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_2_medicare_beneficiary_id
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_2_medicare_beneficiary_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: id -> nbr'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '2'
+      subject: medicare_beneficiary
+      suffix: nbr
+  family_member_2_covered_by_other_insurance_ind:
+    x_petey_id: '17_37'
+    type: category
+    values:
+    - 'Yes'
+    - 'No'
+    widgets:
+      'Yes':
+        page: 17
+        rect:
+        - 329.7980041503906
+        - 485.5419921875
+        - 342.0260009765625
+        - 497.7699890136719
+        widget_type: radiobutton
+        path: OtherInsurance3
+        on_state: 'Yes'
+        caption: Yes, indicate in item 34 below.
+        x_petey_caption_source: page_choice
+      'No':
+        page: 17
+        rect:
+        - 480.0159912109375
+        - 485.5419921875
+        - 492.2439880371094
+        - 497.7699890136719
+        widget_type: radiobutton
+        path: OtherInsurance3
+        on_state: 'No'
+        caption: 'No'
+    description: Select Yes and indicate in item 34 if the second family member is
+      covered by insurance other than Medicare, no if not.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - family_member_2_covered_by_other_insurance_ind::Yes
+      - family_member_2_covered_by_other_insurance_ind::No
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '2'
+      subject: covered_by_other_insurance_ind
+  family_member_2_other_insurance_nm:
+    x_petey_id: '17_39'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 222.3179931640625
+      - 507.0469970703125
+      - 445.98199462890625
+      - 520.5469970703125
+      widget_type: text
+      path: 34. Insurance Name
+    description: Enter the name of the other insurance the second family member has.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      reason: Caption 'Name of other insurance:' denotes an insurer, so person_name
+        is wrong; name stays.
+      before:
+        type: string
+        semantic_type: person_name
+        description: Enter the name of the other insurance the second family member
+          has.
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_2_other_insurance_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_2_other_insurance_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '2'
+      subject: other_insurance
+      suffix: nm
+  family_member_2_other_insurance_policy_nbr:
+    x_petey_id: '17_40'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 504.87701416015625
+      - 508.010009765625
+      - 588.8779907226562
+      - 521.510009765625
+      widget_type: text
+      path: 34. Policy number
+    description: Enter the policy number for the other insurance the second family
+      member has.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_2_other_insurance_policy_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_2_other_insurance_policy_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '2'
+      subject: other_insurance_policy
+      suffix: nbr
+  family_member_2_email_address_txt:
+    x_petey_id: '17_41'
+    type: string
+    semantic_type: email
+    pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    widget:
+      page: 17
+      rect:
+      - 31.1343994140625
+      - 555.613037109375
+      - 326.635986328125
+      - 574.3489990234375
+      widget_type: text
+      path: 35 email address FM2
+    description: Enter the email address for the second family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_2_email_address
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      to:
+        name: family_member_2_email_address_txt
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '2'
+      subject: email_address
+      suffix: txt
+  family_member_2_phone_nbr:
+    x_petey_id: '17_42'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 17
+      rect:
+      - 338.2860107421875
+      - 562.81298828125
+      - 588.5009765625
+      - 574.5670166015625
+      widget_type: text
+      path: 36 FM2 phone
+    description: Enter the preferred telephone number, including area code, for the
+      second family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_2_phone_number
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: family_member_2_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '2'
+      subject: phone
+      suffix: nbr
+  family_member_nm_3:
+    x_petey_id: '17_43'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 24.003599166870117
+      - 586.0250244140625
+      - 226.5050048828125
+      - 604.3250122070312
+      widget_type: text
+      path: 37 FM3 Name
+    description: Enter third family member's last name, first name, and middle initial.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_3_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_3_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      block_prefix: family_member
+      iteration: '3'
+      suffix: nm
+  family_member_ssn_3:
+    x_petey_id: '17_44'
+    type: string
+    semantic_type: ssn
+    pattern: ^\d{3}-\d{2}-\d{4}$
+    widget:
+      page: 17
+      rect:
+      - 241.16799926757812
+      - 586.81396484375
+      - 321.4179992675781
+      - 604.5689697265625
+      widget_type: text
+      path: 38 SSn FM3
+    description: Enter social security number of the third family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: family_member
+      iteration: '3'
+      suffix: ssn
+  family_member_3_birth_dt:
+    x_petey_id: '17_45'
+    type: date
+    semantic_type: birth_date
+    widget:
+      page: 17
+      rect:
+      - 334.6510009765625
+      - 587.822021484375
+      - 445.28399658203125
+      - 603.9409790039062
+      widget_type: text
+      path: 39. DOB
+    description: Enter date of birth for the third family member. Enter a two digit
+      month and day and a four digit year.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '3'
+      subject: birth
+      suffix: dt
+  family_member_3_sex:
+    x_petey_id: '17_47'
+    type: category
+    values:
+    - Male
+    - Female
+    widgets:
+      Male:
+        page: 17
+        rect:
+        - 455.91900634765625
+        - 593.947021484375
+        - 468.1470031738281
+        - 606.1749877929688
+        widget_type: radiobutton
+        path: Sex4
+        on_state: Male
+        caption: M
+        x_petey_caption_source: page_choice
+      Female:
+        page: 17
+        rect:
+        - 485.70098876953125
+        - 594.2739868164062
+        - 497.9289855957031
+        - 606.5020141601562
+        widget_type: radiobutton
+        path: Sex4
+        on_state: Female
+        caption: F
+        x_petey_caption_source: page_choice
+    description: Select whether the third family member is male or female.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - family_member_3_sex::Male
+      - family_member_3_sex::Female
+    x_petey_identifiers:
+      block_prefix: family_member
+      subject: 3_sex
+  family_member_3_relationship_cd:
+    x_petey_id: '17_46'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 520.385986328125
+      - 586.3989868164062
+      - 591.2680053710938
+      - 604.8079833984375
+      widget_type: text
+      path: 41 relationship FM3
+    description: Enter the relationship code for the third family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '3'
+      subject: relationship
+      suffix: cd
+  family_member_3_address_txt:
+    x_petey_id: '17_48'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 28.5398006439209
+      - 618.7760009765625
+      - 324.0409851074219
+      - 661.0759887695312
+      widget_type: text
+      path: 42 address FM3
+    description: Enter the address of the third family member, if different from the
+      enrollee.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_3_address
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_3_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '3'
+      subject: address
+      suffix: txt
+  family_member_3_medicare_beneficiary_nbr:
+    x_petey_id: '17_49'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 460.22601318359375
+      - 616.8670043945312
+      - 593.1539916992188
+      - 634.6220092773438
+      widget_type: text
+      path: 44 claim FM3
+    description: Enter the Medicare Beneficiary Identifier for the third family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_3_medicare_beneficiary_id
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_3_medicare_beneficiary_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: id -> nbr'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '3'
+      subject: medicare_beneficiary
+      suffix: nbr
+  family_member_3_covered_by_other_insurance_ind:
+    x_petey_id: '17_51'
+    type: category
+    values:
+    - 'Yes'
+    - 'No'
+    widgets:
+      'Yes':
+        page: 17
+        rect:
+        - 329.2309875488281
+        - 654.0479736328125
+        - 341.4590148925781
+        - 666.2760009765625
+        widget_type: radiobutton
+        path: OtherInsurance4
+        on_state: 'Yes'
+        caption: Yes, indicate in item 46 below.
+        x_petey_caption_source: page_choice
+      'No':
+        page: 17
+        rect:
+        - 479.7760009765625
+        - 653.7210083007812
+        - 492.0039978027344
+        - 665.948974609375
+        widget_type: radiobutton
+        path: OtherInsurance4
+        on_state: 'No'
+        caption: 'No'
+    description: Select Yes and indicate in item 46 if the third family member is
+      covered by insurance other than Medicare, no if not.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - family_member_3_covered_by_other_insurance_ind::Yes
+      - family_member_3_covered_by_other_insurance_ind::No
+    x_petey_identifiers:
+      block_prefix: family_member
+      subject: 3_covered_by_other_insurance_ind
+  family_member_3_other_insurance_nm:
+    x_petey_id: '17_54'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 221.02699279785156
+      - 681.35498046875
+      - 445.67401123046875
+      - 694.8543701171875
+      widget_type: text
+      path: 46. Insurance Name
+    description: Enter the name of the other insurance the third family member has.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      reason: Printed caption 'Name of other insurance:' is an insurance company/plan
+        name; person_name is wrong.
+      before:
+        type: string
+        semantic_type: person_name
+        description: Enter the name of the other insurance the third family member
+          has.
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_3_other_insurance_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_3_other_insurance_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '3'
+      subject: other_insurance
+      suffix: nm
+  family_member_3_other_insurance_policy_nbr:
+    x_petey_id: '17_52'
+    type: string
+    widget:
+      page: 17
+      rect:
+      - 504.4729919433594
+      - 680.5679931640625
+      - 588.4739990234375
+      - 694.06787109375
+      widget_type: text
+      path: 46. Policy number
+    description: Enter the policy number for the other insurance the third family
+      member has.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_3_other_insurance_policy_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_3_other_insurance_policy_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '3'
+      subject: other_insurance_policy
+      suffix: nbr
+  family_member_3_email_address_txt:
+    x_petey_id: '17_55'
+    type: string
+    semantic_type: email
+    pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    widget:
+      page: 17
+      rect:
+      - 30.666799545288086
+      - 724.290771484375
+      - 329.9169921875
+      - 744.1926879882812
+      widget_type: text
+      path: 47. email address
+    description: Enter the email address for the third family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_3_email_address
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      to:
+        name: family_member_3_email_address_txt
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '3'
+      subject: email_address
+      suffix: txt
+  family_member_3_phone_nbr:
+    x_petey_id: '17_56'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 17
+      rect:
+      - 344.2149963378906
+      - 730.4426879882812
+      - 594.2670288085938
+      - 743.9426879882812
+      widget_type: text
+      path: 48. Preferred telephone number
+    description: Enter the preferred telephone number, including area code, for the
+      third family member.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: family_member_3_phone_number
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: family_member_3_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '3'
+      subject: phone
+      suffix: nbr
+  enrollee_nm_2:
+    x_petey_id: '18_1'
+    type: string
+    widget:
+      page: 18
+      rect:
+      - 71.8311996459961
+      - 11.4530029296875
+      - 300.31298828125
+      - 27.114013671875
+      widget_type: text
+      path: Enrollee name pg 15
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: enrollee_name_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: enrollee_2_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; number moved before the suffix'
+    x_petey_identifiers:
+      subject: enrollee
+      suffix: nm
+      iteration: '2'
+  enrollee_birth_dt_2:
+    x_petey_id: '18_2'
+    type: date
+    semantic_type: birth_date
+    widget:
+      page: 18
+      rect:
+      - 354.03900146484375
+      - 11.0419921875
+      - 467.5039978027344
+      - 27.5260009765625
+      widget_type: text
+      path: Date of Birth page 15
+    description: Enter the enrollee's date of birth. Enter a two digit month and day
+      and a four digit year.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: enrollee_birth_dt_2
+        type: date
+        semantic_type: birth_date
+        pattern: null
+      to:
+        name: enrollee_birth_2_dt
+        type: date
+        semantic_type: birth_date
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number moved before the suffix'
+    x_petey_identifiers:
+      subject: enrollee_birth
+      suffix: dt
+      iteration: '2'
+  current_plan_nm:
+    x_petey_id: '18_3'
+    type: string
+    widget:
+      page: 18
+      rect:
+      - 24.602399826049805
+      - 72.0889892578125
+      - 226.0760040283203
+      - 87.7509765625
+      widget_type: text
+      path: current plan
+    description: Enter the current FEHB plan name.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      reason: Part B '1. Plan name' is an FEHB plan, not a person; drop person_name,
+        keep string and name.
+      before:
+        type: string
+        semantic_type: person_name
+        description: Enter the current FEHB plan name.
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: current_plan_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: current_plan_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: current_plan
+      suffix: nm
+  current_enrollment_cd:
+    x_petey_id: '18_4'
+    type: string
+    widget:
+      page: 18
+      rect:
+      - 237.98899841308594
+      - 72.69097900390625
+      - 291.93798828125
+      - 87.1510009765625
+      widget_type: text
+      path: enrollment code
+    description: Enter the current FEHB enrollment code.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: current_enrollment
+      suffix: cd
+  new_plan_nm:
+    x_petey_id: '18_5'
+    type: string
+    widget:
+      page: 18
+      rect:
+      - 313.4590148925781
+      - 71.5889892578125
+      - 508.1910095214844
+      - 87.2509765625
+      widget_type: text
+      path: New Plan Name
+    label_source: llm
+    description: Enter the plan name of the FEHB plan you are enrolling in or changing
+      to.
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      - -semantic_type
+      reason: Part C '1. Plan name' is a health plan name; person_name is wrong, and
+        a description from the tooltip is added.
+      before:
+        type: string
+        semantic_type: person_name
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: new_plan_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: new_plan_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: new_plan
+      suffix: nm
+  new_enrollment_cd:
+    x_petey_id: '18_6'
+    type: string
+    widget:
+      page: 18
+      rect:
+      - 521.6909790039062
+      - 71.74298095703125
+      - 575.6400146484375
+      - 86.2030029296875
+      widget_type: text
+      path: enrollment new
+    description: Enter the new FEHB enrollment code.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: new_enrollment
+      suffix: cd
+  event_cd:
+    x_petey_id: '18_8'
+    type: string
+    widget:
+      page: 18
+      rect:
+      - 26.25589942932129
+      - 113.135986328125
+      - 151.76800537109375
+      - 134.5789794921875
+      widget_type: text
+      path: event
+    label_source: llm
+    x_petey_identifiers:
+      subject: event
+      suffix: cd
+  event_dt:
+    x_petey_id: '18_9'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 18
+      rect:
+      - 171.04600524902344
+      - 112.802001953125
+      - 285.2619934082031
+      - 134.958984375
+      widget_type: text
+      path: event date 1
+    description: Enter a two digit month and day and a four digit year.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: event
+      suffix: dt
+  elect_not_to_enroll_ind:
+    x_petey_id: '18_7'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 18
+      rect:
+      - 305.22198486328125
+      - 102.03399658203125
+      - 318.2130126953125
+      - 114.5889892578125
+      widget_type: checkbox
+      path: part e
+    description: For employees only. Select this box if you do NOT want to enroll
+      in the FEHB Program.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: elect_not_to_enroll
+      suffix: ind
+  cancel_enrollment_ind:
+    x_petey_id: '18_10'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 18
+      rect:
+      - 17.222400665283203
+      - 149.13201904296875
+      - 29.340599060058594
+      - 162.31402587890625
+      widget_type: checkbox
+      path: part f
+    description: Select this box to cancel your enrollment.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: cancel_enrollment
+      suffix: ind
+  suspend_enrollment_ind:
+    x_petey_id: '18_11'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 18
+      rect:
+      - 305.22198486328125
+      - 149.13201904296875
+      - 317.7770080566406
+      - 163.18701171875
+      widget_type: checkbox
+      path: part g
+    description: For annuitants/former spouses only. Select this box if you want to
+      suspend your enrollment in the FEHB Program.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: suspend_enrollment
+      suffix: ind
+  enrollee_signature:
+    x_petey_id: '18_12'
+    type: string
+    widget:
+      page: 18
+      rect:
+      - 24.526399612426758
+      - 231.5469970703125
+      - 422.0539855957031
+      - 249.926025390625
+      widget_type: text
+      path: Digital Signature
+    description: Enrolee's digital signature (do not print).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: enrollee
+      suffix: signature
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:21'
+  enrollee_signature_dt:
+    x_petey_id: '18_13'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 18
+      rect:
+      - 436.1809997558594
+      - 232.0579833984375
+      - 549.64697265625
+      - 248.5419921875
+      widget_type: text
+      path: H.  event date 1
+    description: Enter the date the enrollee digitally signed the form. Enter a two
+      digit month and day and a four digit year.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: enrollee_signature
+      suffix: dt
+  agency_remarks_txt:
+    x_petey_id: '18_14'
+    type: string
+    widget:
+      page: 18
+      rect:
+      - 18.247900009155273
+      - 264.2969970703125
+      - 590.4990234375
+      - 345.2980041503906
+      widget_type: text
+      path: Part I remarks
+    description: Agency or retirement system remarks.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: agency_remarks
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: agency_remarks_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: remarks -> remarks_txt'
+    x_petey_identifiers:
+      subject: agency_remarks
+      suffix: txt
+  received_dt:
+    x_petey_id: '18_15'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 18
+      rect:
+      - 28.256099700927734
+      - 359.71600341796875
+      - 206.48699951171875
+      - 375.3760070800781
+      widget_type: text
+      path: Part I Date received
+    description: To be completed by agency or retirement system. Enter the date the
+      form was received. Enter a two digit month and day and a four digit year.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: received
+      suffix: dt
+  effective_dt:
+    x_petey_id: '18_16'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 18
+      rect:
+      - 218.38099670410156
+      - 359.71600341796875
+      - 375.6130065917969
+      - 375.3760070800781
+      widget_type: text
+      path: Part I effective date
+    description: To be completed by agency or retirement system. Enter the effective
+      date of action. Enter a two digit month and day and a four digit year.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: effective
+      suffix: dt
+  personnel_phone_nbr_area:
+    x_petey_id: '18_17'
+    type: string
+    semantic_type: id_part
+    pattern: ^\d{1,3}$
+    widget:
+      page: 18
+      rect:
+      - 382.8819885253906
+      - 362.21600341796875
+      - 416.3630065917969
+      - 377.8760070800781
+      widget_type: text
+      path: Part I area code
+    description: To be completed by agency or retirement system. Enter the area code
+      of the personnel telephone number.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - part_by_maxlen:3
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: personnel_phone_area_cd
+        type: string
+        semantic_type: id_part
+        pattern: ^\d{1,3}$
+      to:
+        name: personnel_phone_nbr_area
+        type: string
+        semantic_type: id_part
+        pattern: ^\d{1,3}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: phone -> phone_nbr; part ''area'' of one phone value
+        after the suffix'
+    x_petey_identifiers:
+      subject: personnel_phone
+      suffix: nbr
+      part: area
+    x_petey_entity:
+      name: personnel_phone_nbr
+      entity_type: phone
+      n: 1
+      source: group_review
+      when: '2026-11-02 22:41:29'
+  personnel_phone_nbr_local:
+    x_petey_id: '18_18'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 18
+      rect:
+      - 418.3819885253906
+      - 362.21600341796875
+      - 596.614013671875
+      - 377.8760070800781
+      widget_type: text
+      path: Part I telephone
+    description: To be completed by agency or retirement system. Enter the personnel
+      telephone number.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: personnel_phone_number
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: personnel_phone_nbr_local
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: phone -> phone_nbr; part ''local'' of one phone value
+        after the suffix'
+    x_petey_identifiers:
+      subject: personnel_phone
+      suffix: nbr
+      part: local
+    x_petey_entity:
+      name: personnel_phone_nbr
+      entity_type: phone
+      n: 2
+      source: group_review
+      when: '2026-11-02 22:41:29'
+  agency_name_and_address_txt:
+    x_petey_id: '18_19'
+    type: string
+    widget:
+      page: 18
+      rect:
+      - 28.047399520874023
+      - 390.7969970703125
+      - 375.4469909667969
+      - 436.1510009765625
+      widget_type: text
+      path: Part I agency name
+    description: To be completed by agency or retirement system. Enter the name and
+      address of the agency or retirement system.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      reason: Caption '4. Name and address of agency or retirement system' is an organization
+        name and address, not a person_name.
+      before:
+        type: string
+        semantic_type: person_name
+        description: To be completed by agency or retirement system. Enter the name
+          and address of the agency or retirement system.
+      judged: 'kept: 2 -> 1'
+    x_petey_hand_edit:
+      when: '2026-10-16 13:43:13'
+      from:
+        name: agency_name_and_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: agency_name_and_address_txt
+        type: string
+        semantic_type: name_and_address
+        pattern: null
+      record: petey/semantic_types.py
+      by: claude
+      kind: type
+      why: 'a name with its mailing address in one box: the new name_and_address semantic
+        type (Andrew, 2026-10-16)'
+    semantic_type: name_and_address
+    x_petey_identifiers:
+      subject: agency_name_and_address
+      suffix: txt
+  authorizing_official_nm:
+    x_petey_id: '18_20'
+    type: string
+    widget:
+      page: 18
+      rect:
+      - 382.3800048828125
+      - 390.2969970703125
+      - 593.197998046875
+      - 405.2969970703125
+      widget_type: text
+      path: Part I authorizing official
+    description: To be completed by agency or retirement system. Enter the name of
+      authorizing official.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: authorizing_official_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: authorizing_official_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: authorizing_official
+      suffix: nm
+  authorizing_official_signature:
+    x_petey_id: '18_21'
+    type: string
+    widget:
+      page: 18
+      rect:
+      - 381.35400390625
+      - 417.8609924316406
+      - 594.1900024414062
+      - 435.6789855957031
+      widget_type: text
+      path: Digital Signture 2
+    description: Digital signature of an authorized agency official.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: authorizing_official
+      suffix: signature
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:21'
+  payroll_office_nbr:
+    x_petey_id: '18_22'
+    type: string
+    widget:
+      page: 18
+      rect:
+      - 28.797199249267578
+      - 449.2969970703125
+      - 205.9459991455078
+      - 464.2969970703125
+      widget_type: text
+      path: Part I payroll office no
+    description: To be completed by agency or retirement system. Enter the payroll
+      office number.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: payroll_office_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: payroll_office_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      subject: payroll_office
+      suffix: nbr
+  payroll_office_contact_nm:
+    x_petey_id: '18_23'
+    type: string
+    widget:
+      page: 18
+      rect:
+      - 219.6719970703125
+      - 449.2969970703125
+      - 377.3219909667969
+      - 464.2969970703125
+      widget_type: text
+      path: Part I payroll office Contact
+    description: To be completed by agency or retirement system. Enter the payroll
+      office contact.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: payroll_office_contact_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: payroll_office_contact_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: payroll_office_contact
+      suffix: nm
+  payroll_phone_area_cd:
+    x_petey_id: '18_25'
+    type: string
+    semantic_type: id_part
+    pattern: ^\d{1,3}$
+    widget:
+      page: 18
+      rect:
+      - 383.1730041503906
+      - 453.0469970703125
+      - 415.5719909667969
+      - 468.0469970703125
+      widget_type: text
+      path: Part I number 9 area code
+    description: To be completed by agency or retirement system. Enter the area code
+      for the Payroll telephone number.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - part_by_maxlen:3
+    x_petey_identifiers:
+      subject: payroll_phone_area
+      suffix: cd
+    x_petey_entity:
+      name: payroll_phone
+      entity_type: phone
+      n: 2
+      source: group_review
+      when: '2026-11-02 22:41:29'
+  payroll_phone_nbr:
+    x_petey_id: '18_24'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 18
+      rect:
+      - 418.6730041503906
+      - 452.5469970703125
+      - 585.322998046875
+      - 465.2969970703125
+      widget_type: text
+      path: Part I telephone number
+    description: To be completed by agency or retirement system. Enter the payroll
+      telephone number.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:38'
+      from:
+        name: payroll_phone_number
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: payroll_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      subject: payroll_phone
+      suffix: nbr
+    x_petey_entity:
+      name: payroll_phone
+      entity_type: phone
+      n: 1
+      source: group_review
+      when: '2026-11-02 22:41:29'
+  enrollee_medicare_coverage:
+    x_petey_id: '17_8'
+    type: category
+    values:
+    - part_a
+    - part_b
+    - part_d
+    widgets:
+      part_a:
+        page: 17
+        rect:
+        - 329.6510009765625
+        - 120.00201416015625
+        - 342.09600830078125
+        - 131.7020263671875
+        widget_type: checkbox
+        path: Med A
+        on_state: '1'
+        caption: A
+        x_petey_caption_source: page_choice
+      part_b:
+        page: 17
+        rect:
+        - 365.6510009765625
+        - 120.60198974609375
+        - 377.7690124511719
+        - 132.302001953125
+        widget_type: checkbox
+        path: Med B
+        on_state: '1'
+        caption: B
+        x_petey_caption_source: page_choice
+      part_d:
+        page: 17
+        rect:
+        - 401.0509948730469
+        - 120.60198974609375
+        - 413.822998046875
+        - 132.302001953125
+        widget_type: checkbox
+        path: Med D
+        on_state: '1'
+        caption: D
+        x_petey_caption_source: page_choice
+    description: This is checkbox one of three. Select this box if you, the enrollee,
+      are covered by Medicare Part A.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - enrollee_medicare_coverage::part_a
+      - enrollee_medicare_coverage::part_b
+      - enrollee_medicare_coverage::part_d
+    x_petey_identifiers:
+      block_prefix: enrollee
+      subject: medicare_coverage
+  enrollee_other_insurance_type:
+    x_petey_id: '17_11'
+    type: category
+    values:
+    - tricare
+    - fehb
+    - other
+    widgets:
+      tricare:
+        page: 17
+        rect:
+        - 17.882999420166016
+        - 174.20501708984375
+        - 30.327999114990234
+        - 185.905029296875
+        widget_type: checkbox
+        path: Tricare A
+        on_state: '1'
+        caption: TRICARE
+        x_petey_caption_source: page_text
+      fehb:
+        page: 17
+        rect:
+        - 17.55929946899414
+        - 186.25897216796875
+        - 30.00429916381836
+        - 197.958984375
+        widget_type: checkbox
+        path: FEHB A
+        on_state: '1'
+        caption: FEHB
+        x_petey_caption_source: page_choice
+      other:
+        page: 17
+        rect:
+        - 83.66850280761719
+        - 174.041015625
+        - 96.1135025024414
+        - 185.74102783203125
+        widget_type: checkbox
+        path: Other A
+        on_state: '1'
+        caption: Other
+        x_petey_caption_source: page_text
+    description: This is checkbox one of three. Select this box if you, the enrollee,
+      are covered by Tricare.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - enrollee_other_insurance_type::tricare
+      - enrollee_other_insurance_type::fehb
+      - enrollee_other_insurance_type::other
+    x_petey_identifiers:
+      subject: enrollee_other_insurance_type
+  family_member_1_medicare_coverage:
+    x_petey_id: '17_22'
+    type: category
+    values:
+    - part_a
+    - part_b
+    - part_d
+    widgets:
+      part_a:
+        page: 17
+        rect:
+        - 330.197998046875
+        - 287.82501220703125
+        - 342.3160095214844
+        - 299.5249938964844
+        widget_type: checkbox
+        path: ' Med A. Med A'
+        on_state: '1'
+        caption: A
+        x_petey_caption_source: page_choice
+      part_b:
+        page: 17
+        rect:
+        - 365.9070129394531
+        - 288.42498779296875
+        - 378.0249938964844
+        - 300.125
+        widget_type: checkbox
+        path: ' Med A. Med B'
+        on_state: '1'
+        caption: B
+        x_petey_caption_source: page_choice
+      part_d:
+        page: 17
+        rect:
+        - 402.125
+        - 288.42498779296875
+        - 413.9159851074219
+        - 300.125
+        widget_type: checkbox
+        path: ' Med A. Med D'
+        on_state: '1'
+        caption: D
+        x_petey_caption_source: page_choice
+    description: This is check box one of three. Select this box if the first family
+      member is covered by Medicare Part A.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - family_member_1_medicare_coverage::part_a
+      - family_member_1_medicare_coverage::part_b
+      - family_member_1_medicare_coverage::part_d
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '1'
+      subject: medicare_coverage
+  family_member_1_other_insurance_type:
+    x_petey_id: '17_25'
+    type: category
+    values:
+    - tricare
+    - fehb
+    - other
+    widgets:
+      tricare:
+        page: 17
+        rect:
+        - 17.99209976196289
+        - 342.2049865722656
+        - 30.43709945678711
+        - 353.9049987792969
+        widget_type: checkbox
+        path: Tricare B
+        on_state: '1'
+        caption: TRICARE
+        x_petey_caption_source: page_text
+      fehb:
+        page: 17
+        rect:
+        - 17.668399810791016
+        - 354.2590026855469
+        - 30.113399505615234
+        - 365.9590148925781
+        widget_type: checkbox
+        path: FEHB B
+        on_state: '1'
+        caption: FEHB
+        x_petey_caption_source: page_choice
+      other:
+        page: 17
+        rect:
+        - 83.77760314941406
+        - 342.0409851074219
+        - 96.22260284423828
+        - 353.7409973144531
+        widget_type: checkbox
+        path: Other B
+        on_state: '1'
+        caption: Other
+        x_petey_caption_source: page_text
+    description: This is checkbox one of three. Select this box if the first family
+      member is covered by Tricare.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - family_member_1_other_insurance_type::tricare
+      - family_member_1_other_insurance_type::fehb
+      - family_member_1_other_insurance_type::other
+    x_petey_identifiers:
+      subject: family_member_1_other_insurance_type
+  family_member_2_medicare_coverage:
+    x_petey_id: '17_36'
+    type: category
+    values:
+    - part_a
+    - part_b
+    - part_d
+    widgets:
+      part_a:
+        page: 17
+        rect:
+        - 329.38800048828125
+        - 456.2850036621094
+        - 341.8330078125
+        - 467.9849853515625
+        widget_type: checkbox
+        path: ' Med B. Med A'
+        on_state: '1'
+        caption: A
+        x_petey_caption_source: page_choice
+      part_b:
+        page: 17
+        rect:
+        - 366.0419921875
+        - 456.2850036621094
+        - 377.5060119628906
+        - 467.9849853515625
+        widget_type: checkbox
+        path: ' Med B. Med B'
+        on_state: '1'
+        caption: B
+        x_petey_caption_source: page_choice
+      part_d:
+        page: 17
+        rect:
+        - 401.7149963378906
+        - 456.2850036621094
+        - 414.1600036621094
+        - 467.9849853515625
+        widget_type: checkbox
+        path: ' Med B.  Med D'
+        on_state: '1'
+        caption: D
+        x_petey_caption_source: page_choice
+    description: This is check box one of three. Select this box if the second family
+      member is covered by Medicare Part A.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - family_member_2_medicare_coverage::part_a
+      - family_member_2_medicare_coverage::part_b
+      - family_member_2_medicare_coverage::part_d
+    x_petey_identifiers:
+      block_prefix: family_member
+      block_iteration: '2'
+      subject: medicare_coverage
+  family_member_2_other_insurance_type:
+    x_petey_id: '17_38'
+    type: category
+    values:
+    - tricare
+    - fehb
+    - other
+    widgets:
+      tricare:
+        page: 17
+        rect:
+        - 17.55579948425293
+        - 509.98699951171875
+        - 30.00079917907715
+        - 521.68798828125
+        widget_type: checkbox
+        path: Tricare C
+        on_state: '1'
+        caption: TRICARE
+        x_petey_caption_source: page_text
+      fehb:
+        page: 17
+        rect:
+        - 17.232099533081055
+        - 522.041015625
+        - 29.677099227905273
+        - 533.7420043945312
+        widget_type: checkbox
+        path: FEHB C
+        on_state: '1'
+        caption: FEHB
+        x_petey_caption_source: page_choice
+      other:
+        page: 17
+        rect:
+        - 83.34120178222656
+        - 509.822998046875
+        - 95.78630065917969
+        - 521.5230102539062
+        widget_type: checkbox
+        path: Other C
+        on_state: '1'
+        caption: Other
+        x_petey_caption_source: page_text
+    description: This is checkbox one of three. Select this box if the second family
+      member is covered by Tricare.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - family_member_2_other_insurance_type::tricare
+      - family_member_2_other_insurance_type::fehb
+      - family_member_2_other_insurance_type::other
+    x_petey_identifiers:
+      subject: family_member_2_other_insurance_type
+  family_member_3_medicare_part_a_ind:
+    x_petey_id: '17_50'
+    type: category
+    widgets:
+      part_a:
+        page: 17
+        rect:
+        - 330.26800537109375
+        - 624.0399780273438
+        - 342.7130126953125
+        - 635.739990234375
+        widget_type: checkbox
+        path: 43A
+        on_state: '1'
+        caption: A
+        x_petey_caption_source: page_choice
+      part_b:
+        page: 17
+        rect:
+        - 365.9219970703125
+        - 624.0399780273438
+        - 377.385986328125
+        - 635.739990234375
+        widget_type: checkbox
+        path: 43 B
+        on_state: '1'
+        caption: B
+        x_petey_caption_source: page_choice
+      part_d:
+        page: 17
+        rect:
+        - 402.5950012207031
+        - 623.60302734375
+        - 415.0400085449219
+        - 635.739990234375
+        widget_type: checkbox
+        path: 43 D
+        on_state: '1'
+        caption: D
+        x_petey_caption_source: page_choice
+    description: Check if the third family member is covered by Medicare Part A.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: family_member_3_medicare_part_a_ind
+      reason: The outlined box is labeled 'A' under item 43 ('If this family member
+        is covered by Medicare, check all that apply'), making it a checkbox specifically
+        for Part A — the proposed name 'family_member_3_medicare_part_a_ind' fits
+        this boolean indicator better than the generic 'family_member_3_medicare_c
+      model: claude-sonnet-4-6
+      contested: no caption could be verified at the widget
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - type
+      - description
+      - -values
+      - name
+      reason: The widget is a single checkbox ('43A', 'check box one of three') for
+        Medicare Part A, not a category holding all Medicare parts; the question has
+        9 option boxes across family members, each its own checkbox. Renamed to the
+        specific part and typed boolean.
+      before:
+        type: category
+        values:
+        - part_a
+        - part_b
+        - part_d
+        description: This is check box one of three. Select this box if the third
+          family member is covered by Medicare Part A.
+      old_name: family_member_3_medicare_coverage
+      adjudicated: proposed
+      judged: 'kept: 0 -> 0'
+    values:
+    - part_a
+    - part_b
+    - part_d
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:32'
+      from:
+        name: family_member_3_medicare_part_a_ind
+        type: boolean
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_3_medicare_part_a_ind
+        type: category
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: a group of 3 options is one of (category), not boolean
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - family_member_3_medicare_part_a_ind::part_a
+      - family_member_3_medicare_part_a_ind::part_b
+      - family_member_3_medicare_part_a_ind::part_d
+    x_petey_identifiers:
+      block_prefix: family_member
+      subject: 3_medicare_part_a_ind
+  family_member_3_tricare_ind:
+    x_petey_id: '17_53'
+    type: category
+    widgets:
+      tricare:
+        page: 17
+        rect:
+        - 17.84670066833496
+        - 683.9509887695312
+        - 30.29170036315918
+        - 695.6513061523438
+        widget_type: checkbox
+        path: Tricare D
+        on_state: '1'
+        caption: TRICARE
+        x_petey_caption_source: page_text
+      fehb:
+        page: 17
+        rect:
+        - 17.522899627685547
+        - 696.0051879882812
+        - 29.968000411987305
+        - 707.705322265625
+        widget_type: checkbox
+        path: FEHB D
+        on_state: '1'
+        caption: FEHB
+        x_petey_caption_source: page_choice
+      other:
+        page: 17
+        rect:
+        - 83.6321029663086
+        - 683.7869873046875
+        - 96.07710266113281
+        - 695.4871215820312
+        widget_type: checkbox
+        path: Other D
+        on_state: '1'
+        caption: Other
+        x_petey_caption_source: page_text
+    description: Check if the third family member is covered by TRICARE.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: family_member_3_tricare_ind
+      reason: The outlined box is the TRICARE checkbox under item 46, captioned 'TRICARE';
+        a filer checks it if the family member has TRICARE coverage, making it a boolean
+        indicator, which 'family_member_3_tricare_ind' correctly describes.
+      model: claude-sonnet-4-6
+      contested: no caption could be verified at the widget
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - type
+      - description
+      - -values
+      - name
+      reason: Publisher field name 'Tricare D' and tooltip show this is one checkbox
+        for TRICARE coverage, not a category of all other-insurance types; the question
+        carries 12 separate option boxes. Renamed and typed boolean.
+      before:
+        type: category
+        values:
+        - fehb
+        - other
+        - tricare
+        description: This is checkbox one of three. Select this box if the third family
+          member is covered by Tricare.
+      old_name: family_member_3_other_insurance_type
+      adjudicated: proposed
+      judged: 'kept: 0 -> 0'
+    values:
+    - tricare
+    - fehb
+    - other
+    x_petey_hand_edit:
+      when: '2026-10-16 12:08:32'
+      from:
+        name: family_member_3_tricare_ind
+        type: boolean
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_member_3_tricare_ind
+        type: category
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: a group of 3 options is one of (category), not boolean
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:10:15'
+      from:
+      - family_member_3_tricare_ind::tricare
+      - family_member_3_tricare_ind::fehb
+      - family_member_3_tricare_ind::other
+    x_petey_identifiers:
+      subject: family_member_3_tricare_ind
+x_petey_dedup_log:
+  duplicate_labels_reassigned: 2
+  collisions:
+  - original_label: enrollee_name
+    assigned_label: enrollee_name_2
+    page: 18
+    rect:
+    - 71.8311996459961
+    - 11.4530029296875
+    - 300.31298828125
+    - 27.114013671875
+  - original_label: enrollee_birth_dt
+    assigned_label: enrollee_birth_dt_2
+    page: 18
+    rect:
+    - 354.03900146484375
+    - 11.0419921875
+    - 467.5039978027344
+    - 27.5260009765625
+x_petey_dropped_widgets:
+  count: 3
+  widgets:
+  - path: Print
+    page: 18
+    reason: pushbutton
+    field_type: Button
+    tooltip: Select this button to print this form.
+  - path: Save
+    page: 18
+    reason: pushbutton
+    field_type: Button
+    tooltip: Select this button to save this form. You must have the full version
+      of Adobe or a plug in to save your entries.
+  - path: Clear
+    page: 18
+    reason: pushbutton
+    field_type: Button
+    tooltip: Select ths button to clear all fields in this form.
+x_petey_emit_fixes:
+  part_by_maxlen: 2
+  description_from_tooltip: 17
+x_petey_page_check:
+  when: '2026-10-16 12:11:37'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 17
+  - 18
+  fields: 81
+  flagged: 2
+  unanswered: 0
+  record: runs/page_check/opm_sf_2809__61cf68__14e96d89.json
+x_petey_build:
+  basis: step2flat-3+env6af728|claude-sonnet-4-6|4
+  finder: step2flat-3+env6af728
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.3.4
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: opm_sf_2809_20261007_015543
+  blueprint: /home/user/petey-2/runs/judge_eval/work/opm_sf_2809.bpt
+  when: '2026-10-07 01:56:13'
+x_petey_run:
+  record: runs/judge_eval/form_runs/opm_sf_2809.json
+  status: converged_with_residue
+  stop: no rule fix and no review edit
+  stable: true
+  rounds: 3
+  review_rounds: 2
+  when: '2026-10-07 01:56:24'

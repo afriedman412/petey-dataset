@@ -1,0 +1,731 @@
+bpt_version: '1.1'
+name: irs_8822_b
+form_version: null
+source_pdf: f8822b.pdf
+source_pdf_hash: a78c2cd30778d731c9ae6c597ceebe79b16eb577
+source_pages:
+- 1
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-06 21:56:59'
+fields:
+  tax_exempt_organization_ind:
+    x_petey_id: '1_1'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 309.6000061035156
+      - 109.9990234375
+      - 317.6000061035156
+      - 117.9990234375
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].c1_1[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: tax_exempt_organization
+      suffix: ind
+  boxes_this_change_affects:
+    x_petey_id: '1_23'
+    type: category
+    values:
+    - employment_excise_income_returns_ind
+    - employee_plan_returns_ind
+    - business_location_ind
+    widgets:
+      employment_excise_income_returns_ind:
+        page: 1
+        rect:
+        - 57.599998474121094
+        - 145.9990234375
+        - 65.5999984741211
+        - 153.9990234375
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].c1_2[0]
+        on_state: '1'
+        caption: Employment, excise, income, and other business returns (Forms 720,
+          940, 941, 990, 1041, 1065, 1120, etc.)
+        x_petey_caption_source: page_choice
+      employee_plan_returns_ind:
+        page: 1
+        rect:
+        - 57.599998474121094
+        - 170.0
+        - 65.5999984741211
+        - 178.0
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].c1_3[0]
+        on_state: '1'
+        caption: Employee plan returns (Forms 5500, 5500-EZ, etc.)
+        x_petey_caption_source: page_choice
+      business_location_ind:
+        page: 1
+        rect:
+        - 57.599998474121094
+        - 193.998046875
+        - 65.5999984741211
+        - 201.998046875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].c1_4[0]
+        on_state: '1'
+        caption: Business location
+        x_petey_caption_source: page_text
+    label_source: llm
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-25 22:47:16'
+      from:
+      - employment_excise_income_returns_ind
+      - employee_plan_returns_ind
+      - business_location_ind
+      name_from: labeler
+    x_petey_identifiers:
+      subject: boxes_this_change_affects
+  business_nm:
+    x_petey_id: '1_5'
+    type: string
+    semantic_type: business_name
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 228.0
+      - 438.45001220703125
+      - 252.0
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Line4aReadOrder[0].f1_1[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:35'
+      from:
+        name: business_name
+        type: string
+        semantic_type: business_name
+        pattern: null
+      to:
+        name: business_nm
+        type: string
+        semantic_type: business_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: business
+      suffix: nm
+  ein:
+    x_petey_id: '1_6'
+    type: string
+    semantic_type: ein
+    pattern: ^\d{2}-\d{7}$
+    widget:
+      page: 1
+      rect:
+      - 439.20001220703125
+      - 228.0
+      - 576.0
+      - 252.0
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Line4bReadOrder[0].f1_2[0]
+    label_source: llm
+    x_petey_identifiers:
+      suffix: ein
+  old_mailing_address_line_1_txt:
+    x_petey_id: '1_7'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 270.0
+      - 576.0
+      - 288.0000305175781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_3[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: old_mailing_address_line_1
+      suffix: txt
+  old_foreign_country_nm:
+    x_petey_id: '1_8'
+    type: string
+    semantic_type: country
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 298.0000305175781
+      - 280.04998779296875
+      - 312.0010070800781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_4[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:35'
+      from:
+        name: old_foreign_country_name
+        type: string
+        semantic_type: country
+        pattern: null
+      to:
+        name: old_foreign_country_nm
+        type: string
+        semantic_type: country
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: old_foreign_country
+      suffix: nm
+      grid: p1-G1
+  old_foreign_province_county_nm:
+    x_petey_id: '1_9'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 282.79998779296875
+      - 298.0000305175781
+      - 458.79998779296875
+      - 312.0010070800781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_5[0]
+    label_source: llm
+    description: Foreign province or county of the old mailing address.
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      - -semantic_type
+      reason: Caption 'Foreign province/county' is a geographic region, not a person
+        name; drop the person_name semantic type. Name already matches the caption.
+      before:
+        type: string
+        semantic_type: person_name
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:35'
+      from:
+        name: old_foreign_province_county_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: old_foreign_province_county_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: old_foreign_province_county
+      suffix: nm
+      grid: p1-G1
+  old_foreign_postal_cd:
+    x_petey_id: '1_10'
+    type: string
+    semantic_type: postal_code
+    widget:
+      page: 1
+      rect:
+      - 462.79998779296875
+      - 298.0000305175781
+      - 576.0
+      - 312.0010070800781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_6[0]
+    label_source: llm
+    description: Foreign postal code of the old mailing address
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - description
+      - -pattern
+      reason: Caption reads "Foreign postal code"; a US ZIP semantic type and 5/9-digit
+        pattern reject valid foreign codes. Name is correct.
+      before:
+        type: string
+        semantic_type: zip
+        pattern: ^\d{5}(-\d{4})?$
+      judged: 'kept: 0 -> 0'
+    x_petey_identifiers:
+      subject: old_foreign_postal
+      suffix: cd
+      grid: p1-G1
+  new_mailing_address_line_1_txt:
+    x_petey_id: '1_11'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 330.0010070800781
+      - 576.0
+      - 348.0010070800781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_7[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: new_mailing_address_line_1
+      suffix: txt
+  new_foreign_country_nm:
+    x_petey_id: '1_12'
+    type: string
+    semantic_type: country
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 358.0010070800781
+      - 278.79998779296875
+      - 372.00201416015625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_8[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:35'
+      from:
+        name: new_foreign_country_name
+        type: string
+        semantic_type: country
+        pattern: null
+      to:
+        name: new_foreign_country_nm
+        type: string
+        semantic_type: country
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: new_foreign_country
+      suffix: nm
+      grid: p1-G1
+  new_foreign_province_county_nm:
+    x_petey_id: '1_13'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 281.79998779296875
+      - 358.0010070800781
+      - 460.04998779296875
+      - 372.00201416015625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_9[0]
+    label_source: llm
+    description: Foreign province or county of the new mailing address.
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      - -semantic_type
+      reason: Box holds a province/county, not a person name; remove the incorrect
+        person_name semantic type.
+      before:
+        type: string
+        semantic_type: person_name
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:35'
+      from:
+        name: new_foreign_province_county_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: new_foreign_province_county_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: new_foreign_province_county
+      suffix: nm
+      grid: p1-G1
+  new_foreign_postal_cd:
+    x_petey_id: '1_14'
+    type: string
+    semantic_type: postal_code
+    widget:
+      page: 1
+      rect:
+      - 460.79998779296875
+      - 358.0010070800781
+      - 576.0
+      - 372.00201416015625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_10[0]
+    label_source: llm
+    description: Foreign postal code of the new mailing address
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - description
+      - -pattern
+      reason: Box holds a foreign postal code per the printed caption; US ZIP semantic
+        type and pattern are wrong. Name is correct.
+      before:
+        type: string
+        semantic_type: zip
+        pattern: ^\d{5}(-\d{4})?$
+      judged: 'kept: 0 -> 0'
+    x_petey_identifiers:
+      subject: new_foreign_postal
+      suffix: cd
+      grid: p1-G1
+  new_business_location_address_line_1_txt:
+    x_petey_id: '1_15'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 381.9990234375
+      - 576.0
+      - 396.0000305175781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_11[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: new_business_location_address_line_1
+      suffix: txt
+  new_business_location_foreign_country_nm:
+    x_petey_id: '1_16'
+    type: string
+    semantic_type: country
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 406.0000305175781
+      - 280.04998779296875
+      - 420.0010070800781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_12[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:35'
+      from:
+        name: new_business_location_foreign_country_name
+        type: string
+        semantic_type: country
+        pattern: null
+      to:
+        name: new_business_location_foreign_country_nm
+        type: string
+        semantic_type: country
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: new_business_location_foreign_country
+      suffix: nm
+      grid: p1-G1
+  new_business_location_foreign_province_county_nm:
+    x_petey_id: '1_17'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 281.79998779296875
+      - 406.0000305175781
+      - 460.04998779296875
+      - 420.0010070800781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_13[0]
+    label_source: llm
+    description: Foreign province or county of the new business location.
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      - -semantic_type
+      reason: Geographic region, not a person name; remove person_name semantic type.
+        Name fits the printed caption.
+      before:
+        type: string
+        semantic_type: person_name
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:35'
+      from:
+        name: new_business_location_foreign_province_county_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: new_business_location_foreign_province_county_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: new_business_location_foreign_province_county
+      suffix: nm
+      grid: p1-G1
+  new_business_location_foreign_postal_cd:
+    x_petey_id: '1_18'
+    type: string
+    semantic_type: postal_code
+    widget:
+      page: 1
+      rect:
+      - 460.79998779296875
+      - 406.0000305175781
+      - 576.0
+      - 420.0010070800781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_14[0]
+    label_source: llm
+    description: Foreign postal code of the new business location
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      - description
+      - -pattern
+      reason: Caption reads "Foreign postal code" for the new business location; drop
+        the US ZIP pattern and retype the semantic type. Name is correct.
+      before:
+        type: string
+        semantic_type: zip
+        pattern: ^\d{5}(-\d{4})?$
+      judged: 'kept: 0 -> 0'
+    x_petey_identifiers:
+      subject: new_business_location_foreign_postal
+      suffix: cd
+      grid: p1-G1
+  new_responsible_party_nm:
+    x_petey_id: '1_19'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 430.0010070800781
+      - 576.0
+      - 444.00201416015625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_15[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:35'
+      from:
+        name: new_responsible_party_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: new_responsible_party_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: new_responsible_party
+      suffix: nm
+  new_responsible_party_ssn_itin_ein:
+    x_petey_id: '1_20'
+    type: string
+    pattern: ^(\d{3}-\d{2}-\d{4}|\d{2}-\d{7})$
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 454.9990234375
+      - 576.0
+      - 468.0000305175781
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_16[0]
+    label_source: llm
+    description: New responsible party's SSN, ITIN, or EIN (line 9).
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - pattern
+      - description
+      - -semantic_type
+      reason: Box accepts an SSN/ITIN or an EIN, so the ssn semantic type and SSN-only
+        pattern are too narrow; allow either format.
+      before:
+        type: string
+        semantic_type: ssn
+        pattern: ^\d{3}-\d{2}-\d{4}$
+      judged: 'kept: 1 -> 1'
+    x_petey_identifiers:
+      subject: new_responsible_party_ssn_itin
+      suffix: ein
+  daytime_phone_nbr:
+    x_petey_id: '1_21'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 258.0
+      - 479.9990234375
+      - 576.0
+      - 491.9980163574219
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_17[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:35'
+      from:
+        name: daytime_phone_number
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: daytime_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      subject: daytime_phone
+      suffix: nbr
+  p1_text_86_501:
+    x_petey_id: '1_25'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 86.25
+      - 501.71
+      - 489.38
+      - 516.09
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-03 13:23:28'
+    label_source: placeholder
+    needs_review: true
+    x_petey_added:
+      source: field_add
+      when: '2026-11-03 13:23:28'
+      geometry: selection
+      name_from: placeholder
+      caption: ▲
+    x_petey_identifiers:
+      subject: p1_text_86_501
+  p1_text_490_501:
+    x_petey_id: '1_24'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 490.0
+      - 501.71
+      - 578.75
+      - 516.71
+      widget_type: text
+      path: null
+    label_source: placeholder
+    needs_review: true
+    x_petey_added:
+      source: field_add
+      when: '2026-11-03 13:23:21'
+      geometry: selection
+      name_from: placeholder
+    x_petey_identifiers:
+      subject: p1_text_490_501
+  title_txt:
+    x_petey_id: '1_22'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 86.4000015258789
+      - 528.0009765625
+      - 576.0
+      - 540.0020141601562
+      widget_type: text
+      path: topmostSubform[0].Page1[0].f1_18[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 13:27:35'
+      from:
+        name: title
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: title_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: title
+      suffix: txt
+x_petey_page_check:
+  when: '2026-10-16 13:28:20'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 1
+  fields: 22
+  flagged: 0
+  unanswered: 0
+  record: runs/page_check/irs_8822_b__895853__b49ab7fb.json
+x_petey_build:
+  basis: step2flat-3+env6af728|claude-sonnet-4-6|4
+  finder: step2flat-3+env6af728
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.3.4
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: irs_8822_b_20261006_215834
+  blueprint: /home/user/petey-2/runs/judge_eval/work/irs_8822_b.bpt
+  when: '2026-10-06 21:58:43'
+x_petey_run:
+  record: runs/judge_eval/form_runs/irs_8822_b.json
+  status: converged_with_residue
+  stop: every flagged field already reviewed as it stands
+  stable: true
+  rounds: 4
+  review_rounds: 2
+  when: '2026-10-06 21:58:44'

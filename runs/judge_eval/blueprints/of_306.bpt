@@ -1,0 +1,1378 @@
+bpt_version: '1.1'
+name: of_306
+form_version: null
+source_pdf: declaration-for-federal-employment-optional-form-august-2023.pdf
+source_pdf_hash: 6e22c60816cb5ff36a846c460a2b258193cd90b4
+source_pages:
+- 2
+- 3
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-06 19:01:15'
+fields:
+  full_nm:
+    x_petey_id: '2_1'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 42.90879821777344
+      - 90.58502197265625
+      - 584.7219848632812
+      - 112.58502197265625
+      widget_type: text
+      path: Full Name
+    description: 1. Full Name (see text layer for full instructions)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: full_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: full_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  ssn:
+    x_petey_id: '2_2'
+    type: string
+    semantic_type: ssn
+    pattern: ^\d{3}-\d{2}-\d{4}$
+    widget:
+      page: 2
+      rect:
+      - 42.041900634765625
+      - 126.55902099609375
+      - 192.04200744628906
+      - 148.55902099609375
+      widget_type: text
+      path: Social Security Number
+    description: 2. Social Security Number
+    x_petey_description_source: tooltip
+    label_source: llm
+  place_of_birth_txt:
+    x_petey_id: '2_3'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 232.24200439453125
+      - 123.9940185546875
+      - 584.9710083007812
+      - 152.79400634765625
+      widget_type: text
+      path: PLACE OF BIRTH Include city and state or country
+    description: 3a. Place of birth (Include city and state or country)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: place_of_birth
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: place_of_birth_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  us_citizen_ind:
+    x_petey_id: '2_6'
+    type: category
+    values:
+    - 'Yes'
+    - 'No'
+    widgets:
+      'Yes':
+        page: 2
+        rect:
+        - 17.770299911499023
+        - 167.7340087890625
+        - 35.770301818847656
+        - 185.7340087890625
+        widget_type: radiobutton
+        path: Are you a U.S. Citizen?
+        on_state: 'Yes'
+        caption: 'YES'
+        x_petey_caption_source: page_choice
+      'No':
+        page: 2
+        rect:
+        - 65.11519622802734
+        - 168.052978515625
+        - 83.11519622802734
+        - 186.052978515625
+        widget_type: radiobutton
+        path: Are you a U.S. Citizen?
+        on_state: 'No'
+        caption: 'NO'
+        x_petey_caption_source: page_choice
+    description: 3b. Are you a U.S. Citizen?
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:07:21'
+      from:
+      - us_citizen_ind::Yes
+      - us_citizen_ind::No
+  citizenship_country_cd:
+    x_petey_id: '2_4'
+    type: string
+    semantic_type: country
+    widget:
+      page: 2
+      rect:
+      - 265.68798828125
+      - 161.23297119140625
+      - 395.3169860839844
+      - 183.23297119140625
+      widget_type: text
+      path: Country of Citizenship
+    description: Country of Citizenship
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: citizenship_country
+        type: string
+        semantic_type: country
+        pattern: null
+      to:
+        name: citizenship_country_cd
+        type: string
+        semantic_type: country
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: country -> country_cd'
+  birth_dt:
+    x_petey_id: '2_5'
+    type: date
+    semantic_type: birth_date
+    widget:
+      page: 2
+      rect:
+      - 429.27398681640625
+      - 160.86102294921875
+      - 560.9140014648438
+      - 185.760009765625
+      widget_type: text
+      path: DATE OF BIRTH MM  DD  YYYY
+    description: 4. Date of birth (MM/DD/YYYY)
+    x_petey_description_source: tooltip
+    label_source: llm
+  night_phone_nbr:
+    x_petey_id: '2_10'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 2
+      rect:
+      - 438.9599914550781
+      - 217.67999267578125
+      - 594.0
+      - 236.15997314453125
+      widget_type: text
+      path: Night
+    description: Night phone number, including area code
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: night_phone_num
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: night_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+  born_male_after_1959_ind:
+    x_petey_id: '2_11'
+    type: category
+    values:
+    - 'No'
+    - 'Yes'
+    widgets:
+      'No':
+        page: 2
+        rect:
+        - 462.6679992675781
+        - 279.64898681640625
+        - 480.6679992675781
+        - 297.64898681640625
+        widget_type: radiobutton
+        path: Male
+        on_state: 'No'
+        caption: NO (If "NO", proceed to 8.)
+        x_petey_caption_source: page_choice
+      'Yes':
+        page: 2
+        rect:
+        - 331.322998046875
+        - 279.33001708984375
+        - 349.322998046875
+        - 297.3299865722656
+        widget_type: radiobutton
+        path: Male
+        on_state: 'Yes'
+        caption: 'YES'
+        x_petey_caption_source: page_choice
+    description: 7a. Were you born a male after December 31, 1959?
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:07:21'
+      from:
+      - born_male_after_1959_ind::No
+      - born_male_after_1959_ind::Yes
+  selective_service_registered_ind:
+    x_petey_id: '2_12'
+    type: category
+    values:
+    - 'No'
+    - 'Yes'
+    widgets:
+      'No':
+        page: 2
+        rect:
+        - 462.6679992675781
+        - 298.64898681640625
+        - 480.6679992675781
+        - 316.64898681640625
+        widget_type: radiobutton
+        path: Have you registered with Selective Service
+        on_state: 'No'
+        caption: NO (If "NO", proceed to 7c.)
+        x_petey_caption_source: page_choice
+      'Yes':
+        page: 2
+        rect:
+        - 331.322998046875
+        - 298.3299865722656
+        - 349.322998046875
+        - 316.3299865722656
+        widget_type: radiobutton
+        path: Have you registered with Selective Service
+        on_state: 'Yes'
+        caption: YES (If "YES", proceed to 8.)
+        x_petey_caption_source: page_choice
+    description: 7b. Have you registered with Selective Service
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:07:21'
+      from:
+      - selective_service_registered_ind::No
+      - selective_service_registered_ind::Yes
+  military_service_ind:
+    x_petey_id: '2_13'
+    type: category
+    values:
+    - 'No'
+    - 'Yes'
+    widgets:
+      'No':
+        page: 2
+        rect:
+        - 503.6679992675781
+        - 339.29400634765625
+        - 521.6680297851562
+        - 357.29400634765625
+        widget_type: radiobutton
+        path: Have you ever served in the U.S. Military
+        on_state: 'No'
+        caption: 'NO'
+        x_petey_caption_source: page_choice
+      'Yes':
+        page: 2
+        rect:
+        - 332.322998046875
+        - 338.9750061035156
+        - 350.322998046875
+        - 356.9750061035156
+        widget_type: radiobutton
+        path: Have you ever served in the U.S. Military
+        on_state: 'Yes'
+        caption: YES (If "YES", provide information below)
+        x_petey_caption_source: page_choice
+    description: 8. Have you ever served in the U.S. Military
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:07:21'
+      from:
+      - military_service_ind::No
+      - military_service_ind::Yes
+  branch_1_branch_txt:
+    x_petey_id: '2_14'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 19.68000030517578
+      - 403.55999755859375
+      - 160.8000030517578
+      - 419.2799987792969
+      widget_type: text
+      path: BranchRow1
+    description: If you answered "yes," list the branch, dates, and type of discharge
+      for all active duty. Branch 1
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: branch1_branch
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: branch_1_branch_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; +_txt (type)'
+  branch_2_branch_txt:
+    x_petey_id: '2_18'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 19.68000030517578
+      - 421.55999755859375
+      - 160.8000030517578
+      - 437.2799987792969
+      widget_type: text
+      path: BranchRow2
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: branch2_branch
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: branch_2_branch_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; +_txt (type)'
+  branch_3_branch_txt:
+    x_petey_id: '2_22'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 19.68000030517578
+      - 439.55999755859375
+      - 160.8000030517578
+      - 454.9200134277344
+      widget_type: text
+      path: BranchRow3
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: branch3_branch
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: branch_3_branch_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; +_txt (type)'
+  branch_3_from_dt:
+    x_petey_id: '2_23'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 163.44000244140625
+      - 439.55999755859375
+      - 254.39999389648438
+      - 454.9200134277344
+      widget_type: text
+      path: From MMDDYYYYRow3
+    description: 'Branch 3: from (MM/DD/YYYY)'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: branch3_from_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      to:
+        name: branch_3_from_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+  branch_3_to_dt:
+    x_petey_id: '2_24'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 257.0400085449219
+      - 439.55999755859375
+      - 348.0
+      - 454.9200134277344
+      widget_type: text
+      path: To MMDDYYYYRow3
+    description: 'Branch 3: to (MM/DD/YYYY)'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: branch3_to_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      to:
+        name: branch_3_to_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+  convictions_last_7_years_ind:
+    x_petey_id: '2_26'
+    type: category
+    values:
+    - 'Yes'
+    - 'No'
+    widgets:
+      'Yes':
+        page: 2
+        rect:
+        - 494.322998046875
+        - 551.93603515625
+        - 512.322998046875
+        - 569.93603515625
+        widget_type: radiobutton
+        path: Have you been convicted imprisoned probation or paroled last 7 years
+        on_state: 'Yes'
+        caption: 'YES'
+        x_petey_caption_source: page_choice
+      'No':
+        page: 2
+        rect:
+        - 541.6680297851562
+        - 552.2550048828125
+        - 559.6680297851562
+        - 570.2550048828125
+        widget_type: radiobutton
+        path: Have you been convicted imprisoned probation or paroled last 7 years
+        on_state: 'No'
+        caption: 'NO'
+        x_petey_caption_source: page_choice
+    description: 9. Have you been convicted imprisoned probation or paroled last 7
+      years (see text layer for full instructions)
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:07:21'
+      from:
+      - convictions_last_7_years_ind::Yes
+      - convictions_last_7_years_ind::No
+  military_court_martial_last_7_years_ind:
+    x_petey_id: '2_27'
+    type: category
+    values:
+    - 'Yes'
+    - 'No'
+    widgets:
+      'Yes':
+        page: 2
+        rect:
+        - 495.322998046875
+        - 598.0330200195312
+        - 513.322998046875
+        - 616.0330200195312
+        widget_type: radiobutton
+        path: Have you been court martialed in the last 7 years
+        on_state: 'Yes'
+        caption: 'YES'
+        x_petey_caption_source: page_choice
+      'No':
+        page: 2
+        rect:
+        - 542.6680297851562
+        - 598.3519897460938
+        - 560.6680297851562
+        - 616.3519897460938
+        widget_type: radiobutton
+        path: Have you been court martialed in the last 7 years
+        on_state: 'No'
+        caption: 'NO'
+        x_petey_caption_source: page_choice
+    description: 10. Have you been court martialed in the last 7 years (see text layer
+      for full instructions)
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:07:21'
+      from:
+      - military_court_martial_last_7_years_ind::Yes
+      - military_court_martial_last_7_years_ind::No
+  currently_under_charges_ind:
+    x_petey_id: '2_28'
+    type: category
+    values:
+    - 'Yes'
+    - 'No'
+    widgets:
+      'Yes':
+        page: 2
+        rect:
+        - 495.322998046875
+        - 633.989013671875
+        - 513.322998046875
+        - 651.989013671875
+        widget_type: radiobutton
+        path: Are you currently under charges
+        on_state: 'Yes'
+        caption: 'YES'
+        x_petey_caption_source: page_choice
+      'No':
+        page: 2
+        rect:
+        - 542.6680297851562
+        - 634.3079833984375
+        - 560.6680297851562
+        - 652.3079833984375
+        widget_type: radiobutton
+        path: Are you currently under charges
+        on_state: 'No'
+        caption: 'NO'
+        x_petey_caption_source: page_choice
+    description: 11. Are you currently under charges for any violation of law? (see
+      text layer for full instructions)
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:07:21'
+      from:
+      - currently_under_charges_ind::Yes
+      - currently_under_charges_ind::No
+  fired_quit_debarred_last_5_years_ind:
+    x_petey_id: '2_29'
+    type: category
+    values:
+    - 'Yes'
+    - 'No'
+    widgets:
+      'Yes':
+        page: 2
+        rect:
+        - 494.322998046875
+        - 663.989013671875
+        - 512.322998046875
+        - 681.989013671875
+        widget_type: radiobutton
+        path: Have you been fired or debarred or quit due to a specific problem or
+          quit after being told you would be fired
+        on_state: 'Yes'
+        caption: 'YES'
+        x_petey_caption_source: page_choice
+      'No':
+        page: 2
+        rect:
+        - 541.6680297851562
+        - 664.3079833984375
+        - 559.6680297851562
+        - 682.3079833984375
+        widget_type: radiobutton
+        path: Have you been fired or debarred or quit due to a specific problem or
+          quit after being told you would be fired
+        on_state: 'No'
+        caption: 'NO'
+        x_petey_caption_source: page_choice
+    description: 12. Have you been fired or debarred or quit due to a specific problem
+      or quit after being told you would be fired during the last five years? (see
+      text layer for full instructions)
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:07:21'
+      from:
+      - fired_quit_debarred_last_5_years_ind::Yes
+      - fired_quit_debarred_last_5_years_ind::No
+  delinquent_federal_debt_ind:
+    x_petey_id: '2_30'
+    type: category
+    values:
+    - 'Yes'
+    - 'No'
+    widgets:
+      'Yes':
+        page: 2
+        rect:
+        - 495.322998046875
+        - 710.9890747070312
+        - 513.322998046875
+        - 728.9890747070312
+        widget_type: radiobutton
+        path: Are you delinquent on any Federal debt
+        on_state: 'Yes'
+        caption: 'YES'
+        x_petey_caption_source: page_choice
+      'No':
+        page: 2
+        rect:
+        - 542.6680297851562
+        - 711.30810546875
+        - 560.6680297851562
+        - 729.30810546875
+        widget_type: radiobutton
+        path: Are you delinquent on any Federal debt
+        on_state: 'No'
+        caption: 'NO'
+        x_petey_caption_source: page_choice
+    description: 13. Are you delinquent on any Federal debt? (see text layer for full
+      instructions)
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:07:21'
+      from:
+      - delinquent_federal_debt_ind::Yes
+      - delinquent_federal_debt_ind::No
+  other_names_used_1_txt:
+    x_petey_id: '2_7'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 45.07590103149414
+      - 198.50701904296875
+      - 380.5799865722656
+      - 217.4730224609375
+      widget_type: text
+      path: Other Names Used 1
+    description: 5. Other Names Used 1 (see text layer for full instructions)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: other_names_used_1
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: other_names_used_1_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type); number moved before the suffix'
+  other_names_used_2_txt:
+    x_petey_id: '2_9'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 45.24359893798828
+      - 217.2750244140625
+      - 380.74798583984375
+      - 236.24102783203125
+      widget_type: text
+      path: Other Names Used 2
+    description: Other Names Used 2
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: other_names_used_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: other_names_used_2_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type); number moved before the suffix'
+  day_phone_nbr:
+    x_petey_id: '2_8'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 2
+      rect:
+      - 439.47601318359375
+      - 197.51800537109375
+      - 594.5159912109375
+      - 215.99798583984375
+      widget_type: text
+      path: Day
+    description: 6. Day phone number, including area code
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: day_phone_num
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: day_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+  branch_1_from_dt:
+    x_petey_id: '2_15'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 163.44000244140625
+      - 403.55999755859375
+      - 254.39999389648438
+      - 419.2799987792969
+      widget_type: text
+      path: From MMDDYYYYRow1
+    description: 'Branch 1: from (MM/DD/YYYY)'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: branch1_from_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      to:
+        name: branch_1_from_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+  branch_1_to_dt:
+    x_petey_id: '2_16'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 257.0400085449219
+      - 403.55999755859375
+      - 348.0
+      - 419.2799987792969
+      widget_type: text
+      path: To MMDDYYYYRow1
+    description: 'Branch 1: to (MM/DD/YYYY)'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: branch1_to_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      to:
+        name: branch_1_to_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+  branch_1_discharge_type_txt:
+    x_petey_id: '2_17'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 348.60400390625
+      - 402.0480041503906
+      - 593.9569702148438
+      - 419.281005859375
+      widget_type: text
+      path: Type of Discharge 1
+    description: 'Branch 1: type of discharge'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: branch1_discharge_type
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: branch_1_discharge_type_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; +_txt (type)'
+  branch_2_from_dt:
+    x_petey_id: '2_19'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 163.44000244140625
+      - 421.55999755859375
+      - 254.39999389648438
+      - 437.2799987792969
+      widget_type: text
+      path: From MMDDYYYYRow2
+    description: 'Branch 2: from (MM/DD/YYYY)'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: branch2_from_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      to:
+        name: branch_2_from_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+  branch_2_to_dt:
+    x_petey_id: '2_20'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 257.0400085449219
+      - 421.55999755859375
+      - 348.0
+      - 437.2799987792969
+      widget_type: text
+      path: To MMDDYYYYRow2
+    description: 'Branch 2: to (MM/DD/YYYY)'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: branch2_to_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      to:
+        name: branch_2_to_dt
+        type: date
+        semantic_type: iso_date
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+  branch_2_discharge_type_txt:
+    x_petey_id: '2_21'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 349.3190002441406
+      - 419.6730041503906
+      - 594.6719970703125
+      - 436.9049987792969
+      widget_type: text
+      path: Type of Discharge 2
+    description: 'Branch 2: Type of Discharge'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: branch2_discharge_type
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: branch_2_discharge_type_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; +_txt (type)'
+  branch_3_discharge_type_txt:
+    x_petey_id: '2_25'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 348.3190002441406
+      - 438.6730041503906
+      - 593.6719970703125
+      - 455.9049987792969
+      widget_type: text
+      path: Type of Discharge 3
+    description: 'Branch 3: type of Discharge'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:13'
+      from:
+        name: branch3_discharge_type
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: branch_3_discharge_type_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; +_txt (type)'
+  relatives_work_for_agency_ind:
+    x_petey_id: '3_1'
+    type: category
+    values:
+    - 'No'
+    - 'Yes'
+    widgets:
+      'No':
+        page: 3
+        rect:
+        - 543.9450073242188
+        - 74.114990234375
+        - 561.9450073242188
+        - 92.114990234375
+        widget_type: radiobutton
+        path: Do any of your relatives work for the agency or government organization
+          for which you are submitting this form
+        on_state: 'No'
+        caption: 'NO'
+        x_petey_caption_source: page_choice
+      'Yes':
+        page: 3
+        rect:
+        - 494.10101318359375
+        - 74.114990234375
+        - 512.1010131835938
+        - 92.114990234375
+        widget_type: radiobutton
+        path: Do any of your relatives work for the agency or government organization
+          for which you are submitting this form
+        on_state: 'Yes'
+        caption: 'YES'
+        x_petey_caption_source: page_choice
+    description: 14. Do any of your relatives work for the agency or government organization
+      for which you are submitting this form? (see text layer for full instructions)
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:07:21'
+      from:
+      - relatives_work_for_agency_ind::No
+      - relatives_work_for_agency_ind::Yes
+  continuation_space_or_agency_questions_txt:
+    x_petey_id: '3_3'
+    type: string
+    semantic_type: text
+    widget:
+      page: 3
+      rect:
+      - 26.944299697875977
+      - 217.45599365234375
+      - 594.1199951171875
+      - 347.55999755859375
+      widget_type: text
+      path: Continuation of Space or Agency Specific Questions
+    description: 16. Continuation of Space or Agency Specific16. Questions (see text
+      layer for full instructions)
+    x_petey_description_source: tooltip
+    label_source: llm
+  applicant_signature:
+    x_petey_id: '3_4'
+    type: string
+    widget:
+      page: 3
+      rect:
+      - 124.80000305175781
+      - 553.3200073242188
+      - 347.2799987792969
+      - 566.4000244140625
+      widget_type: text
+      path: 17a Applicants Signature
+    description: 17a. Applicant's Signature (see text layer for certification statement)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:21'
+  last_federal_job_leave_dt:
+    x_petey_id: '3_9'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 3
+      rect:
+      - 470.4930114746094
+      - 662.8250122070312
+      - 591.9530029296875
+      - 684.6069946289062
+      widget_type: text
+      path: When did you leave your last Federal job
+    description: 18a. When did you leave your last Federal job? (MM/DD/YYYY)
+    x_petey_description_source: tooltip
+    label_source: llm
+  waived_life_insurance_ind:
+    x_petey_id: '3_10'
+    type: category
+    values:
+    - 'Yes'
+    - 'No'
+    - Do Not Know
+    widgets:
+      'Yes':
+        page: 3
+        rect:
+        - 404.0740051269531
+        - 688.39501953125
+        - 422.0740051269531
+        - 706.3953857421875
+        widget_type: radiobutton
+        path: Did you waive Basic Life Insurance or any type of optional life insurance
+        on_state: 'Yes'
+        caption: 'YES'
+        x_petey_caption_source: page_choice
+      'No':
+        page: 3
+        rect:
+        - 453.9179992675781
+        - 688.39501953125
+        - 471.9179992675781
+        - 706.3953857421875
+        widget_type: radiobutton
+        path: Did you waive Basic Life Insurance or any type of optional life insurance
+        on_state: 'No'
+        caption: 'NO'
+        x_petey_caption_source: page_choice
+      Do Not Know:
+        page: 3
+        rect:
+        - 501.9960021972656
+        - 688.3599853515625
+        - 519.9959716796875
+        - 706.3599853515625
+        widget_type: radiobutton
+        path: Did you waive Basic Life Insurance or any type of optional life insurance
+        on_state: Do Not Know
+        caption: DO NOT KNOW
+        x_petey_caption_source: page_choice
+    description: 18b. Did you waive Basic Life Insurance or any type of optional life
+      insurance when you worked for the Federal Government the last time?
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:07:21'
+      from:
+      - waived_life_insurance_ind::Yes
+      - waived_life_insurance_ind::No
+      - waived_life_insurance_ind::Do Not Know
+  canceled_life_insurance_waiver_ind:
+    x_petey_id: '3_11'
+    type: category
+    values:
+    - Do Not Know
+    - 'Yes'
+    - 'No'
+    widgets:
+      Do Not Know:
+        page: 3
+        rect:
+        - 502.9570007324219
+        - 715.34228515625
+        - 520.9569702148438
+        - 733.34228515625
+        widget_type: radiobutton
+        path: If yes to 18b did you later cancel the waivers
+        on_state: Do Not Know
+        caption: DO NOT KNOW
+        x_petey_caption_source: page_choice
+      'Yes':
+        page: 3
+        rect:
+        - 405.0350036621094
+        - 715.377685546875
+        - 423.0350036621094
+        - 733.377685546875
+        widget_type: radiobutton
+        path: If yes to 18b did you later cancel the waivers
+        on_state: 'Yes'
+        caption: 'YES'
+        x_petey_caption_source: page_choice
+      'No':
+        page: 3
+        rect:
+        - 454.8789978027344
+        - 715.377685546875
+        - 472.8789978027344
+        - 733.377685546875
+        widget_type: radiobutton
+        path: If yes to 18b did you later cancel the waivers
+        on_state: 'No'
+        caption: 'NO'
+        x_petey_caption_source: page_choice
+    description: 18c. If yes to 18b did you later cancel the waivers? If your answer
+      to this question is "no," use item 16 to identify the type or types of insurance
+      for which waivers were not canceled
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:07:21'
+      from:
+      - canceled_life_insurance_waiver_ind::Do Not Know
+      - canceled_life_insurance_waiver_ind::Yes
+      - canceled_life_insurance_waiver_ind::No
+  receive_or_applied_retirement_pay_ind:
+    x_petey_id: '3_2'
+    type: category
+    values:
+    - 'Yes'
+    - 'No'
+    widgets:
+      'Yes':
+        page: 3
+        rect:
+        - 492.0740051269531
+        - 138.90399169921875
+        - 510.0740051269531
+        - 156.90399169921875
+        widget_type: radiobutton
+        path: Have you applied or do you receive retirement or pension benefits from
+          the military Federal or D.C. government
+        on_state: 'Yes'
+        caption: 'YES'
+        x_petey_caption_source: page_choice
+      'No':
+        page: 3
+        rect:
+        - 541.9180297851562
+        - 138.90399169921875
+        - 559.9180297851562
+        - 156.90399169921875
+        widget_type: radiobutton
+        path: Have you applied or do you receive retirement or pension benefits from
+          the military Federal or D.C. government
+        on_state: 'No'
+        caption: 'NO'
+        x_petey_caption_source: page_choice
+    description: 15. Do you receive, or have you ever applied for, retirement pay,
+      pension, or other retired pay based on military, Federal civilian, or District
+      of Columbia Government service?
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:07:21'
+      from:
+      - receive_or_applied_retirement_pay_ind::Yes
+      - receive_or_applied_retirement_pay_ind::No
+  applicant_signed_dt:
+    x_petey_id: '3_5'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 3
+      rect:
+      - 374.8800048828125
+      - 553.3200073242188
+      - 455.2799987792969
+      - 566.4000244140625
+      widget_type: text
+      path: Date
+    description: Date signed by applicant
+    x_petey_description_source: tooltip
+    label_source: llm
+  appointee_signature:
+    x_petey_id: '3_7'
+    type: string
+    widget:
+      page: 3
+      rect:
+      - 128.16000366210938
+      - 582.1199951171875
+      - 347.2799987792969
+      - 595.2000122070312
+      widget_type: text
+      path: 17b Appointees Signature 1
+    description: 17b. Appointee's Signature (see text layer for certification statement)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:21'
+  appointee_signed_dt:
+    x_petey_id: '3_8'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 3
+      rect:
+      - 374.8800048828125
+      - 582.1199951171875
+      - 455.2799987792969
+      - 595.2000122070312
+      widget_type: text
+      path: Date_2
+    description: Date signed by appointee
+    x_petey_description_source: tooltip
+    label_source: llm
+  appointment_or_conversion_dt:
+    x_petey_id: '3_6'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 3
+      rect:
+      - 465.4800109863281
+      - 575.760009765625
+      - 592.9199829101562
+      - 596.6400146484375
+      widget_type: text
+      path: Appointing Officer Enter Date of Appointment or Conversion MM  DD  YYYY
+    description: 'Appointing Officer: Enter Date of Appointment or Conversion MM/DD/
+      YYYY'
+    x_petey_description_source: tooltip
+    label_source: llm
+x_petey_emit_fixes:
+  description_from_tooltip: 13
+x_petey_page_check:
+  when: '2026-10-16 12:09:30'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 2
+  - 3
+  fields: 41
+  flagged: 0
+  unanswered: 0
+  record: runs/page_check/of_306__55033c__911f866c.json
+x_petey_build:
+  basis: step2flat-3+env6af728|claude-sonnet-4-6|4
+  finder: step2flat-3+env6af728
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.3.4
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: of_306_20261006_190237
+  blueprint: /home/user/petey-2/runs/judge_eval/work/of_306.bpt
+  when: '2026-10-06 19:03:34'
+x_petey_run:
+  record: runs/judge_eval/form_runs/of_306.json
+  status: converged_with_residue
+  stop: no rule fix and no review edit
+  stable: true
+  rounds: 2
+  review_rounds: 1
+  when: '2026-10-06 19:03:56'

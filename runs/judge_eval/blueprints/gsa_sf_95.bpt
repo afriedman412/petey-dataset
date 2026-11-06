@@ -1,0 +1,1252 @@
+bpt_version: '1.1'
+name: gsa_sf_95
+form_version: null
+source_pdf: SF95-07a.pdf
+source_pdf_hash: 7430a8a7c0afb568f1a5a688d3bacb4d6e1ac360
+source_pages:
+- 1
+- 2
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-06 18:53:35'
+fields:
+  appropriate_federal_agency_txt:
+    x_petey_id: '1_1'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 21.233999252319336
+      - 91.375
+      - 316.0060119628906
+      - 140.031982421875
+      widget_type: text
+      path: topmostSubform[0].Page1[0].SubmittoAgency[0]
+    description: 1. Submit to Appropriate Federal Agency
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: appropriate_federal_agency
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: appropriate_federal_agency_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: appropriate_federal_agency
+      suffix: txt
+  basis_of_claim_txt:
+    x_petey_id: '1_9'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 21.233999252319336
+      - 203.09698486328125
+      - 587.989990234375
+      - 270.58099365234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].BasisofClaim[0]
+    description: 8. BASIS OF CLAIM (State in detail the known facts and circumstances
+      attending the damage, injury, or death, identifying persons and property involved,
+      the place of occurrence and the cause thereof. Use additional pages if necessary).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: basis_of_claim
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: basis_of_claim_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: basis_of_claim
+      suffix: txt
+  claimant_name_and_address_txt:
+    x_petey_id: '1_2'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 322.64801025390625
+      - 91.375
+      - 588.7559814453125
+      - 140.031982421875
+      widget_type: text
+      path: topmostSubform[0].Page1[0].NameandAddress[0]
+    description: 2. Name, address of claimant, and claimant's personal representative
+      if any.(See instructions on reverse). Number, Street, City, State and Zip code.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      reason: Caption and tooltip ask for name AND full mailing address; it is an
+        address block, not a bare person name, so the person_name semantic type is
+        wrong. The name already describes the box correctly.
+      before:
+        type: string
+        semantic_type: person_name
+        description: 2. Name, address of claimant, and claimant's personal representative
+          if any.(See instructions on reverse). Number, Street, City, State and Zip
+          code.
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 13:43:13'
+      from:
+        name: claimant_name_and_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: claimant_name_and_address_txt
+        type: string
+        semantic_type: name_and_address
+        pattern: null
+      record: petey/semantic_types.py
+      by: claude
+      kind: type
+      why: 'a name with its mailing address in one box: the new name_and_address semantic
+        type (Andrew, 2026-10-16)'
+    semantic_type: name_and_address
+    x_petey_identifiers:
+      subject: claimant_name_and_address
+      suffix: txt
+  birth_dt:
+    x_petey_id: '1_4'
+    type: date
+    semantic_type: birth_date
+    widget:
+      page: 1
+      rect:
+      - 146.00399780273438
+      - 157.49298095703125
+      - 214.23399353027344
+      - 170.2490234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].DateofBirth[0]
+    description: 4. Date of Birth. Enter 2 digit month, 2 digit day and 4 digit year.
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - MM/DD/YYYY
+        validate:
+        - MM/DD/YYYY
+        ui:
+        - date{MM/DD/YYYY}|date{MMDDYYYY}|date{M/D/YYYY}|date{MM DD YYYY}|date{M D
+          YYYY}|date{MM-DD-YYYY}|date{M-D-YYYY}|date{MM,DD,YYYY}|date{M,D,YYYY}|date{MM.DD.YYYY}|date{M.D.YYYY}|date{DD
+          MMM YYYY}|date{M/D/YY}|date{M-D-YY}|date{M D YY}|date{MM/DD/YY}|date{MM-DD-YY}|date{MMDDYY}|date{MM
+          DD YY}
+      message: Invalid Date. Enter 2 digit month, 2 digit day and 4 digit year.
+    label_source: llm
+    x_petey_identifiers:
+      subject: birth
+      suffix: dt
+  signature_dt:
+    x_petey_id: '1_24'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 1
+      rect:
+      - 498.135009765625
+      - 655.511962890625
+      - 566.364990234375
+      - 668.2680053710938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].DateofSignature[0]
+    description: 14. DATE OF SIGNATURE. Enter 2 digit month, 2 digit day and 4 digit
+      year.
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - MM/DD/YYYY
+        validate:
+        - MM/DD/YYYY
+        ui:
+        - date{MM/DD/YYYY}|date{MMDDYYYY}|date{M/D/YYYY}|date{MM DD YYYY}|date{M D
+          YYYY}|date{MM-DD-YYYY}|date{M-D-YYYY}|date{MM,DD,YYYY}|date{M,D,YYYY}|date{MM.DD.YYYY}|date{M.D.YYYY}|date{DD
+          MMM YYYY}|date{M/D/YY}|date{M-D-YY}|date{M D YY}|date{MM/DD/YY}|date{MM-DD-YY}|date{MMDDYY}|date{MM
+          DD YY}
+      message: Invalid Date. Enter 2 digit month, 2 digit day and 4 digit year.
+    label_source: llm
+    x_petey_identifiers:
+      subject: signature
+      suffix: dt
+  marital_status_txt:
+    x_petey_id: '1_5'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 232.22799682617188
+      - 157.49298095703125
+      - 312.7460021972656
+      - 170.2490234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].MaritalStatus[0]
+    description: 5. MARITAL STATUS
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: marital_status
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: marital_status_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: marital_status
+      suffix: txt
+  witness_nm_1:
+    x_petey_id: '1_13'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 21.233999252319336
+      - 500.25799560546875
+      - 225.01400756835938
+      - 513.0140380859375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Name1[0]
+    description: 11. WITNESSES. NAME. Line 1 of 3.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: witness_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: witness_1_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; first of a numbered set gets 1'
+    x_petey_identifiers:
+      subject: witness
+      suffix: nm
+      iteration: '1'
+  witness_address_txt_1:
+    x_petey_id: '1_14'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 234.0
+      - 500.25799560546875
+      - 587.9910278320312
+      - 513.0140380859375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Address1[0]
+    description: 11. WITNESSES. ADDRESS (Number, Street, City, State, and Zip Code).
+      Line 1 of 3.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: witness_address
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: witness_address_1_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt; first of a numbered set gets
+        1'
+    x_petey_identifiers:
+      subject: witness_address
+      suffix: txt
+      iteration: '1'
+  witness_address_txt_2:
+    x_petey_id: '1_16'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 234.0
+      - 518.343017578125
+      - 587.9910278320312
+      - 531.0989990234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Address2[0]
+    description: 11. WITNESSES. ADDRESS (Number, Street, City, State, and Zip Code).
+      Line 2 of 3.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: witness_address_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: witness_address_2_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt; number moved before the suffix'
+    x_petey_identifiers:
+      subject: witness_address
+      suffix: txt
+      iteration: '2'
+  witness_address_txt_3:
+    x_petey_id: '1_18'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 233.8070068359375
+      - 536.427978515625
+      - 587.7979736328125
+      - 549.1840209960938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Address3[0]
+    description: 11. WITNESSES. ADDRESS (Number, Street, City, State, and Zip Code).
+      Line 3 of 3.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: witness_address_3
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: witness_address_3_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt; number moved before the suffix'
+    x_petey_identifiers:
+      subject: witness_address
+      suffix: txt
+      iteration: '3'
+  witness_nm_2:
+    x_petey_id: '1_15'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 21.233999252319336
+      - 518.343017578125
+      - 225.01400756835938
+      - 531.0989990234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Name2[0]
+    description: 11. WITNESSES. NAME. Line 2 of 3.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: witness_name_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: witness_2_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; number moved before the suffix'
+    x_petey_identifiers:
+      subject: witness
+      suffix: nm
+      iteration: '2'
+  witness_nm_3:
+    x_petey_id: '1_17'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 21.233999252319336
+      - 536.427978515625
+      - 225.01400756835938
+      - 549.1840209960938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Name3[0]
+    description: 11. WITNESSES. NAME. Line 3 of 3.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: witness_name_3
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: witness_3_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; number moved before the suffix'
+    x_petey_identifiers:
+      subject: witness
+      suffix: nm
+      iteration: '3'
+  phone_number_of_person_signing_form_txt:
+    x_petey_id: '1_23'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 322.52899169921875
+      - 655.511962890625
+      - 490.5069885253906
+      - 668.2680053710938
+      widget_type: text
+      path: topmostSubform[0].Page1[0].PhoneNumber[0]
+    description: 13b. PHONE NUMBER OF PERSON SIGNING FORM
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: phone_number_of_person_signing_form
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: phone_number_of_person_signing_form_txt
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: phone_number_of_person_signing_form
+      suffix: txt
+  property_owner_name_and_address_txt:
+    x_petey_id: '1_10'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 21.233999252319336
+      - 308.239013671875
+      - 586.4879760742188
+      - 320.9949951171875
+      widget_type: text
+      path: topmostSubform[0].Page1[0].OtherName[0]
+    description: 9. PROPERTY DAMAGE. NAME AND ADDRESS OF OWNER, IF OTHER THAN CLAIMANT
+      (Number, Street, City, State, and Zip Code).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      reason: The caption printed at this widget is 'NAME AND ADDRESS OF OWNER, IF
+        OTHER THAN CLAIMANT', which the current name matches; the witness text is
+        the neighbouring description box's caption. Only the person_name semantic
+        type is wrong for a name+address block.
+      before:
+        type: string
+        semantic_type: person_name
+        description: 9. PROPERTY DAMAGE. NAME AND ADDRESS OF OWNER, IF OTHER THAN
+          CLAIMANT (Number, Street, City, State, and Zip Code).
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 13:43:13'
+      from:
+        name: property_owner_name_and_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: property_owner_name_and_address_txt
+        type: string
+        semantic_type: name_and_address
+        pattern: null
+      record: petey/semantic_types.py
+      by: claude
+      kind: type
+      why: 'a name with its mailing address in one box: the new name_and_address semantic
+        type (Andrew, 2026-10-16)'
+    semantic_type: name_and_address
+    x_petey_identifiers:
+      subject: property_owner_name_and_address
+      suffix: txt
+  property_damage_description_txt:
+    x_petey_id: '1_11'
+    type: string
+    semantic_type: description
+    widget:
+      page: 1
+      rect:
+      - 21.233999252319336
+      - 345.74200439453125
+      - 586.4879760742188
+      - 370.0350036621094
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Description[0]
+    description: BRIEFLY DESCRIBE THE PROPERTY, NATURE AND EXTENT OF THE DAMAGE AND
+      THE LOCATION OF WHERE THE PROPERTY MAY BE INSPECTED. (See instructions on reverse
+      side).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: property_damage_description
+        type: string
+        semantic_type: description
+        pattern: null
+      to:
+        name: property_damage_description_txt
+        type: string
+        semantic_type: description
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: description -> description_txt'
+    x_petey_identifiers:
+      subject: property_damage_description
+      suffix: txt
+  personal_injury_wrongful_death_description_txt:
+    x_petey_id: '1_12'
+    type: string
+    semantic_type: description
+    widget:
+      page: 1
+      rect:
+      - 21.233999252319336
+      - 412.65899658203125
+      - 586.4879760742188
+      - 460.50799560546875
+      widget_type: text
+      path: topmostSubform[0].Page1[0].PersonalInjury[0]
+    description: 10. PERSONAL INJURY/WRONGFUL DEATH. STATE THE NATURE AND EXTENT OF
+      EACH INJURY OR CAUSE OF DEATH, WHICH FORMS THE BASIS OF THE CLAIM. IF OTHER
+      THAN CLAIMANT, STATE THE NAME OF THE INJURED PERSON OR DECEDENT.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: personal_injury_wrongful_death_description
+        type: string
+        semantic_type: description
+        pattern: null
+      to:
+        name: personal_injury_wrongful_death_description_txt
+        type: string
+        semantic_type: description
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: description -> description_txt'
+    x_petey_identifiers:
+      subject: personal_injury_wrongful_death_description
+      suffix: txt
+  accident_time:
+    x_petey_id: '1_8'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 489.00201416015625
+      - 157.49298095703125
+      - 583.5120239257812
+      - 170.2490234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Time[0]
+    description: 7. TIME (A.M. OR P.M.)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: accident
+      suffix: time
+  day_of_accident_txt:
+    x_petey_id: '1_7'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 422.2489929199219
+      - 157.49298095703125
+      - 480.7560119628906
+      - 170.2490234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].DayofAccident[0]
+    description: 6. DAY OF ACCIDENT
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: day_of_accident
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: day_of_accident_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: day_of_accident
+      suffix: txt
+  accident_dt:
+    x_petey_id: '1_6'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 1
+      rect:
+      - 322.64801025390625
+      - 157.49298095703125
+      - 403.1659851074219
+      - 170.2490234375
+      widget_type: text
+      path: topmostSubform[0].Page1[0].DateofAccident[0]
+    description: 6. DATE OF ACCIDENT. Enter 2 digit month, 2 digit day and 4 digit
+      year.
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - MM/DD/YYYY
+        validate:
+        - MM/DD/YYYY
+        ui:
+        - date{MM/DD/YYYY}|date{MMDDYYYY}|date{M/D/YYYY}|date{MM DD YYYY}|date{M D
+          YYYY}|date{MM-DD-YYYY}|date{M-D-YYYY}|date{MM,DD,YYYY}|date{M,D,YYYY}|date{MM.DD.YYYY}|date{M.D.YYYY}|date{DD
+          MMM YYYY}|date{M/D/YY}|date{M-D-YY}|date{M D YY}|date{MM/DD/YY}|date{MM-DD-YY}|date{MMDDYY}|date{MM
+          DD YY}
+      message: Invalid Date. Enter 2 digit month, 2 digit day and 4 digit year.
+    label_source: llm
+    x_petey_identifiers:
+      subject: accident
+      suffix: dt
+  property_damage_amt:
+    x_petey_id: '1_19'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 21.233999252319336
+      - 598.47900390625
+      - 139.19200134277344
+      - 609.3359985351562
+      widget_type: text
+      path: topmostSubform[0].Page1[0].PropertyDamage[0]
+    description: 12a. PROPERTY DAMAGE
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - zzz,zz9.99
+        ui:
+        - num{zzz,zz9}|num{zzzzz9}|num{zzz,zz9.99}|num{zzzzz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: property_damage
+      suffix: amt
+  personal_injury_amt:
+    x_petey_id: '1_20'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 146.10899353027344
+      - 598.47900390625
+      - 286.7980041503906
+      - 609.3359985351562
+      widget_type: text
+      path: topmostSubform[0].Page1[0].PersonalInjury1[0]
+    description: 12b. PERSONAL INJURY
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - zzz,zz9.99
+        ui:
+        - num{zzz,zz9}|num{zzzzz9}|num{zzz,zz9.99}|num{zzzzz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: personal_injury
+      suffix: amt
+  wrongful_death_amt:
+    x_petey_id: '1_21'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 294.0069885253906
+      - 598.47900390625
+      - 417.6000061035156
+      - 609.3359985351562
+      widget_type: text
+      path: topmostSubform[0].Page1[0].WrongfulDeath[0]
+    description: 12c. WRONGFUL DEATH
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - zzz,zz9.99
+        ui:
+        - num{zzz,zz9}|num{zzzzz9}|num{zzz,zz9.99}|num{zzzzz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: wrongful_death
+      suffix: amt
+  total_amt:
+    x_petey_id: '1_22'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 426.2229919433594
+      - 598.47900390625
+      - 584.219970703125
+      - 609.3359985351562
+      widget_type: text
+      path: topmostSubform[0].Page1[0].TotalAmount[0]
+    description: 12d. TOTAL (Failure to specify may cause forfeiture of your rights).
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - zzz,zz9.99
+        ui:
+        - num{zzz,zz9}|num{zzzzz9}|num{zzz,zz9.99}|num{zzzzz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total
+      suffix: amt
+  signature_of_claimant:
+    x_petey_id: '1_25'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 19.53
+      - 647.19
+      - 316.41
+      - 669.85
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-02 22:39:46'
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-02 22:39:46'
+      geometry: selection
+      name_from: page text (above the box)
+      caption: SIGNATURE OF CLAIMANT (See instructions on reverse side)
+    x_petey_identifiers:
+      subject: signature_of_claimant
+  carry_accident_insurance_yes_ind:
+    x_petey_id: '2_1'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 148.99600219726562
+      - 56.2449951171875
+      - 158.99600219726562
+      - 66.2449951171875
+      widget_type: checkbox
+      path: topmostSubform[0].Page2[0].Yes[0]
+    description: 15. Do you carry accident Insurance? Yes. If yes, give name and address
+      of insurance company (Number, Street, City, State, and Zip Code) and policy
+      number.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: carry_accident_insurance_yes
+      suffix: ind
+  filed_claim_with_carrier:
+    x_petey_id: '2_12'
+    type: category
+    values:
+    - filed_claim_with_carrier_yes_ind
+    - filed_claim_with_carrier_no_ind
+    widgets:
+      filed_claim_with_carrier_yes_ind:
+        page: 2
+        rect:
+        - 383.760986328125
+        - 120.76202392578125
+        - 393.760986328125
+        - 130.76202392578125
+        widget_type: checkbox
+        path: topmostSubform[0].Page2[0].Yes1[0]
+        on_state: '1'
+        caption: 'Yes'
+        x_petey_caption_source: page_text
+      filed_claim_with_carrier_no_ind:
+        page: 2
+        rect:
+        - 420.6109924316406
+        - 120.76202392578125
+        - 430.6109924316406
+        - 130.76202392578125
+        widget_type: checkbox
+        path: topmostSubform[0].Page2[0].No1[0]
+        on_state: '1'
+        caption: 'No'
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-15 11:04:12'
+      from:
+      - filed_claim_with_carrier_yes_ind
+      - filed_claim_with_carrier_no_ind
+    x_petey_identifiers:
+      subject: filed_claim_with_carrier
+  deductible_state_amount:
+    x_petey_id: '2_13'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 455.47
+      - 132.7
+      - 582.81
+      - 167.85
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-02 22:40:01'
+      geometry: selection
+      name_from: page text (above the box)
+      caption: If deductible, state amount
+    x_petey_identifiers:
+      subject: deductible_state_amount
+  carry_public_liability_property_damage_insurance_yes_ind:
+    x_petey_id: '2_9'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 227.0330047607422
+      - 235.50799560546875
+      - 237.0330047607422
+      - 245.50799560546875
+      widget_type: checkbox
+      path: topmostSubform[0].Page2[0].Yes2[0]
+    description: 19. Do you carry public liability and property damage insurance?
+      Yes
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: carry_public_liability_property_damage_insurance_yes
+      suffix: ind
+  carry_public_liability_property_damage_insurance_no_ind:
+    x_petey_id: '2_10'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 563.760986328125
+      - 235.50799560546875
+      - 573.760986328125
+      - 245.50799560546875
+      widget_type: checkbox
+      path: topmostSubform[0].Page2[0].No2[0]
+    description: 19. Do you carry public liability and property damage insurance?
+      No
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: carry_public_liability_property_damage_insurance_no
+      suffix: ind
+  carry_accident_insurance_no_ind:
+    x_petey_id: '2_2'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 551.823974609375
+      - 56.2449951171875
+      - 561.823974609375
+      - 66.2449951171875
+      widget_type: checkbox
+      path: topmostSubform[0].Page2[0].No[0]
+    description: 15. Do you carry accident Insurance? No
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: carry_accident_insurance_no
+      suffix: ind
+  accident_insurance_company_name_address_policy_nbr:
+    x_petey_id: '2_3'
+    type: string
+    semantic_type: name_and_address
+    widget:
+      page: 2
+      rect:
+      - 23.0310001373291
+      - 75.74200439453125
+      - 588.2849731445312
+      - 117.69500732421875
+      widget_type: text
+      path: topmostSubform[0].Page2[0].AutoInsurance[0]
+    description: 15. Do you carry accident Insurance? If yes, give name and address
+      of insurance company (Number, Street, City, State, and Zip Code) and policy
+      number.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 13:43:13'
+      from:
+        name: accident_insurance_company_name_address_policy_nbr
+        type: string
+        semantic_type: business_name
+        pattern: null
+      to:
+        name: accident_insurance_company_name_address_policy_nbr
+        type: string
+        semantic_type: name_and_address
+        pattern: null
+      record: petey/semantic_types.py
+      by: claude
+      kind: type
+      why: 'a name with its mailing address in one box: the new name_and_address semantic
+        type (Andrew, 2026-10-16)'
+    x_petey_identifiers:
+      subject: accident_insurance_company_name_address_policy
+      suffix: nbr
+  public_liability_property_damage_insurance_carrier_name_address_txt:
+    x_petey_id: '2_11'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 23.0310001373291
+      - 255.0050048828125
+      - 588.2849731445312
+      - 296.9580078125
+      widget_type: text
+      path: topmostSubform[0].Page2[0].AddressofCarrier[0]
+    description: 19. Do you carry public liability and property damage insurance?
+      If yes, give name and address of insurance carrier (Number, Street, City, State,
+      and Zip Code).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      reason: Box holds the carrier's name plus street, city, state and ZIP, so person_name
+        is incorrect; name and string type already match the page check's proposal.
+      before:
+        type: string
+        semantic_type: person_name
+        description: 19. Do you carry public liability and property damage insurance?
+          If yes, give name and address of insurance carrier (Number, Street, City,
+          State, and Zip Code).
+      judged: 'kept: 0 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 13:43:13'
+      from:
+        name: public_liability_property_damage_insurance_carrier_name_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: public_liability_property_damage_insurance_carrier_name_address_txt
+        type: string
+        semantic_type: name_and_address
+        pattern: null
+      record: petey/semantic_types.py
+      by: claude
+      kind: type
+      why: 'a name with its mailing address in one box: the new name_and_address semantic
+        type (Andrew, 2026-10-16)'
+    semantic_type: name_and_address
+    x_petey_identifiers:
+      subject: public_liability_property_damage_insurance_carrier_name_address
+      suffix: txt
+  insurer_action_taken_or_proposed_txt:
+    x_petey_id: '2_8'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 23.0310001373291
+      - 180.88397216796875
+      - 588.2849731445312
+      - 231.7039794921875
+      widget_type: text
+      path: topmostSubform[0].Page2[0].Action[0]
+    description: 18. If a claim has been filed with your carrier, what action has
+      your insurer taken or proposed to take with reference to your claim? (It is
+      necessary that you ascertain these facts).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: insurer_action_taken_or_proposed
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: insurer_action_taken_or_proposed_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: insurer_action_taken_or_proposed
+      suffix: txt
+  full_coverage_or_deductible_txt:
+    x_petey_id: '2_6'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 23.0310001373291
+      - 137.99102783203125
+      - 445.7869873046875
+      - 166.50799560546875
+      widget_type: text
+      path: topmostSubform[0].Page2[0].FullCoverage[0]
+    description: 16. Specify if vehicle is full coverage or deductible
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-15 11:04:18'
+      from:
+        name: full_coverage_or_deductible
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: full_coverage_or_deductible_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: full_coverage_or_deductible
+      suffix: txt
+  employment_type:
+    x_petey_id: '1_3'
+    type: category
+    values:
+    - civilian
+    - military
+    widgets:
+      military:
+        page: 1
+        rect:
+        - 30.535999298095703
+        - 158.23602294921875
+        - 40.5359992980957
+        - 168.23602294921875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].Military[0]
+        on_state: '1'
+        caption: MILITARY
+        x_petey_caption_source: page_text
+      civilian:
+        page: 1
+        rect:
+        - 89.49600219726562
+        - 158.23602294921875
+        - 99.49600219726562
+        - 168.23602294921875
+        widget_type: checkbox
+        path: topmostSubform[0].Page1[0].Civilian[0]
+        on_state: '1'
+        caption: CIVILIAN
+        x_petey_caption_source: page_text
+    description: 3. TYPE OF EMPLOYMENT. MILITARY
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_identifiers:
+      subject: employment_type
+x_petey_dedup_log:
+  duplicate_labels_reassigned: 4
+  collisions:
+  - original_label: witness_address
+    assigned_label: witness_address_2
+    page: 1
+    rect:
+    - 234.0
+    - 518.343017578125
+    - 587.9910278320312
+    - 531.0989990234375
+  - original_label: witness_address
+    assigned_label: witness_address_3
+    page: 1
+    rect:
+    - 233.8070068359375
+    - 536.427978515625
+    - 587.7979736328125
+    - 549.1840209960938
+  - original_label: witness_name
+    assigned_label: witness_name_2
+    page: 1
+    rect:
+    - 21.233999252319336
+    - 518.343017578125
+    - 225.01400756835938
+    - 531.0989990234375
+  - original_label: witness_name
+    assigned_label: witness_name_3
+    page: 1
+    rect:
+    - 21.233999252319336
+    - 536.427978515625
+    - 225.01400756835938
+    - 549.1840209960938
+x_petey_emit_fixes:
+  description_from_tooltip: 1
+x_petey_rules:
+- mutex:
+  - filed_claim_with_carrier_no_ind
+  - filed_claim_with_carrier_yes_ind
+  source: xfa_script
+- mutex:
+  - carry_public_liability_property_damage_insurance_no_ind
+  - carry_public_liability_property_damage_insurance_yes_ind
+  source: xfa_script
+- mutex:
+  - carry_accident_insurance_no_ind
+  - carry_accident_insurance_yes_ind
+  source: xfa_script
+x_petey_page_check:
+  when: '2026-10-15 11:06:41'
+  model: claude-opus-5
+  prompt: 2ddd7670
+  pages:
+  - 1
+  - 2
+  fields: 34
+  flagged: 4
+  unanswered: 0
+  record: runs/page_check/gsa_sf_95__b405ed__f808ecc5.json
+x_petey_build:
+  basis: step2flat-3+env6af728|claude-sonnet-4-6|4
+  finder: step2flat-3+env6af728
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.3.4
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: gsa_sf_95_20261006_185530
+  blueprint: /home/user/petey-2/runs/judge_eval/work/gsa_sf_95.bpt
+  when: '2026-10-06 18:55:42'
+x_petey_run:
+  record: runs/judge_eval/form_runs/gsa_sf_95.json
+  status: converged_with_residue
+  stop: every flagged field already reviewed as it stands
+  stable: true
+  rounds: 3
+  review_rounds: 1
+  when: '2026-10-06 18:55:43'

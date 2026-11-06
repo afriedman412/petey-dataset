@@ -1,0 +1,4879 @@
+bpt_version: '1.1'
+name: ca_courts_ud_100
+form_version: null
+source_pdf: ud100.pdf
+source_pdf_hash: 97e6d1db55b579b612df010a045e9cbf798ad346
+source_pages:
+- 1
+- 2
+- 3
+- 4
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-06 19:17:01'
+fields:
+  case_nbr_1:
+    x_petey_id: '1_21'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 400.0050048828125
+      - 254.281982421875
+      - 572.8049926757812
+      - 268.6710205078125
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].CaseNumber[0].CaseNumber_ft[0]
+    description: 'CASE NUMBER:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: case_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: case_1_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr; first of a numbered set gets 1'
+    x_petey_identifiers:
+      subject: case
+      suffix: nbr
+      iteration: '1'
+  attorney_state_bar_nbr:
+    x_petey_id: '1_1'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 309.5899963378906
+      - 51.40399169921875
+      - 394.7560119628906
+      - 60.40399169921875
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].attyInfo[0].BarNo_ft[0]
+    description: 'STATE BAR NUMBER:'
+    x_petey_description_source: tooltip
+    x_petey_validation_source: xfa
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zzzzzzzzzzzz9}
+    label_source: llm
+    pattern: ^[0-9]{1,9}$
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - type
+      - pattern
+      - -semantic_type
+      reason: Caption "STATE BAR NUMBER:" is an attorney bar ID, an identifier of
+        digits, not a state abbreviation; keep it as a digit string rather than a
+        numeric quantity. Name already matches the caption.
+      before:
+        type: number
+        semantic_type: state_abbr
+        description: 'STATE BAR NUMBER:'
+      judged: 'kept: 0 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: attorney_state_bar_number
+        type: string
+        semantic_type: null
+        pattern: ^[0-9]{1,9}$
+      to:
+        name: attorney_state_bar_nbr
+        type: string
+        semantic_type: null
+        pattern: ^[0-9]{1,9}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      subject: attorney_state_bar
+      suffix: nbr
+  attorney_nm:
+    x_petey_id: '1_2'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 58.972999572753906
+      - 62.97198486328125
+      - 394.7560119628906
+      - 71.97198486328125
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].attyInfo[0].AttyName_ft[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: attorney_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: attorney_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: attorney
+      suffix: nm
+  for_court_use_only:
+    x_petey_id: '1_51'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 396.96
+      - 61.92
+      - 575.04
+      - 243.36
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: office_sweep
+      when: '2026-11-01 13:48:51'
+      geometry: 'finder; office sweep: candidate finder'
+      name_from: page text (above the box)
+      caption: FOR COURT USE ONLY
+      finder: step2flat-3
+      sweep: office_use_2026-11-01
+    x_petey_identifiers:
+      subject: for_court_use_only
+  attorney_firm_nm:
+    x_petey_id: '1_3'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 74.43399810791016
+      - 74.54302978515625
+      - 394.7560119628906
+      - 83.54302978515625
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].attyInfo[0].AttyFirm_ft[0]
+    label_source: llm
+    description: 'FIRM NAME:'
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      - -semantic_type
+      reason: Tooltip and printed caption for this box are "FIRM NAME:", so the name
+        is right; a law firm name is an organization, not a person_name.
+      before:
+        type: string
+        semantic_type: person_name
+      judged: 'kept: 0 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: attorney_firm_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: attorney_firm_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: attorney_firm
+      suffix: nm
+  attorney_street_address_txt:
+    x_petey_id: '1_4'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 1
+      rect:
+      - 96.322998046875
+      - 86.11102294921875
+      - 394.7560119628906
+      - 95.11102294921875
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].attyInfo[0].AttyStreet_ft[0]
+    description: 'STREET ADDRESS:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: attorney_street_address
+        type: string
+        semantic_type: street_address
+        pattern: null
+      to:
+        name: attorney_street_address_txt
+        type: string
+        semantic_type: street_address
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      subject: attorney_street_address
+      suffix: txt
+  attorney_city_nm:
+    x_petey_id: '1_5'
+    type: string
+    semantic_type: city
+    widget:
+      page: 1
+      rect:
+      - 54.444000244140625
+      - 97.67901611328125
+      - 241.1719970703125
+      - 106.67901611328125
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].attyInfo[0].AttyCity_ft[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: attorney_city
+        type: string
+        semantic_type: city
+        pattern: null
+      to:
+        name: attorney_city_nm
+        type: string
+        semantic_type: city
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_nm (type)'
+    x_petey_identifiers:
+      subject: attorney_city
+      suffix: nm
+  attorney_state_cd:
+    x_petey_id: '1_6'
+    type: string
+    semantic_type: state_abbr
+    pattern: ^[A-Z]{2}$
+    widget:
+      page: 1
+      rect:
+      - 263.57598876953125
+      - 97.67901611328125
+      - 293.72900390625
+      - 106.67901611328125
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].attyInfo[0].AttyState_ft[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: attorney_state
+        type: string
+        semantic_type: state_abbr
+        pattern: ^[A-Z]{2}$
+      to:
+        name: attorney_state_cd
+        type: string
+        semantic_type: state_abbr
+        pattern: ^[A-Z]{2}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: state -> state_cd'
+    x_petey_identifiers:
+      subject: attorney_state
+      suffix: cd
+  attorney_zip_cd:
+    x_petey_id: '1_7'
+    type: string
+    semantic_type: zip
+    pattern: ^\d{5}\-\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 328.14898681640625
+      - 97.67901611328125
+      - 394.7560119628906
+      - 106.67901611328125
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].attyInfo[0].AttyZip_ft[0]
+    x_petey_validation_source: xfa
+    x_petey_xfa:
+      kind: text
+      picture: text{99999-9999}
+      pictures:
+        format:
+        - text{99999-9999}
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: attorney_zip_code
+        type: string
+        semantic_type: zip
+        pattern: ^\d{5}\-\d{4}$
+      to:
+        name: attorney_zip_cd
+        type: string
+        semantic_type: zip
+        pattern: ^\d{5}\-\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: zip_code -> zip_cd'
+    x_petey_identifiers:
+      subject: attorney_zip
+      suffix: cd
+  attorney_telephone_nbr:
+    x_petey_id: '1_8'
+    type: string
+    semantic_type: phone
+    pattern: ^\(\d{3}\)\ \d{3}\-\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 89.8949966430664
+      - 108.89300537109375
+      - 217.59300231933594
+      - 117.89300537109375
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].attyInfo[0].Phone_ft[0]
+    description: 'TELEPHONE NUMBER:'
+    x_petey_description_source: tooltip
+    x_petey_validation_source: xfa
+    x_petey_xfa:
+      kind: text
+      picture: text{'('999')' 999-9999}
+      pictures:
+        format:
+        - text{'('999')' 999-9999}
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: attorney_telephone_number
+        type: string
+        semantic_type: phone
+        pattern: ^\(\d{3}\)\ \d{3}\-\d{4}$
+      to:
+        name: attorney_telephone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^\(\d{3}\)\ \d{3}\-\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      subject: attorney_telephone
+      suffix: nbr
+  attorney_fax_nbr:
+    x_petey_id: '1_9'
+    type: string
+    semantic_type: phone
+    pattern: ^\(\d{3}\)\ \d{3}\-\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 265.5849914550781
+      - 109.24700927734375
+      - 394.7550048828125
+      - 118.24700927734375
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].attyInfo[0].Fax_ft[0]
+    x_petey_validation_source: xfa
+    x_petey_xfa:
+      kind: text
+      picture: text{'('999')' 999-9999}
+      pictures:
+        format:
+        - text{'('999')' 999-9999}
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: attorney_fax_number
+        type: string
+        semantic_type: phone
+        pattern: ^\(\d{3}\)\ \d{3}\-\d{4}$
+      to:
+        name: attorney_fax_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^\(\d{3}\)\ \d{3}\-\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      subject: attorney_fax
+      suffix: nbr
+  attorney_email_address_txt:
+    x_petey_id: '1_10'
+    type: string
+    semantic_type: email
+    pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    widget:
+      page: 1
+      rect:
+      - 91.81900024414062
+      - 120.8189697265625
+      - 394.7560119628906
+      - 129.8189697265625
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].attyInfo[0].Email_ft[0]
+    description: 'EMAIL ADDRESS:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: attorney_email_address
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      to:
+        name: attorney_email_address_txt
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      subject: attorney_email_address
+      suffix: txt
+  attorney_for_nm:
+    x_petey_id: '1_11'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 108.56999969482422
+      - 132.38702392578125
+      - 394.7560119628906
+      - 141.38702392578125
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].attyInfo[0].AttyFor_ft[0]
+    description: 'ATTORNEY FOR (name):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: attorney_for_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: attorney_for_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: attorney_for
+      suffix: nm
+  court_county_txt:
+    x_petey_id: '1_12'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 228.4759979248047
+      - 148.34600830078125
+      - 394.7560119628906
+      - 157.34600830078125
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].CourtInfo[0].CrtCounty_ft[0]
+    description: SUPERIOR COURT OF CALIFORNIA, COUNTY OF
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: court_county
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: court_county_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: court_county
+      suffix: txt
+  court_street_address_txt:
+    x_petey_id: '1_13'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 1
+      rect:
+      - 97.77899932861328
+      - 159.28497314453125
+      - 394.7560119628906
+      - 168.28497314453125
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].CourtInfo[0].Street_ft[0]
+    description: 'STREET ADDRESS:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: court_street_address
+        type: string
+        semantic_type: street_address
+        pattern: null
+      to:
+        name: court_street_address_txt
+        type: string
+        semantic_type: street_address
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      subject: court_street_address
+      suffix: txt
+  court_mailing_address_txt:
+    x_petey_id: '1_14'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 97.77899932861328
+      - 170.2230224609375
+      - 394.7560119628906
+      - 179.2230224609375
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].CourtInfo[0].MailingAdd_ft[0]
+    description: 'MAILING ADDRESS:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: court_mailing_address
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: court_mailing_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      subject: court_mailing_address
+      suffix: txt
+  court_city_and_zip_cd:
+    x_petey_id: '1_15'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 97.7770004272461
+      - 181.1619873046875
+      - 394.7560119628906
+      - 190.1619873046875
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].CourtInfo[0].CityZip_ft[0]
+    description: 'CITY AND ZIP CODE:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      - -pattern
+      reason: Caption "CITY AND ZIP CODE:" holds both the city name and the ZIP, so
+        a pure zip semantic type and 5-digit pattern cannot fit.
+      before:
+        type: string
+        semantic_type: zip
+        pattern: ^\d{5}(-\d{4})?$
+        description: 'CITY AND ZIP CODE:'
+      judged: 'kept: 0 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: court_city_and_zip_code
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: court_city_and_zip_cd
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: zip_code -> zip_cd'
+    x_petey_identifiers:
+      subject: court_city_and_zip
+      suffix: cd
+  court_branch_nm:
+    x_petey_id: '1_16'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 97.77899932861328
+      - 192.10101318359375
+      - 394.7560119628906
+      - 201.10101318359375
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].CourtInfo[0].Branch_ft[0]
+    description: 'BRANCH NAME:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - -semantic_type
+      reason: '"BRANCH NAME:" is a courthouse/branch designation, not a person''s
+        name; name and type are correct.'
+      before:
+        type: string
+        semantic_type: person_name
+        description: 'BRANCH NAME:'
+      judged: 'kept: 0 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: court_branch_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: court_branch_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: court_branch
+      suffix: nm
+  plaintiff_nm_1:
+    x_petey_id: '1_17'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 91.18499755859375
+      - 205.6929931640625
+      - 394.7560119628906
+      - 214.6929931640625
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].TitlePartyName[0].Party1_ft[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: plaintiff_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: plaintiff_1_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; first of a numbered set gets 1'
+    x_petey_identifiers:
+      subject: plaintiff
+      suffix: nm
+      iteration: '1'
+  defendant_nm_1:
+    x_petey_id: '1_18'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 91.18499755859375
+      - 219.2449951171875
+      - 394.7560119628906
+      - 228.2449951171875
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].TitlePartyName[0].Party2_ft[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: defendant_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: defendant_1_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; first of a numbered set gets 1'
+    x_petey_identifiers:
+      subject: defendant
+      suffix: nm
+      iteration: '1'
+  does_ind:
+    x_petey_id: '1_19'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 39.369998931884766
+      - 231.34100341796875
+      - 48.369998931884766
+      - 240.34100341796875
+      widget_type: checkbox
+      path: UD-100[0].Page1[0].P1Caption[0].TitlePartyName[0].Does[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: does
+      suffix: ind
+  does_to_nbr:
+    x_petey_id: '1_20'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 118.9729995727539
+      - 231.74102783203125
+      - 170.60299682617188
+      - 240.84600830078125
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].TitlePartyName[0].FillText140[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: does_to_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: does_to_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      subject: does_to
+      suffix: nbr
+  complaint:
+    x_petey_id: '1_47'
+    type: category
+    values:
+    - acomplaint_ind
+    - amended_complaint_ind
+    widgets:
+      acomplaint_ind:
+        page: 1
+        rect:
+        - 46.45100021362305
+        - 263.66998291015625
+        - 55.45100021362305
+        - 272.66998291015625
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].P1Caption[0].FormTitle[0].Complaint[0]
+        on_state: '1'
+        caption: COMPLAINT
+        x_petey_caption_source: page_text
+      amended_complaint_ind:
+        page: 1
+        rect:
+        - 130.677001953125
+        - 263.66998291015625
+        - 139.677001953125
+        - 272.66998291015625
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].P1Caption[0].FormTitle[0].Complaint[1]
+        on_state: '2'
+        caption: 'AMENDED COMPLAINT (Amendment Number):'
+        x_petey_caption_source: page_choice
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - complaint::complaint_ind
+      - complaint::amended_complaint_ind
+    x_petey_hand_edit:
+      when: '2026-10-25 13:52:36'
+      from:
+        name: complaint
+        type: category
+        semantic_type: null
+        pattern: null
+        options:
+          complaint_ind: COMPLAINT
+      to:
+        name: complaint
+        type: category
+        semantic_type: null
+        pattern: null
+        options:
+          complaint_ind:
+            key: acomplaint_ind
+      record: runs/hand_review/je__ca_courts_ud_100.json
+    x_petey_identifiers:
+      subject: complaint
+  amendment_nbr:
+    x_petey_id: '1_24'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 350.135009765625
+      - 263.67901611328125
+      - 393.78900146484375
+      - 274.18701171875
+      widget_type: text
+      path: UD-100[0].Page1[0].P1Caption[0].FormTitle[0].AttyFor_ft[0]
+    description: '(Amendment Number):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: amendment_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: amendment_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      subject: amendment
+      suffix: nbr
+  jurisdiction:
+    x_petey_id: '1_48'
+    type: multi_category
+    values:
+    - limited_civil_case_ind
+    - unlimited_civil_case_ind
+    - action_reclassified_ind
+    widgets:
+      limited_civil_case_ind:
+        page: 1
+        rect:
+        - 38.72700119018555
+        - 299.98199462890625
+        - 47.72700119018555
+        - 308.98199462890625
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].CheckAll[0].Action[0]
+        on_state: '1'
+        caption: Jurisdiction
+        x_petey_caption_source: page_text
+      unlimited_civil_case_ind:
+        page: 1
+        rect:
+        - 39.617000579833984
+        - 334.5450134277344
+        - 48.617000579833984
+        - 343.5450134277344
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].CheckAll[0].Action[1]
+        on_state: '2'
+      action_reclassified_ind:
+        page: 1
+        rect:
+        - 39.617000579833984
+        - 346.5069885253906
+        - 48.617000579833984
+        - 355.5069885253906
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].CheckAll[0].ActionIs[0]
+        on_state: '2'
+    label_source: llm
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-25 13:53:32'
+      from:
+      - limited_civil_case_ind
+      - unlimited_civil_case_ind
+      - action_reclassified_ind
+      name_from: labeler
+    x_petey_identifiers:
+      subject: jurisdiction
+  amount_demanded:
+    x_petey_id: '1_49'
+    type: category
+    values:
+    - amount_demanded_does_not_exceed_10000_ind
+    - amount_demanded_exceeds_10000_ind
+    widgets:
+      amount_demanded_does_not_exceed_10000_ind:
+        page: 1
+        rect:
+        - 121.29199981689453
+        - 311.2239990234375
+        - 130.29200744628906
+        - 320.2239990234375
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].CheckAll[0].ActionDemand[0]
+        on_state: '1'
+        caption: does not exceed $10,000
+        x_petey_caption_source: tooltip
+      amount_demanded_exceeds_10000_ind:
+        page: 1
+        rect:
+        - 121.29199981689453
+        - 322.97900390625
+        - 130.29200744628906
+        - 331.97900390625
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].CheckAll[0].ActionDemand[1]
+        on_state: '2'
+        caption: exceeds $10,000
+        x_petey_caption_source: tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-25 13:53:32'
+      from:
+      - amount_demanded_does_not_exceed_10000_ind
+      - amount_demanded_exceeds_10000_ind
+    x_petey_identifiers:
+      subject: amount_demanded
+  reclassification_type:
+    x_petey_id: '1_50'
+    type: multi_category
+    values:
+    - reclassified_ud_to_general_unlimited_ind
+    - reclassified_limited_to_unlimited_ind
+    - reclassified_ud_to_general_limited_ind
+    - reclassified_unlimited_to_limited_ind
+    widgets:
+      reclassified_ud_to_general_unlimited_ind:
+        page: 1
+        rect:
+        - 62.04800033569336
+        - 358.8290100097656
+        - 71.0479965209961
+        - 367.8290100097656
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].CheckAll[0].Fromunlawful[0]
+        on_state: '1'
+      reclassified_limited_to_unlimited_ind:
+        page: 1
+        rect:
+        - 377.6969909667969
+        - 359.29998779296875
+        - 386.6969909667969
+        - 368.29998779296875
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].CheckAll[0].FromUnltd[0]
+        on_state: '1'
+        caption: from limited to unlimited.
+        x_petey_caption_source: tooltip
+      reclassified_ud_to_general_limited_ind:
+        page: 1
+        rect:
+        - 62.04800033569336
+        - 370.5639953613281
+        - 71.0479965209961
+        - 379.5639953613281
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].CheckAll[0].Fromunlawful[1]
+        on_state: '2'
+      reclassified_unlimited_to_limited_ind:
+        page: 1
+        rect:
+        - 377.6969909667969
+        - 370.8080139160156
+        - 386.6969909667969
+        - 379.8080139160156
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].CheckAll[0].FromUnltd[1]
+        on_state: '2'
+        caption: from unlimited to limited.
+        x_petey_caption_source: tooltip
+    label_source: llm
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-25 13:53:32'
+      from:
+      - reclassified_ud_to_general_unlimited_ind
+      - reclassified_limited_to_unlimited_ind
+      - reclassified_ud_to_general_limited_ind
+      - reclassified_unlimited_to_limited_ind
+      name_from: labeler
+    x_petey_identifiers:
+      subject: reclassification_type
+  plaintiff_names_txt:
+    x_petey_id: '1_34'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 50.70000076293945
+      - 399.239013671875
+      - 575.843994140625
+      - 422.6159973144531
+      widget_type: text
+      path: UD-100[0].Page1[0].List1[0].FillText1[0]
+    description: 'PLAINTIFF (name each):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: plaintiff_names
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: plaintiff_names_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: plaintiff_names
+      suffix: txt
+  defendant_names_txt:
+    x_petey_id: '1_35'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 50.70000076293945
+      - 435.3450012207031
+      - 575.5910034179688
+      - 458.88299560546875
+      widget_type: text
+      path: UD-100[0].Page1[0].List1[0].FillText2[0]
+    description: 'alleges causes of action against DEFENDANT (name each):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: defendant_names
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: defendant_names_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: defendant_names
+      suffix: txt
+  plaintiff_type_other_specify_txt:
+    x_petey_id: '1_37'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 163.33099365234375
+      - 499.9859924316406
+      - 511.4880065917969
+      - 510.4909973144531
+      widget_type: text
+      path: UD-100[0].Page1[0].List2[0].Item2[0].Lia[0].SubLista[0].Lii3[0].FillText3[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: plaintiff_type_other_specify
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: plaintiff_type_other_specify_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: plaintiff_type_other_specify
+      suffix: txt
+  plaintiff_fictitious_business_nm:
+    x_petey_id: '1_39'
+    type: string
+    semantic_type: business_name
+    widget:
+      page: 1
+      rect:
+      - 65.4000015258789
+      - 554.9500122070312
+      - 575.9990234375
+      - 574.8270263671875
+      widget_type: text
+      path: UD-100[0].Page1[0].List2[0].Item2[0].Lib[0].FillText4[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: plaintiff_fictitious_business_name
+        type: string
+        semantic_type: business_name
+        pattern: null
+      to:
+        name: plaintiff_fictitious_business_nm
+        type: string
+        semantic_type: business_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: plaintiff_fictitious_business
+      suffix: nm
+  plaintiff_fictitious_business_name_ind:
+    x_petey_id: '1_38'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 65.39800262451172
+      - 543.8469848632812
+      - 74.39800262451172
+      - 552.8469848632812
+      widget_type: checkbox
+      path: UD-100[0].Page1[0].List2[0].Item2[0].Lib[0].CBChoice1_cb[0]
+    description: Plaintiff has complied with the fictitious business name laws and
+      is doing business under the fictitious name of
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: plaintiff_fictitious_business_name
+      suffix: ind
+  premises_address_txt:
+    x_petey_id: '1_40'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 65.4000015258789
+      - 597.5850219726562
+      - 575.9990234375
+      - 613.2640380859375
+      widget_type: text
+      path: UD-100[0].Page1[0].List3[0].SubList3[0].Lia[0].FillText6[0]
+    description: 'The venue is the court named above because defendant named above
+      is in possession of the premises located at (street address, apartment number,
+      city, zip code, and county):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: premises_address
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: premises_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      subject: premises_address
+      suffix: txt
+  premises_city_nm:
+    x_petey_id: '1_42'
+    type: string
+    semantic_type: city
+    widget:
+      page: 1
+      rect:
+      - 251.82699584960938
+      - 632.6649780273438
+      - 567.8270263671875
+      - 641.6909790039062
+      widget_type: text
+      path: UD-100[0].Page1[0].List3[0].SubList3[0].Lib[0].SubListb[0].Lii1[0].FillText10[0]
+    description: '(name of city):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: premises_city
+        type: string
+        semantic_type: city
+        pattern: null
+      to:
+        name: premises_city_nm
+        type: string
+        semantic_type: city
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_nm (type)'
+    x_petey_identifiers:
+      subject: premises_city
+      suffix: nm
+  premises_county_txt:
+    x_petey_id: '1_43'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 311.68499755859375
+      - 644.7969970703125
+      - 567.8289794921875
+      - 653.822998046875
+      widget_type: text
+      path: UD-100[0].Page1[0].List3[0].SubList3[0].Lib[0].SubListb[0].Lii2[0].FillText12[0]
+    description: '(name of county):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: premises_county
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: premises_county_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: premises_county
+      suffix: txt
+  premises_year_constructed_txt:
+    x_petey_id: '1_44'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 305.5570068359375
+      - 659.14599609375
+      - 393.9209899902344
+      - 668.166015625
+      widget_type: text
+      path: UD-100[0].Page1[0].List3[0].SubList3[0].Lic[0].TextField13[0]
+    description: '(approximate year):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: premises_year_constructed
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: premises_year_constructed_txt
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: premises_year_constructed
+      suffix: txt
+  plaintiff_interest_other_specify_txt:
+    x_petey_id: '1_46'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 353.1679992675781
+      - 678.1890258789062
+      - 570.6400146484375
+      - 689.7000122070312
+      widget_type: text
+      path: UD-100[0].Page1[0].List4[0].FillText120[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: plaintiff_interest_other_specify
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: plaintiff_interest_other_specify_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: plaintiff_interest_other_specify
+      suffix: txt
+  plaintiff_nm_2:
+    x_petey_id: '2_1'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 90.77100372314453
+      - 53.26300048828125
+      - 394.3420104980469
+      - 64.78302001953125
+      widget_type: text
+      path: UD-100[0].Page2[0].Header[0].TitlePartyName[0].Party1_ft[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: plaintiff_name_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: plaintiff_2_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; number moved before the suffix'
+    x_petey_identifiers:
+      subject: plaintiff
+      suffix: nm
+      iteration: '2'
+  defendant_nm_2:
+    x_petey_id: '2_2'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 90.77100372314453
+      - 67.552001953125
+      - 394.3420104980469
+      - 79.072021484375
+      widget_type: text
+      path: UD-100[0].Page2[0].Header[0].TitlePartyName[0].Party2_ft[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: defendant_name_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: defendant_2_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; number moved before the suffix'
+    x_petey_identifiers:
+      subject: defendant
+      suffix: nm
+      iteration: '2'
+  case_nbr_2:
+    x_petey_id: '2_3'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 400.0050048828125
+      - 63.16998291015625
+      - 572.8049926757812
+      - 77.55902099609375
+      widget_type: text
+      path: UD-100[0].Page2[0].Header[0].CaseNumber[0].CaseNumber_ft[0]
+    description: 'CASE NUMBER:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: case_number_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: case_2_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr; number moved before the suffix'
+    x_petey_identifiers:
+      subject: case
+      suffix: nbr
+      iteration: '2'
+  agreement_dt:
+    x_petey_id: '2_4'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 143.9010009765625
+      - 90.1619873046875
+      - 279.26300048828125
+      - 99.18798828125
+      widget_type: text
+      path: UD-100[0].Page2[0].List6[0].SubList6[0].Lia[0].DateField12[0]
+    description: 'On or about (date):'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MMM D, YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: agreement
+      suffix: dt
+  agreement_defendant_names_txt:
+    x_petey_id: '2_5'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 65.4000015258789
+      - 112.34100341796875
+      - 575.9990234375
+      - 134.9749755859375
+      widget_type: text
+      path: UD-100[0].Page2[0].List6[0].SubList6[0].Lia[0].FillText22[0]
+    description: 'defendant (name each):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: agreement_defendant_names
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: agreement_defendant_names_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: agreement_defendant_names
+      suffix: txt
+  other_tenancy_term_txt:
+    x_petey_id: '2_7'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 473.70001220703125
+      - 138.8790283203125
+      - 565.8740234375
+      - 150.40997314453125
+      widget_type: text
+      path: UD-100[0].Page2[0].List6[0].SubList6[0].Lia[0].SubLista[0].Li1[0].FillText116[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: other_tenancy_term
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: other_tenancy_term_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: other_tenancy_term
+      suffix: txt
+  agreed_rent_amt:
+    x_petey_id: '2_8'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 182.89999389648438
+      - 155.11798095703125
+      - 262.64300537109375
+      - 164.11798095703125
+      widget_type: text
+      path: UD-100[0].Page2[0].List6[0].SubList6[0].Lia[0].SubLista[0].Li2[0].dollar[0]
+    description: agreed to pay rent of Dollar amount
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: agreed_rent
+      suffix: amt
+  other_rent_payment_frequency_txt:
+    x_petey_id: '2_10'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 499.239990234375
+      - 155.10400390625
+      - 565.8740234375
+      - 164.13201904296875
+      widget_type: text
+      path: UD-100[0].Page2[0].List6[0].SubList6[0].Lia[0].SubLista[0].Li2[0].FillText115[0]
+    description: '(specify frequency):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: other_rent_payment_frequency
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: other_rent_payment_frequency_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: other_rent_payment_frequency
+      suffix: txt
+  other_rent_due_day:
+    x_petey_id: '2_12'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 403.7690124511719
+      - 167.76702880859375
+      - 566.3699951171875
+      - 177.416015625
+      widget_type: text
+      path: UD-100[0].Page2[0].List6[0].SubList6[0].Lia[0].SubLista[0].Li3[0].FillText114[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: other_rent_due
+      suffix: day
+  agreement_made_with_other_specify_txt:
+    x_petey_id: '2_15'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 280.3190002441406
+      - 209.5260009765625
+      - 564.822021484375
+      - 219.3170166015625
+      widget_type: text
+      path: UD-100[0].Page2[0].List6[0].SubList6[0].Lib[0].SubListb[0].Li4[0].FillText113[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: agreement_made_with_other_specify
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: agreement_made_with_other_specify_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: agreement_made_with_other_specify
+      suffix: txt
+  defendants_not_named_in_6a_ind:
+    x_petey_id: '2_16'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 65.39800262451172
+      - 225.18499755859375
+      - 74.39800262451172
+      - 234.18499755859375
+      widget_type: checkbox
+      path: UD-100[0].Page2[0].List6[0].SubList6[0].Lic[0].SixC[0]
+    description: The defendants not named in item 6a are
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: defendants_not_named_in_6a
+      suffix: ind
+  defendants_not_named_in_6a_other_specify_txt:
+    x_petey_id: '2_18'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 166.07699584960938
+      - 261.25
+      - 560.719970703125
+      - 271.49700927734375
+      widget_type: text
+      path: UD-100[0].Page2[0].List6[0].SubList6[0].Lic[0].SubListc[0].Li3[0].FillText113[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: defendants_not_named_in_6a_other_specify
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: defendants_not_named_in_6a_other_specify_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: defendants_not_named_in_6a_other_specify
+      suffix: txt
+  agreement_later_changed_specify_txt:
+    x_petey_id: '2_20'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 65.4000015258789
+      - 284.73199462890625
+      - 572.6740112304688
+      - 312.8070068359375
+      widget_type: text
+      path: UD-100[0].Page2[0].List6[0].SubList6[0].Lid[0].fl1001\.29[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: agreement_later_changed_specify
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: agreement_later_changed_specify_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: agreement_later_changed_specify
+      suffix: txt
+  agreement_later_changed_ind:
+    x_petey_id: '2_19'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 65.39800262451172
+      - 275.697998046875
+      - 74.39800262451172
+      - 284.697998046875
+      widget_type: checkbox
+      path: UD-100[0].Page2[0].List6[0].SubList6[0].Lid[0].SixD[0]
+    description: The agreement was later changed as follows
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: agreement_later_changed
+      suffix: ind
+  written_agreement_attached_ind:
+    x_petey_id: '2_21'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 65.39800262451172
+      - 315.7229919433594
+      - 74.39800262451172
+      - 324.7229919433594
+      widget_type: checkbox
+      path: UD-100[0].Page2[0].List6[0].SubList6[0].Lie[0].SixE[0]
+    description: A copy of the written agreement, including any addenda or attachments
+      that form the basis of this complaint, is attached and labeled Exhibit 1. (Required
+      for residential property, unless item 6f is checked. See Code of Civil Procedure
+      section 1166.)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: written_agreement_attached
+      suffix: ind
+  written_agreement_not_attached_ind:
+    x_petey_id: '2_22'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 65.39800262451172
+      - 339.6470031738281
+      - 74.39800262451172
+      - 348.6470031738281
+      widget_type: checkbox
+      path: UD-100[0].Page2[0].List6[0].SubList6[0].Lif[0].SixF[0]
+    description: '(For residential property) A copy of the written agreement is not
+      attached because (specify reason):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: written_agreement_not_attached
+      suffix: ind
+  tenant_protection_act_exempt_subpart_txt:
+    x_petey_id: '2_25'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 172.99400329589844
+      - 407.06298828125
+      - 309.0409851074219
+      - 417.5710144042969
+      widget_type: text
+      path: UD-100[0].Page2[0].List7[0].Item7[0].Lia[0].FillText206[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: tenant_protection_act_exempt_subpart
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: tenant_protection_act_exempt_subpart_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: tenant_protection_act_exempt_subpart
+      suffix: txt
+  terminated_at_fault_just_cause_ind:
+    x_petey_id: '2_26'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 65.39800262451172
+      - 450.85101318359375
+      - 74.39800262451172
+      - 459.85101318359375
+      widget_type: checkbox
+      path: UD-100[0].Page2[0].List8[0].SubList8[0].Lia[0].TwoAc[0]
+    description: The tenancy was terminated for at-fault just cause (Civil Code, section
+      1946.2(b)(1)).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: terminated_at_fault_just_cause
+      suffix: ind
+  terminated_no_fault_just_cause_ind:
+    x_petey_id: '2_27'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 65.39800262451172
+      - 468.093994140625
+      - 74.39800262451172
+      - 477.093994140625
+      widget_type: checkbox
+      path: UD-100[0].Page2[0].List8[0].SubList8[0].Lib[0].TwoAb[0]
+    description: The tenancy was terminated for no-fault just cause (Civil Code, section
+      1946.2(b)(2)) and the plaintiff (check one)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: terminated_no_fault_just_cause
+      suffix: ind
+  waived_final_month_rent_amt:
+    x_petey_id: '2_29'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 265.1549987792969
+      - 496.6809997558594
+      - 354.07501220703125
+      - 507.1889953613281
+      widget_type: text
+      path: UD-100[0].Page2[0].List8[0].SubList8[0].Lib[0].SubListb[0].Li1[0].FillText206[0]
+    description: section 1946.2(d)(2), in the amount of Dollar Amount
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: waived_final_month_rent
+      suffix: amt
+  direct_payment_rent_amt:
+    x_petey_id: '2_30'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 441.1050109863281
+      - 510.68701171875
+      - 532.8159790039062
+      - 519.68701171875
+      widget_type: text
+      path: UD-100[0].Page2[0].List8[0].SubList8[0].Lib[0].SubListb[0].Li2[0].FillText208[0]
+    description: Dollar Amount
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: direct_payment_rent
+      suffix: amt
+  direct_payment_defendants_and_amounts_txt:
+    x_petey_id: '2_31'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 101.06800079345703
+      - 532.4420166015625
+      - 559.1099853515625
+      - 571.7000122070312
+      widget_type: text
+      path: UD-100[0].Page2[0].List8[0].SubList8[0].Lib[0].SubListb[0].Li2[0].FillText110[0]
+    description: 'to (name each defendant and amount given to each):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: direct_payment_defendants_and_amounts
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: direct_payment_defendants_and_amounts_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: direct_payment_defendants_and_amounts
+      suffix: txt
+  recover_8b_relocation_assistance_damages_ind:
+    x_petey_id: '2_32'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 65.4000015258789
+      - 576.4970092773438
+      - 74.4000015258789
+      - 585.4970092773438
+      widget_type: checkbox
+      path: UD-100[0].Page2[0].List8[0].SubList8[0].Lic[0].TwoA[0]
+    description: Because defendant failed to vacate, plaintiff is seeking to recover
+      the total amount in 8b as damages in this action.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: recover_8b_relocation_assistance_damages
+      suffix: ind
+  served_notice_defendants_ind:
+    x_petey_id: '2_33'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 2
+      rect:
+      - 65.4000015258789
+      - 594.5360107421875
+      - 74.4000015258789
+      - 603.5360107421875
+      widget_type: checkbox
+      path: UD-100[0].Page2[0].List9[0].Lia[0].Seven[0]
+    description: 'Defendant (name each):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: served_notice_defendants
+      suffix: ind
+  served_notice_defendant_names_txt:
+    x_petey_id: '2_34'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 82.23300170898438
+      - 594.5419921875
+      - 558.4959716796875
+      - 618.614013671875
+      widget_type: text
+      path: UD-100[0].Page2[0].List9[0].Lia[0].fl1001\.324[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: served_notice_defendant_names
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: served_notice_defendant_names_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: served_notice_defendant_names
+      suffix: txt
+  notice_perform_covenants_served_dt:
+    x_petey_id: '2_36'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 508.0790100097656
+      - 677.3280029296875
+      - 564.1099853515625
+      - 686.4409790039062
+      widget_type: text
+      path: UD-100[0].Page2[0].List9[0].Lia[0].Li7[0].DateField15[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{M/D/YY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: notice_perform_covenants_served
+      suffix: dt
+  other_notice_type_specify_txt:
+    x_petey_id: '2_37'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 299.781005859375
+      - 692.22998046875
+      - 569.9110107421875
+      - 715.9080200195312
+      widget_type: text
+      path: UD-100[0].Page2[0].List9[0].Lia[0].Li8[0].fl1001\.324[0]
+    description: specify other
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: other_notice_type_specify
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: other_notice_type_specify_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: other_notice_type_specify
+      suffix: txt
+  plaintiff_nm_3:
+    x_petey_id: '3_1'
+    type: string
+    widget:
+      page: 3
+      rect:
+      - 90.77100372314453
+      - 53.3480224609375
+      - 394.3420104980469
+      - 64.86798095703125
+      widget_type: text
+      path: UD-100[0].Page3[0].Header[0].TitlePartyName[0].Party1_ft[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: plaintiff_name_3
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: plaintiff_3_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; number moved before the suffix'
+    x_petey_identifiers:
+      subject: plaintiff
+      suffix: nm
+      iteration: '3'
+  defendant_nm_3:
+    x_petey_id: '3_2'
+    type: string
+    widget:
+      page: 3
+      rect:
+      - 90.77100372314453
+      - 66.9000244140625
+      - 394.3420104980469
+      - 78.41998291015625
+      widget_type: text
+      path: UD-100[0].Page3[0].Header[0].TitlePartyName[0].Party2_ft[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: defendant_name_3
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: defendant_3_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; number moved before the suffix'
+    x_petey_identifiers:
+      subject: defendant
+      suffix: nm
+      iteration: '3'
+  case_nbr_3:
+    x_petey_id: '3_3'
+    type: string
+    widget:
+      page: 3
+      rect:
+      - 400.0050048828125
+      - 63.2550048828125
+      - 572.8049926757812
+      - 77.64398193359375
+      widget_type: text
+      path: UD-100[0].Page3[0].Header[0].CaseNumber[0].CaseNumber_ft[0]
+    description: 'CASE NUMBER:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: case_number_3
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: case_3_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr; number moved before the suffix'
+    x_petey_identifiers:
+      subject: case
+      suffix: nbr
+      iteration: '3'
+  notice_expiration_dt:
+    x_petey_id: '3_4'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 3
+      rect:
+      - 127.30999755859375
+      - 94.91497802734375
+      - 249.27200317382812
+      - 103.94097900390625
+      widget_type: text
+      path: UD-100[0].Page3[0].List9[0].Item9[0].Lib[0].SubListb[0].Li1[0].DateField45[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MMM D, YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: notice_expiration
+      suffix: dt
+  notice_election_of_forfeiture_ind:
+    x_petey_id: '3_5'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 65.4000015258789
+      - 141.677978515625
+      - 74.4000015258789
+      - 150.677978515625
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List9[0].Item9[0].Lid[0].SevenD[0]
+    description: The notice included an election of forfeiture.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: notice_election_of_forfeiture
+      suffix: ind
+  notice_attached_exhibit_2_ind:
+    x_petey_id: '3_6'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 65.4000015258789
+      - 158.0989990234375
+      - 74.4000015258789
+      - 167.0989990234375
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List9[0].Item9[0].Lie[0].SevenE[0]
+    description: A copy of the notice is attached and labeled Exhibit 2. (Required
+      for residential property. (Code Civ. Proc., § 1166.) When Civil Code section
+      1946.2(c) applies and two notices are required, provide copies of both.)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: notice_attached_exhibit_2
+      suffix: ind
+  defendants_served_different_notice_attachment_10c_ind:
+    x_petey_id: '3_7'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 65.4000015258789
+      - 185.12200927734375
+      - 74.4000015258789
+      - 194.12200927734375
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List9[0].Item9[0].Lif[0].SevenF[0]
+    description: One or more defendants were served (1) with the prior required notice
+      under Civil Code section 1946.2(c), (2) with a different notice, (3) on a different
+      date, or (4) in a different manner, as stated in Attachment 10c. (Check item
+      10c and attach a statement providing the information required by items 9a–e
+      and 10 for each defendant and notice.)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: defendants_served_different_notice_attachment_10c
+      suffix: ind
+  notice_served_as_follows_ind:
+    x_petey_id: '3_8'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 65.4000015258789
+      - 223.052978515625
+      - 74.4000015258789
+      - 232.052978515625
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].EightA[0]
+    description: 'The notice in item 9a was served on the defendant named in item
+      9a as follows:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: notice_served_as_follows
+      suffix: ind
+  served_personally_ind:
+    x_petey_id: '3_9'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 83.80799865722656
+      - 238.02001953125
+      - 92.80799865722656
+      - 247.02001953125
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li1[0].EightA12[0]
+    description: By personally handing a copy to defendant
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: served_personally
+      suffix: ind
+  served_personally_dt:
+    x_petey_id: '3_10'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 3
+      rect:
+      - 318.79901123046875
+      - 238.051025390625
+      - 440.760986328125
+      - 247.0770263671875
+      widget_type: text
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li1[0].DateField21[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MMM D, YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: served_personally
+      suffix: dt
+  served_substituted_ind:
+    x_petey_id: '3_11'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 83.80799865722656
+      - 251.81597900390625
+      - 92.80799865722656
+      - 260.81597900390625
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li2[0].EightA12[0]
+    description: By leaving a copy with
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: served_substituted
+      suffix: ind
+  served_substituted_nm:
+    x_petey_id: '3_12'
+    type: string
+    widget:
+      page: 3
+      rect:
+      - 283.35198974609375
+      - 251.10699462890625
+      - 549.6630249023438
+      - 261.61199951171875
+      widget_type: text
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li2[0].FillText164[0]
+    description: '(name or description):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: served_substituted_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: served_substituted_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: served_substituted
+      suffix: nm
+  served_substituted_dt:
+    x_petey_id: '3_13'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 3
+      rect:
+      - 284.6289978027344
+      - 267.2249755859375
+      - 408.6159973144531
+      - 276.2509765625
+      widget_type: text
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li2[0].DateField14[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MMM D, YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: served_substituted
+      suffix: dt
+  served_substituted_mailed_dt:
+    x_petey_id: '3_15'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 3
+      rect:
+      - 124.75499725341797
+      - 292.0539855957031
+      - 211.92799377441406
+      - 301.89599609375
+      widget_type: text
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li2[0].DateField15[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MMM D, YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: served_substituted_mailed
+      suffix: dt
+  served_posting_ind:
+    x_petey_id: '3_16'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 83.80799865722656
+      - 308.81201171875
+      - 92.80799865722656
+      - 317.81201171875
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li3[0].EightA3[0]
+    description: By posting a copy on the premises
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: served_posting
+      suffix: ind
+  served_posting_dt:
+    x_petey_id: '3_17'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 3
+      rect:
+      - 283.1960144042969
+      - 308.8429870605469
+      - 405.1579895019531
+      - 317.8689880371094
+      widget_type: text
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li3[0].DateField16[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MMM D, YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: served_posting
+      suffix: dt
+  served_posting_giving_and_mailing_ind:
+    x_petey_id: '3_18'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 83.80799865722656
+      - 322.30499267578125
+      - 92.80799865722656
+      - 331.30499267578125
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li3[0].EightA3B[0]
+    description: AND giving a copy to a person found residing at the premises AND
+      mailing a copy to defendant at the premises
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: served_posting_giving_and_mailing
+      suffix: ind
+  served_posting_mailed_dt:
+    x_petey_id: '3_19'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 3
+      rect:
+      - 124.75499725341797
+      - 336.4949951171875
+      - 211.92799377441406
+      - 346.3370056152344
+      widget_type: text
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li3[0].DateField15[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MMM D, YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: served_posting_mailed
+      suffix: dt
+  served_certified_registered_mail_ind:
+    x_petey_id: '3_21'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 83.80799865722656
+      - 380.52899169921875
+      - 92.80799865722656
+      - 389.52899169921875
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li4[0].Eighta4[0]
+    description: '(Not for 3-day notice; see Civil Code section 1946 before using.)
+      By sending a copy by certified or registered mail addressed to defendant on
+      (date):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: served_certified_registered_mail
+      suffix: ind
+  served_commercial_lease_manner_ind:
+    x_petey_id: '3_22'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 83.80799865722656
+      - 403.75201416015625
+      - 92.80799865722656
+      - 412.75201416015625
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li5[0].Eighta5[0]
+    description: (Not for residential tenancies; see Civil Code section 1953 before
+      using.) In the manner specified in a written commercial lease between the parties
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: served_commercial_lease_manner
+      suffix: ind
+  served_joint_written_agreement_ind:
+    x_petey_id: '3_23'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 65.4000015258789
+      - 427.54400634765625
+      - 74.4000015258789
+      - 436.54400634765625
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List10[0].Item10[0].LI2[0].Eightb[0]
+    label_source: llm
+    x_petey_identifiers:
+      subject: served_joint_written_agreement
+      suffix: ind
+  served_joint_written_agreement_nm:
+    x_petey_id: '3_24'
+    type: string
+    widget:
+      page: 3
+      rect:
+      - 118.28600311279297
+      - 427.0539855957031
+      - 567.8690185546875
+      - 438.052001953125
+      widget_type: text
+      path: UD-100[0].Page3[0].List10[0].Item10[0].LI2[0].FillText158[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: served_joint_written_agreement_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: served_joint_written_agreement_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: served_joint_written_agreement
+      suffix: nm
+  service_defendants_attachment_10c_ind:
+    x_petey_id: '3_25'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 65.4000015258789
+      - 454.5610046386719
+      - 74.4000015258789
+      - 463.5610046386719
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List10[0].Item10[0].LI3[0].Eightc[0]
+    description: Information about service of notice on the defendants alleged in
+      item 9f is stated in Attachment 10c.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: service_defendants_attachment_10c
+      suffix: ind
+  proof_of_service_exhibit_3_ind:
+    x_petey_id: '3_26'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 65.4000015258789
+      - 470.1629943847656
+      - 74.4000015258789
+      - 479.1629943847656
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List10[0].Item10[0].LI4[0].Eightd[0]
+    description: Proof of service of the notice in item 9a is attached and labeled
+      Exhibit 3.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: proof_of_service_exhibit_3
+      suffix: ind
+  rental_assistance_statements_ind:
+    x_petey_id: '3_27'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 50.70899963378906
+      - 487.57598876953125
+      - 59.70899963378906
+      - 496.57598876953125
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List11[0].CheckBox110[0]
+    description: Statements regarding rental assistance (Required in all actions based
+      on nonpayment of rent or any other financial obligation. Plaintiff must complete
+      items 11a–d and, if later seeking a default judgment, will also need to file
+      Verification by Landlord Regarding Rental Assistance—Unlawful Detainer (form
+      UD-120).)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: rental_assistance_statements
+      suffix: ind
+  possession_demanded_fixed_term_lease_expiration_ind:
+    x_petey_id: '3_32'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 50.70000076293945
+      - 638.739990234375
+      - 59.70000076293945
+      - 647.739990234375
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List12[0].Nine[0]
+    description: Plaintiff demands possession from each defendant because of expiration
+      of a fixed-term lease.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: possession_demanded_fixed_term_lease_expiration
+      suffix: ind
+  notice_rent_due_ind:
+    x_petey_id: '3_33'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 50.70000076293945
+      - 656.886962890625
+      - 59.70000076293945
+      - 665.8870239257812
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List13[0].Ten[0]
+    description: At the time the 3-day notice to pay rent or quit was served, the
+      amount of rent due was
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: notice_rent_due
+      suffix: ind
+  notice_rent_due_amt:
+    x_petey_id: '3_34'
+    type: number
+    semantic_type: money
+    widget:
+      page: 3
+      rect:
+      - 424.1289978027344
+      - 656.113037109375
+      - 549.1669921875
+      - 666.7490234375
+      widget_type: text
+      path: UD-100[0].Page3[0].List13[0].FillText209[0]
+    description: Dollar Amount
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: notice_rent_due
+      suffix: amt
+  fair_rental_value_ind:
+    x_petey_id: '3_35'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 50.70000076293945
+      - 674.875
+      - 59.70000076293945
+      - 683.875
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List14[0].Eleven[0]
+    description: The fair rental value of the premises is
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: fair_rental_value
+      suffix: ind
+  fair_rental_value_amt:
+    x_petey_id: '3_36'
+    type: number
+    semantic_type: money
+    widget:
+      page: 3
+      rect:
+      - 231.531005859375
+      - 674.4100341796875
+      - 345.90899658203125
+      - 684.427978515625
+      widget_type: text
+      path: UD-100[0].Page3[0].List14[0].FillText208[0]
+    description: Dollar Amount
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: fair_rental_value
+      suffix: amt
+  possession_malicious_statutory_damages_ind:
+    x_petey_id: '3_37'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 50.70000076293945
+      - 692.2890014648438
+      - 59.70000076293945
+      - 701.2890014648438
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List15[0].Twelve[0]
+    description: Defendant's continued possession is malicious, and plaintiff is entitled
+      to statutory damages under Code of Civil Procedure section 1174(b). (State specific
+      facts supporting a claim up to $600 in Attachment 15.)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: possession_malicious_statutory_damages
+      suffix: ind
+  plaintiff_nm_4:
+    x_petey_id: '4_1'
+    type: string
+    widget:
+      page: 4
+      rect:
+      - 90.77100372314453
+      - 52.69598388671875
+      - 394.3420104980469
+      - 64.21600341796875
+      widget_type: text
+      path: UD-100[0].Page4[0].Header[0].TitlePartyName[0].Party1_ft[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: plaintiff_name_4
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: plaintiff_4_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; number moved before the suffix'
+    x_petey_identifiers:
+      subject: plaintiff
+      suffix: nm
+      iteration: '4'
+  defendant_nm_4:
+    x_petey_id: '4_3'
+    type: string
+    widget:
+      page: 4
+      rect:
+      - 90.77100372314453
+      - 66.24798583984375
+      - 394.3420104980469
+      - 77.76800537109375
+      widget_type: text
+      path: UD-100[0].Page4[0].Header[0].TitlePartyName[0].Party2_ft[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: defendant_name_4
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: defendant_4_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; number moved before the suffix'
+    x_petey_identifiers:
+      subject: defendant
+      suffix: nm
+      iteration: '4'
+  case_nbr_4:
+    x_petey_id: '4_2'
+    type: string
+    widget:
+      page: 4
+      rect:
+      - 400.0050048828125
+      - 62.60302734375
+      - 572.8049926757812
+      - 76.99200439453125
+      widget_type: text
+      path: UD-100[0].Page4[0].Header[0].CaseNumber[0].CaseNumber_ft[0]
+    description: 'CASE NUMBER:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: case_number_4
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: case_4_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr; number moved before the suffix'
+    x_petey_identifiers:
+      subject: case
+      suffix: nbr
+      iteration: '4'
+  written_agreement_attorney_fees_ind:
+    x_petey_id: '4_4'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 4
+      rect:
+      - 50.71200180053711
+      - 87.635986328125
+      - 59.71200180053711
+      - 96.635986328125
+      widget_type: checkbox
+      path: UD-100[0].Page4[0].List16[0].Thirteen[0]
+    description: A written agreement between the parties provides for attorney fees.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: written_agreement_attorney_fees
+      suffix: ind
+  rent_or_eviction_control_ordinance_ind:
+    x_petey_id: '4_5'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 4
+      rect:
+      - 50.71200180053711
+      - 105.11700439453125
+      - 59.71200180053711
+      - 114.11700439453125
+      widget_type: checkbox
+      path: UD-100[0].Page4[0].List17[0].Fourteen[0]
+    description: Defendant's tenancy is subject to the local rent control or eviction
+      control ordinance of
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: rent_or_eviction_control_ordinance
+      suffix: ind
+  rent_or_eviction_control_ordinance_description_txt:
+    x_petey_id: '4_6'
+    type: string
+    semantic_type: description
+    widget:
+      page: 4
+      rect:
+      - 65.39800262451172
+      - 126.36102294921875
+      - 565.8289794921875
+      - 170.72998046875
+      widget_type: text
+      path: UD-100[0].Page4[0].List17[0].FillText32[0]
+    description: '(city or county, title of ordinance, and date of passage):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: rent_or_eviction_control_ordinance_description
+        type: string
+        semantic_type: description
+        pattern: null
+      to:
+        name: rent_or_eviction_control_ordinance_description_txt
+        type: string
+        semantic_type: description
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: description -> description_txt'
+    x_petey_identifiers:
+      subject: rent_or_eviction_control_ordinance_description
+      suffix: txt
+  other_allegations_attachment_18_ind:
+    x_petey_id: '4_7'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 4
+      rect:
+      - 50.722999572753906
+      - 191.1820068359375
+      - 59.722999572753906
+      - 200.1820068359375
+      widget_type: checkbox
+      path: UD-100[0].Page4[0].List18[0].Fifteen[0]
+    description: Other allegations are stated in Attachment 18.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: other_allegations_attachment_18
+      suffix: ind
+  request_past_due_rent_amt:
+    x_petey_id: '4_12'
+    type: number
+    semantic_type: money
+    widget:
+      page: 4
+      rect:
+      - 158.16200256347656
+      - 273.13201904296875
+      - 234.1179962158203
+      - 283.6400146484375
+      widget_type: text
+      path: UD-100[0].Page4[0].List20[0].Item20[0].Lic[0].FillText36[0]
+    description: Dollar Amount
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: request_past_due_rent
+      suffix: amt
+  plaintiff_requests:
+    x_petey_id: '4_32'
+    type: category
+    values:
+    - request_waived_rent_or_relocation_damages_ind
+    - request_damages_from_date_ind
+    - request_past_due_rent_ind
+    - request_attorney_fees_ind
+    - request_forfeiture_of_agreement_ind
+    - request_statutory_damages_ind
+    - request_other_ind
+    widgets:
+      request_waived_rent_or_relocation_damages_ind:
+        page: 4
+        rect:
+        - 266.2969970703125
+        - 245.3189697265625
+        - 275.2969970703125
+        - 254.3189697265625
+        widget_type: checkbox
+        path: UD-100[0].Page4[0].List20[0].Item20[0].Lif[0].Seventeenc1[0]
+        on_state: 'Yes'
+        caption: f
+        x_petey_caption_source: page_text
+      request_damages_from_date_ind:
+        page: 4
+        rect:
+        - 266.2969970703125
+        - 270.95599365234375
+        - 275.2969970703125
+        - 279.95599365234375
+        widget_type: checkbox
+        path: UD-100[0].Page4[0].List20[0].Item20[0].Lig[0].Seventeenf[0]
+        on_state: 'Yes'
+        caption: g
+        x_petey_caption_source: page_text
+      request_past_due_rent_ind:
+        page: 4
+        rect:
+        - 65.39800262451172
+        - 273.70501708984375
+        - 74.39800262451172
+        - 282.7049865722656
+        widget_type: checkbox
+        path: UD-100[0].Page4[0].List20[0].Item20[0].Lic[0].Seventeenc2[0]
+        on_state: 'Yes'
+        caption: Past-due rent of
+        x_petey_caption_source: tooltip
+      request_attorney_fees_ind:
+        page: 4
+        rect:
+        - 65.39800262451172
+        - 289.09698486328125
+        - 74.39800262451172
+        - 298.09698486328125
+        widget_type: checkbox
+        path: UD-100[0].Page4[0].List20[0].Item20[0].Lid[0].Seventeend[0]
+        on_state: 'Yes'
+        caption: Reasonable attorney fees.
+        x_petey_caption_source: tooltip
+      request_forfeiture_of_agreement_ind:
+        page: 4
+        rect:
+        - 65.39800262451172
+        - 305.1050109863281
+        - 74.39800262451172
+        - 314.1050109863281
+        widget_type: checkbox
+        path: UD-100[0].Page4[0].List20[0].Item20[0].Lie[0].Seventeene[0]
+        on_state: 'Yes'
+        caption: Forfeiture of the agreement.
+        x_petey_caption_source: tooltip
+      request_statutory_damages_ind:
+        page: 4
+        rect:
+        - 266.2969970703125
+        - 307.2959899902344
+        - 275.2969970703125
+        - 316.2959899902344
+        widget_type: checkbox
+        path: UD-100[0].Page4[0].List20[0].Item20[0].Lih[0].Seventeeng[0]
+        on_state: 'Yes'
+        caption: h
+        x_petey_caption_source: page_text
+      request_other_ind:
+        page: 4
+        rect:
+        - 266.2969970703125
+        - 323.3030090332031
+        - 275.2969970703125
+        - 332.3030090332031
+        widget_type: checkbox
+        path: UD-100[0].Page4[0].List20[0].Item20[0].Lii[0].Seventeenh[0]
+        on_state: 'Yes'
+        caption: Other (specify)
+        x_petey_caption_source: page_text
+    label_source: llm
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-25 13:55:51'
+      from:
+      - request_waived_rent_or_relocation_damages_ind
+      - request_damages_from_date_ind
+      - request_past_due_rent_ind
+      - request_attorney_fees_ind
+      - request_forfeiture_of_agreement_ind
+      - request_statutory_damages_ind
+      - request_other_ind
+      name_from: labeler
+    x_petey_identifiers:
+      subject: plaintiff_requests
+  request_waived_rent_or_relocation_damages_amt:
+    x_petey_id: '4_9'
+    type: number
+    semantic_type: money
+    widget:
+      page: 4
+      rect:
+      - 369.22601318359375
+      - 256.26397705078125
+      - 460.8280029296875
+      - 266.77197265625
+      widget_type: text
+      path: UD-100[0].Page4[0].List20[0].Item20[0].Lif[0].FillText37[0]
+    description: Dollar Amount
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: num
+      pictures:
+        format:
+        - num{zz,zzz,zz9.99}
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: request_waived_rent_or_relocation_damages
+      suffix: amt
+  request_damages_from_dt:
+    x_petey_id: '4_13'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 4
+      rect:
+      - 289.9639892578125
+      - 283.05999755859375
+      - 413.53399658203125
+      - 292.05999755859375
+      widget_type: text
+      path: UD-100[0].Page4[0].List20[0].Item20[0].Lig[0].DateField51[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MMMM D, YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: request_damages_from
+      suffix: dt
+  request_other_specify_txt:
+    x_petey_id: '4_18'
+    type: string
+    widget:
+      page: 4
+      rect:
+      - 267.00299072265625
+      - 333.093994140625
+      - 575.9959716796875
+      - 393.0090026855469
+      widget_type: text
+      path: UD-100[0].Page4[0].List20[0].Item20[0].Lii[0].text124[0]
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: request_other_specify
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: request_other_specify_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: request_other_specify
+      suffix: txt
+  pages_attached_ind:
+    x_petey_id: '4_19'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 4
+      rect:
+      - 50.70000076293945
+      - 410.06298828125
+      - 59.70000076293945
+      - 419.06298828125
+      widget_type: checkbox
+      path: UD-100[0].Page4[0].List21[0].Eighteen[0]
+    description: Pages attached
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: pages_attached
+      suffix: ind
+  pages_attached_cnt:
+    x_petey_id: '4_20'
+    type: integer
+    semantic_type: count
+    widget:
+      page: 4
+      rect:
+      - 240.82000732421875
+      - 409.3290100097656
+      - 276.77801513671875
+      - 419.3999938964844
+      widget_type: text
+      path: UD-100[0].Page4[0].List21[0].FillText215[0]
+    description: '(specify number of pages):'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: pages_attached
+      suffix: cnt
+  assistant_nm:
+    x_petey_id: '4_22'
+    type: string
+    widget:
+      page: 4
+      rect:
+      - 138.12899780273438
+      - 481.5159912109375
+      - 343.3999938964844
+      - 490.5159912109375
+      widget_type: text
+      path: UD-100[0].Page4[0].List22[0].Item22[0].Lia[0].TextField40[0]
+    description: 'Assistant''s name:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:15'
+      from:
+        name: assistant_nm
+        type: string
+        semantic_type: person_name
+        pattern: null
+      to:
+        name: assistant_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: person_name is no longer assigned (it changed nothing)
+    x_petey_identifiers:
+      subject: assistant
+      suffix: nm
+  assistant_address_txt:
+    x_petey_id: '4_25'
+    type: string
+    widget:
+      page: 4
+      rect:
+      - 65.39800262451172
+      - 507.1449890136719
+      - 343.38299560546875
+      - 539.8280029296875
+      widget_type: text
+      path: UD-100[0].Page4[0].List22[0].Item22[0].Lib[0].TextField41[0]
+    description: 'Street address, city, and zip code:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: assistant_address
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: assistant_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      subject: assistant_address
+      suffix: txt
+  assistant_phone_nbr:
+    x_petey_id: '4_23'
+    type: string
+    semantic_type: phone
+    pattern: ^\(\d{3}\)\ \d{3}\-\d{4}$
+    widget:
+      page: 4
+      rect:
+      - 436.156005859375
+      - 480.17498779296875
+      - 573.2239990234375
+      - 489.17498779296875
+      widget_type: text
+      path: UD-100[0].Page4[0].List22[0].Item22[0].Lic[0].Phone_ft[0]
+    description: 'Telephone Number:'
+    x_petey_description_source: tooltip
+    x_petey_validation_source: xfa
+    x_petey_xfa:
+      kind: text
+      picture: text{'('999')' 999-9999}
+      pictures:
+        format:
+        - text{'('999')' 999-9999}
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: assistant_phone_number
+        type: string
+        semantic_type: phone
+        pattern: ^\(\d{3}\)\ \d{3}\-\d{4}$
+      to:
+        name: assistant_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^\(\d{3}\)\ \d{3}\-\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      subject: assistant_phone
+      suffix: nbr
+  assistant_county_of_registration_txt:
+    x_petey_id: '4_24'
+    type: string
+    widget:
+      page: 4
+      rect:
+      - 463.9800109863281
+      - 495.8219909667969
+      - 573.469970703125
+      - 504.8219909667969
+      widget_type: text
+      path: UD-100[0].Page4[0].List22[0].Item22[0].Lid[0].TextField42[0]
+    description: 'County of registration:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: assistant_county_of_registration
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: assistant_county_of_registration_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: assistant_county_of_registration
+      suffix: txt
+  assistant_registration_nbr:
+    x_petey_id: '4_26'
+    type: string
+    widget:
+      page: 4
+      rect:
+      - 442.28399658203125
+      - 510.75299072265625
+      - 573.469970703125
+      - 519.7529907226562
+      widget_type: text
+      path: UD-100[0].Page4[0].List22[0].Item22[0].Lie[0].TextField43[0]
+    description: 'Registration Number:'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:31'
+      from:
+        name: assistant_registration_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: assistant_registration_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+    x_petey_identifiers:
+      subject: assistant_registration
+      suffix: nbr
+  assistant_expires_dt:
+    x_petey_id: '4_27'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 4
+      rect:
+      - 448.739013671875
+      - 527.446044921875
+      - 573.469970703125
+      - 536.4719848632812
+      widget_type: text
+      path: UD-100[0].Page4[0].List22[0].Item22[0].Lif[0].DateField26[0]
+    description: 'Expires on (date):'
+    x_petey_description_source: tooltip
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MMMM D, YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: assistant_expires
+      suffix: dt
+  plaintiff_or_attorney_dt:
+    x_petey_id: '4_28'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 4
+      rect:
+      - 61.33000183105469
+      - 549.8619995117188
+      - 176.7570037841797
+      - 558.8619995117188
+      widget_type: text
+      path: UD-100[0].Page4[0].Sign1[0].DateField27[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MMMM D, YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: plaintiff_or_attorney
+      suffix: dt
+  plaintiff_or_attorney_nm:
+    x_petey_id: '4_29'
+    type: string
+    widget:
+      page: 4
+      rect:
+      - 36.0
+      - 569.8040161132812
+      - 275.8760070800781
+      - 582.1290283203125
+      widget_type: text
+      path: UD-100[0].Page4[0].Sign1[0].FillText56[0]
+    description: Type or Print Name
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:15'
+      from:
+        name: plaintiff_or_attorney_nm
+        type: string
+        semantic_type: person_name
+        pattern: null
+      to:
+        name: plaintiff_or_attorney_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: person_name is no longer assigned (it changed nothing)
+    x_petey_identifiers:
+      subject: plaintiff_or_attorney
+      suffix: nm
+  verification_dt:
+    x_petey_id: '4_30'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 4
+      rect:
+      - 59.70100021362305
+      - 663.5650024414062
+      - 176.7570037841797
+      - 672.5650024414062
+      widget_type: text
+      path: UD-100[0].Page4[0].Verification[0].DateField29[0]
+    x_petey_xfa:
+      kind: date
+      pictures:
+        format:
+        - date{MMMM D, YYYY}
+    label_source: llm
+    x_petey_identifiers:
+      subject: verification
+      suffix: dt
+  verification_plaintiff_nm:
+    x_petey_id: '4_31'
+    type: string
+    widget:
+      page: 4
+      rect:
+      - 36.0
+      - 684.9810180664062
+      - 275.8760070800781
+      - 697.3060302734375
+      widget_type: text
+      path: UD-100[0].Page4[0].Verification[0].FillText58[0]
+    description: Type or Print Name
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:15'
+      from:
+        name: verification_plaintiff_nm
+        type: string
+        semantic_type: person_name
+        pattern: null
+      to:
+        name: verification_plaintiff_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: person_name is no longer assigned (it changed nothing)
+    x_petey_identifiers:
+      subject: verification_plaintiff
+      suffix: nm
+  plaintiff_type:
+    x_petey_id: '1_36'
+    type: category
+    values:
+    - individual
+    - public_agency
+    - other
+    - partnership
+    - corporation
+    widgets:
+      individual:
+        page: 1
+        rect:
+        - 83.80799865722656
+        - 474.34100341796875
+        - 92.80799865722656
+        - 483.34100341796875
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].List2[0].Item2[0].Lia[0].SubLista[0].Lii1[0].TwoA[0]
+        on_state: '1'
+        caption: an individual over the age of 18 years.
+        x_petey_caption_source: page_choice
+      public_agency:
+        page: 1
+        rect:
+        - 83.80799865722656
+        - 486.9469909667969
+        - 92.80799865722656
+        - 495.9469909667969
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].List2[0].Item2[0].Lia[0].SubLista[0].Lii2[0].TwoA[0]
+        on_state: '2'
+        caption: a public agency
+        x_petey_caption_source: page_text
+      other:
+        page: 1
+        rect:
+        - 83.80799865722656
+        - 500.8169860839844
+        - 92.80799865722656
+        - 509.8169860839844
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].List2[0].Item2[0].Lia[0].SubLista[0].Lii3[0].TwoA[0]
+        on_state: '3'
+        caption: other (specify)
+        x_petey_caption_source: page_text
+      partnership:
+        page: 1
+        rect:
+        - 83.80799865722656
+        - 514.551025390625
+        - 92.80799865722656
+        - 523.551025390625
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].List2[0].Item2[0].Lia[0].SubLista[0].Lii4[0].TwoA[0]
+        on_state: '4'
+        caption: a partnership
+        x_petey_caption_source: page_text
+      corporation:
+        page: 1
+        rect:
+        - 83.80799865722656
+        - 526.178955078125
+        - 92.80799865722656
+        - 535.178955078125
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].List2[0].Item2[0].Lia[0].SubLista[0].Lii5[0].TwoA[0]
+        on_state: '5'
+        caption: a corporation
+        x_petey_caption_source: page_text
+    description: an individual over the age of 18 years.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - plaintiff_type::individual
+      - plaintiff_type::public_agency
+      - plaintiff_type::other
+      - plaintiff_type::partnership
+      - plaintiff_type::corporation
+    x_petey_identifiers:
+      subject: plaintiff_type
+  premises_location:
+    x_petey_id: '1_41'
+    type: category
+    values:
+    - city_limits
+    - unincorporated_area
+    widgets:
+      city_limits:
+        page: 1
+        rect:
+        - 83.80799865722656
+        - 632.6649780273438
+        - 92.80799865722656
+        - 641.6649780273438
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].List3[0].SubList3[0].Lib[0].SubListb[0].Lii1[0].Four[0]
+        on_state: '2'
+        caption: 'within the city limits of (name of city):'
+        x_petey_caption_source: page_choice
+      unincorporated_area:
+        page: 1
+        rect:
+        - 83.80799865722656
+        - 644.85400390625
+        - 92.80799865722656
+        - 653.85400390625
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].List3[0].SubList3[0].Lib[0].SubListb[0].Lii2[0].Four[0]
+        on_state: '1'
+        caption: 'within the unincorporated area of (name of county):'
+        x_petey_caption_source: page_choice
+    description: within the city limits of
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - premises_location::city_limits
+      - premises_location::unincorporated_area
+    x_petey_identifiers:
+      subject: premises_location
+  plaintiff_interest:
+    x_petey_id: '1_45'
+    type: category
+    values:
+    - owner
+    - other
+    widgets:
+      owner:
+        page: 1
+        rect:
+        - 203.13400268554688
+        - 679.4310302734375
+        - 212.13400268554688
+        - 688.4310302734375
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].List4[0].Four1[0]
+        on_state: '1'
+        caption: as owner
+        x_petey_caption_source: page_text
+      other:
+        page: 1
+        rect:
+        - 272.0150146484375
+        - 679.4310302734375
+        - 281.0150146484375
+        - 688.4310302734375
+        widget_type: checkbox
+        path: UD-100[0].Page1[0].List4[0].Four1[1]
+        on_state: '2'
+        caption: 'other (specify):'
+        x_petey_caption_source: page_choice
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - plaintiff_interest::owner
+      - plaintiff_interest::other
+    x_petey_identifiers:
+      subject: plaintiff_interest
+  month_to_month_tenancy_ind:
+    x_petey_id: '2_6'
+    type: category
+    widgets:
+      month_to_month:
+        page: 2
+        rect:
+        - 226.55499267578125
+        - 140.031982421875
+        - 235.55499267578125
+        - 149.031982421875
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lia[0].SubLista[0].Li1[0].SixA1[0]
+        on_state: '1'
+        caption: month-to-month tenancy
+        x_petey_caption_source: page_text
+      other:
+        page: 2
+        rect:
+        - 358.5559997558594
+        - 140.031982421875
+        - 367.5559997558594
+        - 149.031982421875
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lia[0].SubLista[0].Li1[0].SixA1[1]
+        on_state: '2'
+        caption: 'other tenancy (specify):'
+        x_petey_caption_source: page_choice
+    description: agreed to rent the premises as a month-to-month tenancy
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: month_to_month_tenancy_ind
+      reason: The box is a standalone checkbox next to the caption 'month-to-month
+        tenancy'; a filer checks or leaves it blank, making it an indicator (_ind),
+        not a category field holding a tenancy type value.
+      model: claude-sonnet-4-6
+      contested: a witness says this widget's text belongs to another field
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - type
+      - semantic_type
+      - description
+      - -values
+      - name
+      reason: The widget is a single 9pt checkbox whose tooltip is "month-to-month
+        tenancy"; the 'other tenancy (specify)' option has its own widget, so this
+        box holds one checked/unchecked value, not a two-valued category.
+      before:
+        type: category
+        values:
+        - month_to_month
+        - other
+        description: month-to-month tenancy
+      old_name: tenancy_term_type
+      adjudicated: proposed
+      judged: 'kept: 1 -> 0'
+    values:
+    - month_to_month
+    - other
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:15'
+      from:
+        name: month_to_month_tenancy_ind
+        type: boolean
+        semantic_type: indicator
+        pattern: null
+      to:
+        name: month_to_month_tenancy_ind
+        type: category
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: a group of 2 options is one of (category), not boolean
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - month_to_month_tenancy_ind::month_to_month
+      - month_to_month_tenancy_ind::other
+    x_petey_identifiers:
+      subject: month_to_month_tenancy_ind
+  rent_payment_frequency:
+    x_petey_id: '2_9'
+    type: category
+    values:
+    - monthly
+    - other
+    widgets:
+      monthly:
+        page: 2
+        rect:
+        - 308.2950134277344
+        - 155.10400390625
+        - 317.2950134277344
+        - 164.10400390625
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lia[0].SubLista[0].Li2[0].SixA2[0]
+        on_state: '1'
+        caption: monthly
+        x_petey_caption_source: page_text
+      other:
+        page: 2
+        rect:
+        - 376.8370056152344
+        - 155.10400390625
+        - 385.8370056152344
+        - 164.10400390625
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lia[0].SubLista[0].Li2[0].SixA2[1]
+        on_state: '2'
+        caption: other (specify frequency)
+        x_petey_caption_source: page_text
+    x_petey_identifiers:
+      subject: rent_payment_frequency
+  rent_due_day:
+    x_petey_id: '2_11'
+    type: category
+    values:
+    - first_of_month
+    - other
+    widgets:
+      first_of_month:
+        page: 2
+        rect:
+        - 202.16600036621094
+        - 167.97900390625
+        - 211.16600036621094
+        - 176.97900390625
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lia[0].SubLista[0].Li3[0].SixA3[0]
+        on_state: '1'
+        caption: first of the month
+        x_petey_caption_source: page_text
+      other:
+        page: 2
+        rect:
+        - 305.85699462890625
+        - 167.97900390625
+        - 314.85699462890625
+        - 176.97900390625
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lia[0].SubLista[0].Li3[0].SixA3[1]
+        on_state: '2'
+        caption: 'other day (specify):'
+        x_petey_caption_source: page_choice
+    description: first of the month
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - rent_due_day::first_of_month
+      - rent_due_day::other
+    x_petey_identifiers:
+      subject: rent_due_day
+  agreement_type:
+    x_petey_id: '2_13'
+    type: category
+    values:
+    - oral
+    - written
+    widgets:
+      written:
+        page: 2
+        rect:
+        - 83.80899810791016
+        - 182.885986328125
+        - 92.80899810791016
+        - 191.885986328125
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lib[0].SixB[0]
+        on_state: '1'
+        caption: written
+        x_petey_caption_source: page_text
+      oral:
+        page: 2
+        rect:
+        - 144.3000030517578
+        - 182.885986328125
+        - 153.3000030517578
+        - 191.885986328125
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lib[0].SixB[1]
+        on_state: '2'
+        caption: oral
+        x_petey_caption_source: page_text
+    x_petey_identifiers:
+      subject: agreement_type
+  agreement_made_with:
+    x_petey_id: '2_14'
+    type: category
+    values:
+    - plaintiff
+    - plaintiff_agent
+    - plaintiff_predecessor
+    - other
+    widgets:
+      plaintiff:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 195.93402099609375
+        - 92.80799865722656
+        - 204.93402099609375
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lib[0].SubListb[0].Li1[0].SixB14[0]
+        on_state: '1'
+        caption: plaintiff.
+        x_petey_caption_source: page_choice
+      plaintiff_agent:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 209.90899658203125
+        - 92.80799865722656
+        - 218.90899658203125
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lib[0].SubListb[0].Li2[0].SixB14[0]
+        on_state: '2'
+        caption: plaintiff's agent.
+        x_petey_caption_source: page_choice
+      plaintiff_predecessor:
+        page: 2
+        rect:
+        - 197.4770050048828
+        - 195.93402099609375
+        - 206.4770050048828
+        - 204.93402099609375
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lib[0].SubListb[0].Li3[0].SixB14[0]
+        on_state: '3'
+        caption: plaintiff's predecessor in interest.
+        x_petey_caption_source: page_choice
+      other:
+        page: 2
+        rect:
+        - 197.4770050048828
+        - 209.90899658203125
+        - 206.4770050048828
+        - 218.90899658203125
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lib[0].SubListb[0].Li4[0].SixB14[0]
+        on_state: '4'
+        caption: 'Other (specify):'
+        x_petey_caption_source: page_choice
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - agreement_made_with::plaintiff
+      - agreement_made_with::plaintiff_agent
+      - agreement_made_with::plaintiff_predecessor
+      - agreement_made_with::other
+    x_petey_identifiers:
+      subject: agreement_made_with
+  defendants_not_named_in_6a_status:
+    x_petey_id: '2_17'
+    type: category
+    values:
+    - subtenants
+    - assignees
+    - other
+    widgets:
+      subtenants:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 238.031005859375
+        - 92.80799865722656
+        - 247.031005859375
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lic[0].SubListc[0].Li1[0].SixC13[0]
+        on_state: '1'
+        caption: subtenants.
+        x_petey_caption_source: page_choice
+      assignees:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 250.052978515625
+        - 92.80799865722656
+        - 259.052978515625
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lic[0].SubListc[0].Li2[0].SixC13[0]
+        on_state: '2'
+        caption: assignees.
+        x_petey_caption_source: page_choice
+      other:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 262.00701904296875
+        - 92.80799865722656
+        - 271.00701904296875
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lic[0].SubListc[0].Li3[0].SixC13[0]
+        on_state: '3'
+        caption: 'Other (specify):'
+        x_petey_caption_source: page_choice
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - defendants_not_named_in_6a_status::subtenants
+      - defendants_not_named_in_6a_status::assignees
+      - defendants_not_named_in_6a_status::other
+    x_petey_identifiers:
+      subject: defendants_not_named_in_6a_status
+  written_agreement_not_attached_reason:
+    x_petey_id: '2_23'
+    type: category
+    values:
+    - not_in_possession
+    - nonpayment_of_rent
+    widgets:
+      not_in_possession:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 352.8940124511719
+        - 92.80799865722656
+        - 361.8940124511719
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lif[0].SubListf[0].Li1[0].SixF123[0]
+        on_state: '1'
+        caption: the written agreement is not in the possession of the landlord or
+          the landlord's employees or agents.
+        x_petey_caption_source: page_choice
+      nonpayment_of_rent:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 366.6340026855469
+        - 92.80799865722656
+        - 375.6340026855469
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List6[0].SubList6[0].Lif[0].SubListf[0].Li2[0].SixF124[0]
+        on_state: '2'
+        caption: this action is solely for nonpayment of rent (Code Civ. Proc., §
+          1161(2)).
+        x_petey_caption_source: page_choice
+    description: the written agreement is not in the possession of the landlord or
+      the landlord's employees or agents.
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - written_agreement_not_attached_reason::not_in_possession
+      - written_agreement_not_attached_reason::nonpayment_of_rent
+    x_petey_identifiers:
+      subject: written_agreement_not_attached_reason
+  not_subject_to_tenant_protection_act_ind:
+    x_petey_id: '2_24'
+    type: category
+    widgets:
+      not_subject:
+        page: 2
+        rect:
+        - 65.39800262451172
+        - 397.4880065917969
+        - 74.39800262451172
+        - 406.4880065917969
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List7[0].Item7[0].Lia[0].CBChoice1_cb1[0]
+        on_state: '1'
+        caption: 'is not subject to the Tenant Protection Act of 2019 (Civ. Code,
+          § 1946.2). The specific subpart supporting why tenancy is exempt is (specify):'
+        x_petey_caption_source: page_choice
+      subject:
+        page: 2
+        rect:
+        - 65.39800262451172
+        - 420.7860107421875
+        - 74.39800262451172
+        - 429.7860107421875
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List7[0].Item7[0].Lib[0].CBChoice1_cb1[0]
+        on_state: '2'
+        caption: is subject to the Tenant Protection Act of 2019.
+        x_petey_caption_source: page_choice
+    description: The tenancy is not subject to the Tenant Protection Act of 2019 (Civil
+      Code, section 1946.2)
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: not_subject_to_tenant_protection_act_ind
+      reason: Caption for item 7a reads 'is not subject to the Tenant Protection Act
+        of 2019' — this is a single checkbox (indicator), so the proposed _ind name
+        fits; the current 'status' category name does not describe a checkbox value.
+      model: claude-sonnet-4-6
+      contested: a witness says this widget's text belongs to another field
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - type
+      - semantic_type
+      - description
+      - -values
+      - name
+      reason: Single checkbox for item 7a's 'is not subject' option; the 'is exempt'
+        option is a separate widget, so a category with both values misdescribes this
+        box.
+      before:
+        type: category
+        values:
+        - not_subject
+        - subject
+        description: is not subject to the Tenant Protection Act of 2019 (Civil Code,
+          section 1946.2). The specific subpart supporting why tenancy is exempt is
+      old_name: tenant_protection_act_status
+      adjudicated: proposed
+      judged: 'kept: 0 -> 0'
+    values:
+    - not_subject
+    - subject
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:15'
+      from:
+        name: not_subject_to_tenant_protection_act_ind
+        type: boolean
+        semantic_type: indicator
+        pattern: null
+      to:
+        name: not_subject_to_tenant_protection_act_ind
+        type: category
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: a group of 2 options is one of (category), not boolean
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - not_subject_to_tenant_protection_act_ind::not_subject
+      - not_subject_to_tenant_protection_act_ind::subject
+    x_petey_identifiers:
+      subject: not_subject_to_tenant_protection_act_ind
+  no_fault_relocation_type:
+    x_petey_id: '2_28'
+    type: category
+    values:
+    - waived_final_month_rent
+    - direct_payment
+    widgets:
+      waived_final_month_rent:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 485.2489929199219
+        - 92.80799865722656
+        - 494.2489929199219
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List8[0].SubList8[0].Lib[0].SubListb[0].Li1[0].TwoA1[0]
+        on_state: '2'
+        caption: waived the payment of rent for the final month of the tenancy, before
+          the rent came due, under section 1946.2(d)(2), in the amount of $
+        x_petey_caption_source: page_choice
+      direct_payment:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 510.57598876953125
+        - 92.80799865722656
+        - 519.5759887695312
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List8[0].SubList8[0].Lib[0].SubListb[0].Li2[0].TwoA1[0]
+        on_state: '3'
+        caption: 'provided a direct payment of one month''s rent under section 1946.2(d)(3),
+          equaling $ to (name each defendant and amount given to each):'
+        x_petey_caption_source: page_choice
+    description: waived the payment of rent for the final month of the tenancy, before
+      the rent came due, under
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - no_fault_relocation_type::waived_final_month_rent
+      - no_fault_relocation_type::direct_payment
+    x_petey_identifiers:
+      subject: no_fault_relocation_type
+  notice_served:
+    x_petey_id: '2_35'
+    type: category
+    widgets:
+      3_day_pay_rent_or_quit:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 643.4620361328125
+        - 92.80799865722656
+        - 652.4620361328125
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List9[0].Lia[0].Li1[0].SevenA16[0]
+        on_state: '1'
+        caption: 3-day notice to pay rent or quit
+        x_petey_caption_source: page_choice
+      30_day_quit:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 656.9609985351562
+        - 92.80799865722656
+        - 665.9609985351562
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List9[0].Lia[0].Li2[0].SevenA16[0]
+        on_state: '2'
+        caption: 30-day notice to quit
+        x_petey_caption_source: page_choice
+      60_day_quit:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 671.1229858398438
+        - 92.80799865722656
+        - 680.1229858398438
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List9[0].Lia[0].Li3[0].SevenA16[0]
+        on_state: '3'
+        caption: 60-day notice to quit
+        x_petey_caption_source: page_choice
+      3_day_quit:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 684.6580200195312
+        - 92.80799865722656
+        - 693.6580200195312
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List9[0].Lia[0].Li4[0].SevenA16[0]
+        on_state: '4'
+        caption: 3-day notice to quit
+        x_petey_caption_source: page_text
+      30_day_cares_act:
+        page: 2
+        rect:
+        - 83.80799865722656
+        - 698.0570068359375
+        - 92.80799865722656
+        - 707.0570068359375
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List9[0].Lia[0].Li5[0].SevenA16[0]
+        on_state: '5'
+        caption: 30-day notice to vacate under the federal CARES Act (15 U.S.C. §
+          9058(c))
+        x_petey_caption_source: page_choice
+      3_day_perform_covenants_or_quit:
+        page: 2
+        rect:
+        - 284.5899963378906
+        - 642.97998046875
+        - 293.5899963378906
+        - 651.97998046875
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List9[0].Lia[0].Li6[0].SevenA16[0]
+        on_state: '5'
+        caption: 3-day notice to perform covenants or quit (not applicable if item
+          7b checked)
+        x_petey_caption_source: page_choice
+      3_day_quit_1946_2c:
+        page: 2
+        rect:
+        - 284.5899963378906
+        - 666.3580322265625
+        - 293.5899963378906
+        - 675.3580322265625
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List9[0].Lia[0].Li7[0].SevenA16[0]
+        on_state: '6'
+        caption: '3-day notice to quit under Civil Code, § 1946.2(c). Prior required
+          notice to perform covenants served (date):'
+        x_petey_caption_source: page_choice
+      other:
+        page: 2
+        rect:
+        - 284.5899963378906
+        - 691.759033203125
+        - 293.5899963378906
+        - 700.759033203125
+        widget_type: checkbox
+        path: UD-100[0].Page2[0].List9[0].Lia[0].Li8[0].SevenA16[0]
+        on_state: '7'
+        caption: 'Other (specify):'
+        x_petey_caption_source: page_choice
+    description: 3-day notice to pay rent or quit was served
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: notice_3_day_pay_rent_or_quit_ind
+      reason: The caption directly beside the box reads '(1) 3-day notice to pay rent
+        or quit' — this is a single checkbox for one specific notice type, not a category
+        field; proposed name 'notice_3_day_pay_rent_or_quit_ind' correctly identifies
+        it as an indicator/checkbox for this specific option.
+      model: claude-sonnet-4-6
+      contested: a witness says this widget's text belongs to another field
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - type
+      - semantic_type
+      - description
+      - -values
+      - name
+      reason: This 9pt checkbox is only the '(1) 3-day notice to pay rent or quit'
+        option; each of the other notice types has its own checkbox, so an eight-value
+        category cannot live in this box.
+      before:
+        type: category
+        values:
+        - 30_day_cares_act
+        - 30_day_quit
+        - 3_day_pay_rent_or_quit
+        - 3_day_perform_covenants_or_quit
+        - 3_day_quit
+        - 3_day_quit_1946_2c
+        - 60_day_quit
+        - other
+        description: 3-day notice to pay rent or quit
+      old_name: notice_type
+      adjudicated: proposed
+      judged: 'kept: 0 -> 0'
+    values:
+    - 3_day_pay_rent_or_quit
+    - 30_day_quit
+    - 60_day_quit
+    - 3_day_quit
+    - 30_day_cares_act
+    - 3_day_perform_covenants_or_quit
+    - 3_day_quit_1946_2c
+    - other
+    x_petey_hand_edit:
+      when: '2026-10-25 13:54:17'
+      from:
+        name: notice_3_day_pay_rent_or_quit_ind
+        type: category
+        semantic_type: null
+        pattern: null
+      to:
+        name: notice_served
+        type: category
+        semantic_type: null
+        pattern: null
+      record: runs/hand_review/je__ca_courts_ud_100.json
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - notice_3_day_pay_rent_or_quit_ind::3_day_pay_rent_or_quit
+      - notice_3_day_pay_rent_or_quit_ind::30_day_quit
+      - notice_3_day_pay_rent_or_quit_ind::60_day_quit
+      - notice_3_day_pay_rent_or_quit_ind::3_day_quit
+      - notice_3_day_pay_rent_or_quit_ind::30_day_cares_act
+      - notice_3_day_pay_rent_or_quit_ind::3_day_perform_covenants_or_quit
+      - notice_3_day_pay_rent_or_quit_ind::3_day_quit_1946_2c
+      - notice_3_day_pay_rent_or_quit_ind::other
+    x_petey_identifiers:
+      subject: notice_served
+  served_substituted_location:
+    x_petey_id: '3_14'
+    type: category
+    values:
+    - business
+    - residence
+    widgets:
+      residence:
+        page: 3
+        rect:
+        - 83.80799865722656
+        - 280.1820068359375
+        - 92.80799865722656
+        - 289.1820068359375
+        widget_type: checkbox
+        path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li2[0].EightAdeliver[0]
+        on_state: '1'
+        caption: residence
+        x_petey_caption_source: page_text
+      business:
+        page: 3
+        rect:
+        - 164.7830047607422
+        - 280.31298828125
+        - 173.7830047607422
+        - 289.31298828125
+        widget_type: checkbox
+        path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li2[0].EightAdeliver[1]
+        on_state: '2'
+        caption: business
+        x_petey_caption_source: page_text
+    x_petey_identifiers:
+      subject: served_substituted_location
+  served_posting_reason_cannot_ascertain_residence_or_business:
+    x_petey_id: '3_38'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 83.80799865722656
+      - 352.5220031738281
+      - 92.80799865722656
+      - 361.5220031738281
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li3[0].EightA3ab[0]
+      on_state: '1'
+    description: because defendant's residence and usual place of business cannot
+      be ascertained OR
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-25 13:54:57'
+      from:
+      - served_posting_reason::cannot_ascertain_residence_or_business
+    x_petey_identifiers:
+      subject: served_posting_reason_cannot_ascertain_residence_or_business
+  served_posting_reason_no_person_found:
+    x_petey_id: '3_39'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 3
+      rect:
+      - 83.80799865722656
+      - 367.489013671875
+      - 92.80799865722656
+      - 376.489013671875
+      widget_type: checkbox
+      path: UD-100[0].Page3[0].List10[0].Item10[0].Lia[0].SubLista[0].Li3[0].EightA3ab[1]
+      on_state: '2'
+    description: because no person of suitable age or discretion can be found there.
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-25 13:54:57'
+      from:
+      - served_posting_reason::no_person_found
+    x_petey_identifiers:
+      subject: served_posting_reason_no_person_found
+  rental_assistance_received_notice:
+    x_petey_id: '3_28'
+    type: category
+    values:
+    - has_not_received
+    - has_received
+    widgets:
+      has_received:
+        page: 3
+        rect:
+        - 101.84700012207031
+        - 524.3189697265625
+        - 110.84700012207031
+        - 533.3189697265625
+        widget_type: checkbox
+        path: UD-100[0].Page3[0].List11[0].Item11[0].Lia[0].Correspond[0]
+        on_state: '1'
+        caption: has received
+        x_petey_caption_source: page_text
+      has_not_received:
+        page: 3
+        rect:
+        - 185.51699829101562
+        - 524.3189697265625
+        - 194.51699829101562
+        - 533.3189697265625
+        widget_type: checkbox
+        path: UD-100[0].Page3[0].List11[0].Item11[0].Lia[0].Correspond[1]
+        on_state: '2'
+        caption: has not received
+        x_petey_caption_source: page_text
+    description: has received
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_identifiers:
+      subject: rental_assistance_received_notice
+  rental_assistance_received_after_notice:
+    x_petey_id: '3_29'
+    type: category
+    values:
+    - has_not_received
+    - has_received
+    widgets:
+      has_received:
+        page: 3
+        rect:
+        - 101.84700012207031
+        - 552.761962890625
+        - 110.84700012207031
+        - 561.761962890625
+        widget_type: checkbox
+        path: UD-100[0].Page3[0].List11[0].Item11[0].Lib[0].After[0]
+        on_state: '1'
+        caption: has received
+        x_petey_caption_source: page_text
+      has_not_received:
+        page: 3
+        rect:
+        - 185.51699829101562
+        - 552.761962890625
+        - 194.51699829101562
+        - 561.761962890625
+        widget_type: checkbox
+        path: UD-100[0].Page3[0].List11[0].Item11[0].Lib[0].After[1]
+        on_state: '2'
+        caption: has not received
+        x_petey_caption_source: page_text
+    description: has received
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_identifiers:
+      subject: rental_assistance_received_after_notice
+  rental_assistance_pending_notice:
+    x_petey_id: '3_30'
+    type: category
+    values:
+    - does_not_have
+    - has
+    widgets:
+      has:
+        page: 3
+        rect:
+        - 101.84700012207031
+        - 581.9129638671875
+        - 110.84700012207031
+        - 590.9129638671875
+        widget_type: checkbox
+        path: UD-100[0].Page3[0].List11[0].Item11[0].Lic[0].Correspond2[0]
+        on_state: '1'
+        caption: has
+        x_petey_caption_source: page_text
+      does_not_have:
+        page: 3
+        rect:
+        - 148.25
+        - 581.9129638671875
+        - 157.25
+        - 590.9129638671875
+        widget_type: checkbox
+        path: UD-100[0].Page3[0].List11[0].Item11[0].Lic[0].Correspond2[1]
+        on_state: '2'
+        caption: does not have
+        x_petey_caption_source: page_text
+    x_petey_identifiers:
+      subject: rental_assistance_pending_notice
+  rental_assistance_pending_after_notice:
+    x_petey_id: '3_31'
+    type: category
+    values:
+    - has
+    - does_not_have
+    widgets:
+      has:
+        page: 3
+        rect:
+        - 101.84700012207031
+        - 610.386962890625
+        - 110.84700012207031
+        - 619.386962890625
+        widget_type: checkbox
+        path: UD-100[0].Page3[0].List11[0].Item11[0].Lid[0].After2[0]
+        on_state: '1'
+        caption: has any pending applications for rental assistance or other financial
+          compensation from any other source for rent accruing after the date on the
+          notice underlying the complaint.
+        x_petey_caption_source: page_choice
+      does_not_have:
+        page: 3
+        rect:
+        - 148.25
+        - 610.386962890625
+        - 157.25
+        - 619.386962890625
+        widget_type: checkbox
+        path: UD-100[0].Page3[0].List11[0].Item11[0].Lid[0].After2[1]
+        on_state: '2'
+        caption: does not have any pending applications for rental assistance or other
+          financial compensation from any other source for rent accruing after the
+          date on the notice underlying the complaint.
+        x_petey_caption_source: page_choice
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - rental_assistance_pending_after_notice::has
+      - rental_assistance_pending_after_notice::does_not_have
+    x_petey_identifiers:
+      subject: rental_assistance_pending_after_notice
+  unlawful_detainer_assistant_did_not_ind:
+    x_petey_id: '4_21'
+    type: category
+    widgets:
+      did_not:
+        page: 4
+        rect:
+        - 274.41900634765625
+        - 454.33099365234375
+        - 283.41900634765625
+        - 463.33099365234375
+        widget_type: checkbox
+        path: UD-100[0].Page4[0].List22[0].Nineteendid[0]
+        on_state: '1'
+        caption: did not
+        x_petey_caption_source: page_choice
+      did:
+        page: 4
+        rect:
+        - 338.4700012207031
+        - 454.33099365234375
+        - 347.4700012207031
+        - 463.33099365234375
+        widget_type: checkbox
+        path: UD-100[0].Page4[0].List22[0].Nineteendid[1]
+        on_state: '2'
+        caption: did
+        x_petey_caption_source: page_choice
+    x_petey_adjudication:
+      verdict: proposed
+      proposed: unlawful_detainer_assistant_did_not_ind
+      reason: The outlined box sits immediately before 'did not' in item 22, making
+        it a checkbox indicator for the 'did not' option; 'unlawful_detainer_assistant_did_not_ind'
+        correctly names this specific checkbox.
+      model: claude-sonnet-4-6
+      contested: no caption could be verified at the widget
+    description: An unlawful detainer assistant did not for compensation give advice
+      or assistance with this form
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - type
+      - semantic_type
+      - description
+      - -values
+      - name
+      reason: Publisher tooltip for this checkbox is "did not"; the 'did' option is
+        a separate widget, so the box holds one indicator rather than a did/did_not
+        category.
+      before:
+        type: category
+        values:
+        - did
+        - did_not
+      old_name: unlawful_detainer_assistant
+      adjudicated: proposed
+      judged: 'kept: 1 -> 1'
+    values:
+    - did_not
+    - did
+    x_petey_hand_edit:
+      when: '2026-10-16 12:18:15'
+      from:
+        name: unlawful_detainer_assistant_did_not_ind
+        type: boolean
+        semantic_type: indicator
+        pattern: null
+      to:
+        name: unlawful_detainer_assistant_did_not_ind
+        type: category
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: a group of 2 options is one of (category), not boolean
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:20:39'
+      from:
+      - unlawful_detainer_assistant_did_not_ind::did_not
+      - unlawful_detainer_assistant_did_not_ind::did
+    x_petey_identifiers:
+      subject: unlawful_detainer_assistant_did_not_ind
+x_petey_dedup_log:
+  duplicate_labels_reassigned: 9
+  collisions:
+  - original_label: plaintiff_name
+    assigned_label: plaintiff_name_2
+    page: 2
+    rect:
+    - 90.77100372314453
+    - 53.26300048828125
+    - 394.3420104980469
+    - 64.78302001953125
+  - original_label: defendant_name
+    assigned_label: defendant_name_2
+    page: 2
+    rect:
+    - 90.77100372314453
+    - 67.552001953125
+    - 394.3420104980469
+    - 79.072021484375
+  - original_label: case_number
+    assigned_label: case_number_2
+    page: 2
+    rect:
+    - 400.0050048828125
+    - 63.16998291015625
+    - 572.8049926757812
+    - 77.55902099609375
+  - original_label: plaintiff_name
+    assigned_label: plaintiff_name_3
+    page: 3
+    rect:
+    - 90.77100372314453
+    - 53.3480224609375
+    - 394.3420104980469
+    - 64.86798095703125
+  - original_label: defendant_name
+    assigned_label: defendant_name_3
+    page: 3
+    rect:
+    - 90.77100372314453
+    - 66.9000244140625
+    - 394.3420104980469
+    - 78.41998291015625
+  - original_label: case_number
+    assigned_label: case_number_3
+    page: 3
+    rect:
+    - 400.0050048828125
+    - 63.2550048828125
+    - 572.8049926757812
+    - 77.64398193359375
+  - original_label: plaintiff_name
+    assigned_label: plaintiff_name_4
+    page: 4
+    rect:
+    - 90.77100372314453
+    - 52.69598388671875
+    - 394.3420104980469
+    - 64.21600341796875
+  - original_label: defendant_name
+    assigned_label: defendant_name_4
+    page: 4
+    rect:
+    - 90.77100372314453
+    - 66.24798583984375
+    - 394.3420104980469
+    - 77.76800537109375
+  - original_label: case_number
+    assigned_label: case_number_4
+    page: 4
+    rect:
+    - 400.0050048828125
+    - 62.60302734375
+    - 572.8049926757812
+    - 76.99200439453125
+x_petey_dropped_widgets:
+  count: 3
+  widgets:
+  - path: UD-100[0].#pageSet[0].MPLast[0].#area[0].Print[0]
+    page: 4
+    reason: pushbutton
+    field_type: Button
+    tooltip: Print
+  - path: UD-100[0].#pageSet[0].MPLast[0].#area[0].Save[0]
+    page: 4
+    reason: pushbutton
+    field_type: Button
+    tooltip: Save
+  - path: UD-100[0].#pageSet[0].MPLast[0].#area[0].Reset[0]
+    page: 4
+    reason: pushbutton
+    field_type: Button
+    tooltip: Clear
+x_petey_xfa_log:
+  joined: 131
+  type: 1
+  pattern: 5
+x_petey_emit_fixes:
+  description_from_tooltip: 11
+x_petey_page_check:
+  when: '2026-10-16 12:38:47'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 1
+  - 2
+  - 3
+  - 4
+  fields: 150
+  flagged: 1
+  unanswered: 0
+  record: runs/page_check/ca_courts_ud_100__93cbfb__9ee899fa.json
+x_petey_build:
+  basis: step2flat-3+env6af728|claude-sonnet-4-6|4
+  finder: step2flat-3+env6af728
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.3.4
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: ca_courts_ud_100_20261006_192334
+  blueprint: /home/user/petey-2/runs/judge_eval/work/ca_courts_ud_100.bpt
+  when: '2026-10-06 19:24:11'
+x_petey_run:
+  record: runs/judge_eval/form_runs/ca_courts_ud_100.json
+  status: converged_with_residue
+  stop: no rule fix and no review edit
+  stable: true
+  rounds: 4
+  review_rounds: 2
+  when: '2026-10-06 19:24:23'

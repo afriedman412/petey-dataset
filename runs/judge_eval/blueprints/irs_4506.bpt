@@ -1,0 +1,1692 @@
+bpt_version: '1.1'
+name: irs_4506
+form_version: null
+source_pdf: f4506.pdf
+source_pdf_hash: d5ccd2710a9c7ee360c179f85cc3f3fcf8560979
+source_pages:
+- 1
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-06 18:51:03'
+fields:
+  taxpayer_nm:
+    x_petey_id: '1_1'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 178.00103759765625
+      - 360.0
+      - 216.0
+      widget_type: text
+      path: topmostSubform[0].Page1[0].p1-t1[0]
+    description: Page 1. 1a. Name shown on tax return. If a joint return, enter the
+      name shown first.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: taxpayer_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: taxpayer_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: taxpayer
+      suffix: nm
+  taxpayer_tin:
+    x_petey_id: '1_2'
+    type: string
+    semantic_type: tin
+    pattern: ^\d{2,3}-\d{2,7}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 360.0
+      - 204.00103759765625
+      - 576.0
+      - 216.0
+      widget_type: text
+      path: topmostSubform[0].Page1[0].p1-t2[0]
+    description: 1b. First social security number on tax return, individual taxpayer
+      identification number, or employer identification number (see instructions).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: taxpayer
+      suffix: tin
+  spouse_nm:
+    x_petey_id: '1_3'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 226.00299072265625
+      - 360.0
+      - 252.00299072265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].p1-t3[0]
+    description: 2a. If a joint return, enter spouse’s name shown on tax return.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: spouse_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: spouse_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: spouse
+      suffix: nm
+  spouse_tin:
+    x_petey_id: '1_4'
+    type: string
+    semantic_type: tin
+    pattern: ^\d{2,3}-\d{2,7}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 360.0
+      - 240.00299072265625
+      - 576.0
+      - 252.00299072265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].p1-t4[0]
+    description: 2b. Second social security number or individual taxpayer identification
+      number if joint tax return.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: spouse
+      suffix: tin
+  current_name_address_txt:
+    x_petey_id: '1_5'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 262.00299072265625
+      - 576.0
+      - 288.0030212402344
+      widget_type: text
+      path: topmostSubform[0].Page1[0].p1-t7[0]
+    description: 3. Current name, address (including apt., room, suite, or inmate
+      no.), city, state, and ZIP code (see instructions).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      - -semantic_type
+      reason: Box holds a whole name-and-address block per its own tooltip, so person_name
+        is wrong; name is correct. Also corrected the 'nname' typo in the description.
+      before:
+        type: string
+        semantic_type: person_name
+        description: 3. Current nname, address (including apt., room, suite, or inmate
+          no.), city, state, and ZIP code (see instructions).
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 13:43:13'
+      from:
+        name: current_name_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: current_name_address_txt
+        type: string
+        semantic_type: name_and_address
+        pattern: null
+      record: petey/semantic_types.py
+      by: claude
+      kind: type
+      why: 'a name with its mailing address in one box: the new name_and_address semantic
+        type (Andrew, 2026-10-16)'
+    semantic_type: name_and_address
+    x_petey_identifiers:
+      subject: current_name_address
+      suffix: txt
+  previous_address_txt:
+    x_petey_id: '1_6'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 298.0030212402344
+      - 576.0
+      - 324.0030212402344
+      widget_type: text
+      path: topmostSubform[0].Page1[0].p1-t8[0]
+    description: 4. Previous address shown on the last return filed if different from
+      line 3 (see instructions)
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: previous_address
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: previous_address_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+    x_petey_identifiers:
+      subject: previous_address
+      suffix: txt
+  third_party_recipient_txt:
+    x_petey_id: '1_7'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 334.0030212402344
+      - 576.0
+      - 360.0030212402344
+      widget_type: text
+      path: topmostSubform[0].Page1[0].p1-t9[0]
+    description: 5. If the tax return is to be mailed to a third party (such as a
+      mortgage company), enter the third party’s name, address, and telephone number.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: third_party_recipient
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: third_party_recipient_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: third_party_recipient
+      suffix: txt
+  tax_return_requested_txt:
+    x_petey_id: '1_8'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 273.6000061035156
+      - 396.0030212402344
+      - 424.79998779296875
+      - 408.00201416015625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].p1-t10[0]
+    description: Caution. If the tax return is being mailed to a third party, ensure
+      that you have filled in lines 6 and 7 before signing. Sign and date the form
+      once you have filled in these lines. Completing these steps helps to protect
+      your privacy. Once the I R S discloses your tax return to the third party listed
+      on line 5, the I R S has no control over what the third party does with the
+      information. If you would like to limit the third party's authority to disclose
+      your return information, you can specify this limitation in your written agreement
+      with the third party. Line 6. Tax return requested. Form 1040, 1120, 941, etc.
+      and all attachments as originally submitted to the I R S, including Form(s)
+      W-2, schedules, or amended returns. Copies of Forms 1040, 1040 A, and 1040 E
+      Z are generally available for 7 years from filing before they are destroyed
+      by law. Other returns may be available for a longer period of time. Enter only
+      one return number. If you need more than one type of return, you must complete
+      another Form 4506.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: tax_return_requested
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: tax_return_requested_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: tax_return_requested
+      suffix: txt
+  certified_copies_ind:
+    x_petey_id: '1_9'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 564.7999877929688
+      - 412.5010070800781
+      - 572.7999877929688
+      - 420.5010070800781
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].p1-cb1[0]
+    description: 6. Note. If the copies must be certified for court or administrative
+      proceedings, check here.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: certified_copies
+      suffix: ind
+  period_1_month:
+    x_petey_id: '1_10'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 64.80000305175781
+      - 435.3360290527344
+      - 86.4000015258789
+      - 447.33502197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].month_1[0]
+    description: 7. Year or period requested. Enter the ending date of the tax year
+      or period using the m m/d d/y y y y format (see instructions). 2 digit month.
+      1 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-25 22:45:38'
+      from:
+        name: period_month
+        type: string
+        semantic_type: null
+        pattern: null
+        identifiers:
+          block_prefix: period
+          suffix: month
+      to:
+        name: period_1_month
+        type: string
+        semantic_type: null
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT1: the type''s parts'
+    x_petey_identifiers:
+      block_prefix: period
+      block_iteration: '1'
+      suffix: month
+    x_petey_entity:
+      name: period
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_1_day:
+    x_petey_id: '1_11'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 93.5999984741211
+      - 435.3360290527344
+      - 114.80599975585938
+      - 447.33502197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].day_1[0]
+    description: 7. 2 digit day. 1 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-25 22:45:38'
+      from:
+        name: period_day
+        type: string
+        semantic_type: null
+        pattern: null
+        identifiers:
+          block_prefix: period
+          suffix: day
+      to:
+        name: period_1_day
+        type: string
+        semantic_type: null
+        pattern: null
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT1: the type''s parts'
+    x_petey_identifiers:
+      block_prefix: period
+      block_iteration: '1'
+      suffix: day
+    x_petey_entity:
+      name: period
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_1_yr:
+    x_petey_id: '1_12'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 122.4000015258789
+      - 435.3360290527344
+      - 151.1999969482422
+      - 447.33502197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Year1[0]
+    description: 7. 4 digit Year. 1 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-25 22:45:38'
+      from:
+        name: period_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+        identifiers:
+          block_prefix: period
+          suffix: yr
+      to:
+        name: period_1_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: petey/validate/form_chat.py
+      by: claude
+      kind: chat
+      why: 'block type BT1: the type''s parts'
+    x_petey_identifiers:
+      block_prefix: period
+      block_iteration: '1'
+      suffix: yr
+    x_petey_entity:
+      name: period
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_month_2:
+    x_petey_id: '1_13'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 208.8000030517578
+      - 435.3360290527344
+      - 230.39999389648438
+      - 447.33502197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].month_2[0]
+    description: 7. 2 digit month. 2 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period2_month
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_2_month
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: month
+      iteration: '2'
+    x_petey_entity:
+      name: period_2
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_day_2:
+    x_petey_id: '1_14'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 237.60000610351562
+      - 435.3360290527344
+      - 258.8059997558594
+      - 447.33502197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].day_2[0]
+    description: 7. 2 digit day. 2 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period2_day
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_2_day
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: day
+      iteration: '2'
+    x_petey_entity:
+      name: period_2
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_yr_2:
+    x_petey_id: '1_15'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 266.3999938964844
+      - 435.3360290527344
+      - 295.20001220703125
+      - 447.33502197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Year2[0]
+    description: 7. 4 digit Year. 2 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period2_year
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: period_2_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; year -> yr'
+    x_petey_identifiers:
+      subject: period
+      suffix: yr
+      iteration: '2'
+    x_petey_entity:
+      name: period_2
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_month_3:
+    x_petey_id: '1_16'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 338.3999938964844
+      - 435.3360290527344
+      - 360.0
+      - 447.33502197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].month_3[0]
+    description: 7. 2 digit month. 3 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period3_month
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_3_month
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: month
+      iteration: '3'
+    x_petey_entity:
+      name: period_3
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_day_3:
+    x_petey_id: '1_17'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 367.20001220703125
+      - 435.3360290527344
+      - 388.406005859375
+      - 447.33502197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].day_3[0]
+    description: 7. 2 digit day. 3 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period3_day
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_3_day
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: day
+      iteration: '3'
+    x_petey_entity:
+      name: period_3
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_yr_3:
+    x_petey_id: '1_18'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 396.0
+      - 435.3360290527344
+      - 424.79998779296875
+      - 447.33502197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Year3[0]
+    description: 7. 4 digit Year. 3 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period3_year
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: period_3_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; year -> yr'
+    x_petey_identifiers:
+      subject: period
+      suffix: yr
+      iteration: '3'
+    x_petey_entity:
+      name: period_3
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_month_4:
+    x_petey_id: '1_19'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 475.20001220703125
+      - 435.3360290527344
+      - 496.79998779296875
+      - 447.33502197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].month_4[0]
+    description: 7. 2 digit month. 4 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      reason: Name and box (month_4) are right; the description's '8 of 4' is a transposed
+        typo for '4 of 8'.
+      before:
+        type: string
+        description: 7. 2 digit month. 8 of 4.
+      judged: 'kept: 0 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period4_month
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_4_month
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: month
+      iteration: '4'
+    x_petey_entity:
+      name: period_4
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_day_4:
+    x_petey_id: '1_20'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 504.0
+      - 435.3360290527344
+      - 525.2059936523438
+      - 447.33502197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].day_4[0]
+    description: 7. 2 digit day. 4 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period4_day
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_4_day
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: day
+      iteration: '4'
+    x_petey_entity:
+      name: period_4
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_yr_4:
+    x_petey_id: '1_21'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 532.7999877929688
+      - 435.3360290527344
+      - 561.5999755859375
+      - 447.33502197265625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Year4[0]
+    description: 7. 4 digit Year. 4 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period4_year
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: period_4_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; year -> yr'
+    x_petey_identifiers:
+      subject: period
+      suffix: yr
+      iteration: '4'
+    x_petey_entity:
+      name: period_4
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_month_5:
+    x_petey_id: '1_22'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 64.80000305175781
+      - 459.3340148925781
+      - 86.4000015258789
+      - 471.3330078125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].month_5[0]
+    description: 7. 2 digit month. 5 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period5_month
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_5_month
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: month
+      iteration: '5'
+    x_petey_entity:
+      name: period_8
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_day_5:
+    x_petey_id: '1_23'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 93.5999984741211
+      - 459.3340148925781
+      - 114.80599975585938
+      - 471.3330078125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].day_5[0]
+    description: 7. 2 digit day. 5 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period5_day
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_5_day
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: day
+      iteration: '5'
+    x_petey_entity:
+      name: period_8
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_yr_5:
+    x_petey_id: '1_24'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 122.4000015258789
+      - 459.3340148925781
+      - 151.1999969482422
+      - 471.3330078125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Year5[0]
+    description: 7. 4 digit Year. 5 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period5_year
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: period_5_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; year -> yr'
+    x_petey_identifiers:
+      subject: period
+      suffix: yr
+      iteration: '5'
+    x_petey_entity:
+      name: period_8
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_month_6:
+    x_petey_id: '1_25'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 208.8000030517578
+      - 459.3340148925781
+      - 230.39999389648438
+      - 471.3330078125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].month_6[0]
+    description: 7. 2 digit month. 6 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period6_month
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_6_month
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: month
+      iteration: '6'
+    x_petey_entity:
+      name: period_7
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_day_6:
+    x_petey_id: '1_26'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 237.60000610351562
+      - 459.3340148925781
+      - 258.8059997558594
+      - 471.3330078125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].day_6[0]
+    description: 7. 2 digit day. 6 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period6_day
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_6_day
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: day
+      iteration: '6'
+    x_petey_entity:
+      name: period_7
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_yr_6:
+    x_petey_id: '1_27'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 266.3999938964844
+      - 459.3340148925781
+      - 295.20001220703125
+      - 471.3330078125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Year6[0]
+    description: 7. 4 digit Year. 6 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period6_year
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: period_6_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; year -> yr'
+    x_petey_identifiers:
+      subject: period
+      suffix: yr
+      iteration: '6'
+    x_petey_entity:
+      name: period_7
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_month_7:
+    x_petey_id: '1_28'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 338.3999938964844
+      - 459.3340148925781
+      - 360.0
+      - 471.3330078125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].month_7[0]
+    description: 7. 2 digit month. 7 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period7_month
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_7_month
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: month
+      iteration: '7'
+    x_petey_entity:
+      name: period_6
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_day_7:
+    x_petey_id: '1_29'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 367.20001220703125
+      - 459.3340148925781
+      - 388.406005859375
+      - 471.3330078125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].day_7[0]
+    description: 7. 2 digit day. 7 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period7_day
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_7_day
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: day
+      iteration: '7'
+    x_petey_entity:
+      name: period_6
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_yr_7:
+    x_petey_id: '1_30'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 396.0
+      - 459.3340148925781
+      - 424.79998779296875
+      - 471.3330078125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Year7[0]
+    description: 7. 4 digit Year. 7 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period7_year
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: period_7_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; year -> yr'
+    x_petey_identifiers:
+      subject: period
+      suffix: yr
+      iteration: '7'
+    x_petey_entity:
+      name: period_6
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_month_8:
+    x_petey_id: '1_31'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 475.20001220703125
+      - 459.3340148925781
+      - 496.79998779296875
+      - 471.3330078125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].month_8[0]
+    description: 7. 2 digit month. 8 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period8_month
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_8_month
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: month
+      iteration: '8'
+    x_petey_entity:
+      name: period_5
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_day_8:
+    x_petey_id: '1_32'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 504.0
+      - 459.3340148925781
+      - 525.2059936523438
+      - 471.3330078125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].day_8[0]
+    description: 7. 2 digit day. 8 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period8_day
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: period_8_day
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off'
+    x_petey_identifiers:
+      subject: period
+      suffix: day
+      iteration: '8'
+    x_petey_entity:
+      name: period_5
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  period_yr_8:
+    x_petey_id: '1_33'
+    type: string
+    semantic_type: year
+    pattern: ^\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 532.7999877929688
+      - 459.3340148925781
+      - 561.5999755859375
+      - 471.3330078125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].Year8[0]
+    description: 7. 4 digit Year. 8 of 8.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: period8_year
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      to:
+        name: period_8_yr
+        type: string
+        semantic_type: year
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; year -> yr'
+    x_petey_identifiers:
+      subject: period
+      suffix: yr
+      iteration: '8'
+    x_petey_entity:
+      name: period_5
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-11-03 12:57:05'
+  cost_per_return_amt:
+    x_petey_id: '1_34'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 516.0020141601562
+      - 576.0
+      - 528.0009765625
+      widget_type: text
+      path: topmostSubform[0].Page1[0].FiftySeven[0]
+    description: 8a. Fee. There is a 30 dollar fee for each return requested. Full
+      payment must be included with your request or it will be rejected. Make your
+      check or money order payable to “United States Treasury.” Enter your S S N,
+      I T I N, or E I N and “Form 4506 request” on your check or money order. a. Cost
+      for each return. $30.00.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: cost_per_return
+      suffix: amt
+  number_of_returns_requested_txt:
+    x_petey_id: '1_35'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 475.20001220703125
+      - 528.0009765625
+      - 576.0
+      - 540.0
+      widget_type: text
+      path: topmostSubform[0].Page1[0].p1-t35[0]
+    description: 8b. Number of returns requested on line 7.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: number_of_returns_requested
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: number_of_returns_requested_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: number_of_returns_requested
+      suffix: txt
+  total_cost_amt:
+    x_petey_id: '1_36'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 489.6000061035156
+      - 540.0030517578125
+      - 576.0
+      - 552.0020141601562
+      widget_type: text
+      path: topmostSubform[0].Page1[0].p1-t36[0]
+    description: 8c. Total cost. Multiply line 8a by line 8b. $.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - money
+    x_petey_identifiers:
+      subject: total_cost
+      suffix: amt
+  refund_to_third_party_ind:
+    x_petey_id: '1_37'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 564.7999877929688
+      - 554.0010375976562
+      - 572.7999877929688
+      - 562.0010375976562
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].p1-cb2[0]
+    description: 9. If we cannot find the tax return, we will refund the fee. If the
+      refund should go to the third party listed on line 5, check here.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: refund_to_third_party
+      suffix: ind
+  signatory_attestation_ind:
+    x_petey_id: '1_38'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 617.0030517578125
+      - 44.0
+      - 625.0030517578125
+      widget_type: checkbox
+      path: topmostSubform[0].Page1[0].c1_03_0_[0]
+    description: 'Caution: Do not sign this form unless all applicable lines have
+      been completed. Signatory attests that he/she has read the attestation clause
+      and upon so reading declares that he/she has the authority to sign the Form
+      4506. (See instructions).'
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_identifiers:
+      subject: signatory_attestation
+      suffix: ind
+  taxpayer_phone_nbr:
+    x_petey_id: '1_39'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 439.20001220703125
+      - 632.072021484375
+      - 576.0
+      - 648.0030517578125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].p1-t38[0]
+    description: Caution. Do not sign this form unless all applicable lines have been
+      completed. Sign Here. Telephone number of taxpayer on line 1a or 2a.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: taxpayer_phone_num
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      to:
+        name: taxpayer_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+    x_petey_identifiers:
+      subject: taxpayer_phone
+      suffix: nbr
+  taxpayer_printed_nm:
+    x_petey_id: '1_40'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 64.80000305175781
+      - 672.0010375976562
+      - 345.6000061035156
+      - 686.0020141601562
+      widget_type: text
+      path: topmostSubform[0].Page1[0].print_type_name[0]
+    description: Print/Type name.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: taxpayer_printed_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: taxpayer_printed_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: taxpayer_printed
+      suffix: nm
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-03 12:57:09'
+    x_petey_kind_edit:
+      from: text
+      when: '2026-11-03 12:57:09'
+  signatory_title_txt:
+    x_petey_id: '1_41'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 346.6000061035156
+      - 672.0010375976562
+      - 576.0
+      - 686.0020141601562
+      widget_type: text
+      path: topmostSubform[0].Page1[0].p1-t39[0]
+    description: Title (if line 1a above is a corporation, partnership, estate, or
+      trust).
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: signatory_title
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: signatory_title_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+    x_petey_identifiers:
+      subject: signatory_title
+      suffix: txt
+  name:
+    x_petey_id: '1_43'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 65.0
+      - 692.34
+      - 344.38
+      - 707.34
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-03 12:57:31'
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-03 12:57:31'
+      geometry: selection
+      name_from: classifier caption
+      caption: Print/Type name
+      page_class: full_name
+      entity: applicant
+    x_petey_identifiers:
+      subject: name
+  name_2:
+    x_petey_id: '1_44'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 345.63
+      - 691.71
+      - 575.63
+      - 707.96
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-03 12:57:31'
+      geometry: selection
+      name_from: classifier caption
+      caption: Print/Type name
+      page_class: full_name
+      entity: applicant
+    x_petey_identifiers:
+      iteration: '2'
+      subject: name
+  spouse_printed_nm:
+    x_petey_id: '1_42'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 64.80000305175781
+      - 720.0030517578125
+      - 576.0
+      - 734.0040283203125
+      widget_type: text
+      path: topmostSubform[0].Page1[0].print_type_name[1]
+    description: Print/Type name.
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 11:58:53'
+      from:
+        name: spouse_printed_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: spouse_printed_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+    x_petey_identifiers:
+      subject: spouse_printed
+      suffix: nm
+x_petey_dropped_widgets:
+  count: 1
+  widgets:
+  - path: topmostSubform[0].Page1[0].hyperlinkGet[0]
+    page: 1
+    reason: pushbutton
+    field_type: Button
+    tooltip: Get your tax records and transcripts | Internal Revenue Service
+x_petey_page_check:
+  when: '2026-10-16 12:00:54'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 1
+  fields: 42
+  flagged: 1
+  unanswered: 0
+  record: runs/page_check/irs_4506__1ad102__61836651.json
+x_petey_build:
+  basis: step2flat-3+env6af728|claude-sonnet-4-6|4
+  finder: step2flat-3+env6af728
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.3.4
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: irs_4506_20261006_185538
+  blueprint: /home/user/petey-2/runs/judge_eval/work/irs_4506.bpt
+  when: '2026-10-06 18:55:55'
+x_petey_run:
+  record: runs/judge_eval/form_runs/irs_4506.json
+  status: converged_with_residue
+  stop: every flagged field already reviewed as it stands
+  stable: true
+  rounds: 3
+  review_rounds: 1
+  when: '2026-10-06 18:55:57'

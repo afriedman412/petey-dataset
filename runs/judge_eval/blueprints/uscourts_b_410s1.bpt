@@ -1,0 +1,1688 @@
+bpt_version: '1.1'
+name: uscourts_b_410s1
+form_version: null
+source_pdf: form_b410s1.pdf
+source_pdf_hash: 4570d4c9f87224c567118c46019e9084e6894d36
+source_pages:
+- 1
+- 2
+description: ''
+instructions: ''
+authoring:
+  method: auto_label
+  model: gemini-3.8-flash
+  geometry: acroform
+  labels: llm
+  when: '2026-10-06 18:56:43'
+fields:
+  debtor_1_nm:
+    x_petey_id: '1_1'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 101.4000015258789
+      - 40.44000244140625
+      - 358.44000244140625
+      - 58.67999267578125
+      widget_type: text
+      path: Debtor 1
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: debtor_1_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: debtor_1_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  debtor_2_nm:
+    x_petey_id: '1_2'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 105.95999908447266
+      - 61.32000732421875
+      - 355.20001220703125
+      - 79.55999755859375
+      widget_type: text
+      path: Debtor 2
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: debtor_2_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: debtor_2_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  court_district_nm:
+    x_petey_id: '1_3'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 182.39999389648438
+      - 86.280029296875
+      - 280.20001220703125
+      - 104.52001953125
+      widget_type: text
+      path: United States Bankruptcy Court for the
+    description: Judicial district of the United States Bankruptcy Court where the
+      case is filed
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - description
+      - -semantic_type
+      reason: 'The box holds the court''s district (caption ''United States Bankruptcy
+        Court for the: ___ District of ___ (State)''), which is a jurisdiction, not
+        a person''s name; the name is correct, the person_name semantic_type is not.'
+      before:
+        type: string
+        semantic_type: person_name
+        description: United States Bankruptcy Court for the
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: court_district_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: court_district_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  court_state_cd:
+    x_petey_id: '1_4'
+    type: string
+    semantic_type: state_abbr
+    pattern: ^[A-Z]{2}$
+    widget:
+      page: 1
+      rect:
+      - 312.9599914550781
+      - 86.280029296875
+      - 357.4800109863281
+      - 104.52001953125
+      widget_type: text
+      path: State/Court Location
+    label_source: llm
+  case_1_nbr:
+    x_petey_id: '1_5'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 105.95999908447266
+      - 105.1199951171875
+      - 273.239990234375
+      - 122.6400146484375
+      widget_type: text
+      path: Case number
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: case_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: case_1_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr; first of a numbered set gets 1'
+  creditor_nm:
+    x_petey_id: '1_6'
+    type: string
+    semantic_type: organization_name
+    widget:
+      page: 1
+      rect:
+      - 138.36000061035156
+      - 237.1199951171875
+      - 333.4800109863281
+      - 255.3599853515625
+      widget_type: text
+      path: Name of creditor
+    description: Name of creditor
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - semantic_type
+      reason: Caption and tooltip 'Name of creditor' — a mortgage creditor is a business
+        entity, so person_name is the wrong semantic type; the name stays.
+      before:
+        type: string
+        semantic_type: person_name
+        description: Name of creditor
+      judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: creditor_name
+        type: string
+        semantic_type: organization_name
+        pattern: null
+      to:
+        name: creditor_nm
+        type: string
+        semantic_type: organization_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  court_claim_nbr:
+    x_petey_id: '1_7'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 461.2799987792969
+      - 237.1199951171875
+      - 566.52001953125
+      - 255.3599853515625
+      widget_type: text
+      path: Court claim no if known
+    description: Court claim no. (if known
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: court_claim_no
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: court_claim_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: no -> nbr'
+  debtor_account_number_last_txt_1:
+    x_petey_id: '1_8'
+    type: string
+    pattern: ^\d$
+    widget:
+      page: 1
+      rect:
+      - 241.1999969482422
+      - 276.3599853515625
+      - 261.3599853515625
+      - 294.6000061035156
+      widget_type: text
+      path: Digit 1
+    label_source: llm
+    description: First of the last 4 digits of the number used to identify the debtor's
+      account
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - pattern
+      - description
+      - -semantic_type
+      reason: Box is one character wide in a four-box comb under "Last 4 digits";
+        it holds a single digit, not a full account number.
+      before:
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{8,17}$
+      judged: 'kept: 0 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: debtor_account_number_last_4_digit_1
+        type: string
+        semantic_type: null
+        pattern: ^\d$
+      to:
+        name: debtor_account_number_last_txt_1
+        type: string
+        semantic_type: null
+        pattern: ^\d$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type); part ''1'' of one value after the suffix'
+    x_petey_entity:
+      name: debtor_account_number_last_txt
+      entity_type: id_number
+      n: 1
+      source: group_review
+      when: '2026-11-01 12:27:06'
+  debtor_account_number_last_txt_2:
+    x_petey_id: '1_9'
+    type: string
+    pattern: ^\d$
+    widget:
+      page: 1
+      rect:
+      - 263.760009765625
+      - 276.3599853515625
+      - 283.9200134277344
+      - 294.6000061035156
+      widget_type: text
+      path: Digit 2
+    label_source: llm
+    description: Second of the last 4 digits of the number used to identify the debtor's
+      account
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - pattern
+      - description
+      - -semantic_type
+      reason: Single-digit box of the four-box "Last 4 digits" group; pattern and
+        semantic type were for a whole account number.
+      before:
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{8,17}$
+      judged: 'kept: 0 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: debtor_account_number_last_4_digit_2
+        type: string
+        semantic_type: null
+        pattern: ^\d$
+      to:
+        name: debtor_account_number_last_txt_2
+        type: string
+        semantic_type: null
+        pattern: ^\d$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type); part ''2'' of one value after the suffix'
+    x_petey_entity:
+      name: debtor_account_number_last_txt
+      entity_type: id_number
+      n: 2
+      source: group_review
+      when: '2026-11-01 12:27:06'
+  debtor_account_number_last_txt_3:
+    x_petey_id: '1_10'
+    type: string
+    pattern: ^\d$
+    widget:
+      page: 1
+      rect:
+      - 286.32000732421875
+      - 276.3599853515625
+      - 306.3599853515625
+      - 294.6000061035156
+      widget_type: text
+      path: Digit 3
+    label_source: llm
+    description: Third of the last 4 digits of the number used to identify the debtor's
+      account
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - pattern
+      - description
+      - -semantic_type
+      reason: Single-digit box of the four-box "Last 4 digits" group; pattern and
+        semantic type were for a whole account number.
+      before:
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{8,17}$
+      judged: 'kept: 0 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: debtor_account_number_last_4_digit_3
+        type: string
+        semantic_type: null
+        pattern: ^\d$
+      to:
+        name: debtor_account_number_last_txt_3
+        type: string
+        semantic_type: null
+        pattern: ^\d$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type); part ''3'' of one value after the suffix'
+    x_petey_entity:
+      name: debtor_account_number_last_txt
+      entity_type: id_number
+      n: 3
+      source: group_review
+      when: '2026-11-01 12:27:06'
+  debtor_account_number_last_txt_4:
+    x_petey_id: '1_11'
+    type: string
+    pattern: ^\d$
+    widget:
+      page: 1
+      rect:
+      - 308.8800048828125
+      - 276.3599853515625
+      - 328.9200134277344
+      - 294.6000061035156
+      widget_type: text
+      path: Digit 4
+    label_source: llm
+    description: Fourth of the last 4 digits of the number used to identify the debtor's
+      account
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - pattern
+      - description
+      - -semantic_type
+      reason: Single-digit box of the four-box "Last 4 digits" group; pattern and
+        semantic type were for a whole account number.
+      before:
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{8,17}$
+      judged: 'kept: 0 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: debtor_account_number_last_4_digit_4
+        type: string
+        semantic_type: null
+        pattern: ^\d$
+      to:
+        name: debtor_account_number_last_txt_4
+        type: string
+        semantic_type: null
+        pattern: ^\d$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type); part ''4'' of one value after the suffix'
+    x_petey_entity:
+      name: debtor_account_number_last_txt
+      entity_type: id_number
+      n: 4
+      source: group_review
+      when: '2026-11-01 12:27:06'
+  payment_change_dt_month:
+    x_petey_id: '1_12'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 496.79998779296875
+      - 276.3599853515625
+      - 516.9600219726562
+      - 294.6000061035156
+      widget_type: text
+      path: Month
+    description: Must be at least 21 days after date of
+    x_petey_description_source: tooltip
+    label_source: llm
+    pattern: ^\d{1,4}$
+    x_petey_retype:
+    - narrow_widget:maxlen=0,width=20
+    x_petey_entity:
+      name: payment_change_dt
+      entity_type: date
+      n: 1
+      source: group_review
+      when: '2026-11-01 12:27:06'
+  payment_change_dt_day:
+    x_petey_id: '1_13'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 519.47998046875
+      - 276.3599853515625
+      - 539.4000244140625
+      - 294.6000061035156
+      widget_type: text
+      path: Day
+    label_source: llm
+    pattern: ^\d{1,4}$
+    x_petey_retype:
+    - narrow_widget:maxlen=0,width=20
+    x_petey_entity:
+      name: payment_change_dt
+      entity_type: date
+      n: 2
+      source: group_review
+      when: '2026-11-01 12:27:06'
+  payment_change_dt_yr:
+    x_petey_id: '1_14'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 541.9199829101562
+      - 276.3599853515625
+      - 567.0
+      - 294.6000061035156
+      widget_type: text
+      path: Year
+    label_source: llm
+    pattern: ^\d{1,4}$
+    x_petey_retype:
+    - narrow_widget:maxlen=0,width=25
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: payment_change_dt_year
+        type: string
+        semantic_type: null
+        pattern: ^\d{1,4}$
+      to:
+        name: payment_change_dt_yr
+        type: string
+        semantic_type: null
+        pattern: ^\d{1,4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: part ''yr'' of one date value after the suffix'
+    x_petey_entity:
+      name: payment_change_dt
+      entity_type: date
+      n: 3
+      source: group_review
+      when: '2026-11-01 12:27:06'
+  new_total_payment_amt:
+    x_petey_id: '1_15'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 504.3599853515625
+      - 318.239990234375
+      - 564.47998046875
+      - 336.4800109863281
+      widget_type: text
+      path: Total
+    label_source: llm
+    x_petey_retype:
+    - money
+  escrow_change_basis_explanation_txt_1:
+    x_petey_id: '1_17'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 349.44000244140625
+      - 418.20001220703125
+      - 540.47998046875
+      - 428.6400146484375
+      widget_type: text
+      path: the basis for the change If a statement is not attached explain why 1
+    description: the basis for the change. If a statement is not attached, explain
+      why [1]
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: escrow_change_basis_explanation_line_1
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: escrow_change_basis_explanation_txt_1
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: explanation -> explanation_txt; part ''1'' of one lines
+        value after the suffix'
+  escrow_change_basis_explanation_txt_2:
+    x_petey_id: '1_18'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 105.36000061035156
+      - 429.239990234375
+      - 541.0800170898438
+      - 439.55999755859375
+      widget_type: text
+      path: the basis for the change If a statement is not attached explain why 2
+    description: the basis for the change. If a statement is not attached, explain
+      why [2]
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: escrow_change_basis_explanation_line_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: escrow_change_basis_explanation_txt_2
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: explanation -> explanation_txt; part ''2'' of one lines
+        value after the suffix'
+  current_escrow_payment_amt:
+    x_petey_id: '1_19'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 216.47999572753906
+      - 441.239990234375
+      - 283.0799865722656
+      - 459.4800109863281
+      widget_type: text
+      path: Current Escrow Payment
+    label_source: llm
+    x_petey_retype:
+    - money
+  new_escrow_payment_amt:
+    x_petey_id: '1_20'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 445.0799865722656
+      - 441.239990234375
+      - 511.67999267578125
+      - 459.4800109863281
+      widget_type: text
+      path: New Escrow Payment
+    label_source: llm
+    x_petey_retype:
+    - money
+  rate_change_notice_explanation_txt_1:
+    x_petey_id: '1_22'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 186.83999633789062
+      - 549.9600219726562
+      - 537.9600219726562
+      - 560.4000244140625
+      widget_type: text
+      path: attached explain why 1
+    description: First line of the explanation of why the rate change notice is not
+      attached
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - type
+      - description
+      - -semantic_type
+      reason: Printed caption 'If a notice is not attached, explain why:' — a wide
+        free-text line, not a percentage; type number/percent is wrong.
+      before:
+        type: number
+        semantic_type: percent
+        description: attached, explain why [1]
+      judged: 'kept: 1 -> 1'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: rate_change_notice_explanation_line_1
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: rate_change_notice_explanation_txt_1
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: explanation -> explanation_txt; part ''1'' of one lines
+        value after the suffix'
+  rate_change_notice_explanation_line_2_pct:
+    x_petey_id: '1_23'
+    type: number
+    semantic_type: percent
+    widget:
+      page: 1
+      rect:
+      - 105.36000061035156
+      - 561.0
+      - 541.0800170898438
+      - 571.4400024414062
+      widget_type: text
+      path: attached explain why 2
+    description: attached, explain why [2]
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: rate_change_notice_explanation_line_2
+        type: number
+        semantic_type: percent
+        pattern: null
+      to:
+        name: rate_change_notice_explanation_line_2_pct
+        type: number
+        semantic_type: percent
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_pct (type); number moved before the suffix'
+  current_interest_rate:
+    x_petey_id: '1_24'
+    type: number
+    semantic_type: percent
+    widget:
+      page: 1
+      rect:
+      - 212.0399932861328
+      - 572.0399780273438
+      - 278.6400146484375
+      - 590.280029296875
+      widget_type: text
+      path: Current interest rate
+    description: Current interest rate
+    x_petey_description_source: tooltip
+    label_source: llm
+  new_interest_rate:
+    x_petey_id: '1_25'
+    type: number
+    semantic_type: percent
+    widget:
+      page: 1
+      rect:
+      - 438.3599853515625
+      - 572.0399780273438
+      - 504.9599914550781
+      - 590.280029296875
+      widget_type: text
+      path: New interest rate
+    description: New interest rate
+    x_petey_description_source: tooltip
+    label_source: llm
+  current_principal_and_interest_payment_amt:
+    x_petey_id: '1_26'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 265.0799865722656
+      - 593.280029296875
+      - 331.67999267578125
+      - 611.52001953125
+      widget_type: text
+      path: Current principal and interest payment
+    description: Current principal and interest payment
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - money
+  new_principal_and_interest_payment_amt:
+    x_petey_id: '1_27'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 490.0799865722656
+      - 593.280029296875
+      - 556.6799926757812
+      - 611.52001953125
+      widget_type: text
+      path: New principal and interest payment
+    description: New principal and interest payment
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - money
+  heloc_payment_change_ind:
+    x_petey_id: '1_28'
+    type: category
+    values:
+    - No_3
+    - 'Yes'
+    widgets:
+      No_3:
+        page: 1
+        rect:
+        - 73.80000305175781
+        - 669.239990234375
+        - 83.63999938964844
+        - 676.9199829101562
+        widget_type: radiobutton
+        path: Will there be a change in the debtors homeequity lineofcredit HELOC
+          payment for the year going forward
+        on_state: No_3
+        caption: 'No'
+        x_petey_caption_source: page_choice
+      'Yes':
+        page: 1
+        rect:
+        - 73.80000305175781
+        - 680.1600341796875
+        - 83.63999938964844
+        - 687.8399658203125
+        widget_type: radiobutton
+        path: Will there be a change in the debtors homeequity lineofcredit HELOC
+          payment for the year going forward
+        on_state: 'Yes'
+        caption: Yes.
+        x_petey_caption_source: page_choice
+    description: Will there be a change in the debtor’s home-equity line-of-credit
+      (HELOC) payment for the year going forward
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:06:52'
+      from:
+      - heloc_payment_change_ind::No_3
+      - heloc_payment_change_ind::Yes
+  current_heloc_payment_amt:
+    x_petey_id: '1_29'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 225.60000610351562
+      - 681.719970703125
+      - 261.1199951171875
+      - 699.9600219726562
+      widget_type: text
+      path: Current HELOC Payment
+    label_source: llm
+    x_petey_retype:
+    - money
+  reconciliation_plus_amt:
+    x_petey_id: '1_30'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 228.1199951171875
+      - 703.6799926757812
+      - 259.20001220703125
+      - 721.9199829101562
+      widget_type: text
+      path: Reconciliation Amount (+)
+    label_source: llm
+    x_petey_retype:
+    - money
+  reconciliation_minus_amt:
+    x_petey_id: '1_31'
+    type: number
+    semantic_type: money
+    widget:
+      page: 1
+      rect:
+      - 228.36000061035156
+      - 722.6400146484375
+      - 259.44000244140625
+      - 732.9600219726562
+      widget_type: text
+      path: Amount 2
+    label_source: llm
+    x_petey_retype:
+    - money
+  debtor_1_2_nm:
+    x_petey_id: '2_1'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 99.95999908447266
+      - 49.44000244140625
+      - 314.1600036621094
+      - 67.44000244140625
+      widget_type: text
+      path: Debtor
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: debtor_1_name_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: debtor_1_2_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm; number moved before the suffix'
+  case_2_nbr:
+    x_petey_id: '2_2'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 419.0400085449219
+      - 49.44000244140625
+      - 562.9199829101562
+      - 67.44000244140625
+      widget_type: text
+      path: Case number if known
+    description: Case number (if known
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: case_number_2
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: case_2_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr; number moved before the suffix'
+  next_payment_reconciliation_amt:
+    x_petey_id: '2_3'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 434.6400146484375
+      - 108.96002197265625
+      - 465.7200012207031
+      - 126.96002197265625
+      widget_type: text
+      path: Next Payment
+    label_source: llm
+    x_petey_retype:
+    - money
+  new_payment_thereafter_amt:
+    x_petey_id: '2_4'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 434.6400146484375
+      - 131.03997802734375
+      - 465.7200012207031
+      - 149.03997802734375
+      widget_type: text
+      path: New Payment Amount
+    label_source: llm
+    x_petey_retype:
+    - money
+  reason_for_change_txt:
+    x_petey_id: '2_6'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 180.60000610351562
+      - 244.32000732421875
+      - 549.5999755859375
+      - 260.6400146484375
+      widget_type: text
+      path: Reason for change
+    description: Reason for change
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: reason_for_change
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: reason_for_change_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  current_mortgage_payment_amt:
+    x_petey_id: '2_7'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 220.0800018310547
+      - 261.239990234375
+      - 286.67999267578125
+      - 279.239990234375
+      widget_type: text
+      path: Current mortgage payment
+    description: Current mortgage payment
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - money
+  new_mortgage_payment_amt:
+    x_petey_id: '2_8'
+    type: number
+    semantic_type: money
+    widget:
+      page: 2
+      rect:
+      - 445.0799865722656
+      - 261.239990234375
+      - 511.67999267578125
+      - 279.239990234375
+      widget_type: text
+      path: New mortgage payment
+    description: New mortgage payment
+    x_petey_description_source: tooltip
+    label_source: llm
+    x_petey_retype:
+    - money
+  signature:
+    x_petey_id: '2_11'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 73.91999816894531
+      - 465.7200012207031
+      - 345.1199951171875
+      - 483.7200012207031
+      widget_type: text
+      path: Name
+    label_source: llm
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:25'
+  signature_dt:
+    x_petey_id: '2_10'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 379.63800048828125
+      - 463.4200134277344
+      - 452.4010009765625
+      - 485.4200134277344
+      widget_type: text
+      path: Date3_af_date
+    label_source: llm
+  signer_first_nm:
+    x_petey_id: '2_12'
+    type: string
+    semantic_type: first_name
+    widget:
+      page: 2
+      rect:
+      - 114.36000061035156
+      - 508.20001220703125
+      - 196.1999969482422
+      - 526.2000122070312
+      widget_type: text
+      path: First Name
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: signer_first_name
+        type: string
+        semantic_type: first_name
+        pattern: null
+      to:
+        name: signer_first_nm
+        type: string
+        semantic_type: first_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  signer_middle_nm:
+    x_petey_id: '2_13'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 199.8000030517578
+      - 508.20001220703125
+      - 263.760009765625
+      - 526.2000122070312
+      widget_type: text
+      path: Middle Name
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: signer_middle_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: signer_middle_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  signer_last_nm:
+    x_petey_id: '2_14'
+    type: string
+    semantic_type: last_name
+    widget:
+      page: 2
+      rect:
+      - 267.3599853515625
+      - 508.20001220703125
+      - 336.3599853515625
+      - 526.2000122070312
+      widget_type: text
+      path: Last Name
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: signer_last_name
+        type: string
+        semantic_type: last_name
+        pattern: null
+      to:
+        name: signer_last_nm
+        type: string
+        semantic_type: last_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  signer_title_txt:
+    x_petey_id: '2_15'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 377.8800048828125
+      - 508.20001220703125
+      - 482.8800048828125
+      - 526.2000122070312
+      widget_type: text
+      path: Title
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: signer_title
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: signer_title_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  signer_company_txt:
+    x_petey_id: '2_16'
+    type: string
+    semantic_type: business_name
+    widget:
+      page: 2
+      rect:
+      - 114.36000061035156
+      - 545.0399780273438
+      - 336.3599853515625
+      - 563.0399780273438
+      widget_type: text
+      path: Company
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: signer_company
+        type: string
+        semantic_type: business_name
+        pattern: null
+      to:
+        name: signer_company_txt
+        type: string
+        semantic_type: business_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  signer_address_line_1_txt:
+    x_petey_id: '2_17'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 2
+      rect:
+      - 114.36000061035156
+      - 576.1199951171875
+      - 336.3599853515625
+      - 594.1199951171875
+      widget_type: text
+      path: Address
+    label_source: llm
+  signer_city_nm:
+    x_petey_id: '2_18'
+    type: string
+    semantic_type: city
+    widget:
+      page: 2
+      rect:
+      - 114.36000061035156
+      - 602.760009765625
+      - 263.760009765625
+      - 620.1600341796875
+      widget_type: text
+      path: City
+    label_source: llm
+  signer_state_cd:
+    x_petey_id: '2_19'
+    type: string
+    semantic_type: state_abbr
+    pattern: ^[A-Z]{2}$
+    widget:
+      page: 2
+      rect:
+      - 267.3599853515625
+      - 602.760009765625
+      - 308.760009765625
+      - 620.1600341796875
+      widget_type: text
+      path: State
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: signer_state_abbreviation_cd
+        type: string
+        semantic_type: state_abbr
+        pattern: ^[A-Z]{2}$
+      to:
+        name: signer_state_cd
+        type: string
+        semantic_type: state_abbr
+        pattern: ^[A-Z]{2}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: state_abbreviation_cd -> state_cd'
+  signer_zip_cd:
+    x_petey_id: '2_20'
+    type: string
+    semantic_type: zip
+    pattern: ^\d{5}(-\d{4})?$
+    widget:
+      page: 2
+      rect:
+      - 312.3599853515625
+      - 602.760009765625
+      - 341.0400085449219
+      - 620.1600341796875
+      widget_type: text
+      path: ZIP Code
+    label_source: llm
+  signer_phone_nbr_area:
+    x_petey_id: '2_21'
+    type: string
+    pattern: ^\d{3}$
+    widget:
+      page: 2
+      rect:
+      - 117.0
+      - 637.2000122070312
+      - 143.63999938964844
+      - 655.2000122070312
+      widget_type: text
+      path: Area Code
+    label_source: llm
+    description: Three-digit area code of the contact phone number, written between
+      the printed parentheses
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - pattern
+      - description
+      - -semantic_type
+      reason: Box sits inside the printed "( )" and holds only the area code segment,
+        not a full phone number.
+      before:
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      judged: 'kept: 0 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: signer_phone_area_cd
+        type: string
+        semantic_type: null
+        pattern: ^\d{3}$
+      to:
+        name: signer_phone_nbr_area
+        type: string
+        semantic_type: null
+        pattern: ^\d{3}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: phone -> phone_nbr; part ''area'' of one phone value
+        after the suffix'
+    x_petey_entity:
+      name: signer_phone
+      entity_type: phone
+      n: 1
+      source: group_review
+      when: '2026-11-01 12:27:06'
+  signer_phone_nbr_prefix:
+    x_petey_id: '2_22'
+    type: string
+    pattern: ^\d{3}$
+    widget:
+      page: 2
+      rect:
+      - 148.55999755859375
+      - 637.2000122070312
+      - 170.75999450683594
+      - 655.2000122070312
+      widget_type: text
+      path: Phone
+    label_source: llm
+    description: Three-digit exchange/prefix segment of the contact phone number
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - pattern
+      - description
+      - -semantic_type
+      reason: Segment box before the printed dash holds three digits, not a complete
+        phone number.
+      before:
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      judged: 'kept: 0 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: signer_phone_prefix
+        type: string
+        semantic_type: null
+        pattern: ^\d{3}$
+      to:
+        name: signer_phone_nbr_prefix
+        type: string
+        semantic_type: null
+        pattern: ^\d{3}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: phone -> phone_nbr; part ''prefix'' of one phone value
+        after the suffix'
+    x_petey_entity:
+      name: signer_phone
+      entity_type: phone
+      n: 2
+      source: group_review
+      when: '2026-11-01 12:27:06'
+  signer_phone_line_nbr:
+    x_petey_id: '2_23'
+    type: string
+    pattern: ^\d{4}$
+    widget:
+      page: 2
+      rect:
+      - 177.47999572753906
+      - 637.2000122070312
+      - 217.44000244140625
+      - 655.2000122070312
+      widget_type: text
+      path: Number
+    label_source: llm
+    description: Last four digits (line number) of the contact phone number
+    x_petey_review:
+      model: claude-opus-5
+      changed:
+      - pattern
+      - description
+      - -semantic_type
+      reason: The printed caption '(______) _____– _________ Contact phone' shows
+        segmented phone boxes; this narrow box holds only one segment, so a full-phone
+        semantic type and pattern are wrong while the name correctly says line number.
+      before:
+        type: string
+        semantic_type: phone
+        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+      judged: 'kept: 2 -> 2'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: signer_phone_line_num
+        type: string
+        semantic_type: null
+        pattern: ^\d{4}$
+      to:
+        name: signer_phone_line_nbr
+        type: string
+        semantic_type: null
+        pattern: ^\d{4}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+    x_petey_entity:
+      name: signer_phone
+      entity_type: phone
+      n: 3
+      source: group_review
+      when: '2026-11-01 12:27:06'
+  signer_email_txt:
+    x_petey_id: '2_24'
+    type: string
+    semantic_type: email
+    pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    widget:
+      page: 2
+      rect:
+      - 377.6400146484375
+      - 637.3200073242188
+      - 484.32000732421875
+      - 655.3200073242188
+      widget_type: text
+      path: Email
+    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:06:14'
+      from:
+        name: signer_email
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      to:
+        name: signer_email_txt
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  escrow_payment_change:
+    x_petey_id: '1_16'
+    type: category
+    values:
+    - 'no'
+    - 'yes'
+    widgets:
+      'no':
+        page: 1
+        rect:
+        - 73.80000305175781
+        - 397.9200134277344
+        - 83.63999938964844
+        - 405.6000061035156
+        widget_type: checkbox
+        path: 'No'
+        on_state: 'On'
+        caption: 'No'
+        x_petey_caption_source: page_text
+      'yes':
+        page: 1
+        rect:
+        - 73.80000305175781
+        - 408.9599914550781
+        - 83.63999938964844
+        - 416.6400146484375
+        widget_type: checkbox
+        path: Yes Attach a copy of the escrow account statement prepared in a form
+          consistent with applicable nonbankruptcy law Describe
+        on_state: 'On'
+        caption: 'Yes. Attach a copy of the escrow account statement prepared in a
+          form consistent with applicable nonbankruptcy law. Describe the basis for
+          the change. If a statement is not attached, explain why:'
+        x_petey_caption_source: page_choice
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:06:52'
+      from:
+      - escrow_payment_change::no
+      - escrow_payment_change::yes
+  principal_interest_payment_change:
+    x_petey_id: '1_21'
+    type: category
+    values:
+    - 'no'
+    - 'yes'
+    widgets:
+      'no':
+        page: 1
+        rect:
+        - 73.80000305175781
+        - 529.7999877929688
+        - 83.63999938964844
+        - 537.47998046875
+        widget_type: checkbox
+        path: No_2
+        on_state: 'On'
+        caption: 'No'
+        x_petey_caption_source: page_text
+      'yes':
+        page: 1
+        rect:
+        - 73.80000305175781
+        - 540.719970703125
+        - 83.63999938964844
+        - 548.4000244140625
+        widget_type: checkbox
+        path: Yes Attach a copy of the rate change notice prepared in a form consistent
+          with applicable nonbankruptcy law If a notice is not
+        on_state: 'On'
+        caption: 'Yes. Attach a copy of the rate change notice prepared in a form
+          consistent with applicable nonbankruptcy law. If a notice is not attached,
+          explain why:'
+        x_petey_caption_source: page_choice
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:06:52'
+      from:
+      - principal_interest_payment_change::no
+      - principal_interest_payment_change::yes
+  other_payment_change:
+    x_petey_id: '2_5'
+    type: category
+    values:
+    - 'no'
+    - 'yes'
+    widgets:
+      'no':
+        page: 2
+        rect:
+        - 73.80000305175781
+        - 213.0
+        - 83.63999938964844
+        - 220.67999267578125
+        widget_type: checkbox
+        path: No_4
+        on_state: 'On'
+        caption: 'No'
+        x_petey_caption_source: page_text
+      'yes':
+        page: 2
+        rect:
+        - 73.80000305175781
+        - 224.03997802734375
+        - 83.63999938964844
+        - 231.719970703125
+        widget_type: checkbox
+        path: Yes Attach a copy of any documents describing the basis for the change
+          such as a repayment plan or loan modification agreement
+        on_state: 'On'
+        caption: Yes. Attach a copy of any documents describing the basis for the
+          change, such as a repayment plan or loan modification agreement.
+        x_petey_caption_source: page_choice
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:06:52'
+      from:
+      - other_payment_change::no
+      - other_payment_change::yes
+  signer_role:
+    x_petey_id: '2_9'
+    type: category
+    values:
+    - creditor
+    - creditors_authorized_agent
+    widgets:
+      creditor:
+        page: 2
+        rect:
+        - 73.80000305175781
+        - 367.55999755859375
+        - 83.63999938964844
+        - 375.239990234375
+        widget_type: checkbox
+        path: I am the creditor
+        on_state: 'On'
+        caption: I am the creditor.
+        x_petey_caption_source: page_choice
+      creditors_authorized_agent:
+        page: 2
+        rect:
+        - 73.80000305175781
+        - 385.9200134277344
+        - 83.63999938964844
+        - 393.6000061035156
+        widget_type: checkbox
+        path: I am the creditors authorized agent
+        on_state: 'On'
+        caption: I am the creditor's authorized agent.
+        x_petey_caption_source: page_choice
+    description: I am the creditor
+    x_petey_description_source: tooltip
+    x_petey_retype:
+    - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:06:52'
+      from:
+      - signer_role::creditor
+      - signer_role::creditors_authorized_agent
+x_petey_dedup_log:
+  duplicate_labels_reassigned: 2
+  collisions:
+  - original_label: debtor_1_name
+    assigned_label: debtor_1_name_2
+    page: 2
+    rect:
+    - 99.95999908447266
+    - 49.44000244140625
+    - 314.1600036621094
+    - 67.44000244140625
+  - original_label: case_number
+    assigned_label: case_number_2
+    page: 2
+    rect:
+    - 419.0400085449219
+    - 49.44000244140625
+    - 562.9199829101562
+    - 67.44000244140625
+x_petey_emit_fixes:
+  date_narrow_widget->string: 3
+  description_from_tooltip: 2
+x_petey_page_check:
+  when: '2026-10-16 12:09:57'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 1
+  - 2
+  fields: 55
+  flagged: 1
+  unanswered: 0
+  record: runs/page_check/uscourts_b_410s1__8917e3__48cff914.json
+x_petey_build:
+  basis: step2flat-3+env6af728|claude-sonnet-4-6|4
+  finder: step2flat-3+env6af728
+  finder_label: step2flat-3
+  finder_code_sha: 93d5efe257db
+  finder_env: pymupdf 1.28.2; tesseract 5.3.4
+  classifier_model: claude-sonnet-4-6
+  classifier_prompt: '4'
+  generator: bank
+  case_set: 1
+  run: uscourts_b_410s1_20261006_190005
+  blueprint: /home/user/petey-2/runs/judge_eval/work/uscourts_b_410s1.bpt
+  when: '2026-10-06 19:00:22'
+x_petey_run:
+  record: runs/judge_eval/form_runs/uscourts_b_410s1.json
+  status: converged_with_residue
+  stop: no rule fix and no review edit
+  stable: true
+  rounds: 5
+  review_rounds: 3
+  when: '2026-10-06 19:00:31'
