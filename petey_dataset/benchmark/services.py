@@ -15,6 +15,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import threading
 from typing import Optional
 
 # list prices, $ per million tokens in / out (checked 2026-11-05; the batch services take half). Gemini 4 Argon is
@@ -25,6 +26,7 @@ PRICES = {"claude-opus-5": (5.0, 25.0), "claude-opus-5-5": (4.0, 20.0), "claude-
           "gpt-6-astra": (10.0, 50.0), "gpt-6.1-sol": (2.0, 10.0), "gpt-6.1-terra": (1.0, 5.0)}
 PER_PAGE = {"azure-layout": 10.0 / 1000, "textract-forms": 50.0 / 1000}     # $ a page
 BATCH_SHARE = 0.5
+_LOCK = threading.Lock()
 
 PROMPT = """This is one page of a blank form, {w} x {h} pixels. Find every field on it: every place where the person \
 filling in the form would write, type, tick or sign something. Include signature lines, date lines, office-use \
@@ -150,16 +152,20 @@ class Claude:
 
 # ---------------------------------------------------------------------------------------------------------- Gemini
 class Gemini:
-    """Batches go inline (the SDK's own requests, 20 MB a job): 30 pages a job. The image at ultra-high resolution
+    """Batches go inline (the SDK's own requests, 20 MB a job): 20 pages a job (a page image is up to ~0.6 MB as base64). The image at ultra-high resolution
     (Gemini counts an image's tokens by the setting, not its size, so the default would squeeze a dense page)."""
-    kind, batch, chunk = "vlm", True, 30
+    kind, batch, chunk = "vlm", True, 20
 
     def __init__(self, model: str = "gemini-4-argon"):
         self.model = model
 
     def _client(self):
-        from google import genai
-        return genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+        """One client kept for the adapter's life: a client nothing holds is closed, mid-request, when collected."""
+        with _LOCK:                   # pages go in threads: two clients made at once, one is dropped and closed
+            if getattr(self, "_c", None) is None:
+                from google import genai
+                self._c = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+        return self._c
 
     def request(self, png: bytes, meta: dict) -> dict:
         return {"contents": [{"role": "user", "parts": [

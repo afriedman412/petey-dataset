@@ -213,3 +213,38 @@ def test_service_names():
     assert isinstance(S.service("azure-layout"), S.Azure) and isinstance(S.service("textract-forms"), S.Textract)
     with pytest.raises(ValueError):
         S.service("ffdnet-s")
+
+
+def test_gemini_keeps_one_client(monkeypatch):
+    """A Gemini client nothing holds is closed when collected, before its request goes (2026-11-05, first live run)."""
+    import sys
+    import types as T
+    made = []
+    genai = T.SimpleNamespace(Client=lambda api_key: made.append(api_key) or object())
+    monkeypatch.setitem(sys.modules, "google", T.SimpleNamespace(genai=genai))
+    monkeypatch.setitem(sys.modules, "google.genai", genai)
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    g = S.Gemini()
+    assert g._client() is g._client() and made == ["k"]
+
+
+def test_gemini_one_client_across_threads(monkeypatch):
+    import sys
+    import threading
+    import time as tm
+    import types as T
+    made = []
+
+    def client(api_key):
+        tm.sleep(0.05)
+        made.append(api_key)
+        return object()
+    genai = T.SimpleNamespace(Client=client)
+    monkeypatch.setitem(sys.modules, "google", T.SimpleNamespace(genai=genai))
+    monkeypatch.setitem(sys.modules, "google.genai", genai)
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    g, got = S.Gemini(), []
+    ts = [threading.Thread(target=lambda: got.append(g._client())) for _ in range(4)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert len(made) == 1 and len({id(c) for c in got}) == 1
