@@ -30,7 +30,7 @@ def test_ignore_then_take_back(tmp_path):
 
 def test_the_scorer_leaves_ignored_pages_out(tmp_path, monkeypatch, capsys):
     sys.path.insert(0, "eval")
-    import benchmark_score as bs
+    from petey_dataset.benchmark import score as bs
     key, pred = tmp_path / "key", tmp_path / "pred"
     key.mkdir(); pred.mkdir()
     for pid in ("a__p1", "b__p1"):

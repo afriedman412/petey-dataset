@@ -7,8 +7,8 @@ import pytest
 from petey_dataset import ignored_fields as ifl
 
 sys.path.insert(0, "eval")
-import benchmark_key as K  # noqa: E402
-import benchmark_score as S  # noqa: E402
+from petey_dataset.benchmark import key as K
+from petey_dataset.benchmark import score as S
 
 
 def test_needs_a_reason_and_a_page_id(tmp_path):

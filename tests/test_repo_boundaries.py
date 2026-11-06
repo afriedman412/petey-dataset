@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNNER = ["benchmark_key", "benchmark_score", "benchmark_printed"]
+RUNNER = ["petey_dataset.benchmark.key", "petey_dataset.benchmark.score", "petey_dataset.benchmark.printed"]
 
 
 def _imports(p: Path):
@@ -20,7 +20,7 @@ def _imports(p: Path):
 
 
 def test_the_dataset_imports_nothing_from_petey():
-    crossings = [(p.name, m) for p in (ROOT / "petey_dataset").glob("*.py") for m in _imports(p)
+    crossings = [(p.name, m) for p in (ROOT / "petey_dataset").rglob("*.py") for m in _imports(p)
                  if m == "petey" or m.startswith("petey.")]
     assert crossings == []
 

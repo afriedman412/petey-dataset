@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval"))
-import benchmark_key as bk  # noqa: E402
+from petey_dataset.benchmark import key as bk
 
 
 def _keys(*counts):
