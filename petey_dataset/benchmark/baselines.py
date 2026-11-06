@@ -100,7 +100,7 @@ class Arm:
             if no_reply:
                 raise S.Failed(str(reply["error"]))
             pred = self.svc.translate(reply, meta)
-        except (S.Failed, ValueError, KeyError, StopIteration, TypeError) as e:
+        except (S.Failed, ValueError, KeyError, StopIteration, TypeError, AttributeError) as e:
             (self.raw / "_failed").mkdir(parents=True, exist_ok=True)
             (self.raw / "_failed" / f"{pid}.json").write_text(json.dumps(rec))
             self._log(page_id=pid, mode=mode, cost=0 if no_reply else round(self.svc.cost(reply, batch), 5),
@@ -188,7 +188,7 @@ class Arm:
             rec = json.loads(p.read_text())
             try:
                 pred = self.svc.translate(rec["reply"], rec["meta"])
-            except (S.Failed, ValueError, KeyError, StopIteration, TypeError) as e:
+            except (S.Failed, ValueError, KeyError, StopIteration, TypeError, AttributeError) as e:
                 print(f"  {p.stem}: {type(e).__name__}: {e}")
                 bad += 1
                 continue

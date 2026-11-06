@@ -85,7 +85,9 @@ def test_request_shapes():
     gr = S.Gemini().request(png, META)
     part = gr["contents"][0]["parts"][0]
     assert part["media_resolution"]["level"] == "MEDIA_RESOLUTION_ULTRA_HIGH" and part["inline_data"]["data"] == png
-    assert "box_2d" in gr["config"]["response_json_schema"]["properties"]["fields"]["items"]["properties"]
+    sch = gr["config"]["response_schema"]
+    assert "box_2d" in sch["properties"]["fields"]["items"]["properties"] and "additionalProperties" not in json.dumps(sch)
+    assert sch["propertyOrdering"] == ["fields", "groups"] and gr["config"]["max_output_tokens"] >= 32000
     assert "0-1000" in gr["contents"][0]["parts"][1]["text"]
     # the prompt is the same for every model but for how a box is written
     strip = lambda t: t.replace(S.BOX_PIXELS, "").replace(S.BOX_2D, "")  # noqa: E731
@@ -248,3 +250,15 @@ def test_gemini_one_client_across_threads(monkeypatch):
     [t.start() for t in ts]
     [t.join() for t in ts]
     assert len(made) == 1 and len({id(c) for c in got}) == 1
+
+
+def test_an_answer_outside_the_schema_fails():
+    """Gemini's batch replies of 2026-11-05: fields as strings ("1: [81, 865, 98, 880] choice"), flattened lists."""
+    for answer in ({"fields": ["1: [81, 865, 98, 880] choice"]}, {"fields": ["id", "box_2d", "kind", 0, "f1", 65]},
+                   ["not", "an", "object"]):
+        with pytest.raises(S.Failed):
+            S.from_answer(answer, META)
+    raw = {"candidates": [{"finish_reason": "STOP", "content": {"parts": [{"text": json.dumps({"fields": ["x"]})}]}}]}
+    assert S.Gemini().translate.__self__ is not None
+    with pytest.raises(S.Failed):
+        S.Gemini().translate(raw, META)

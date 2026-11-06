@@ -59,6 +59,17 @@ def schema(box: str = "box") -> dict:
             "required": ["fields", "groups"], "additionalProperties": False}
 
 
+def gemini_schema() -> dict:
+    """The schema in Gemini's own form (an OpenAPI subset: no additionalProperties), fields in a fixed order."""
+    def strip(s):
+        s = {k: (strip(v) if isinstance(v, dict) else v) for k, v in s.items() if k != "additionalProperties"}
+        if "properties" in s:
+            s["properties"] = {k: strip(v) for k, v in s["properties"].items()}
+            s["propertyOrdering"] = list(s["properties"])
+        return s
+    return strip(schema("box_2d"))
+
+
 def _rect(x0: float, y0: float, x1: float, y1: float) -> list[float]:
     return [round(min(x0, x1), 2), round(min(y0, y1), 2), round(max(x0, x1), 2), round(max(y0, y1), 2)]
 
@@ -68,6 +79,9 @@ def from_answer(answer: dict, meta: dict, box: str = "box") -> dict:
     image's size in pixels (img_w, img_h). Boxes that are not four numbers are dropped; a repeated id is renamed
     (the first keeps it, so groups point at the first); groups keep the ids that exist, two or more."""
     sx, sy = meta["w"] / meta["img_w"], meta["h"] / meta["img_h"]
+    if not isinstance(answer, dict) or not all(isinstance(f, dict) for f in answer.get("fields") or []):
+        # Gemini's batch service ignored the schema (2026-11-05): fields as strings, flattened lists, other keys
+        raise Failed("the answer is not in the schema")
     fields, seen = [], set()
     for k, f in enumerate(answer.get("fields") or []):
         b = f.get(box)
@@ -172,7 +186,9 @@ class Gemini:
                     {"inline_data": {"data": png, "mime_type": "image/png"},
                      "media_resolution": {"level": "MEDIA_RESOLUTION_ULTRA_HIGH"}},
                     {"text": PROMPT.format(w=meta["img_w"], h=meta["img_h"], box=BOX_2D)}]}],
-                "config": {"response_mime_type": "application/json", "response_json_schema": schema("box_2d")}}
+                # response_schema, not response_json_schema: the batch service ignored the JSON schema (2026-11-05)
+                "config": {"response_mime_type": "application/json", "response_schema": gemini_schema(),
+                           "max_output_tokens": 32768}}     # the batch service's ceiling
 
     def call(self, png: bytes, meta: dict) -> dict:
         r = self.request(png, meta)
