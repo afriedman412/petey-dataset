@@ -28,14 +28,18 @@ PER_PAGE = {"azure-layout": 10.0 / 1000, "textract-forms": 50.0 / 1000}     # $ 
 BATCH_SHARE = 0.5
 _LOCK = threading.Lock()
 
-PROMPT = """This is one page of a blank form, {w} x {h} pixels. Find every field on it: every place where the person \
-filling in the form would write, type, tick or sign something. Include signature lines, date lines, office-use \
-boxes, and each box of a row of character boxes.
+# the prompt's version, saved with every VLM reply (2026-11-06; replies without one used the 2026-11-02 prompt:
+# "every place where the person filling in the form would write, type, tick or sign something", and "printed" for
+# a signature, initials or a printed name)
+PROMPT_VERSION = "2026-11-06"
+PROMPT = """This is one page of a blank form, {w} x {h} pixels. Find every field on it: every place on the blank form \
+where information could be entered (written, typed, ticked, signed or stamped), including signature and date lines, \
+office-use boxes, and each box of a row of character boxes.
 
 For each field give:
 - {box}, the area the answer goes in (not the printed caption). For an answer written on a line, the box runs from \
 the line up to the top of the caption beside it. For an answer in a drawn box, the box fills it.
-- kind: "choice" for a checkbox or radio button; "printed" for a signature, initials or a printed name; else "text"
+- kind: "choice" for a checkbox or radio button; "printed" for a signature or initials; else "text"
 
 Then give groups, by field id:
 - choice groups: the boxes that are options answering one question (e.g. Yes / No)

@@ -176,6 +176,7 @@ def test_runner_sends_each_page_once_and_retries_failures(arm):
     assert pred["groups"] == [["a", "b"]]
     rec = json.loads((arm.raw / "p0.json").read_text())
     assert rec["meta"]["img_w"] == 1583 and rec["meta"]["img_h"] == 2048       # letter page, long edge 2048
+    assert rec["prompt"] == S.PROMPT_VERSION                                   # which prompt made the reply
     rows = [json.loads(x) for x in arm.log.read_text().splitlines()]
     assert sum(1 for r in rows if r.get("error")) == 1 and all("cost" in r for r in rows)
 
@@ -284,3 +285,12 @@ def test_a_derived_arm_reads_the_others_replies_and_is_never_sent(tmp_path):
     a = B.Arm("azure-layout-cells", _key(tmp_path), tmp_path / "out", tmp_path / "raw")
     assert a.raw == tmp_path / "raw" / "azure-layout" and a.pred == tmp_path / "out" / "azure-layout-cells"
     assert a.run(B.key_pages(a.key)) == 1 and not (tmp_path / "raw").exists()
+
+
+
+def test_the_prompt_of_2026_11_06():
+    """Andrew: data that could go anywhere on the blank (office use), and printed = signatures and initials only."""
+    t = S.Claude().params(b"x", META)["messages"][0]["content"][1]["text"]
+    assert "where information could be entered" in t and "office-use boxes" in t
+    assert "printed name" not in t and '"printed" for a signature or initials' in t
+    assert "person filling in" not in t

@@ -95,7 +95,8 @@ class Arm:
     def keep(self, pid: str, reply: dict, meta: dict, mode: str, seconds: Optional[float] = None) -> Optional[dict]:
         """Save a reply and its prediction (or put it with the failed ones); the prediction, or None."""
         batch = mode == "batch"
-        rec = {"page_id": pid, "arm": self.arm, "mode": mode, "meta": meta, "reply": reply}
+        rec = {"page_id": pid, "arm": self.arm, "mode": mode, "meta": meta, "reply": reply,
+               **({"prompt": S.PROMPT_VERSION} if self.svc.kind == "vlm" else {})}
         no_reply = set(reply) == {"error"}        # the service gave an error, not a reply: nothing billed
         try:
             if no_reply:
