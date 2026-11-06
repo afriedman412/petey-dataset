@@ -44,7 +44,9 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-KEY = Path(__file__).resolve().parent.parent / "runs" / "benchmark" / "key"
+import petey_dataset as D
+
+KEY = D.KEY            # the dataset's key (not beside this module: it moved into the package on 2026-11-05)
 IOU = 0.5
 IGNORED_SHARE = 0.5
 

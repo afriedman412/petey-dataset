@@ -217,3 +217,10 @@ class TestTuningSet:
         assert K.pick_pages(keys) == [3, 1]
         assert K.pick_pages(keys, spare=True) == [5, 2]            # page 4: under SPARE_MIN fields
         assert not set(K.pick_pages(keys)) & set(K.pick_pages(keys, spare=True))
+
+
+def test_default_key_is_the_datasets():
+    """The scorer's default key is the dataset's (runs/benchmark/key at the repo root), not a path beside the module
+    (2026-11-05: the move into the package left it pointing at petey_dataset/runs/benchmark/key)."""
+    import petey_dataset as D
+    assert S.KEY == D.KEY and (S.KEY / "index.json").exists()
