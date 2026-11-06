@@ -65,7 +65,8 @@ def page_meta(pdf: Path, png: bool) -> tuple[Optional[bytes], dict]:
 class Arm:
     def __init__(self, arm: str, key: Path = KEY, out: Path = OUT, raw: Path = RAW):
         self.arm, self.svc, self.key = arm, S.service(arm), key
-        self.pred, self.raw, self.log = out / arm, raw / arm, out / "baselines_log.jsonl"
+        # an arm read from another's replies (azure-layout-cells) has their folder and is only derived, never sent
+        self.pred, self.raw, self.log = out / arm, raw / getattr(self.svc, "raw_arm", arm), out / "baselines_log.jsonl"
         self.jobs_file = self.raw / "_jobs.json"
 
     # ---- state on disk
@@ -136,6 +137,9 @@ class Arm:
         return f"{pid}: {len(pred['fields'])} fields, {len(pred['groups'])} groups" if pred else f"{pid}: failed"
 
     def run(self, pages: list[str], now: bool = False, yes: bool = False, procs: int = 4) -> int:
+        if getattr(self.svc, "derive_only", False):
+            print(f"{self.arm} is read from {self.svc.raw_arm}'s replies: derive it, nothing is sent")
+            return 1
         todo = self.todo(pages)
         batch = self.svc.batch and not now
         est = self.estimate(len(todo), batch)

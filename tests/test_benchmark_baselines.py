@@ -262,3 +262,25 @@ def test_an_answer_outside_the_schema_fails():
     assert S.Gemini().translate.__self__ is not None
     with pytest.raises(S.Failed):
         S.Gemini().translate(raw, META)
+
+
+
+def test_azure_with_its_empty_table_cells():
+    raw = {"pages": [{"pageNumber": 1, "width": 8.5, "height": 11,
+                      "selectionMarks": [{"state": "unselected", "polygon": [1, 1, 1.2, 1, 1.2, 1.2, 1, 1.2]}]}],
+           "keyValuePairs": [],
+           "tables": [{"cells": [
+               {"content": "Name", "boundingRegions": [{"pageNumber": 1, "polygon": [2, 2, 4, 2, 4, 2.25, 2, 2.25]}]},
+               {"content": "", "boundingRegions": [{"pageNumber": 1, "polygon": [4, 2, 6, 2, 6, 2.25, 4, 2.25]}]},
+               {"content": " ", "boundingRegions": [{"pageNumber": 1, "polygon": [1, 1, 1.2, 1, 1.2, 1.2, 1, 1.2]}]},
+               {"content": ""}]}]}                                     # over the mark: dropped; no region: dropped
+    p = S.AzureCells.translate(raw, META)
+    assert [(f["kind"], f["rect"]) for f in p["fields"]] == [("choice", [72.0, 72.0, 86.4, 86.4]),
+                                                            ("text", [288.0, 144.0, 432.0, 162.0])]
+    assert S.Azure.translate(raw, META)["fields"] == p["fields"][:1]
+
+
+def test_a_derived_arm_reads_the_others_replies_and_is_never_sent(tmp_path):
+    a = B.Arm("azure-layout-cells", _key(tmp_path), tmp_path / "out", tmp_path / "raw")
+    assert a.raw == tmp_path / "raw" / "azure-layout" and a.pred == tmp_path / "out" / "azure-layout-cells"
+    assert a.run(B.key_pages(a.key)) == 1 and not (tmp_path / "raw").exists()

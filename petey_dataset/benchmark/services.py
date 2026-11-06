@@ -355,6 +355,31 @@ class Azure:
         return PER_PAGE[self.model]
 
 
+class AzureCells(Azure):
+    """Azure as above plus its empty table cells as text fields (those not over a selection mark): blank answer
+    areas Azure gives no key-value pair for sit in its tables (2026-11-06, 20 pages: recall 31 -> 53). Read from
+    azure-layout's saved replies; never sent (`derive` writes it)."""
+    raw_arm, derive_only = "azure-layout", True
+
+    @staticmethod
+    def translate(raw: dict, meta: dict) -> dict:
+        out = Azure.translate(raw, meta)
+        pg = raw["pages"][0]
+        scale, marks = meta["w"] / pg["width"], [f["rect"] for f in out["fields"] if f["kind"] == "choice"]
+        for t, table in enumerate(raw.get("tables") or []):
+            for k, cell in enumerate(table.get("cells") or []):
+                regs = [r for r in cell.get("boundingRegions") or [] if r.get("pageNumber", 1) == pg.get("pageNumber", 1)]
+                if (cell.get("content") or "").strip() or not regs:
+                    continue
+                r = _poly_rect(regs[0]["polygon"], scale, meta)
+                if not any(_overlaps(r, m) for m in marks):
+                    out["fields"].append({"id": f"t{t}c{k}", "rect": r, "kind": "text"})
+        return out
+
+    def cost(self, raw: dict, batch: bool) -> float:
+        return 0.0
+
+
 # -------------------------------------------------------------------------------------------------------- Textract
 class Textract:
     """AnalyzeDocument with FORMS on the page's PDF (one page a call, sync). Its selection elements are choice
@@ -396,7 +421,7 @@ class Textract:
 
 
 def service(arm: str):
-    """The service for an arm name: a model id for the VLMs, azure-layout, textract-forms."""
+    """The service for an arm name: a model id for the VLMs, azure-layout (-cells), textract-forms."""
     if arm.startswith("claude-"):
         return Claude(arm)
     if arm.startswith("gemini-"):
@@ -405,6 +430,8 @@ def service(arm: str):
         return OpenAI(arm)
     if arm == "azure-layout":
         return Azure()
+    if arm == "azure-layout-cells":
+        return AzureCells()
     if arm == "textract-forms":
         return Textract()
     raise ValueError(f"unknown arm {arm}")
