@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNNER = ["petey_dataset.benchmark.key", "petey_dataset.benchmark.score", "petey_dataset.benchmark.printed"]
+RUNNER = ["petey_dataset.benchmark.key", "petey_dataset.benchmark.score", "petey_dataset.benchmark.printed",
+          "petey_dataset.benchmark.baselines", "petey_dataset.benchmark.services"]
 
 
 def _imports(p: Path):
