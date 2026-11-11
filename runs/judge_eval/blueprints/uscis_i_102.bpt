@@ -35,7 +35,7 @@ fields:
       Select this box if G-28 is attached to represent the applicant.
     x_petey_description_source: tooltip
     label_source: llm
-  attorney_state_license_number:
+  attorney_state_license_nbr:
     x_petey_id: '1_2'
     type: string
     widget:
@@ -74,7 +74,23 @@ fields:
         description: To Be Completed by an Attorney or Accredited Representative,
           if any. Enter Attorney State License Number.
       judged: 'kept: 3 -> 2'
-  legal_last_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: attorney_state_license_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: attorney_state_license_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  legal_last_nm:
     x_petey_id: '1_12'
     type: string
     semantic_type: last_name
@@ -91,7 +107,23 @@ fields:
       Name (Last Name).
     x_petey_description_source: tooltip
     label_source: llm
-  legal_first_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: legal_last_name
+        type: string
+        semantic_type: last_name
+        pattern: null
+      to:
+        name: legal_last_nm
+        type: string
+        semantic_type: last_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  legal_first_nm:
     x_petey_id: '1_13'
     type: string
     semantic_type: first_name
@@ -108,10 +140,25 @@ fields:
       Name (First Name).
     x_petey_description_source: tooltip
     label_source: llm
-  legal_middle_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: legal_first_name
+        type: string
+        semantic_type: first_name
+        pattern: null
+      to:
+        name: legal_first_nm
+        type: string
+        semantic_type: first_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  legal_middle_nm:
     x_petey_id: '1_14'
     type: string
-    semantic_type: person_name
     widget:
       page: 1
       rect:
@@ -125,10 +172,25 @@ fields:
       Name.
     x_petey_description_source: tooltip
     label_source: llm
-  physical_in_care_of_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: legal_middle_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: legal_middle_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  physical_in_care_of_nm:
     x_petey_id: '1_15'
     type: string
-    semantic_type: person_name
     widget:
       page: 1
       rect:
@@ -142,7 +204,23 @@ fields:
       "In Care Of" Name.
     x_petey_description_source: tooltip
     label_source: llm
-  physical_street_address:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: physical_in_care_of_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: physical_in_care_of_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  physical_street_address_txt:
     x_petey_id: '1_16'
     type: string
     semantic_type: street_address
@@ -159,7 +237,23 @@ fields:
       Street Number and Name.
     x_petey_description_source: tooltip
     label_source: llm
-  physical_apt_ste_flr_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: physical_street_address
+        type: string
+        semantic_type: street_address
+        pattern: null
+      to:
+        name: physical_street_address_txt
+        type: string
+        semantic_type: street_address
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+  physical_unit_nbr:
     x_petey_id: '1_18'
     type: string
     widget:
@@ -175,6 +269,22 @@ fields:
       Suite or Floor is Checked, Enter Apartment, Suite or Floor Number.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: physical_apt_ste_flr_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: physical_unit_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: apt_ste_flr_number -> unit_nbr'
   physical_city_nm:
     x_petey_id: '1_21'
     type: string
@@ -192,7 +302,7 @@ fields:
       City or Town.
     x_petey_description_source: tooltip
     label_source: llm
-  physical_state_abbreviation_cd:
+  physical_state_cd:
     x_petey_id: '1_23'
     type: category
     semantic_type: state_abbr
@@ -209,7 +319,6 @@ fields:
       State From a list of States.
     x_petey_description_source: tooltip
     values:
-    - ''
     - AA
     - AE
     - AK
@@ -276,6 +385,148 @@ fields:
     label_source: llm
     x_petey_retype:
     - dropdown
+    - dropdown_options
+    options:
+      AA:
+        caption: AA
+      AE:
+        caption: AE
+      AK:
+        caption: AK
+      AL:
+        caption: AL
+      AP:
+        caption: AP
+      AR:
+        caption: AR
+      AS:
+        caption: AS
+      AZ:
+        caption: AZ
+      CA:
+        caption: CA
+      CO:
+        caption: CO
+      CT:
+        caption: CT
+      DC:
+        caption: DC
+      DE:
+        caption: DE
+      FL:
+        caption: FL
+      FM:
+        caption: FM
+      GA:
+        caption: GA
+      GU:
+        caption: GU
+      HI:
+        caption: HI
+      IA:
+        caption: IA
+      ID:
+        caption: ID
+      IL:
+        caption: IL
+      IN:
+        caption: IN
+      KS:
+        caption: KS
+      KY:
+        caption: KY
+      LA:
+        caption: LA
+      MA:
+        caption: MA
+      MD:
+        caption: MD
+      ME:
+        caption: ME
+      MH:
+        caption: MH
+      MI:
+        caption: MI
+      MN:
+        caption: MN
+      MO:
+        caption: MO
+      MP:
+        caption: MP
+      MS:
+        caption: MS
+      MT:
+        caption: MT
+      NC:
+        caption: NC
+      ND:
+        caption: ND
+      NE:
+        caption: NE
+      NH:
+        caption: NH
+      NJ:
+        caption: NJ
+      NM:
+        caption: NM
+      NV:
+        caption: NV
+      NY:
+        caption: NY
+      OH:
+        caption: OH
+      OK:
+        caption: OK
+      OR:
+        caption: OR
+      PA:
+        caption: PA
+      PR:
+        caption: PR
+      PW:
+        caption: PW
+      RI:
+        caption: RI
+      SC:
+        caption: SC
+      SD:
+        caption: SD
+      TN:
+        caption: TN
+      TX:
+        caption: TX
+      UT:
+        caption: UT
+      VA:
+        caption: VA
+      VI:
+        caption: VI
+      VT:
+        caption: VT
+      WA:
+        caption: WA
+      WI:
+        caption: WI
+      WV:
+        caption: WV
+      WY:
+        caption: WY
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: physical_state_abbreviation_cd
+        type: category
+        semantic_type: state_abbr
+        pattern: null
+      to:
+        name: physical_state_cd
+        type: category
+        semantic_type: state_abbr
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: state_abbreviation_cd -> state_cd'
   physical_zip_cd:
     x_petey_id: '1_24'
     type: string
@@ -303,7 +554,7 @@ fields:
         ui:
         - text{99999}
     label_source: llm
-  uscis_online_account_number:
+  uscis_online_account_nbr:
     x_petey_id: '1_8'
     type: string
     semantic_type: account_number
@@ -330,7 +581,23 @@ fields:
         ui:
         - null{}|zero{}|text{999999999999}
     label_source: llm
-  alien_registration_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: uscis_online_account_number
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      to:
+        name: uscis_online_account_nbr
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  alien_registration_1_nbr:
     x_petey_id: '1_4'
     type: string
     widget:
@@ -356,10 +623,25 @@ fields:
         ui:
         - null{}|zero{}|text{999999999}
     label_source: llm
-  other_middle_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: alien_registration_number
+        type: string
+        semantic_type: null
+        pattern: ^\d{9}$
+      to:
+        name: alien_registration_1_nbr
+        type: string
+        semantic_type: null
+        pattern: ^\d{9}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr; first of a numbered set gets 1'
+  other_middle_nm:
     x_petey_id: '1_22'
     type: string
-    semantic_type: person_name
     widget:
       page: 1
       rect:
@@ -373,7 +655,23 @@ fields:
       Middle Name.
     x_petey_description_source: tooltip
     label_source: llm
-  other_first_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: other_middle_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: other_middle_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  other_first_nm:
     x_petey_id: '1_20'
     type: string
     semantic_type: first_name
@@ -390,7 +688,23 @@ fields:
       Given Name (First Name.)
     x_petey_description_source: tooltip
     label_source: llm
-  other_last_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: other_first_name
+        type: string
+        semantic_type: first_name
+        pattern: null
+      to:
+        name: other_first_nm
+        type: string
+        semantic_type: first_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  other_last_nm:
     x_petey_id: '1_17'
     type: string
     semantic_type: last_name
@@ -409,10 +723,25 @@ fields:
       Name (Last Name.)
     x_petey_description_source: tooltip
     label_source: llm
-  mailing_in_care_of_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: other_last_name
+        type: string
+        semantic_type: last_name
+        pattern: null
+      to:
+        name: other_last_nm
+        type: string
+        semantic_type: last_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  mailing_in_care_of_nm:
     x_petey_id: '1_26'
     type: string
-    semantic_type: person_name
     widget:
       page: 1
       rect:
@@ -426,6 +755,22 @@ fields:
       "In Care Of" Name.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: mailing_in_care_of_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: mailing_in_care_of_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
   birth_dt:
     x_petey_id: '1_25'
     type: date
@@ -467,7 +812,6 @@ fields:
       of Birth from the list of countries.
     x_petey_description_source: tooltip
     values:
-    - '0'
     - KOSOV
     - ADEN
     - AFARS
@@ -1336,6 +1680,868 @@ fields:
     label_source: llm
     x_petey_retype:
     - dropdown
+    - dropdown_options
+    options:
+      KOSOV:
+        caption: KOSOVO
+      ADEN:
+        caption: YEMEN-ADEN
+      AFARS:
+        caption: DJIBOUTI
+      AFGHA:
+        caption: AFGHANISTAN
+      AFRIC:
+        caption: AFRICA
+      ALBAN:
+        caption: ALBANIA
+      ALGER:
+        caption: ALGERIA
+      ALHUC:
+        caption: SPAIN
+      ALKUW:
+        caption: AL-KUWAYT
+      ALOFI:
+        caption: WALLIS AND FUTUNA ISLANDS
+      ANDAM:
+        caption: INDIA
+      ANDOR:
+        caption: ANDORRA
+      ANGOL:
+        caption: ANGOLA
+      ANGUI:
+        caption: ANGUILLA
+      ANTAR:
+        caption: FRENCH SOUTHERN AND ANTARCTIC
+      ANTIG:
+        caption: ANTIGUA-BARBUDA
+      ANTIL:
+        caption: NETHERLANDS ANTILLES
+      ARABI:
+        caption: ARABIAN PENINSULA
+      ARABJ:
+        caption: JORDAN
+      ARGEN:
+        caption: ARGENTINA
+      ARMEN:
+        caption: ARMENIA
+      ARUBA:
+        caption: ARUBA
+      ASAMO:
+        caption: AMERICAN SAMOA
+      ASIA:
+        caption: ASIA
+      AUSTR:
+        caption: FRENCH POLYNESIA
+      AZERB:
+        caption: AZERBAIJAN
+      AZORE:
+        caption: PORTUGAL
+      BAHAM:
+        caption: BAHAMAS
+      BAHRA:
+        caption: BAHRAIN
+      BALEA:
+        caption: SPAIN
+      BANAB:
+        caption: KIRIBATI
+      BANGL:
+        caption: BANGLADESH
+      BANKS:
+        caption: VANUATU
+      BARBA:
+        caption: BARBADOS
+      BARBU:
+        caption: ANTIGUA-BARBUDA
+      BELAR:
+        caption: BELARUS
+      BELGI:
+        caption: BELGIUM
+      BELIZ:
+        caption: BELIZE
+      BENIN:
+        caption: BENIN
+      BERMU:
+        caption: BERMUDA
+      BGUIA:
+        caption: GUYANA
+      BHOND:
+        caption: BELIZE
+      BHUTA:
+        caption: BHUTAN
+      BISSA:
+        caption: GUINEA-BISSAU
+      BOLIV:
+        caption: BOLIVIA
+      BONAI:
+        caption: BONAIRE
+      BONIN:
+        caption: JAPAN
+      BORNE:
+        caption: MALAYSIA
+      BOSNI:
+        caption: BOSNIA-HERZEGOVINA
+      BOTSW:
+        caption: BOTSWANA
+      BRAZI:
+        caption: BRAZIL
+      BRHON:
+        caption: BELIZE
+      BRUNE:
+        caption: BRUNEI
+      BSOLO:
+        caption: BRITISH SOLOMON ISLANDS
+      BULGA:
+        caption: BULGARIA
+      BURKI:
+        caption: BURKINA FASO
+      BURMA:
+        caption: BURMA
+      BURUN:
+        caption: BURUNDI
+      BVI:
+        caption: BRITISH VIRGIN ISLANDS
+      BVIRG:
+        caption: BRITISH VIRGIN ISLANDS
+      BYELA:
+        caption: BELARUS
+      CABIN:
+        caption: ANGOLA
+      CAFRI:
+        caption: CENTRAL AFRICAN REPUBLIC
+      CAICO:
+        caption: TURKS AND CAICOS ISLANDS
+      CAMBO:
+        caption: CAMBODIA
+      CAMER:
+        caption: CAMEROON
+      CAMPB:
+        caption: CAMPBELL ISLAND
+      CANAD:
+        caption: CANADA
+      CANAL:
+        caption: PANAMA
+      CANAR:
+        caption: CANARY ISLANDS
+      CAPEV:
+        caption: CAPE VERDE
+      CAR:
+        caption: CENTRAL AFRICAN REPUBLIC
+      CAYMA:
+        caption: CAYMAN ISLANDS
+      CENTR:
+        caption: CENTRAL AFRICAN REPUBLIC
+      CEUTA:
+        caption: SPAIN
+      CEYLO:
+        caption: SRI LANKA
+      CHAD:
+        caption: CHAD
+      CHAFA:
+        caption: SPAIN
+      CHANN:
+        caption: UNITED KINGDOM
+      CHILE:
+        caption: CHILE
+      CHINA:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      CHRIS:
+        caption: CHRISTMAS ISLAND
+      COCOS:
+        caption: COCOS ISLANDS
+      COLOM:
+        caption: COLOMBIA
+      COMOR:
+        caption: COMOROS
+      CONGO:
+        caption: CONGO
+      CONKI:
+        caption: ZAIRE
+      COOK:
+        caption: COOK ISLANDS
+      COOKI:
+        caption: COOK ISLANDS
+      CORSI:
+        caption: FRANCE
+      COSTA:
+        caption: COSTA RICA
+      COTED:
+        caption: COTE D'IVOIRE
+      CRETE:
+        caption: GREECE
+      CROAT:
+        caption: CROATIA
+      CSSR:
+        caption: USSR
+      CUBA:
+        caption: CUBA
+      CURAC:
+        caption: CURACAO
+      CVI:
+        caption: CAPE VERDE
+      CYPRU:
+        caption: CYPRUS
+      CZ:
+        caption: PANAMA
+      CZECH:
+        caption: CZECH REPUBLIC
+      CZREP:
+        caption: CZECH REPUBLIC
+      DAHOM:
+        caption: BENIN
+      DANZI:
+        caption: POLAND
+      DECON:
+        caption: DEMOCRATIC REPUBLIC OF CONGO
+      DENMA:
+        caption: DENMARK
+      DJIBO:
+        caption: DJIBOUTI
+      DODEC:
+        caption: GREECE
+      DOMIN:
+        caption: DOMINICA
+      DR:
+        caption: DOMINICAN REPUBLIC
+      ECUAD:
+        caption: ECUADOR
+      EGERM:
+        caption: EAST GERMANY
+      EGYPT:
+        caption: EGYPT
+      ELLIC:
+        caption: TUVALU
+      ELSAL:
+        caption: EL SALVADOR
+      ENGLA:
+        caption: UNITED KINGDOM
+      EQUAT:
+        caption: EQUATORIAL GUINEA
+      ERITR:
+        caption: ERITREA
+      ESTON:
+        caption: ESTONIA
+      ETHIO:
+        caption: ETHIOPIA
+      ETMOR:
+        caption: EAST TIMOR
+      EUROP:
+        caption: EUROPE
+      FALKL:
+        caption: FALKLAND ISLANDS
+      FANNI:
+        caption: KIRIBATI
+      FAROE:
+        caption: DENMARK
+      FEDMA:
+        caption: MALAYSIA
+      FERNA:
+        caption: EQUATORIAL GUINEA
+      FGUIA:
+        caption: FRENCH GUIANA
+      FIJI:
+        caption: FIJI
+      FINLA:
+        caption: FINLAND
+      FORMO:
+        caption: TAIWAN
+      FPOLY:
+        caption: FRENCH POLYNESIA
+      FRANC:
+        caption: FRANCE
+      FRG:
+        caption: GERMANY
+      FRGUI:
+        caption: FRENCH GUIANA
+      FRIEN:
+        caption: TONGA
+      FSAAA:
+        caption: FRENCH SOUTH ANTARCTIC
+      FSM:
+        caption: FEDERATED STATES OF MICRONESIA
+      FSOMA:
+        caption: DIJIBOUTI
+      FSTMA:
+        caption: GUADELOUPE
+      FUTUN:
+        caption: WALLIS AND FUTUNA ISLANDS
+      GABON:
+        caption: GABON
+      GAMBI:
+        caption: GAMBIA
+      GAMIS:
+        caption: FRENCH POLYNESIA
+      GDR:
+        caption: GERMAN DEMOCRATIC REPUBLIC
+      GEORG:
+        caption: GEORGIA
+      GERMA:
+        caption: GERMANY
+      GHANA:
+        caption: GHANA
+      GIBRA:
+        caption: GIBRALTAR
+      GILBE:
+        caption: KIRIBATI
+      GOA:
+        caption: INDIA
+      GOZO:
+        caption: MALTA
+      GRBR:
+        caption: UNITED KINGDOM
+      GREEC:
+        caption: GREECE
+      GREEN:
+        caption: GREENLAND
+      GRENA:
+        caption: GRENADA
+      GUADE:
+        caption: GUADELOUPE
+      GUAM:
+        caption: GUAM
+      GUATE:
+        caption: GUATEMALA
+      GUERN:
+        caption: GUERNSEY
+      GUIBI:
+        caption: GUINEA-BISSAU
+      GUINE:
+        caption: GUINEA
+      GUYAN:
+        caption: GUYANA
+      HABOM:
+        caption: JAPAN
+      HAITI:
+        caption: HAITI
+      HOLLA:
+        caption: NETHERLANDS
+      HONDU:
+        caption: HONDURAS
+      HONGK:
+        caption: HONG KONG
+      HUNGA:
+        caption: HUNGARY
+      HUONI:
+        caption: NEW CALEDONIA
+      ICELA:
+        caption: ICELAND
+      IFNI:
+        caption: MOROCCO
+      INDIA:
+        caption: INDIA
+      INDOC:
+        caption: VIETNAM
+      INDON:
+        caption: INDONESIA
+      INICA:
+        caption: DOMINICA
+      INNER:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      IRAN:
+        caption: IRAN
+      IRAQ:
+        caption: IRAQ
+      IRBAR:
+        caption: INDONESIA
+      IRELA:
+        caption: IRELAND
+      ISLAS:
+        caption: SPAIN
+      ISLE:
+        caption: ISLE OF MAN
+      ISRAE:
+        caption: ISRAEL
+      ISSAS:
+        caption: ISSAS
+      ITALY:
+        caption: ITALY
+      IVORY:
+        caption: IVORY COAST
+      JAMAI:
+        caption: JAMAICA
+      JAPAN:
+        caption: JAPAN
+      JAVA:
+        caption: INDONESIA
+      JERSE:
+        caption: JERSEY
+      JOHNS:
+        caption: UNITED STATES
+      JORDA:
+        caption: JORDAN
+      JUNAG:
+        caption: INDIA
+      KAMPU:
+        caption: KAMPUCHEA
+      KAZAK:
+        caption: KAZAKHSTAN
+      KEELI:
+        caption: COCOS ISLANDS
+      KENYA:
+        caption: KENYA
+      KERMA:
+        caption: NEW ZEALAND
+      KIRIB:
+        caption: KIRIBATI
+      KOREA:
+        caption: KOREA
+      KUWAI:
+        caption: KUWAIT
+      KV:
+        caption: KOSOVO
+      KYRGY:
+        caption: KYRGYZSTAN
+      LAOS:
+        caption: LAOS
+      LATVI:
+        caption: LATVIA
+      LEBAN:
+        caption: LEBANON
+      LESOT:
+        caption: LESOTHO
+      LIBER:
+        caption: LIBERIA
+      LIBYA:
+        caption: LIBYA
+      LIECH:
+        caption: LIECHTENSTEIN
+      LITHU:
+        caption: LITHUANIA
+      LOWIS:
+        caption: FRENCH POLYNESIA
+      LOYAL:
+        caption: NEW CALEDONIA
+      LUXEM:
+        caption: LUXEMBOURG
+      MACAU:
+        caption: MACAU
+      MACED:
+        caption: MACEDONIA
+      MADAG:
+        caption: MADAGASCAR
+      MADEI:
+        caption: PORTUGAL
+      MAINL:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      MALAW:
+        caption: MALAWI
+      MALAY:
+        caption: MALAYSIA
+      MALDI:
+        caption: MALDIVES
+      MALI:
+        caption: MALI
+      MALTA:
+        caption: MALTA
+      MALVI:
+        caption: FALKLAND ISLANDS
+      MANCH:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      MARIA:
+        caption: MARIANA ISLANDS, NORTH
+      MARQU:
+        caption: FRENCH POLYNESIA
+      MARSH:
+        caption: MARSHALL ISLANDS
+      MARTI:
+        caption: MARTINIQUE
+      MAUTA:
+        caption: MAURITANIA
+      MAUTI:
+        caption: MAURITIUS
+      MAYOT:
+        caption: MAYOTTE
+      MELIL:
+        caption: SPAIN
+      MEXIC:
+        caption: MEXICO
+      MIDWA:
+        caption: UNITED STATES
+      MIQUE:
+        caption: ST. PIERRE AND MIQUELON
+      MOLDO:
+        caption: MOLDOVA
+      MONAC:
+        caption: MONACO
+      MONGO:
+        caption: MONGOLIA
+      MONTE:
+        caption: MONTENEGRO
+      MONTS:
+        caption: MONTSERRAT
+      MORAN:
+        caption: JAMAICA
+      MOROC:
+        caption: MOROCCO
+      MOZAM:
+        caption: MOZAMBIQUE
+      MUSCA:
+        caption: OMAN
+      NAMER:
+        caption: NORTH AMERICA
+      NAMIB:
+        caption: NAMIBIA
+      NANTI:
+        caption: NETHERLANDS ANTILLES
+      NAURU:
+        caption: NAURU
+      NBORN:
+        caption: MALAYSIA
+      NEPAL:
+        caption: NEPAL
+      NETHE:
+        caption: NETHERLANDS
+      NEVIS:
+        caption: ST. KITTS-NEVIS
+      NEWCA:
+        caption: NEW CALEDONIA
+      NEWGU:
+        caption: PAPUA NEW GUINEA
+      NEWHE:
+        caption: VANUATU
+      NEWZE:
+        caption: NEW ZEALAND
+      NGUIA:
+        caption: SURINAME
+      NICAR:
+        caption: NICARAGUA
+      NICOB:
+        caption: INDIA
+      NIGE:
+        caption: NIGER
+      NIGEI:
+        caption: NIGERIA
+      NIGER:
+        caption: NIGER
+      NIGIA:
+        caption: NIGERIA
+      NINDI:
+        caption: NETHERLANDS ANTILLES
+      NIREL:
+        caption: NORTHERN IRELAND
+      NIUE:
+        caption: NIUE
+      NKORE:
+        caption: KOREA, NORTH
+      NMARI:
+        caption: NORTHERN MARIANA ISLANDS
+      NORFO:
+        caption: NORFOLK ISLAND
+      NORWA:
+        caption: NORWAY
+      NPALE:
+        caption: JORDAN
+      NQI:
+        caption: NON-QUOTA IMMIGRANT
+      NQUOT:
+        caption: NON-QUOTA IMMIGRANT
+      NRHOD:
+        caption: ZAMBIA
+      NSTMA:
+        caption: GUADELOUPE
+      NVIET:
+        caption: NORTH VIETNAM
+      NYEME:
+        caption: NORTHERN YEMEN
+      OCEAN:
+        caption: KIRIBATI
+      OKINA:
+        caption: JAPAN
+      OMAN:
+        caption: OMAN
+      OUTER:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      PACIF:
+        caption: PALAU
+      PAKIS:
+        caption: PAKISTAN
+      PALAU:
+        caption: PALAU
+      PALES:
+        caption: JORDAN
+      PANAM:
+        caption: PANAMA
+      PAPUA:
+        caption: PAPUA NEW GUINEA
+      PARAG:
+        caption: PARAGUAY
+      PAUMO:
+        caption: FRENCH POLYNESIA
+      PEDRO:
+        caption: JAMAICA
+      PEMBA:
+        caption: TANZANIA
+      PERU:
+        caption: PERU
+      PGUIN:
+        caption: GUINEA-BISSAU
+      PHILI:
+        caption: PHILIPPINES
+      PITCA:
+        caption: PITCAIRN ISLANDS
+      POLAN:
+        caption: POLAND
+      POLYN:
+        caption: FRENCH POLYNESIA
+      PORTU:
+        caption: PORTUGAL
+      PR:
+        caption: PUERTO RICO
+      PRINC:
+        caption: PRINCIPE AND SAO TOME
+      PTIMO:
+        caption: INDONESIA
+      PUERT:
+        caption: PUERTO RICO
+      QATAR:
+        caption: QATAR
+      RALIA:
+        caption: AUSTRALIA
+      RAPAI:
+        caption: FRENCH POLYNESIA
+      REUNI:
+        caption: REUNION
+      RIOMU:
+        caption: EQUATORIAL GUINEA
+      ROMAN:
+        caption: ROMANIA
+      RUSSI:
+        caption: RUSSIA
+      RWAND:
+        caption: RWANDA
+      RYUKY:
+        caption: JAPAN
+      SABA:
+        caption: SABA ISLAND
+      SABAH:
+        caption: MALAYSIA
+      SAFRI:
+        caption: SOUTH AFRICA
+      SAIPA:
+        caption: MARIANA ISLANDS, NORTHERN
+      SAKHA:
+        caption: USSR
+      SALVA:
+        caption: EL SALVADOR
+      SAMER:
+        caption: SOUTH AMERICA
+      SAMOA:
+        caption: SAMOA
+      SANAA:
+        caption: SANAA-YEMEN
+      SANMA:
+        caption: SAN MARINO
+      SAOTO:
+        caption: SAO TOME AND PRINCIPE
+      SARAW:
+        caption: MALAYSIA
+      SAUDI:
+        caption: SAUDI ARABIA
+      SCOTL:
+        caption: UNITED KINGDOM
+      SENEG:
+        caption: SENEGAL
+      SERBI:
+        caption: SERBIA AND MONTENEGRO
+      SEYCH:
+        caption: SEYCHELLES
+      SHIKO:
+        caption: JAPAN
+      SHIP:
+        caption: BORN ON BOARD SHIP
+      SIERR:
+        caption: SIERRA LEONE
+      SIKKI:
+        caption: INDIA
+      SINGA:
+        caption: SINGAPORE
+      SINKI:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      SKORE:
+        caption: KOREA, SOUTH
+      SLOVA:
+        caption: SLOVAK REPUBLIC
+      SLOVE:
+        caption: SLOVENIA
+      SNA:
+        caption: SPANISH NORTH AFRICA
+      SOCIE:
+        caption: FRENCH POLYNESIA
+      SOLOM:
+        caption: SOLOMONS ISLANDS
+      SOMAL:
+        caption: SOMALIA
+      SOMBR:
+        caption: ST. VINCENT-GRENADINES
+      SPAIN:
+        caption: SPAIN
+      SPSAH:
+        caption: WESTERN SAHARA
+      SRBIA:
+        caption: SERBIA
+      SRHOD:
+        caption: ZIMBABWE
+      SRILA:
+        caption: SRI LANKA
+      STATE:
+        caption: STATELESS
+      STEUS:
+        caption: SINT EUSTATIUS
+      STHEL:
+        caption: ST. HELENA
+      STKIT:
+        caption: ST. KITTS-NEVIS
+      STLUC:
+        caption: ST. LUCIA
+      STMAR:
+        caption: SINT MAARTEN (DUTCH)
+      STPIE:
+        caption: ST. PIERRE MIQUELON
+      STRIA:
+        caption: AUSTRIA
+      STVIN:
+        caption: ST. VINCENT/GRENADINES
+      SUDAN:
+        caption: SUDAN
+      SURIN:
+        caption: SURINAME
+      SVALB:
+        caption: SVALBARD AND JAN MAYEN
+      SVIET:
+        caption: SOUTH VIETNAM
+      SWAIN:
+        caption: AMERICAN SAMOA
+      SWAN:
+        caption: HONDURAS
+      SWAZI:
+        caption: SWAZILAND
+      SWEDE:
+        caption: SWEDEN
+      SWITZ:
+        caption: SWITZERLAND
+      SYRIA:
+        caption: SYRIA
+      TAIWA:
+        caption: TAIWAN
+      TAJIK:
+        caption: TAJIKISTAN
+      TANGA:
+        caption: TANZANIA
+      TANGI:
+        caption: MOROCCO
+      TANZA:
+        caption: TANZANIA
+      TASMA:
+        caption: AUSTRALIA
+      THAIL:
+        caption: THAILAND
+      TIBET:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      TIMOR:
+        caption: INDONESIA
+      TOBAG:
+        caption: TRINIDAD AND TOBAGO
+      TOGO:
+        caption: TOGO
+      TOKEL:
+        caption: TOKELAU
+      TONGA:
+        caption: TONGA
+      TORRE:
+        caption: VANUATU
+      TRINI:
+        caption: TRINIDAD AND TOBAGO
+      TRUST:
+        caption: PALAU
+      TUAMO:
+        caption: FRENCH POLYNESIA
+      TUBAU:
+        caption: FRENCH POLYNESIA
+      TUNIS:
+        caption: TUNISIA
+      TURKE:
+        caption: TURKEY
+      TURKM:
+        caption: TURKMENISTAN
+      TURKS:
+        caption: TURKS AND CAICOS ISLANDS
+      TUVAL:
+        caption: TUVALU
+      UAE:
+        caption: UNITED ARAB EMIRATES
+      UAL:
+        caption: UNITED ARAB EMIRATES
+      UAR:
+        caption: UNITED ARAB REPUBLIC
+      UGAND:
+        caption: UGANDA
+      UINEA:
+        caption: GUINEA
+      UISLA:
+        caption: NEW ZEALAND
+      UK:
+        caption: UNITED KINGDOM
+      UKRAI:
+        caption: UKRAINE
+      UNION:
+        caption: NEW ZEALAND
+      UNKNO:
+        caption: UNKNOWN
+      UPPER:
+        caption: BURKINA FASO
+      URUGU:
+        caption: URUGUAY
+      US:
+        caption: USA
+      USSR:
+        caption: USSR
+      UZBEK:
+        caption: UZBEKISTAN
+      VANUA:
+        caption: VANUATU
+      VATIC:
+        caption: VATICAN CITY
+      VELEZ:
+        caption: SPAIN
+      VENEZ:
+        caption: VENEZUELA
+      VIETN:
+        caption: VIETNAM
+      VIRGI:
+        caption: U. S. VIRGIN ISLANDS
+      VOLCA:
+        caption: JAPAN
+      WAKE:
+        caption: UNITED STATES
+      WALES:
+        caption: UNITED KINGDOM
+      WALLI:
+        caption: WALLIS AND FUTUNA ISLANDS
+      WASHI:
+        caption: KIRIBATI
+      WGERM:
+        caption: GERMANY, WEST
+      WNGUI:
+        caption: INDONESIA
+      WSAHA:
+        caption: WESTERN SAHARA
+      WSAMO:
+        caption: WESTERN SAMOA
+      YEMEN:
+        caption: YEMEN
+      YUGOS:
+        caption: YUGOSLAVIA
+      ZAIRE:
+        caption: ZAIRE
+      ZAMBI:
+        caption: ZAMBIA
+      ZANZI:
+        caption: ZANZIBAR
+      ZIMBA:
+        caption: ZIMBABWE
+      SOSUD:
+        caption: SOUTH SUDAN
+      STMAF:
+        caption: SAINT MARTIN (FRENCH)
   country_of_citizenship:
     x_petey_id: '1_28'
     type: category
@@ -1353,7 +2559,6 @@ fields:
       of Citizenship from the list of countries.
     x_petey_description_source: tooltip
     values:
-    - '0'
     - KOSOV
     - ADEN
     - AFARS
@@ -2222,7 +3427,869 @@ fields:
     label_source: llm
     x_petey_retype:
     - dropdown
-  mailing_street_address:
+    - dropdown_options
+    options:
+      KOSOV:
+        caption: KOSOVO
+      ADEN:
+        caption: YEMEN-ADEN
+      AFARS:
+        caption: DJIBOUTI
+      AFGHA:
+        caption: AFGHANISTAN
+      AFRIC:
+        caption: AFRICA
+      ALBAN:
+        caption: ALBANIA
+      ALGER:
+        caption: ALGERIA
+      ALHUC:
+        caption: SPAIN
+      ALKUW:
+        caption: AL-KUWAYT
+      ALOFI:
+        caption: WALLIS AND FUTUNA ISLANDS
+      ANDAM:
+        caption: INDIA
+      ANDOR:
+        caption: ANDORRA
+      ANGOL:
+        caption: ANGOLA
+      ANGUI:
+        caption: ANGUILLA
+      ANTAR:
+        caption: FRENCH SOUTHERN AND ANTARCTIC
+      ANTIG:
+        caption: ANTIGUA-BARBUDA
+      ANTIL:
+        caption: NETHERLANDS ANTILLES
+      ARABI:
+        caption: ARABIAN PENINSULA
+      ARABJ:
+        caption: JORDAN
+      ARGEN:
+        caption: ARGENTINA
+      ARMEN:
+        caption: ARMENIA
+      ARUBA:
+        caption: ARUBA
+      ASAMO:
+        caption: AMERICAN SAMOA
+      ASIA:
+        caption: ASIA
+      AUSTR:
+        caption: FRENCH POLYNESIA
+      AZERB:
+        caption: AZERBAIJAN
+      AZORE:
+        caption: PORTUGAL
+      BAHAM:
+        caption: BAHAMAS
+      BAHRA:
+        caption: BAHRAIN
+      BALEA:
+        caption: SPAIN
+      BANAB:
+        caption: KIRIBATI
+      BANGL:
+        caption: BANGLADESH
+      BANKS:
+        caption: VANUATU
+      BARBA:
+        caption: BARBADOS
+      BARBU:
+        caption: ANTIGUA-BARBUDA
+      BELAR:
+        caption: BELARUS
+      BELGI:
+        caption: BELGIUM
+      BELIZ:
+        caption: BELIZE
+      BENIN:
+        caption: BENIN
+      BERMU:
+        caption: BERMUDA
+      BGUIA:
+        caption: GUYANA
+      BHOND:
+        caption: BELIZE
+      BHUTA:
+        caption: BHUTAN
+      BISSA:
+        caption: GUINEA-BISSAU
+      BOLIV:
+        caption: BOLIVIA
+      BONAI:
+        caption: BONAIRE
+      BONIN:
+        caption: JAPAN
+      BORNE:
+        caption: MALAYSIA
+      BOSNI:
+        caption: BOSNIA-HERZEGOVINA
+      BOTSW:
+        caption: BOTSWANA
+      BRAZI:
+        caption: BRAZIL
+      BRHON:
+        caption: BELIZE
+      BRUNE:
+        caption: BRUNEI
+      BSOLO:
+        caption: BRITISH SOLOMON ISLANDS
+      BULGA:
+        caption: BULGARIA
+      BURKI:
+        caption: BURKINA FASO
+      BURMA:
+        caption: BURMA
+      BURUN:
+        caption: BURUNDI
+      BVI:
+        caption: BRITISH VIRGIN ISLANDS
+      BVIRG:
+        caption: BRITISH VIRGIN ISLANDS
+      BYELA:
+        caption: BELARUS
+      CABIN:
+        caption: ANGOLA
+      CAFRI:
+        caption: CENTRAL AFRICAN REPUBLIC
+      CAICO:
+        caption: TURKS AND CAICOS ISLANDS
+      CAMBO:
+        caption: CAMBODIA
+      CAMER:
+        caption: CAMEROON
+      CAMPB:
+        caption: CAMPBELL ISLAND
+      CANAD:
+        caption: CANADA
+      CANAL:
+        caption: PANAMA
+      CANAR:
+        caption: CANARY ISLANDS
+      CAPEV:
+        caption: CAPE VERDE
+      CAR:
+        caption: CENTRAL AFRICAN REPUBLIC
+      CAYMA:
+        caption: CAYMAN ISLANDS
+      CENTR:
+        caption: CENTRAL AFRICAN REPUBLIC
+      CEUTA:
+        caption: SPAIN
+      CEYLO:
+        caption: SRI LANKA
+      CHAD:
+        caption: CHAD
+      CHAFA:
+        caption: SPAIN
+      CHANN:
+        caption: UNITED KINGDOM
+      CHILE:
+        caption: CHILE
+      CHINA:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      CHRIS:
+        caption: CHRISTMAS ISLAND
+      COCOS:
+        caption: COCOS ISLANDS
+      COLOM:
+        caption: COLOMBIA
+      COMOR:
+        caption: COMOROS
+      CONGO:
+        caption: CONGO
+      CONKI:
+        caption: ZAIRE
+      COOK:
+        caption: COOK ISLANDS
+      COOKI:
+        caption: COOK ISLANDS
+      CORSI:
+        caption: FRANCE
+      COSTA:
+        caption: COSTA RICA
+      COTED:
+        caption: COTE D'IVOIRE
+      CRETE:
+        caption: GREECE
+      CROAT:
+        caption: CROATIA
+      CSSR:
+        caption: USSR
+      CUBA:
+        caption: CUBA
+      CURAC:
+        caption: CURACAO
+      CVI:
+        caption: CAPE VERDE
+      CYPRU:
+        caption: CYPRUS
+      CZ:
+        caption: PANAMA
+      CZECH:
+        caption: CZECH REPUBLIC
+      CZREP:
+        caption: CZECH REPUBLIC
+      DAHOM:
+        caption: BENIN
+      DANZI:
+        caption: POLAND
+      DECON:
+        caption: DEMOCRATIC REPUBLIC OF CONGO
+      DENMA:
+        caption: DENMARK
+      DJIBO:
+        caption: DJIBOUTI
+      DODEC:
+        caption: GREECE
+      DOMIN:
+        caption: DOMINICA
+      DR:
+        caption: DOMINICAN REPUBLIC
+      ECUAD:
+        caption: ECUADOR
+      EGERM:
+        caption: EAST GERMANY
+      EGYPT:
+        caption: EGYPT
+      ELLIC:
+        caption: TUVALU
+      ELSAL:
+        caption: EL SALVADOR
+      ENGLA:
+        caption: UNITED KINGDOM
+      EQUAT:
+        caption: EQUATORIAL GUINEA
+      ERITR:
+        caption: ERITREA
+      ESTON:
+        caption: ESTONIA
+      ETHIO:
+        caption: ETHIOPIA
+      ETMOR:
+        caption: EAST TIMOR
+      EUROP:
+        caption: EUROPE
+      FALKL:
+        caption: FALKLAND ISLANDS
+      FANNI:
+        caption: KIRIBATI
+      FAROE:
+        caption: DENMARK
+      FEDMA:
+        caption: MALAYSIA
+      FERNA:
+        caption: EQUATORIAL GUINEA
+      FGUIA:
+        caption: FRENCH GUIANA
+      FIJI:
+        caption: FIJI
+      FINLA:
+        caption: FINLAND
+      FORMO:
+        caption: TAIWAN
+      FPOLY:
+        caption: FRENCH POLYNESIA
+      FRANC:
+        caption: FRANCE
+      FRG:
+        caption: GERMANY
+      FRGUI:
+        caption: FRENCH GUIANA
+      FRIEN:
+        caption: TONGA
+      FSAAA:
+        caption: FRENCH SOUTH ANTARCTIC
+      FSM:
+        caption: FEDERATED STATES OF MICRONESIA
+      FSOMA:
+        caption: DIJIBOUTI
+      FSTMA:
+        caption: GUADELOUPE
+      FUTUN:
+        caption: WALLIS AND FUTUNA ISLANDS
+      GABON:
+        caption: GABON
+      GAMBI:
+        caption: GAMBIA
+      GAMIS:
+        caption: FRENCH POLYNESIA
+      GDR:
+        caption: GERMAN DEMOCRATIC REPUBLIC
+      GEORG:
+        caption: GEORGIA
+      GERMA:
+        caption: GERMANY
+      GHANA:
+        caption: GHANA
+      GIBRA:
+        caption: GIBRALTAR
+      GILBE:
+        caption: KIRIBATI
+      GOA:
+        caption: INDIA
+      GOZO:
+        caption: MALTA
+      GRBR:
+        caption: UNITED KINGDOM
+      GREEC:
+        caption: GREECE
+      GREEN:
+        caption: GREENLAND
+      GRENA:
+        caption: GRENADA
+      GUADE:
+        caption: GUADELOUPE
+      GUAM:
+        caption: GUAM
+      GUATE:
+        caption: GUATEMALA
+      GUERN:
+        caption: GUERNSEY
+      GUIBI:
+        caption: GUINEA-BISSAU
+      GUINE:
+        caption: GUINEA
+      GUYAN:
+        caption: GUYANA
+      HABOM:
+        caption: JAPAN
+      HAITI:
+        caption: HAITI
+      HOLLA:
+        caption: NETHERLANDS
+      HONDU:
+        caption: HONDURAS
+      HONGK:
+        caption: HONG KONG
+      HUNGA:
+        caption: HUNGARY
+      HUONI:
+        caption: NEW CALEDONIA
+      ICELA:
+        caption: ICELAND
+      IFNI:
+        caption: MOROCCO
+      INDIA:
+        caption: INDIA
+      INDOC:
+        caption: VIETNAM
+      INDON:
+        caption: INDONESIA
+      INICA:
+        caption: DOMINICA
+      INNER:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      IRAN:
+        caption: IRAN
+      IRAQ:
+        caption: IRAQ
+      IRBAR:
+        caption: INDONESIA
+      IRELA:
+        caption: IRELAND
+      ISLAS:
+        caption: SPAIN
+      ISLE:
+        caption: ISLE OF MAN
+      ISRAE:
+        caption: ISRAEL
+      ISSAS:
+        caption: ISSAS
+      ITALY:
+        caption: ITALY
+      IVORY:
+        caption: IVORY COAST
+      JAMAI:
+        caption: JAMAICA
+      JAPAN:
+        caption: JAPAN
+      JAVA:
+        caption: INDONESIA
+      JERSE:
+        caption: JERSEY
+      JOHNS:
+        caption: UNITED STATES
+      JORDA:
+        caption: JORDAN
+      JUNAG:
+        caption: INDIA
+      KAMPU:
+        caption: KAMPUCHEA
+      KAZAK:
+        caption: KAZAKHSTAN
+      KEELI:
+        caption: COCOS ISLANDS
+      KENYA:
+        caption: KENYA
+      KERMA:
+        caption: NEW ZEALAND
+      KIRIB:
+        caption: KIRIBATI
+      KOREA:
+        caption: KOREA
+      KUWAI:
+        caption: KUWAIT
+      KV:
+        caption: KOSOVO
+      KYRGY:
+        caption: KYRGYZSTAN
+      LAOS:
+        caption: LAOS
+      LATVI:
+        caption: LATVIA
+      LEBAN:
+        caption: LEBANON
+      LESOT:
+        caption: LESOTHO
+      LIBER:
+        caption: LIBERIA
+      LIBYA:
+        caption: LIBYA
+      LIECH:
+        caption: LIECHTENSTEIN
+      LITHU:
+        caption: LITHUANIA
+      LOWIS:
+        caption: FRENCH POLYNESIA
+      LOYAL:
+        caption: NEW CALEDONIA
+      LUXEM:
+        caption: LUXEMBOURG
+      MACAU:
+        caption: MACAU
+      MACED:
+        caption: MACEDONIA
+      MADAG:
+        caption: MADAGASCAR
+      MADEI:
+        caption: PORTUGAL
+      MAINL:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      MALAW:
+        caption: MALAWI
+      MALAY:
+        caption: MALAYSIA
+      MALDI:
+        caption: MALDIVES
+      MALI:
+        caption: MALI
+      MALTA:
+        caption: MALTA
+      MALVI:
+        caption: FALKLAND ISLANDS
+      MANCH:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      MARIA:
+        caption: MARIANA ISLANDS, NORTH
+      MARQU:
+        caption: FRENCH POLYNESIA
+      MARSH:
+        caption: MARSHALL ISLANDS
+      MARTI:
+        caption: MARTINIQUE
+      MAUTA:
+        caption: MAURITANIA
+      MAUTI:
+        caption: MAURITIUS
+      MAYOT:
+        caption: MAYOTTE
+      MELIL:
+        caption: SPAIN
+      MEXIC:
+        caption: MEXICO
+      MIDWA:
+        caption: UNITED STATES
+      MIQUE:
+        caption: ST. PIERRE AND MIQUELON
+      MOLDO:
+        caption: MOLDOVA
+      MONAC:
+        caption: MONACO
+      MONGO:
+        caption: MONGOLIA
+      MONTE:
+        caption: MONTENEGRO
+      MONTS:
+        caption: MONTSERRAT
+      MORAN:
+        caption: JAMAICA
+      MOROC:
+        caption: MOROCCO
+      MOZAM:
+        caption: MOZAMBIQUE
+      MUSCA:
+        caption: OMAN
+      NAMER:
+        caption: NORTH AMERICA
+      NAMIB:
+        caption: NAMIBIA
+      NANTI:
+        caption: NETHERLANDS ANTILLES
+      NAURU:
+        caption: NAURU
+      NBORN:
+        caption: MALAYSIA
+      NEPAL:
+        caption: NEPAL
+      NETHE:
+        caption: NETHERLANDS
+      NEVIS:
+        caption: ST. KITTS-NEVIS
+      NEWCA:
+        caption: NEW CALEDONIA
+      NEWGU:
+        caption: PAPUA NEW GUINEA
+      NEWHE:
+        caption: VANUATU
+      NEWZE:
+        caption: NEW ZEALAND
+      NGUIA:
+        caption: SURINAME
+      NICAR:
+        caption: NICARAGUA
+      NICOB:
+        caption: INDIA
+      NIGE:
+        caption: NIGER
+      NIGEI:
+        caption: NIGERIA
+      NIGER:
+        caption: NIGER
+      NIGIA:
+        caption: NIGERIA
+      NINDI:
+        caption: NETHERLANDS ANTILLES
+      NIREL:
+        caption: NORTHERN IRELAND
+      NIUE:
+        caption: NIUE
+      NKORE:
+        caption: KOREA, NORTH
+      NMARI:
+        caption: NORTHERN MARIANA ISLANDS
+      NORFO:
+        caption: NORFOLK ISLAND
+      NORWA:
+        caption: NORWAY
+      NPALE:
+        caption: JORDAN
+      NQI:
+        caption: NON-QUOTA IMMIGRANT
+      NQUOT:
+        caption: NON-QUOTA IMMIGRANT
+      NRHOD:
+        caption: ZAMBIA
+      NSTMA:
+        caption: GUADELOUPE
+      NVIET:
+        caption: NORTH VIETNAM
+      NYEME:
+        caption: NORTHERN YEMEN
+      OCEAN:
+        caption: KIRIBATI
+      OKINA:
+        caption: JAPAN
+      OMAN:
+        caption: OMAN
+      OUTER:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      PACIF:
+        caption: PALAU
+      PAKIS:
+        caption: PAKISTAN
+      PALAU:
+        caption: PALAU
+      PALES:
+        caption: JORDAN
+      PANAM:
+        caption: PANAMA
+      PAPUA:
+        caption: PAPUA NEW GUINEA
+      PARAG:
+        caption: PARAGUAY
+      PAUMO:
+        caption: FRENCH POLYNESIA
+      PEDRO:
+        caption: JAMAICA
+      PEMBA:
+        caption: TANZANIA
+      PERU:
+        caption: PERU
+      PGUIN:
+        caption: GUINEA-BISSAU
+      PHILI:
+        caption: PHILIPPINES
+      PITCA:
+        caption: PITCAIRN ISLANDS
+      POLAN:
+        caption: POLAND
+      POLYN:
+        caption: FRENCH POLYNESIA
+      PORTU:
+        caption: PORTUGAL
+      PR:
+        caption: PUERTO RICO
+      PRINC:
+        caption: PRINCIPE AND SAO TOME
+      PTIMO:
+        caption: INDONESIA
+      PUERT:
+        caption: PUERTO RICO
+      QATAR:
+        caption: QATAR
+      RALIA:
+        caption: AUSTRALIA
+      RAPAI:
+        caption: FRENCH POLYNESIA
+      REUNI:
+        caption: REUNION
+      RIOMU:
+        caption: EQUATORIAL GUINEA
+      ROMAN:
+        caption: ROMANIA
+      RUSSI:
+        caption: RUSSIA
+      RWAND:
+        caption: RWANDA
+      RYUKY:
+        caption: JAPAN
+      SABA:
+        caption: SABA ISLAND
+      SABAH:
+        caption: MALAYSIA
+      SAFRI:
+        caption: SOUTH AFRICA
+      SAIPA:
+        caption: MARIANA ISLANDS, NORTHERN
+      SAKHA:
+        caption: USSR
+      SALVA:
+        caption: EL SALVADOR
+      SAMER:
+        caption: SOUTH AMERICA
+      SAMOA:
+        caption: SAMOA
+      SANAA:
+        caption: SANAA-YEMEN
+      SANMA:
+        caption: SAN MARINO
+      SAOTO:
+        caption: SAO TOME AND PRINCIPE
+      SARAW:
+        caption: MALAYSIA
+      SAUDI:
+        caption: SAUDI ARABIA
+      SCOTL:
+        caption: UNITED KINGDOM
+      SENEG:
+        caption: SENEGAL
+      SERBI:
+        caption: SERBIA AND MONTENEGRO
+      SEYCH:
+        caption: SEYCHELLES
+      SHIKO:
+        caption: JAPAN
+      SHIP:
+        caption: BORN ON BOARD SHIP
+      SIERR:
+        caption: SIERRA LEONE
+      SIKKI:
+        caption: INDIA
+      SINGA:
+        caption: SINGAPORE
+      SINKI:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      SKORE:
+        caption: KOREA, SOUTH
+      SLOVA:
+        caption: SLOVAK REPUBLIC
+      SLOVE:
+        caption: SLOVENIA
+      SNA:
+        caption: SPANISH NORTH AFRICA
+      SOCIE:
+        caption: FRENCH POLYNESIA
+      SOLOM:
+        caption: SOLOMONS ISLANDS
+      SOMAL:
+        caption: SOMALIA
+      SOMBR:
+        caption: ST. VINCENT-GRENADINES
+      SPAIN:
+        caption: SPAIN
+      SPSAH:
+        caption: WESTERN SAHARA
+      SRBIA:
+        caption: SERBIA
+      SRHOD:
+        caption: ZIMBABWE
+      SRILA:
+        caption: SRI LANKA
+      STATE:
+        caption: STATELESS
+      STEUS:
+        caption: SINT EUSTATIUS
+      STHEL:
+        caption: ST. HELENA
+      STKIT:
+        caption: ST. KITTS-NEVIS
+      STLUC:
+        caption: ST. LUCIA
+      STMAR:
+        caption: SINT MAARTEN (DUTCH)
+      STPIE:
+        caption: ST. PIERRE MIQUELON
+      STRIA:
+        caption: AUSTRIA
+      STVIN:
+        caption: ST. VINCENT/GRENADINES
+      SUDAN:
+        caption: SUDAN
+      SURIN:
+        caption: SURINAME
+      SVALB:
+        caption: SVALBARD AND JAN MAYEN
+      SVIET:
+        caption: SOUTH VIETNAM
+      SWAIN:
+        caption: AMERICAN SAMOA
+      SWAN:
+        caption: HONDURAS
+      SWAZI:
+        caption: SWAZILAND
+      SWEDE:
+        caption: SWEDEN
+      SWITZ:
+        caption: SWITZERLAND
+      SYRIA:
+        caption: SYRIA
+      TAIWA:
+        caption: TAIWAN
+      TAJIK:
+        caption: TAJIKISTAN
+      TANGA:
+        caption: TANZANIA
+      TANGI:
+        caption: MOROCCO
+      TANZA:
+        caption: TANZANIA
+      TASMA:
+        caption: AUSTRALIA
+      THAIL:
+        caption: THAILAND
+      TIBET:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      TIMOR:
+        caption: INDONESIA
+      TOBAG:
+        caption: TRINIDAD AND TOBAGO
+      TOGO:
+        caption: TOGO
+      TOKEL:
+        caption: TOKELAU
+      TONGA:
+        caption: TONGA
+      TORRE:
+        caption: VANUATU
+      TRINI:
+        caption: TRINIDAD AND TOBAGO
+      TRUST:
+        caption: PALAU
+      TUAMO:
+        caption: FRENCH POLYNESIA
+      TUBAU:
+        caption: FRENCH POLYNESIA
+      TUNIS:
+        caption: TUNISIA
+      TURKE:
+        caption: TURKEY
+      TURKM:
+        caption: TURKMENISTAN
+      TURKS:
+        caption: TURKS AND CAICOS ISLANDS
+      TUVAL:
+        caption: TUVALU
+      UAE:
+        caption: UNITED ARAB EMIRATES
+      UAL:
+        caption: UNITED ARAB EMIRATES
+      UAR:
+        caption: UNITED ARAB REPUBLIC
+      UGAND:
+        caption: UGANDA
+      UINEA:
+        caption: GUINEA
+      UISLA:
+        caption: NEW ZEALAND
+      UK:
+        caption: UNITED KINGDOM
+      UKRAI:
+        caption: UKRAINE
+      UNION:
+        caption: NEW ZEALAND
+      UNKNO:
+        caption: UNKNOWN
+      UPPER:
+        caption: BURKINA FASO
+      URUGU:
+        caption: URUGUAY
+      US:
+        caption: USA
+      USSR:
+        caption: USSR
+      UZBEK:
+        caption: UZBEKISTAN
+      VANUA:
+        caption: VANUATU
+      VATIC:
+        caption: VATICAN CITY
+      VELEZ:
+        caption: SPAIN
+      VENEZ:
+        caption: VENEZUELA
+      VIETN:
+        caption: VIETNAM
+      VIRGI:
+        caption: U. S. VIRGIN ISLANDS
+      VOLCA:
+        caption: JAPAN
+      WAKE:
+        caption: UNITED STATES
+      WALES:
+        caption: UNITED KINGDOM
+      WALLI:
+        caption: WALLIS AND FUTUNA ISLANDS
+      WASHI:
+        caption: KIRIBATI
+      WGERM:
+        caption: GERMANY, WEST
+      WNGUI:
+        caption: INDONESIA
+      WSAHA:
+        caption: WESTERN SAHARA
+      WSAMO:
+        caption: WESTERN SAMOA
+      YEMEN:
+        caption: YEMEN
+      YUGOS:
+        caption: YUGOSLAVIA
+      ZAIRE:
+        caption: ZAIRE
+      ZAMBI:
+        caption: ZAMBIA
+      ZANZI:
+        caption: ZANZIBAR
+      ZIMBA:
+        caption: ZIMBABWE
+      SOSUD:
+        caption: SOUTH SUDAN
+      STMAF:
+        caption: SAINT MARTIN (FRENCH)
+  mailing_street_address_txt:
     x_petey_id: '1_3'
     type: string
     semantic_type: street_address
@@ -2239,7 +4306,23 @@ fields:
       Street Number and Name.
     x_petey_description_source: tooltip
     label_source: llm
-  mailing_apt_ste_flr_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: mailing_street_address
+        type: string
+        semantic_type: street_address
+        pattern: null
+      to:
+        name: mailing_street_address_txt
+        type: string
+        semantic_type: street_address
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+  mailing_unit_nbr:
     x_petey_id: '1_5'
     type: string
     widget:
@@ -2255,6 +4338,22 @@ fields:
       Suite or Floor is Checked, Enter Apartment, Suite or Floor Number.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: mailing_apt_ste_flr_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: mailing_unit_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: apt_ste_flr_number -> unit_nbr'
   mailing_city_nm:
     x_petey_id: '1_7'
     type: string
@@ -2272,7 +4371,7 @@ fields:
       City or Town.
     x_petey_description_source: tooltip
     label_source: llm
-  mailing_state_abbreviation_cd:
+  mailing_state_cd:
     x_petey_id: '1_9'
     type: category
     semantic_type: state_abbr
@@ -2289,7 +4388,6 @@ fields:
       State From a list of States.
     x_petey_description_source: tooltip
     values:
-    - ''
     - AA
     - AE
     - AK
@@ -2356,6 +4454,148 @@ fields:
     label_source: llm
     x_petey_retype:
     - dropdown
+    - dropdown_options
+    options:
+      AA:
+        caption: AA
+      AE:
+        caption: AE
+      AK:
+        caption: AK
+      AL:
+        caption: AL
+      AP:
+        caption: AP
+      AR:
+        caption: AR
+      AS:
+        caption: AS
+      AZ:
+        caption: AZ
+      CA:
+        caption: CA
+      CO:
+        caption: CO
+      CT:
+        caption: CT
+      DC:
+        caption: DC
+      DE:
+        caption: DE
+      FL:
+        caption: FL
+      FM:
+        caption: FM
+      GA:
+        caption: GA
+      GU:
+        caption: GU
+      HI:
+        caption: HI
+      IA:
+        caption: IA
+      ID:
+        caption: ID
+      IL:
+        caption: IL
+      IN:
+        caption: IN
+      KS:
+        caption: KS
+      KY:
+        caption: KY
+      LA:
+        caption: LA
+      MA:
+        caption: MA
+      MD:
+        caption: MD
+      ME:
+        caption: ME
+      MH:
+        caption: MH
+      MI:
+        caption: MI
+      MN:
+        caption: MN
+      MO:
+        caption: MO
+      MP:
+        caption: MP
+      MS:
+        caption: MS
+      MT:
+        caption: MT
+      NC:
+        caption: NC
+      ND:
+        caption: ND
+      NE:
+        caption: NE
+      NH:
+        caption: NH
+      NJ:
+        caption: NJ
+      NM:
+        caption: NM
+      NV:
+        caption: NV
+      NY:
+        caption: NY
+      OH:
+        caption: OH
+      OK:
+        caption: OK
+      OR:
+        caption: OR
+      PA:
+        caption: PA
+      PR:
+        caption: PR
+      PW:
+        caption: PW
+      RI:
+        caption: RI
+      SC:
+        caption: SC
+      SD:
+        caption: SD
+      TN:
+        caption: TN
+      TX:
+        caption: TX
+      UT:
+        caption: UT
+      VA:
+        caption: VA
+      VI:
+        caption: VI
+      VT:
+        caption: VT
+      WA:
+        caption: WA
+      WI:
+        caption: WI
+      WV:
+        caption: WV
+      WY:
+        caption: WY
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: mailing_state_abbreviation_cd
+        type: category
+        semantic_type: state_abbr
+        pattern: null
+      to:
+        name: mailing_state_cd
+        type: category
+        semantic_type: state_abbr
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: state_abbreviation_cd -> state_cd'
   mailing_zip_cd:
     x_petey_id: '1_10'
     type: string
@@ -2463,7 +4703,7 @@ fields:
         ui:
         - date{MM/DD/YYYY}|date{MMDDYYYY}|date{M/D/YYYY}|date{MM/DD/YY}|date{MMDDYY}
     label_source: llm
-  passport_num:
+  passport_nbr:
     x_petey_id: '2_11'
     type: string
     widget:
@@ -2479,7 +4719,23 @@ fields:
       Number.
     x_petey_description_source: tooltip
     label_source: llm
-  travel_document_num:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: passport_num
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: passport_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+  travel_document_nbr:
     x_petey_id: '2_12'
     type: string
     widget:
@@ -2495,6 +4751,22 @@ fields:
       Document Number.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: travel_document_num
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: travel_document_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
   passport_or_travel_doc_expiration_dt:
     x_petey_id: '2_14'
     type: date
@@ -2537,7 +4809,7 @@ fields:
       Nonimmigrant Status.
     x_petey_description_source: tooltip
     label_source: llm
-  arrival_departure_record_num:
+  arrival_departure_record_nbr:
     x_petey_id: '2_10'
     type: string
     widget:
@@ -2563,6 +4835,22 @@ fields:
         ui:
         - null{}|zero{}|text{99999999999}
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: arrival_departure_record_num
+        type: string
+        semantic_type: null
+        pattern: ^\d{11}$
+      to:
+        name: arrival_departure_record_nbr
+        type: string
+        semantic_type: null
+        pattern: ^\d{11}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
   i94_last_nm:
     x_petey_id: '2_16'
     type: string
@@ -2603,7 +4891,6 @@ fields:
   i94_middle_nm:
     x_petey_id: '2_19'
     type: string
-    semantic_type: person_name
     widget:
       page: 2
       rect:
@@ -2617,6 +4904,22 @@ fields:
       Name.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:17'
+      from:
+        name: i94_middle_nm
+        type: string
+        semantic_type: person_name
+        pattern: null
+      to:
+        name: i94_middle_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/mechanical_pass.py
+      by: claude
+      kind: type
+      why: person_name is no longer assigned (it changed nothing)
   other_petition_form_num_and_nm:
     x_petey_id: '2_18'
     type: string
@@ -2701,7 +5004,6 @@ fields:
       Entry into the United States (City and State) from the list of Port-of-Entries.
     x_petey_description_source: tooltip
     values:
-    - '0'
     - AAO
     - ABE
     - ABG
@@ -3770,6 +6072,1068 @@ fields:
     label_source: llm
     x_petey_retype:
     - dropdown
+    - dropdown_options
+    options:
+      AAO:
+        caption: ADMIN APPEALS OFFICE
+      ABE:
+        caption: Aberdeen, WA
+      ABG:
+        caption: ALBURG, VT
+      ABQ:
+        caption: ALBUQUERQUE FIELD OFFICE
+      ABS:
+        caption: ALBURG SPRINGS, VT
+      ACG:
+        caption: Accra, Ghana
+      ADT:
+        caption: Amistad Dam, TX
+      AGA:
+        caption: Guam Field Office
+      AGN:
+        caption: ALGONAC, MI
+      AGU:
+        caption: Aguadilla, PR
+      AKR:
+        caption: Akron, OH
+      ALB:
+        caption: ALBANY, NY
+      ALC:
+        caption: ALCAN, AK
+      AMB:
+        caption: AMBROSE, ND
+      AMM:
+        caption: Amman, Jordan
+      ANA:
+        caption: Anacortes, WA
+      ANC:
+        caption: ANCHORAGE, AK
+      AND:
+        caption: ANDRADE, CA
+      ANT:
+        caption: Antler, ND
+      ARB:
+        caption: Aruba Neth Antilles
+      ARU:
+        caption: Aruba
+      AST:
+        caption: Astoria, OR
+      ATB:
+        caption: Ashtabula, OH
+      ATH:
+        caption: Athens, Greece
+      ATL:
+        caption: ATLANTA, GA
+      ATW:
+        caption: Appleton Intl. Airport
+      AUH:
+        caption: ABU DHABI PRECLEARANCE
+      AUS:
+        caption: Austin, Texas
+      AXB:
+        caption: Alexandria Bay, NY
+      BAK:
+        caption: BOSTON, MA
+      BAL:
+        caption: BALTIMORE, MD
+      BAU:
+        caption: BAUDETTE, MN
+      BAY:
+        caption: Bayfield, NJ
+      BCK:
+        caption: Buckport, ME
+      BCM:
+        caption: Port of Battle Creek
+      BCY:
+        caption: Bay City, MI
+      BEA:
+        caption: Beaumont, TX
+      BEB:
+        caption: Beebe Plain, VT
+      BEE:
+        caption: BEECHER FALLS, VT
+      BEI:
+        caption: Beijing, China
+      BEL:
+        caption: BELLINGHAM, WA
+      BGC:
+        caption: Bridgeport, CT
+      BGM:
+        caption: BANGOR, ME
+      BIL:
+        caption: Billings, MT
+      BKK:
+        caption: Bangkok, Thailand
+      BLA:
+        caption: BLAINE, WA
+      BNY:
+        caption: Brooklyn Field Office
+      BOA:
+        caption: BRIDGE OF THE AMERICAS TX
+      BOC:
+        caption: Boca Grande, FL
+      BOI:
+        caption: BOISE, ID
+      BOK:
+        caption: BOSTON, MA
+      BOS:
+        caption: Boston Field Office
+      BRG:
+        caption: Burlington, VT
+      BRO:
+        caption: BROWNVILLE/GATEWAY, TX
+      BRU:
+        caption: Brunswick, GA
+      BTM:
+        caption: Butte, MT
+      BTN:
+        caption: BATON ROUGE, LA
+      BUF:
+        caption: BUFFALO, NY
+      BWA:
+        caption: Boundary, WA
+      BWI:
+        caption: BALTIMORE/WA INT'L AIRPRT
+      BWM:
+        caption: BRIDGEWATER, ME
+      CAL:
+        caption: Calexico, CA (East)
+      CAN:
+        caption: Cape Canaveral, FL
+      CAP:
+        caption: CAPE VINCENT, NY
+      CAW:
+        caption: Calexico, CA (West)
+      CCA:
+        caption: Capital City Airport
+      CDJ:
+        caption: Ciudad Juarez, Mexico
+      CHA:
+        caption: CHARLOTTE AMALIE, VI
+      CHF:
+        caption: Chief Mt, MT
+      CHG:
+        caption: Port of Chattanooga
+      CHI:
+        caption: Chicago Field Office
+      CHL:
+        caption: CHARLESTON, SC
+      CHM:
+        caption: CHAMPLAIN, NY
+      CHR:
+        caption: CHRISTIANSTED, ST CROIX
+      CHS:
+        caption: PITTSBURGH, PA
+      CHT:
+        caption: CHATEAUGAY, NY
+      CIC:
+        caption: CINCINNATI, OH
+      CIN:
+        caption: Cincinnati Field Office
+      CLA:
+        caption: CLAYTON, NY
+      CLE:
+        caption: CLEVELAND, OH
+      CLG:
+        caption: Calgary, Alberta, Canada
+      CLM:
+        caption: COLUMBUS FIELD OFFICE
+      CLS:
+        caption: CALAIS, ME
+      CLT:
+        caption: CHARLOTTE, NC
+      CNA:
+        caption: Canaan, VT
+      CNJ:
+        caption: Cherry Hill, NJ
+      CNR:
+        caption: CHARLESTON Review Office
+      COB:
+        caption: COBURN GORE, ME
+      COL:
+        caption: Columbus, NM
+      COO:
+        caption: Coos Bay, OR
+      COR:
+        caption: Corpus Christi, TX
+      COW:
+        caption: USCIS Central Office
+      CRA:
+        caption: Crane Lake, MN
+      CRB:
+        caption: Caribou , ME
+      CRO:
+        caption: Central Regional Office
+      CRU:
+        caption: CRUZ BAY, ST JOHN, VI
+      CRY:
+        caption: Carbury, ND
+      CSP:
+        caption: CASPER, WY
+      CUT:
+        caption: Cut Bank, MT
+      CVC:
+        caption: CHULA VISTA
+      DAC:
+        caption: DALTON'S CACHE, AK
+      DAL:
+        caption: DALLAS, TX
+      DAY:
+        caption: Dayton OH
+      DBL:
+        caption: Dublin, Ireland
+      DCB:
+        caption: DETROIT, MI(BRIDGE)
+      DCT:
+        caption: Detroit, MI(Tunnel)
+      DEN:
+        caption: DENVER, CO
+      DER:
+        caption: DERBY LINE, VT
+      DET:
+        caption: DETROIT, MI
+      DLB:
+        caption: DEL BONITA, MT
+      DLR:
+        caption: DEL RIO, TX
+      DMA:
+        caption: Detroit
+      DNA:
+        caption: DONNA FIELD OFFICE
+      DNS:
+        caption: DUNSEITH, ND
+      DOU:
+        caption: DOUGLAS, AZ
+      DOV:
+        caption: Dover AFB, DE
+      DSM:
+        caption: DES MOINES, IA
+      DUL:
+        caption: DULUTH, MN
+      DVD:
+        caption: Dover, DE
+      DVL:
+        caption: DANVILLE, WA
+      EAC:
+        caption: VERMONT SERVICE CENTER
+      EAZ:
+        caption: ELOY Detention Center
+      EBG:
+        caption: EDINBURG (SOUTH TX IAP)
+      EDA:
+        caption: Edmonton, Alberta, Canada
+      EEV:
+        caption: Evansville/Owensboro
+      EGL:
+        caption: EAGLE, AK
+      EGP:
+        caption: EAGLE PASS, TX
+      ELP:
+        caption: EL PASO, TX
+      ELY:
+        caption: ELY, MN
+      EMP:
+        caption: EASTPORT, ME
+      ENS:
+        caption: Ensenada, PR
+      EOI:
+        caption: EXEC OFFC OF IMM REVIEW
+      EPI:
+        caption: EASPORT, ID
+      EPM:
+        caption: Eastport, ME
+      ERC:
+        caption: EAST RICHFORD, VT
+      ERI:
+        caption: Erie, PA
+      ERO:
+        caption: EASTERN REGION, VT
+      EVE:
+        caption: Everett, WA
+      FAB:
+        caption: Fabens, TX
+      FAJ:
+        caption: Fajardo, PR
+      FAL:
+        caption: Falcon Heights, TX
+      FAR:
+        caption: FARGO, ND
+      FBA:
+        caption: Pre-Isp Freeport, Bahamas
+      FBI:
+        caption: FBI CJISD
+      FER:
+        caption: FERRY, WA
+      FKG:
+        caption: Frankfurt, Germany
+      FLO:
+        caption: FLORENCE Detention Center
+      FMY:
+        caption: Fort Myers
+      FPT:
+        caption: Freeport, TX
+      FRA:
+        caption: Freeport, Bahamas
+      FRB:
+        caption: Fairbanks, AK
+      FRE:
+        caption: FRESNO, CA
+      FRI:
+        caption: Friday Harbor, WA
+      FRK:
+        caption: Frederiksted, St Croix VI
+      FRN:
+        caption: Fernandina, FL
+      FRT:
+        caption: FORTUNA, ND
+      FSA:
+        caption: FORT SMITH, AR
+      FTC:
+        caption: FORT COVINGTON, NY
+      FTF:
+        caption: FORT FAIRFIELD, ME
+      FTH:
+        caption: So/Poe Ft. Hancock, TX
+      FTK:
+        caption: FORT KENT, ME
+      FTL:
+        caption: Fort Lauderdale, FL
+      FTP:
+        caption: Fort Pierce, FL
+      FWA:
+        caption: FRONTIER, WA
+      GAC:
+        caption: GARDEN CITY, KS
+      GAL:
+        caption: PORT LAVACA-PT COMFORT TX
+      GAR:
+        caption: Gary, IN
+      GCG:
+        caption: Guatemala City Field Off.
+      GCU:
+        caption: Garden City Field Office
+      GEO:
+        caption: Georgetown, SC
+      GGW:
+        caption: Glasgow, MT
+      GJC:
+        caption: GRAND JUNCTION, CO
+      GLO:
+        caption: Gloucester, MA
+      GMT:
+        caption: Guatemala City Field Off.
+      GPM:
+        caption: GRAND PORTAGE, MN
+      GRB:
+        caption: Green Bay, WI
+      GRE:
+        caption: Great Falls, MT
+      GRF:
+        caption: GRAND FORKS, ND
+      GRO:
+        caption: Grosse Isle, MI
+      GRP:
+        caption: Grand Rapids POE
+      GRR:
+        caption: Greer, SC
+      GRT:
+        caption: Groton, CT
+      GSS:
+        caption: Greenville/Spartanburg,SC
+      GUL:
+        caption: GULFPORT, MS
+      GZH:
+        caption: Guangzhou, China
+      HAI:
+        caption: Haines, AK
+      HAL:
+        caption: Halifax, Nova Scotia
+      HAM:
+        caption: Hamilton, Bermuda
+      HAN:
+        caption: Hannah, ND
+      HAR:
+        caption: HARTFORD, CT
+      HAV:
+        caption: Havana Field Office
+      HCY:
+        caption: Ho Chi Minh City, Vietnam
+      HEL:
+        caption: HELENA FIELD OFFICE
+      HHW:
+        caption: HONOLULU, HI
+      HIA:
+        caption: HIALEAH, FL
+      HID:
+        caption: HIDALGO, TX
+      HIG:
+        caption: HIGHGATE SPRINGS, VT
+      HIL:
+        caption: Hilo, HI
+      HKC:
+        caption: Hong Kong
+      HLG:
+        caption: HARLINGEN, TX
+      HML:
+        caption: HAMLIN, ME
+      HMM:
+        caption: Hammond, IN
+      HNN:
+        caption: Hansboro, ND
+      HNS:
+        caption: Hansboro, ND
+      HNT:
+        caption: Huntsville IHP
+      HOB:
+        caption: Hoboken, NJ
+      HOM:
+        caption: Homer, AK
+      HOP:
+        caption: Hopewell, VA
+      HOU:
+        caption: HOUSTON, TX
+      HRV:
+        caption: HARVE, MT
+      HSB:
+        caption: Harrisburg, PA
+      HTM:
+        caption: HOULTON, ME
+      HUM:
+        caption: Humacao, PR
+      HVR:
+        caption: Havre, MT
+      HYD:
+        caption: Hyder, AK
+      ILB:
+        caption: Islamabad, Pakistan
+      IMP:
+        caption: IMPERIAL
+      INP:
+        caption: INDIANAPOLIS, IN
+      INT:
+        caption: INTERNATIONAL FALLS, MN
+      IOA:
+        caption: INTL OPS DIV-IASB
+      ISB:
+        caption: Port Isabel, TX
+      ISL:
+        caption: Isle Royale, MI
+      JAC:
+        caption: JACKSONVILLE, FL
+      JFK:
+        caption: JAMAICA, NY
+      JHS:
+        caption: Johannesburg,South Africa
+      JKM:
+        caption: JACKMAN, ME
+      JOB:
+        caption: Jobos, PR
+      JUN:
+        caption: Juneau, AK
+      KAL:
+        caption: Kalispel, MT
+      KAN:
+        caption: KANSAS CITY, MO
+      KET:
+        caption: KETCHIKAN, AK
+      KEY:
+        caption: KEY WEST, FL
+      KHI:
+        caption: Karachi, Pakistan
+      KLM:
+        caption: Kalama, WA
+      KND:
+        caption: KENDALL, FL
+      KNX:
+        caption: Knoxville, TN
+      LAC:
+        caption: Los Angeles County Field
+      LAG:
+        caption: La Guardia, NY
+      LAN:
+        caption: LANCASTER, MN
+      LAR:
+        caption: LAREDO, TX
+      LAS:
+        caption: Los Angeles Seaport, CA
+      LAU:
+        caption: LAURIER, WA
+      LAW:
+        caption: Lawrence,MA
+      LDN:
+        caption: London
+      LEW:
+        caption: LEWISTON, NY
+      LIB:
+        caption: Juarez-Lincoln Bridge, TX
+      LIM:
+        caption: LIMESTONE, ME
+      LIN:
+        caption: NEBRASKA SERVICE CENTER
+      LIP:
+        caption: Lima Field Office
+      LKC:
+        caption: Lake Charles, LA
+      LLB:
+        caption: Juarez-Lincoln, Bridge,Tx
+      LMA:
+        caption: Lima Field Office
+      LNB:
+        caption: Longbeach, CA
+      LNY:
+        caption: Long Island Field Office
+      LOI:
+        caption: Los Indios, TX
+      LON:
+        caption: Longview, WA
+      LOR:
+        caption: Lorain, OH
+      LOS:
+        caption: LOS ANGELES, CA
+      LOU:
+        caption: LOUISVILLE, KY
+      LSE:
+        caption: LOS EBANOS, TX
+      LUB:
+        caption: LUBEC, ME
+      LUK:
+        caption: Lukeville, AZ
+      LVG:
+        caption: LAS VEGAS, NV
+      LYN:
+        caption: LYNDEN, WA
+      MAC:
+        caption: MARINE CITY, MI
+      MAD:
+        caption: MADAWASKA, ME
+      MAG:
+        caption: Mcguire AFB, NY
+      MAI:
+        caption: MAIDA, ND
+      MAN:
+        caption: Manchester Field Office
+      MAP:
+        caption: Mariposa, AZ
+      MAS:
+        caption: MASSENA, NY
+      MAY:
+        caption: MAYAGUEZ, PR
+      MCA:
+        caption: Mcallen, TX
+      MCI:
+        caption: Mcallen
+      MEM:
+        caption: MEMPHIS, TN
+      MET:
+        caption: METALINE FALLS, WA
+      MEX:
+        caption: Mexico City, Mexico
+      MGA:
+        caption: MONTGOMERY, AL
+      MGL:
+        caption: Morgan City, LA
+      MGM:
+        caption: MORGAN, MT
+      MIA:
+        caption: MIAMI, FL
+      MIL:
+        caption: MILWAUKEE, WI
+      MND:
+        caption: MINOT, ND
+      MNW:
+        caption: Maitowoc, WI
+      MOB:
+        caption: Mobile, AL
+      MON:
+        caption: Montreal, Pq
+      MOO:
+        caption: MOORES, NY
+      MOR:
+        caption: MORSES LINE, VT
+      MOS:
+        caption: Moscow, Russia
+      MPH:
+        caption: MANILA, RPI
+      MRC:
+        caption: Marine City, MI
+      MRH:
+        caption: Morehead City, NC
+      MRR:
+        caption: Morristown, NY
+      MRY:
+        caption: Marysville, MI
+      MSC:
+        caption: NATIONAL BENEFITS CENTER
+      MSP:
+        caption: Minneapolis/St. Paul, MN
+      MTL:
+        caption: Mount Laurel, NJ
+      MTR:
+        caption: Monterrey, Mexico
+      NAC:
+        caption: Naco, AZ
+      NAS:
+        caption: Nassau, Bahamas
+      NBO:
+        caption: Nairobi, Kenya
+      NCC:
+        caption: SAN DIEGO LEGALIZATION
+      NDI:
+        caption: New Delhi, India
+      NEA:
+        caption: Neah Bay, WA
+      NEC:
+        caption: NECHE, ND
+      NER:
+        caption: Jersey City, NJ
+      NEW:
+        caption: NEWARK AND TETERBORO, NJ
+      NGR:
+        caption: Northgate - Flaxton, ND
+      NIA:
+        caption: NIAGARA FALLS, NY
+      NIG:
+        caption: NIGHTHAWK, WA
+      NIK:
+        caption: Nikiski, AK
+      NOG:
+        caption: NOGALES, AZ
+      NOL:
+        caption: NEW ORLEANS, LA
+      NOO:
+        caption: Noonan, ND
+      NOR:
+        caption: NORFOLK, VA
+      NOY:
+        caption: Noyes, MN
+      NPV:
+        caption: Newport, VT
+      NRG:
+        caption: Northgate, ND
+      NRN:
+        caption: NORTON, VT
+      NRT:
+        caption: NORTH TROY, VT
+      NSV:
+        caption: Nashville, TN
+      NTN:
+        caption: NASHVILLE FIELD OFFICE
+      NVC:
+        caption: National Visa Center
+      NWH:
+        caption: New Haven, CT
+      NWL:
+        caption: New London, CT
+      NWN:
+        caption: Newport, VA
+      NYC:
+        caption: NEW YORK, NY
+      NYS:
+        caption: New York Seaport, NY
+      OAK:
+        caption: Oakdale, Louisiana Detent
+      OAL:
+        caption: Oakland Airport
+      OCA:
+        caption: Oakland CNTY INTL Airport
+      OFM:
+        caption: Fort Myers Field Office
+      OGD:
+        caption: OGDENSBURG, NY
+      OKC:
+        caption: OKLAHOMA CITY, OK
+      OKL:
+        caption: OAKLAND PARK, FL
+      OLY:
+        caption: Olympia, WA
+      OMA:
+        caption: OMAHA, NE
+      OPH:
+        caption: Opheim, MT
+      ORD:
+        caption: O`Hare Intl Airport
+      ORI:
+        caption: Orient, ME
+      ORL:
+        caption: ORLANDO, FL
+      ORO:
+        caption: OROVILLE, WA
+      OSW:
+        caption: Oswego, NY
+      OTM:
+        caption: OTAY MESA, CA
+      OTT:
+        caption: Ottawa Airport
+      PAC:
+        caption: BORDER PATROL ACADEMY
+      PAN:
+        caption: Panama City, FL
+      PAP:
+        caption: Port Au Prince, Haiti
+      PAR:
+        caption: PORT ARTHUR, TX
+      PAS:
+        caption: Pascagoula, MS
+      PAX:
+        caption: Patuxent River, MD
+      PBB:
+        caption: Peace Bridge, Buffalo, NY
+      PCF:
+        caption: Port Canaveral, FL
+      PDN:
+        caption: PASO DEL NORTE BRIDGE TX
+      PEM:
+        caption: PEMBINA, ND
+      PEN:
+        caption: Pensacola, FL
+      PER:
+        caption: Perth Amboy, NJ
+      PEV:
+        caption: Port Everglades, FL
+      PGR:
+        caption: PROGRESO, TX
+      PHI:
+        caption: PHI Field Office
+      PHL:
+        caption: Philadelphia Service Port
+      PHO:
+        caption: PHOENIX, AZ
+      PHR:
+        caption: PHARR,TX
+      PHU:
+        caption: PORT HURON, MI
+      PHY:
+        caption: PACIFIC HIGHWAY, WA
+      PHZ:
+        caption: PHOENIX, AZ
+      PIE:
+        caption: PIEGAN, MT
+      PIN:
+        caption: Richford, VT
+      PIR:
+        caption: Point Roberts, WA
+      PIT:
+        caption: PITTSBURGH, PA
+      PKC:
+        caption: Poker Creek, AK
+      PNG:
+        caption: PORT ANGELES, WA
+      PNH:
+        caption: PITTSBURGH, NH
+      POM:
+        caption: PORTLAND ME
+      PON:
+        caption: PONCE, PR
+      POO:
+        caption: PORTLAND, OR
+      POR:
+        caption: PORTAL, ND
+      PRE:
+        caption: PRESIDIO, TX
+      PRO:
+        caption: PROVIDENCE, RI
+      PSJ:
+        caption: Port St Joe, FL
+      PSM:
+        caption: Portsmouth, NH
+      PTL:
+        caption: PORTHILL, ID
+      PTO:
+        caption: Port Townsend, WA
+      PTR:
+        caption: POINT ROGERS, WA
+      PUT:
+        caption: Put-In-Bay, OH
+      QNS:
+        caption: Queens Field Office
+      RAL:
+        caption: RALEIGH-DURHAM FO
+      RAN:
+        caption: Rainer, MN
+      RAY:
+        caption: Raymond, MT
+      RBN:
+        caption: Rainbow Bridge - NY
+      RBT:
+        caption: Roberts Landing, MI
+      RCM:
+        caption: Richmond, VA
+      RDF:
+        caption: Record Digitization Fac
+      RDU:
+        caption: Raleigh/Durham, NC
+      REN:
+        caption: RENO, NV
+      RIA:
+        caption: RIA Directorate
+      RIF:
+        caption: RICHFORD, VT
+      RIO:
+        caption: RIO GRANDE CITY, TX
+      RIT:
+        caption: Rome, Italy
+      ROC:
+        caption: ROCHESTER, NY
+      ROM:
+        caption: ROMA, TX
+      ROO:
+        caption: ROOSVILLE, MT
+      ROP:
+        caption: Rota
+      ROS:
+        caption: ROSEAU, MN
+      ROU:
+        caption: ROUSES POINT, NY
+      SAA:
+        caption: WESTMINSTER, CA
+      SAC:
+        caption: SACRAMENTO, CA
+      SAG:
+        caption: Saginaw, MI
+      SAI:
+        caption: Saipan
+      SAJ:
+        caption: SAN JUAN, PR
+      SAN:
+        caption: San Salvador Field Office
+      SAR:
+        caption: SARLES, ND
+      SAS:
+        caption: Sasabe, AZ
+      SAU:
+        caption: St Augustine, FL
+      SAV:
+        caption: Savannah, GA
+      SBD:
+        caption: SAN BERNARDINO, CA
+      SBR:
+        caption: South Brewer, ME
+      SBY:
+        caption: Sandusky Bay BP
+      SCL:
+        caption: St Clair, MI
+      SCO:
+        caption: SCOBEY, MT
+      SDC:
+        caption: SAN DIEGO SECTOR HQ
+      SDD:
+        caption: Santo Domingo Field Off.
+      SDM:
+        caption: Santo Domingo Field Off.
+      SDP:
+        caption: San Diego Intl. Airport
+      SDY:
+        caption: SANDUSKY, OH
+      SEA:
+        caption: SEATTLE, WA
+      SEK:
+        caption: Seoul, Korea
+      SER:
+        caption: Southeast Regional Office
+      SET:
+        caption: Seattle Airport
+      SFB:
+        caption: SANFORD AIRPORT, FL
+      SFD:
+        caption: Sioux Falls, SD
+      SFR:
+        caption: SAN FRANCISCO, CA
+      SFV:
+        caption: SAN FERNANDO VALLEY
+      SHR:
+        caption: SHERWOOD, ND
+      SIT:
+        caption: Sitka, Alaska
+      SJO:
+        caption: St John, ND
+      SKA:
+        caption: Skagway, AK
+      SLC:
+        caption: SALT LAKE CITY, UT
+      SLO:
+        caption: SAN LUIS OBISPO, CA
+      SLU:
+        caption: SAN LUIS, AZ
+      SNA:
+        caption: San Antonio, TX
+      SNC:
+        caption: SAN ANTONIO, TX
+      SND:
+        caption: SAN DIEGO, CA
+      SNJ:
+        caption: SAN JOSE, CA
+      SNN:
+        caption: Shannon, Ireland
+      SNP:
+        caption: Singapore
+      SPA:
+        caption: St Pampile, ME
+      SPC:
+        caption: San Pedro, CA
+      SPD:
+        caption: San Pedro, CA
+      SPE:
+        caption: St. Petersburg, FL
+      SPM:
+        caption: Minneapolis-St. Paul
+      SPO:
+        caption: SPOKANE, WA
+      SRC:
+        caption: TEXAS SERVICE CENTER
+      SRL:
+        caption: St Aurelie, ME
+      SSE:
+        caption: San Salvador Field Office
+      SSM:
+        caption: SAULT STE MARIE, MI
+      STA:
+        caption: ST ALBANS, VT
+      STJ:
+        caption: St John, VI
+      STL:
+        caption: ST LOUIS, MO
+      STR:
+        caption: SANTA TERESA, NM
+      STT:
+        caption: St. Thomas, VIi
+      SUM:
+        caption: SUMAS, WA
+      SWE:
+        caption: SWEETGRASS, MT
+      SYC:
+        caption: SYRACUSE, NY
+      SYR:
+        caption: Syracuse Field Office
+      SYS:
+        caption: SAN YSIDRO, CA
+      TAC:
+        caption: TACOMA, WA
+      TAM:
+        caption: TAMPA, FL
+      TEC:
+        caption: TECATE, CA
+      TGU:
+        caption: Tegucigalpa, Honduras
+      THO:
+        caption: THOUSAND ISLAND BRIDGE NY
+      TIJ:
+        caption: Tijuana, Mexico
+      TIQ:
+        caption: Tinian
+      TLD:
+        caption: TOLEDO (EXPRESS AIRPORT)
+      TOL:
+        caption: TOLEDO, OH
+      TOR:
+        caption: Toronto, Canada
+      TRA:
+        caption: Travis AFB, CA
+      TRL:
+        caption: Trial Creek, MT
+      TRN:
+        caption: Tornillo, TX
+      TRO:
+        caption: TROUT RIVER, NY
+      TRV:
+        caption: Travis AFB, CA
+      TUC:
+        caption: TUCSON, AZ
+      TUR:
+        caption: TURNER, MT
+      UNK:
+        caption: Unknown Poe
+      VAC:
+        caption: VANCEBORO, ME
+      VAN:
+        caption: Vancouver, WA
+      VCB:
+        caption: Vanceboro, ME
+      VCV:
+        caption: Vancouver, BC
+      VIA:
+        caption: Valley Intl Airport
+      VIC:
+        caption: Victoria, BC
+      VIN:
+        caption: Indianapolis RAIC
+      VNA:
+        caption: Vienna, Austria
+      VNB:
+        caption: VAN BUREN, ME
+      WAC:
+        caption: CALIFORNIA SERVICE CENTER
+      WAL:
+        caption: WALHALLA, ND
+      WAR:
+        caption: WARROAD, MN
+      WAS:
+        caption: WASHINGTON, DC
+      WAT:
+        caption: Watertown, NY
+      WBE:
+        caption: WEST BERKSHIRE, VT
+      WCM:
+        caption: Willow Creek, MT
+      WHI:
+        caption: WHITETAIL, MT
+      WHM:
+        caption: Wild Horse, MT
+      WHO:
+        caption: Westhope, ND
+      WIC:
+        caption: WICHITA, KANSAS
+      WIL:
+        caption: WILMINGTON, NC
+      WIN:
+        caption: Winnipeg, Manitoba
+      WND:
+        caption: Williston, ND
+      WPB:
+        caption: WPB SUB-OFFICE, FL
+      WRA:
+        caption: Wrangell, AK
+      WRO:
+        caption: Western Regional Office
+      WRU:
+        caption: Willow Run Airport
+      XLA:
+        caption: LOS ANGELES LEGALIZATION
+      XXX:
+        caption: Not Reported
+      YAK:
+        caption: YAKIMA, WA
+      YOU:
+        caption: Youngstown, NY
+      YSC:
+        caption: POTOMAC SERVICE CENTER
+      YSL:
+        caption: YSLETA, TEXAS
+      YUI:
+        caption: Yuma Intl Airport, AZ
+      YUM:
+        caption: Yuma, AZ
+      ZAR:
+        caption: Arlington Asylum Office
+      ZBO:
+        caption: Boston Asylum Office
+      ZCH:
+        caption: Chicago Asylum Office
+      ZDF:
+        caption: Defensive Office
+      ZHN:
+        caption: Houston Asylum Office
+      ZLA:
+        caption: Los Angeles Asylum Office
+      ZMI:
+        caption: Miami Asylum Office
+      ZNK:
+        caption: Newark Asylum Office
+      ZNY:
+        caption: New York Asylum Office
+      ZOL:
+        caption: New Orleans Asylum Office
+      ZSF:
+        caption: San Francisco Asylum Ofc.
   passport_or_travel_doc_issuance_country_nm:
     x_petey_id: '2_13'
     type: category
@@ -3787,7 +7151,6 @@ fields:
       of Issuance for Passport or Travel Document from the list of countries.
     x_petey_description_source: tooltip
     values:
-    - '0'
     - KOSOV
     - ADEN
     - AFARS
@@ -4656,7 +8019,869 @@ fields:
     label_source: llm
     x_petey_retype:
     - dropdown
-  removal_proceedings_details:
+    - dropdown_options
+    options:
+      KOSOV:
+        caption: KOSOVO
+      ADEN:
+        caption: YEMEN-ADEN
+      AFARS:
+        caption: DJIBOUTI
+      AFGHA:
+        caption: AFGHANISTAN
+      AFRIC:
+        caption: AFRICA
+      ALBAN:
+        caption: ALBANIA
+      ALGER:
+        caption: ALGERIA
+      ALHUC:
+        caption: SPAIN
+      ALKUW:
+        caption: AL-KUWAYT
+      ALOFI:
+        caption: WALLIS AND FUTUNA ISLANDS
+      ANDAM:
+        caption: INDIA
+      ANDOR:
+        caption: ANDORRA
+      ANGOL:
+        caption: ANGOLA
+      ANGUI:
+        caption: ANGUILLA
+      ANTAR:
+        caption: FRENCH SOUTHERN AND ANTARCTIC
+      ANTIG:
+        caption: ANTIGUA-BARBUDA
+      ANTIL:
+        caption: NETHERLANDS ANTILLES
+      ARABI:
+        caption: ARABIAN PENINSULA
+      ARABJ:
+        caption: JORDAN
+      ARGEN:
+        caption: ARGENTINA
+      ARMEN:
+        caption: ARMENIA
+      ARUBA:
+        caption: ARUBA
+      ASAMO:
+        caption: AMERICAN SAMOA
+      ASIA:
+        caption: ASIA
+      AUSTR:
+        caption: FRENCH POLYNESIA
+      AZERB:
+        caption: AZERBAIJAN
+      AZORE:
+        caption: PORTUGAL
+      BAHAM:
+        caption: BAHAMAS
+      BAHRA:
+        caption: BAHRAIN
+      BALEA:
+        caption: SPAIN
+      BANAB:
+        caption: KIRIBATI
+      BANGL:
+        caption: BANGLADESH
+      BANKS:
+        caption: VANUATU
+      BARBA:
+        caption: BARBADOS
+      BARBU:
+        caption: ANTIGUA-BARBUDA
+      BELAR:
+        caption: BELARUS
+      BELGI:
+        caption: BELGIUM
+      BELIZ:
+        caption: BELIZE
+      BENIN:
+        caption: BENIN
+      BERMU:
+        caption: BERMUDA
+      BGUIA:
+        caption: GUYANA
+      BHOND:
+        caption: BELIZE
+      BHUTA:
+        caption: BHUTAN
+      BISSA:
+        caption: GUINEA-BISSAU
+      BOLIV:
+        caption: BOLIVIA
+      BONAI:
+        caption: BONAIRE
+      BONIN:
+        caption: JAPAN
+      BORNE:
+        caption: MALAYSIA
+      BOSNI:
+        caption: BOSNIA-HERZEGOVINA
+      BOTSW:
+        caption: BOTSWANA
+      BRAZI:
+        caption: BRAZIL
+      BRHON:
+        caption: BELIZE
+      BRUNE:
+        caption: BRUNEI
+      BSOLO:
+        caption: BRITISH SOLOMON ISLANDS
+      BULGA:
+        caption: BULGARIA
+      BURKI:
+        caption: BURKINA FASO
+      BURMA:
+        caption: BURMA
+      BURUN:
+        caption: BURUNDI
+      BVI:
+        caption: BRITISH VIRGIN ISLANDS
+      BVIRG:
+        caption: BRITISH VIRGIN ISLANDS
+      BYELA:
+        caption: BELARUS
+      CABIN:
+        caption: ANGOLA
+      CAFRI:
+        caption: CENTRAL AFRICAN REPUBLIC
+      CAICO:
+        caption: TURKS AND CAICOS ISLANDS
+      CAMBO:
+        caption: CAMBODIA
+      CAMER:
+        caption: CAMEROON
+      CAMPB:
+        caption: CAMPBELL ISLAND
+      CANAD:
+        caption: CANADA
+      CANAL:
+        caption: PANAMA
+      CANAR:
+        caption: CANARY ISLANDS
+      CAPEV:
+        caption: CAPE VERDE
+      CAR:
+        caption: CENTRAL AFRICAN REPUBLIC
+      CAYMA:
+        caption: CAYMAN ISLANDS
+      CENTR:
+        caption: CENTRAL AFRICAN REPUBLIC
+      CEUTA:
+        caption: SPAIN
+      CEYLO:
+        caption: SRI LANKA
+      CHAD:
+        caption: CHAD
+      CHAFA:
+        caption: SPAIN
+      CHANN:
+        caption: UNITED KINGDOM
+      CHILE:
+        caption: CHILE
+      CHINA:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      CHRIS:
+        caption: CHRISTMAS ISLAND
+      COCOS:
+        caption: COCOS ISLANDS
+      COLOM:
+        caption: COLOMBIA
+      COMOR:
+        caption: COMOROS
+      CONGO:
+        caption: CONGO
+      CONKI:
+        caption: ZAIRE
+      COOK:
+        caption: COOK ISLANDS
+      COOKI:
+        caption: COOK ISLANDS
+      CORSI:
+        caption: FRANCE
+      COSTA:
+        caption: COSTA RICA
+      COTED:
+        caption: COTE D'IVOIRE
+      CRETE:
+        caption: GREECE
+      CROAT:
+        caption: CROATIA
+      CSSR:
+        caption: USSR
+      CUBA:
+        caption: CUBA
+      CURAC:
+        caption: CURACAO
+      CVI:
+        caption: CAPE VERDE
+      CYPRU:
+        caption: CYPRUS
+      CZ:
+        caption: PANAMA
+      CZECH:
+        caption: CZECH REPUBLIC
+      CZREP:
+        caption: CZECH REPUBLIC
+      DAHOM:
+        caption: BENIN
+      DANZI:
+        caption: POLAND
+      DECON:
+        caption: DEMOCRATIC REPUBLIC OF CONGO
+      DENMA:
+        caption: DENMARK
+      DJIBO:
+        caption: DJIBOUTI
+      DODEC:
+        caption: GREECE
+      DOMIN:
+        caption: DOMINICA
+      DR:
+        caption: DOMINICAN REPUBLIC
+      ECUAD:
+        caption: ECUADOR
+      EGERM:
+        caption: EAST GERMANY
+      EGYPT:
+        caption: EGYPT
+      ELLIC:
+        caption: TUVALU
+      ELSAL:
+        caption: EL SALVADOR
+      ENGLA:
+        caption: UNITED KINGDOM
+      EQUAT:
+        caption: EQUATORIAL GUINEA
+      ERITR:
+        caption: ERITREA
+      ESTON:
+        caption: ESTONIA
+      ETHIO:
+        caption: ETHIOPIA
+      ETMOR:
+        caption: EAST TIMOR
+      EUROP:
+        caption: EUROPE
+      FALKL:
+        caption: FALKLAND ISLANDS
+      FANNI:
+        caption: KIRIBATI
+      FAROE:
+        caption: DENMARK
+      FEDMA:
+        caption: MALAYSIA
+      FERNA:
+        caption: EQUATORIAL GUINEA
+      FGUIA:
+        caption: FRENCH GUIANA
+      FIJI:
+        caption: FIJI
+      FINLA:
+        caption: FINLAND
+      FORMO:
+        caption: TAIWAN
+      FPOLY:
+        caption: FRENCH POLYNESIA
+      FRANC:
+        caption: FRANCE
+      FRG:
+        caption: GERMANY
+      FRGUI:
+        caption: FRENCH GUIANA
+      FRIEN:
+        caption: TONGA
+      FSAAA:
+        caption: FRENCH SOUTH ANTARCTIC
+      FSM:
+        caption: FEDERATED STATES OF MICRONESIA
+      FSOMA:
+        caption: DIJIBOUTI
+      FSTMA:
+        caption: GUADELOUPE
+      FUTUN:
+        caption: WALLIS AND FUTUNA ISLANDS
+      GABON:
+        caption: GABON
+      GAMBI:
+        caption: GAMBIA
+      GAMIS:
+        caption: FRENCH POLYNESIA
+      GDR:
+        caption: GERMAN DEMOCRATIC REPUBLIC
+      GEORG:
+        caption: GEORGIA
+      GERMA:
+        caption: GERMANY
+      GHANA:
+        caption: GHANA
+      GIBRA:
+        caption: GIBRALTAR
+      GILBE:
+        caption: KIRIBATI
+      GOA:
+        caption: INDIA
+      GOZO:
+        caption: MALTA
+      GRBR:
+        caption: UNITED KINGDOM
+      GREEC:
+        caption: GREECE
+      GREEN:
+        caption: GREENLAND
+      GRENA:
+        caption: GRENADA
+      GUADE:
+        caption: GUADELOUPE
+      GUAM:
+        caption: GUAM
+      GUATE:
+        caption: GUATEMALA
+      GUERN:
+        caption: GUERNSEY
+      GUIBI:
+        caption: GUINEA-BISSAU
+      GUINE:
+        caption: GUINEA
+      GUYAN:
+        caption: GUYANA
+      HABOM:
+        caption: JAPAN
+      HAITI:
+        caption: HAITI
+      HOLLA:
+        caption: NETHERLANDS
+      HONDU:
+        caption: HONDURAS
+      HONGK:
+        caption: HONG KONG
+      HUNGA:
+        caption: HUNGARY
+      HUONI:
+        caption: NEW CALEDONIA
+      ICELA:
+        caption: ICELAND
+      IFNI:
+        caption: MOROCCO
+      INDIA:
+        caption: INDIA
+      INDOC:
+        caption: VIETNAM
+      INDON:
+        caption: INDONESIA
+      INICA:
+        caption: DOMINICA
+      INNER:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      IRAN:
+        caption: IRAN
+      IRAQ:
+        caption: IRAQ
+      IRBAR:
+        caption: INDONESIA
+      IRELA:
+        caption: IRELAND
+      ISLAS:
+        caption: SPAIN
+      ISLE:
+        caption: ISLE OF MAN
+      ISRAE:
+        caption: ISRAEL
+      ISSAS:
+        caption: ISSAS
+      ITALY:
+        caption: ITALY
+      IVORY:
+        caption: IVORY COAST
+      JAMAI:
+        caption: JAMAICA
+      JAPAN:
+        caption: JAPAN
+      JAVA:
+        caption: INDONESIA
+      JERSE:
+        caption: JERSEY
+      JOHNS:
+        caption: UNITED STATES
+      JORDA:
+        caption: JORDAN
+      JUNAG:
+        caption: INDIA
+      KAMPU:
+        caption: KAMPUCHEA
+      KAZAK:
+        caption: KAZAKHSTAN
+      KEELI:
+        caption: COCOS ISLANDS
+      KENYA:
+        caption: KENYA
+      KERMA:
+        caption: NEW ZEALAND
+      KIRIB:
+        caption: KIRIBATI
+      KOREA:
+        caption: KOREA
+      KUWAI:
+        caption: KUWAIT
+      KV:
+        caption: KOSOVO
+      KYRGY:
+        caption: KYRGYZSTAN
+      LAOS:
+        caption: LAOS
+      LATVI:
+        caption: LATVIA
+      LEBAN:
+        caption: LEBANON
+      LESOT:
+        caption: LESOTHO
+      LIBER:
+        caption: LIBERIA
+      LIBYA:
+        caption: LIBYA
+      LIECH:
+        caption: LIECHTENSTEIN
+      LITHU:
+        caption: LITHUANIA
+      LOWIS:
+        caption: FRENCH POLYNESIA
+      LOYAL:
+        caption: NEW CALEDONIA
+      LUXEM:
+        caption: LUXEMBOURG
+      MACAU:
+        caption: MACAU
+      MACED:
+        caption: MACEDONIA
+      MADAG:
+        caption: MADAGASCAR
+      MADEI:
+        caption: PORTUGAL
+      MAINL:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      MALAW:
+        caption: MALAWI
+      MALAY:
+        caption: MALAYSIA
+      MALDI:
+        caption: MALDIVES
+      MALI:
+        caption: MALI
+      MALTA:
+        caption: MALTA
+      MALVI:
+        caption: FALKLAND ISLANDS
+      MANCH:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      MARIA:
+        caption: MARIANA ISLANDS, NORTH
+      MARQU:
+        caption: FRENCH POLYNESIA
+      MARSH:
+        caption: MARSHALL ISLANDS
+      MARTI:
+        caption: MARTINIQUE
+      MAUTA:
+        caption: MAURITANIA
+      MAUTI:
+        caption: MAURITIUS
+      MAYOT:
+        caption: MAYOTTE
+      MELIL:
+        caption: SPAIN
+      MEXIC:
+        caption: MEXICO
+      MIDWA:
+        caption: UNITED STATES
+      MIQUE:
+        caption: ST. PIERRE AND MIQUELON
+      MOLDO:
+        caption: MOLDOVA
+      MONAC:
+        caption: MONACO
+      MONGO:
+        caption: MONGOLIA
+      MONTE:
+        caption: MONTENEGRO
+      MONTS:
+        caption: MONTSERRAT
+      MORAN:
+        caption: JAMAICA
+      MOROC:
+        caption: MOROCCO
+      MOZAM:
+        caption: MOZAMBIQUE
+      MUSCA:
+        caption: OMAN
+      NAMER:
+        caption: NORTH AMERICA
+      NAMIB:
+        caption: NAMIBIA
+      NANTI:
+        caption: NETHERLANDS ANTILLES
+      NAURU:
+        caption: NAURU
+      NBORN:
+        caption: MALAYSIA
+      NEPAL:
+        caption: NEPAL
+      NETHE:
+        caption: NETHERLANDS
+      NEVIS:
+        caption: ST. KITTS-NEVIS
+      NEWCA:
+        caption: NEW CALEDONIA
+      NEWGU:
+        caption: PAPUA NEW GUINEA
+      NEWHE:
+        caption: VANUATU
+      NEWZE:
+        caption: NEW ZEALAND
+      NGUIA:
+        caption: SURINAME
+      NICAR:
+        caption: NICARAGUA
+      NICOB:
+        caption: INDIA
+      NIGE:
+        caption: NIGER
+      NIGEI:
+        caption: NIGERIA
+      NIGER:
+        caption: NIGER
+      NIGIA:
+        caption: NIGERIA
+      NINDI:
+        caption: NETHERLANDS ANTILLES
+      NIREL:
+        caption: NORTHERN IRELAND
+      NIUE:
+        caption: NIUE
+      NKORE:
+        caption: KOREA, NORTH
+      NMARI:
+        caption: NORTHERN MARIANA ISLANDS
+      NORFO:
+        caption: NORFOLK ISLAND
+      NORWA:
+        caption: NORWAY
+      NPALE:
+        caption: JORDAN
+      NQI:
+        caption: NON-QUOTA IMMIGRANT
+      NQUOT:
+        caption: NON-QUOTA IMMIGRANT
+      NRHOD:
+        caption: ZAMBIA
+      NSTMA:
+        caption: GUADELOUPE
+      NVIET:
+        caption: NORTH VIETNAM
+      NYEME:
+        caption: NORTHERN YEMEN
+      OCEAN:
+        caption: KIRIBATI
+      OKINA:
+        caption: JAPAN
+      OMAN:
+        caption: OMAN
+      OUTER:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      PACIF:
+        caption: PALAU
+      PAKIS:
+        caption: PAKISTAN
+      PALAU:
+        caption: PALAU
+      PALES:
+        caption: JORDAN
+      PANAM:
+        caption: PANAMA
+      PAPUA:
+        caption: PAPUA NEW GUINEA
+      PARAG:
+        caption: PARAGUAY
+      PAUMO:
+        caption: FRENCH POLYNESIA
+      PEDRO:
+        caption: JAMAICA
+      PEMBA:
+        caption: TANZANIA
+      PERU:
+        caption: PERU
+      PGUIN:
+        caption: GUINEA-BISSAU
+      PHILI:
+        caption: PHILIPPINES
+      PITCA:
+        caption: PITCAIRN ISLANDS
+      POLAN:
+        caption: POLAND
+      POLYN:
+        caption: FRENCH POLYNESIA
+      PORTU:
+        caption: PORTUGAL
+      PR:
+        caption: PUERTO RICO
+      PRINC:
+        caption: PRINCIPE AND SAO TOME
+      PTIMO:
+        caption: INDONESIA
+      PUERT:
+        caption: PUERTO RICO
+      QATAR:
+        caption: QATAR
+      RALIA:
+        caption: AUSTRALIA
+      RAPAI:
+        caption: FRENCH POLYNESIA
+      REUNI:
+        caption: REUNION
+      RIOMU:
+        caption: EQUATORIAL GUINEA
+      ROMAN:
+        caption: ROMANIA
+      RUSSI:
+        caption: RUSSIA
+      RWAND:
+        caption: RWANDA
+      RYUKY:
+        caption: JAPAN
+      SABA:
+        caption: SABA ISLAND
+      SABAH:
+        caption: MALAYSIA
+      SAFRI:
+        caption: SOUTH AFRICA
+      SAIPA:
+        caption: MARIANA ISLANDS, NORTHERN
+      SAKHA:
+        caption: USSR
+      SALVA:
+        caption: EL SALVADOR
+      SAMER:
+        caption: SOUTH AMERICA
+      SAMOA:
+        caption: SAMOA
+      SANAA:
+        caption: SANAA-YEMEN
+      SANMA:
+        caption: SAN MARINO
+      SAOTO:
+        caption: SAO TOME AND PRINCIPE
+      SARAW:
+        caption: MALAYSIA
+      SAUDI:
+        caption: SAUDI ARABIA
+      SCOTL:
+        caption: UNITED KINGDOM
+      SENEG:
+        caption: SENEGAL
+      SERBI:
+        caption: SERBIA AND MONTENEGRO
+      SEYCH:
+        caption: SEYCHELLES
+      SHIKO:
+        caption: JAPAN
+      SHIP:
+        caption: BORN ON BOARD SHIP
+      SIERR:
+        caption: SIERRA LEONE
+      SIKKI:
+        caption: INDIA
+      SINGA:
+        caption: SINGAPORE
+      SINKI:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      SKORE:
+        caption: KOREA, SOUTH
+      SLOVA:
+        caption: SLOVAK REPUBLIC
+      SLOVE:
+        caption: SLOVENIA
+      SNA:
+        caption: SPANISH NORTH AFRICA
+      SOCIE:
+        caption: FRENCH POLYNESIA
+      SOLOM:
+        caption: SOLOMONS ISLANDS
+      SOMAL:
+        caption: SOMALIA
+      SOMBR:
+        caption: ST. VINCENT-GRENADINES
+      SPAIN:
+        caption: SPAIN
+      SPSAH:
+        caption: WESTERN SAHARA
+      SRBIA:
+        caption: SERBIA
+      SRHOD:
+        caption: ZIMBABWE
+      SRILA:
+        caption: SRI LANKA
+      STATE:
+        caption: STATELESS
+      STEUS:
+        caption: SINT EUSTATIUS
+      STHEL:
+        caption: ST. HELENA
+      STKIT:
+        caption: ST. KITTS-NEVIS
+      STLUC:
+        caption: ST. LUCIA
+      STMAR:
+        caption: SINT MAARTEN (DUTCH)
+      STPIE:
+        caption: ST. PIERRE MIQUELON
+      STRIA:
+        caption: AUSTRIA
+      STVIN:
+        caption: ST. VINCENT/GRENADINES
+      SUDAN:
+        caption: SUDAN
+      SURIN:
+        caption: SURINAME
+      SVALB:
+        caption: SVALBARD AND JAN MAYEN
+      SVIET:
+        caption: SOUTH VIETNAM
+      SWAIN:
+        caption: AMERICAN SAMOA
+      SWAN:
+        caption: HONDURAS
+      SWAZI:
+        caption: SWAZILAND
+      SWEDE:
+        caption: SWEDEN
+      SWITZ:
+        caption: SWITZERLAND
+      SYRIA:
+        caption: SYRIA
+      TAIWA:
+        caption: TAIWAN
+      TAJIK:
+        caption: TAJIKISTAN
+      TANGA:
+        caption: TANZANIA
+      TANGI:
+        caption: MOROCCO
+      TANZA:
+        caption: TANZANIA
+      TASMA:
+        caption: AUSTRALIA
+      THAIL:
+        caption: THAILAND
+      TIBET:
+        caption: CHINA, PEOPLE'S REPUBLIC OF
+      TIMOR:
+        caption: INDONESIA
+      TOBAG:
+        caption: TRINIDAD AND TOBAGO
+      TOGO:
+        caption: TOGO
+      TOKEL:
+        caption: TOKELAU
+      TONGA:
+        caption: TONGA
+      TORRE:
+        caption: VANUATU
+      TRINI:
+        caption: TRINIDAD AND TOBAGO
+      TRUST:
+        caption: PALAU
+      TUAMO:
+        caption: FRENCH POLYNESIA
+      TUBAU:
+        caption: FRENCH POLYNESIA
+      TUNIS:
+        caption: TUNISIA
+      TURKE:
+        caption: TURKEY
+      TURKM:
+        caption: TURKMENISTAN
+      TURKS:
+        caption: TURKS AND CAICOS ISLANDS
+      TUVAL:
+        caption: TUVALU
+      UAE:
+        caption: UNITED ARAB EMIRATES
+      UAL:
+        caption: UNITED ARAB EMIRATES
+      UAR:
+        caption: UNITED ARAB REPUBLIC
+      UGAND:
+        caption: UGANDA
+      UINEA:
+        caption: GUINEA
+      UISLA:
+        caption: NEW ZEALAND
+      UK:
+        caption: UNITED KINGDOM
+      UKRAI:
+        caption: UKRAINE
+      UNION:
+        caption: NEW ZEALAND
+      UNKNO:
+        caption: UNKNOWN
+      UPPER:
+        caption: BURKINA FASO
+      URUGU:
+        caption: URUGUAY
+      US:
+        caption: USA
+      USSR:
+        caption: USSR
+      UZBEK:
+        caption: UZBEKISTAN
+      VANUA:
+        caption: VANUATU
+      VATIC:
+        caption: VATICAN CITY
+      VELEZ:
+        caption: SPAIN
+      VENEZ:
+        caption: VENEZUELA
+      VIETN:
+        caption: VIETNAM
+      VIRGI:
+        caption: U. S. VIRGIN ISLANDS
+      VOLCA:
+        caption: JAPAN
+      WAKE:
+        caption: UNITED STATES
+      WALES:
+        caption: UNITED KINGDOM
+      WALLI:
+        caption: WALLIS AND FUTUNA ISLANDS
+      WASHI:
+        caption: KIRIBATI
+      WGERM:
+        caption: GERMANY, WEST
+      WNGUI:
+        caption: INDONESIA
+      WSAHA:
+        caption: WESTERN SAHARA
+      WSAMO:
+        caption: WESTERN SAMOA
+      YEMEN:
+        caption: YEMEN
+      YUGOS:
+        caption: YUGOSLAVIA
+      ZAIRE:
+        caption: ZAIRE
+      ZAMBI:
+        caption: ZAMBIA
+      ZANZI:
+        caption: ZANZIBAR
+      ZIMBA:
+        caption: ZIMBABWE
+      SOSUD:
+        caption: SOUTH SUDAN
+      STMAF:
+        caption: SAINT MARTIN (FRENCH)
+  removal_proceedings_details_txt:
     x_petey_id: '3_3'
     type: string
     widget:
@@ -4673,7 +8898,23 @@ fields:
       this section, use the space provided in Part 7. Additional Information.
     x_petey_description_source: tooltip
     label_source: llm
-  applicant_mobile_phone_num:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: removal_proceedings_details
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: removal_proceedings_details_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  applicant_mobile_phone_nbr:
     x_petey_id: '3_10'
     type: string
     semantic_type: phone
@@ -4708,7 +8949,23 @@ fields:
           and Signature. Applicant's Contact Information. 2. Enter Applicant's Mobile
           Telephone Number (if any)
       judged: 'kept: 1 -> 0'
-  applicant_daytime_phone_num:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: applicant_mobile_phone_num
+        type: string
+        semantic_type: phone
+        pattern: ^\d{1,10}$
+      to:
+        name: applicant_mobile_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+  applicant_daytime_phone_nbr:
     x_petey_id: '3_9'
     type: string
     semantic_type: phone
@@ -4743,7 +9000,23 @@ fields:
           and Signature. Applicant's Contact Information. 1. Enter Applicant's Daytime
           Telephone Number.
       judged: 'kept: 1 -> 0'
-  applicant_email_address:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: applicant_daytime_phone_num
+        type: string
+        semantic_type: phone
+        pattern: ^\d{1,10}$
+      to:
+        name: applicant_daytime_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+  applicant_email_address_txt:
     x_petey_id: '3_12'
     type: string
     semantic_type: email
@@ -4761,6 +9034,22 @@ fields:
       and Signature. Applicant's Contact Information. 3. Enter Applicant's Email Address.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: applicant_email_address
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      to:
+        name: applicant_email_address_txt
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
   applicant_signature:
     x_petey_id: '3_15'
     type: string
@@ -4777,6 +9066,9 @@ fields:
       and Signature. Applicant's Signature. 4. Applicant's Signature.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:22'
   applicant_signature_dt:
     x_petey_id: '3_16'
     type: date
@@ -4802,7 +9094,7 @@ fields:
         ui:
         - date{MM/DD/YYYY}|date{MMDDYYYY}|date{M/D/YYYY}|date{MM/DD/YY}|date{MMDDYY}
     label_source: llm
-  interpreter_first_name:
+  interpreter_first_nm:
     x_petey_id: '3_4'
     type: string
     semantic_type: first_name
@@ -4819,7 +9111,23 @@ fields:
       Interpreter's Full Name. 1. Enter Interpreter's Given Name (First Name).
     x_petey_description_source: tooltip
     label_source: llm
-  interpreter_last_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: interpreter_first_name
+        type: string
+        semantic_type: first_name
+        pattern: null
+      to:
+        name: interpreter_first_nm
+        type: string
+        semantic_type: first_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  interpreter_last_nm:
     x_petey_id: '3_2'
     type: string
     semantic_type: last_name
@@ -4836,7 +9144,23 @@ fields:
       Interpreter's Full Name. 1. Enter Interpreter's Family Name (Last Name).
     x_petey_description_source: tooltip
     label_source: llm
-  interpreter_business_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: interpreter_last_name
+        type: string
+        semantic_type: last_name
+        pattern: null
+      to:
+        name: interpreter_last_nm
+        type: string
+        semantic_type: last_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  interpreter_business_nm:
     x_petey_id: '3_5'
     type: string
     semantic_type: business_name
@@ -4854,7 +9178,23 @@ fields:
       Name. 2. Enter Interpreter's Business or Organization Name.
     x_petey_description_source: tooltip
     label_source: llm
-  interpreter_mobile_phone_num:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: interpreter_business_name
+        type: string
+        semantic_type: business_name
+        pattern: null
+      to:
+        name: interpreter_business_nm
+        type: string
+        semantic_type: business_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  interpreter_mobile_phone_nbr:
     x_petey_id: '3_7'
     type: string
     semantic_type: phone
@@ -4889,7 +9229,23 @@ fields:
           Signature. Interpreter's Contact Information. 4. Interpreter's Mobile Telephone
           Number (if any).
       judged: 'kept: 1 -> 0'
-  interpreter_daytime_phone_num:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: interpreter_mobile_phone_num
+        type: string
+        semantic_type: phone
+        pattern: ^\d{1,10}$
+      to:
+        name: interpreter_mobile_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+  interpreter_daytime_phone_nbr:
     x_petey_id: '3_6'
     type: string
     semantic_type: phone
@@ -4924,7 +9280,23 @@ fields:
           Signature. Interpreter's Contact Information. 3. Enter Interpreter's Daytime
           Telephone Number.
       judged: 'kept: 1 -> 0'
-  interpreter_email_address:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: interpreter_daytime_phone_num
+        type: string
+        semantic_type: phone
+        pattern: ^\d{1,10}$
+      to:
+        name: interpreter_daytime_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+  interpreter_email_address_txt:
     x_petey_id: '3_8'
     type: string
     semantic_type: email
@@ -4942,7 +9314,23 @@ fields:
       Interpreter's Contact Information. 5. Interpreter's Email Address (if any).
     x_petey_description_source: tooltip
     label_source: llm
-  interpreter_language:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: interpreter_email_address
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      to:
+        name: interpreter_email_address_txt
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+  interpreter_language_txt:
     x_petey_id: '3_11'
     type: string
     widget:
@@ -4960,6 +9348,22 @@ fields:
       Number. Enter Language Used.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: interpreter_language
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: interpreter_language_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
   interpreter_signature_dt:
     x_petey_id: '3_14'
     type: date
@@ -5001,7 +9405,10 @@ fields:
       Interpreter's Certification and Signature. 6. Interpreter's Signature.
     x_petey_description_source: tooltip
     label_source: llm
-  preparer_last_name:
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:22'
+  preparer_last_nm:
     x_petey_id: '4_1'
     type: string
     semantic_type: last_name
@@ -5019,7 +9426,23 @@ fields:
       1. Enter Preparer's Family Name (Last Name).
     x_petey_description_source: tooltip
     label_source: llm
-  preparer_first_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: preparer_last_name
+        type: string
+        semantic_type: last_name
+        pattern: null
+      to:
+        name: preparer_last_nm
+        type: string
+        semantic_type: last_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  preparer_first_nm:
     x_petey_id: '4_2'
     type: string
     semantic_type: first_name
@@ -5037,7 +9460,23 @@ fields:
       1. Enter Preparer's Given Name (First Name).
     x_petey_description_source: tooltip
     label_source: llm
-  preparer_business_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: preparer_first_name
+        type: string
+        semantic_type: first_name
+        pattern: null
+      to:
+        name: preparer_first_nm
+        type: string
+        semantic_type: first_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  preparer_business_nm:
     x_petey_id: '4_3'
     type: string
     semantic_type: business_name
@@ -5055,7 +9494,23 @@ fields:
       2. Preparer's Business or Organization Name.
     x_petey_description_source: tooltip
     label_source: llm
-  preparer_email_address:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: preparer_business_name
+        type: string
+        semantic_type: business_name
+        pattern: null
+      to:
+        name: preparer_business_nm
+        type: string
+        semantic_type: business_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  preparer_email_address_txt:
     x_petey_id: '4_6'
     type: string
     semantic_type: email
@@ -5074,7 +9529,23 @@ fields:
       Information. 5. Preparer's Email Address (if any).
     x_petey_description_source: tooltip
     label_source: llm
-  preparer_daytime_phone_num:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: preparer_email_address
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      to:
+        name: preparer_email_address_txt
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+  preparer_daytime_phone_nbr:
     x_petey_id: '4_4'
     type: string
     semantic_type: phone
@@ -5109,7 +9580,23 @@ fields:
           Person Preparing this Application, If Other than the Applicant. Preparer's
           Contact Information. 3. Enter Preparer's Daytime Telephone Number.
       judged: 'kept: 1 -> 0'
-  preparer_mobile_phone_num:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: preparer_daytime_phone_num
+        type: string
+        semantic_type: phone
+        pattern: ^\d{1,10}$
+      to:
+        name: preparer_daytime_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+  preparer_mobile_phone_nbr:
     x_petey_id: '4_5'
     type: string
     semantic_type: phone
@@ -5144,6 +9631,22 @@ fields:
           Person Preparing this Application, If Other than the Applicant. Preparer's
           Contact Information. 4. Preparer's Mobile Telephone Number (if any).
       judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: preparer_mobile_phone_num
+        type: string
+        semantic_type: phone
+        pattern: ^\d{1,10}$
+      to:
+        name: preparer_mobile_phone_nbr
+        type: string
+        semantic_type: phone
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
   preparer_signature:
     x_petey_id: '4_7'
     type: string
@@ -5161,6 +9664,9 @@ fields:
       and Signature. 6. Preparer's Signature.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:22'
   preparer_signature_dt:
     x_petey_id: '4_8'
     type: date
@@ -5187,7 +9693,7 @@ fields:
         ui:
         - date{MM/DD/YYYY}|date{MMDDYYYY}|date{M/D/YYYY}|date{MM/DD/YY}|date{MMDDYY}
     label_source: llm
-  item3_additional_information:
+  item_3_additional_information_txt:
     x_petey_id: '5_15'
     type: string
     widget:
@@ -5202,10 +9708,25 @@ fields:
     description: Part 7. Additional Information. 3. D. Enter Additional Information.
     x_petey_description_source: tooltip
     label_source: llm
-  family_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item3_additional_information
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_3_additional_information_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; +_txt (type)'
+  family_nm:
     x_petey_id: '5_5'
     type: string
-    semantic_type: person_name
     widget:
       page: 5
       rect:
@@ -5228,10 +9749,25 @@ fields:
       kind: text
       join: shape
     label_source: llm
-  given_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: family_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: family_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  given_nm:
     x_petey_id: '5_6'
     type: string
-    semantic_type: person_name
     widget:
       page: 5
       rect:
@@ -5248,10 +9784,25 @@ fields:
       kind: text
       join: shape
     label_source: llm
-  middle_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: given_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: given_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  middle_nm:
     x_petey_id: '5_7'
     type: string
-    semantic_type: person_name
     widget:
       page: 5
       rect:
@@ -5268,7 +9819,23 @@ fields:
       kind: text
       join: shape
     label_source: llm
-  item3_page_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: middle_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: middle_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  item_3_page_nbr:
     x_petey_id: '5_9'
     type: string
     widget:
@@ -5283,7 +9850,23 @@ fields:
     description: Part 7. Additional Information. 3. A. Enter Page Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item3_part_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item3_page_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_3_page_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  item_3_part_nbr:
     x_petey_id: '5_10'
     type: string
     widget:
@@ -5298,7 +9881,23 @@ fields:
     description: Part 8. Additional Information. 3. B. Enter Part Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item3_item_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item3_part_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_3_part_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  item_3_item_nbr:
     x_petey_id: '5_11'
     type: string
     widget:
@@ -5313,7 +9912,23 @@ fields:
     description: Part 7. Additional Information. 3. C. Enter Item Number.
     x_petey_description_source: tooltip
     label_source: llm
-  alien_registration_number_2:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item3_item_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_3_item_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  alien_registration_2_nbr:
     x_petey_id: '5_8'
     type: string
     widget:
@@ -5348,7 +9963,23 @@ fields:
         a filer writes here.
       model: claude-sonnet-4-6
       contested: a witness says this widget's text belongs to another field
-  item4_additional_information:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: alien_registration_number_2
+        type: string
+        semantic_type: null
+        pattern: ^\d{9}$
+      to:
+        name: alien_registration_2_nbr
+        type: string
+        semantic_type: null
+        pattern: ^\d{9}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr; number moved before the suffix'
+  item_4_additional_information_txt:
     x_petey_id: '5_23'
     type: string
     widget:
@@ -5363,7 +9994,23 @@ fields:
     description: Part 7. Additional Information. 4. D. Enter Additional Information.
     x_petey_description_source: tooltip
     label_source: llm
-  item4_page_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item4_additional_information
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_4_additional_information_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; +_txt (type)'
+  item_4_page_nbr:
     x_petey_id: '5_17'
     type: string
     widget:
@@ -5378,7 +10025,23 @@ fields:
     description: Part 7. Additional Information. 4. A. Enter Page Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item4_part_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item4_page_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_4_page_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  item_4_part_nbr:
     x_petey_id: '5_18'
     type: string
     widget:
@@ -5393,7 +10056,23 @@ fields:
     description: Part 7. Additional Information. 4. B. Enter Part Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item4_item_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item4_part_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_4_part_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  item_4_item_nbr:
     x_petey_id: '5_19'
     type: string
     widget:
@@ -5408,7 +10087,23 @@ fields:
     description: Part 7. Additional Information. 4. C. Enter Item Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item5_additional_information:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item4_item_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_4_item_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  item_5_additional_information_txt:
     x_petey_id: '5_4'
     type: string
     widget:
@@ -5423,7 +10118,23 @@ fields:
     description: Part 7. Additional Information. 5. D. Enter Additional Information.
     x_petey_description_source: tooltip
     label_source: llm
-  item5_page_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item5_additional_information
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_5_additional_information_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; +_txt (type)'
+  item_5_page_nbr:
     x_petey_id: '5_1'
     type: string
     widget:
@@ -5438,7 +10149,23 @@ fields:
     description: Part 7. Additional Information. 5. A. Enter Page Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item5_part_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item5_page_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_5_page_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  item_5_part_nbr:
     x_petey_id: '5_2'
     type: string
     widget:
@@ -5453,7 +10180,23 @@ fields:
     description: Part 7. Additional Information. 5. B. Enter Part Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item5_item_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item5_part_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_5_part_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  item_5_item_nbr:
     x_petey_id: '5_3'
     type: string
     widget:
@@ -5468,7 +10211,23 @@ fields:
     description: Part 7. Additional Information. 5. C. Enter Item Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item6_additional_information:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item5_item_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_5_item_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  item_6_additional_information_txt:
     x_petey_id: '5_16'
     type: string
     widget:
@@ -5483,7 +10242,23 @@ fields:
     description: Part 7. Additional Information. 6. D. Enter Additional Information.
     x_petey_description_source: tooltip
     label_source: llm
-  item7_item_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item6_additional_information
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_6_additional_information_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; +_txt (type)'
+  item_7_item_nbr:
     x_petey_id: '5_22'
     type: string
     widget:
@@ -5498,7 +10273,23 @@ fields:
     description: Part 7. Additional Information. 7. C. Enter Item Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item7_part_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item7_item_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_7_item_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  item_7_part_nbr:
     x_petey_id: '5_21'
     type: string
     widget:
@@ -5513,7 +10304,23 @@ fields:
     description: Part 7. Additional Information. 7. B. Enter Part Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item7_page_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item7_part_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_7_part_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  item_7_page_nbr:
     x_petey_id: '5_20'
     type: string
     widget:
@@ -5528,7 +10335,23 @@ fields:
     description: Part 7. Additional Information. 7. A. Enter Page Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item7_additional_information:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item7_page_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_7_page_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  item_7_additional_information_txt:
     x_petey_id: '5_24'
     type: string
     widget:
@@ -5543,7 +10366,23 @@ fields:
     description: Part 7. Additional Information. 7. D. Enter Additional Information.
     x_petey_description_source: tooltip
     label_source: llm
-  item6_page_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item7_additional_information
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_7_additional_information_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; +_txt (type)'
+  item_6_page_nbr:
     x_petey_id: '5_12'
     type: string
     widget:
@@ -5558,7 +10397,23 @@ fields:
     description: Part 7. Additional Information. 6. A. Enter Page Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item6_part_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item6_page_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_6_page_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  item_6_part_nbr:
     x_petey_id: '5_13'
     type: string
     widget:
@@ -5573,7 +10428,23 @@ fields:
     description: Part 7. Additional Information. 6. B. Enter Part Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item6_item_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item6_part_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_6_part_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
+  item_6_item_nbr:
     x_petey_id: '5_14'
     type: string
     widget:
@@ -5588,13 +10459,29 @@ fields:
     description: Part 7. Additional Information. 6. C. Enter Item Number.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:51:27'
+      from:
+        name: item6_item_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_6_item_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number split off; number -> nbr'
   physical_unit_type:
     x_petey_id: '1_19'
     type: category
     values:
-    - apt
-    - flr
     - ste
+    - flr
+    - apt
     widgets:
       ste:
         page: 1
@@ -5606,7 +10493,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].Pt1Line7c_Unit[0]
         on_state: ' STE '
-        caption: ' STE '
+        caption: Ste.
+        x_petey_caption_source: page_choice
       flr:
         page: 1
         rect:
@@ -5617,7 +10505,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].Pt1Line7c_Unit[1]
         on_state: ' FLR '
-        caption: ' FLR '
+        caption: Flr.
+        x_petey_caption_source: page_choice
       apt:
         page: 1
         rect:
@@ -5628,19 +10517,27 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].Pt1Line7c_Unit[2]
         on_state: ' APT '
-        caption: ' APT '
+        caption: Apt.
+        x_petey_caption_source: page_choice
     description: Part 1. Information About You. U. S. Physical Address. 7. C. Check
       Suite.
     x_petey_description_source: tooltip
     x_petey_retype:
     - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:52:21'
+      from:
+      - physical_unit_type::ste
+      - physical_unit_type::flr
+      - physical_unit_type::apt
   mailing_unit_type:
     x_petey_id: '1_6'
     type: category
     values:
-    - apt
-    - flr
     - ste
+    - flr
+    - apt
     widgets:
       ste:
         page: 1
@@ -5652,7 +10549,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].Pt1Line4c_Unit[0]
         on_state: ' STE '
-        caption: ' STE '
+        caption: Ste.
+        x_petey_caption_source: page_choice
       flr:
         page: 1
         rect:
@@ -5663,7 +10561,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].Pt1Line4c_Unit[1]
         on_state: ' FLR '
-        caption: ' FLR '
+        caption: Flr.
+        x_petey_caption_source: page_choice
       apt:
         page: 1
         rect:
@@ -5674,18 +10573,26 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].Pt1Line4c_Unit[2]
         on_state: ' APT '
-        caption: ' APT '
+        caption: Apt.
+        x_petey_caption_source: page_choice
     description: Part 1. Information About You. U. S. Mailing Address. 5. C. Check
       Suite.
     x_petey_description_source: tooltip
     x_petey_retype:
     - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:52:21'
+      from:
+      - mailing_unit_type::ste
+      - mailing_unit_type::flr
+      - mailing_unit_type::apt
   is_mailing_address_same_as_physical:
     x_petey_id: '1_11'
     type: category
     values:
-    - 'no'
     - 'yes'
+    - 'no'
     widgets:
       'yes':
         page: 1
@@ -5697,7 +10604,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].Pt1Line6_yes[0]
         on_state: Y
-        caption: Y
+        caption: 'Yes'
+        x_petey_caption_source: page_choice
       'no':
         page: 1
         rect:
@@ -5708,13 +10616,20 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].Pt1Line6_no[0]
         on_state: N
-        caption: N
+        caption: 'No'
+        x_petey_caption_source: page_choice
     description: Part 1. Information About You. U. S. Mailing Address. 6. Is your
       current U. S. mailing address the same as your U. S. physical address? Check
       Yes.
     x_petey_description_source: tooltip
     x_petey_retype:
     - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:52:21'
+      from:
+      - is_mailing_address_same_as_physical::yes
+      - is_mailing_address_same_as_physical::no
   port_of_entry_type:
     x_petey_id: '2_6'
     type: category
@@ -5733,7 +10648,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].Pt1Line15_Airport[0]
         on_state: A
-        caption: A
+        caption: Airport
+        x_petey_caption_source: page_choice
       land_border:
         page: 2
         rect:
@@ -5744,7 +10660,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].Pt1Line15_LandBorder[0]
         on_state: L
-        caption: L
+        caption: Land border
+        x_petey_caption_source: page_choice
       seaport:
         page: 2
         rect:
@@ -5755,24 +10672,32 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].Pt1Line15_Seaport[0]
         on_state: S
-        caption: S
+        caption: Seaport
+        x_petey_caption_source: page_choice
     description: 'Part 1. Information About You. Entry Information. 15. Indicate the
       type of Port-of-Entry at which you last entered the United States: Selected
       Airport.'
     x_petey_description_source: tooltip
     x_petey_retype:
     - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:52:21'
+      from:
+      - port_of_entry_type::airport
+      - port_of_entry_type::land_border
+      - port_of_entry_type::seaport
   reason_for_application:
     x_petey_id: '2_4'
     type: category
     values:
-    - lost_stolen_i94
-    - lost_stolen_i95
-    - military_not_issued_i94
-    - mutilated_i94
     - mutilated_i95
-    - not_issued_i94_by_cbp
+    - military_not_issued_i94
     - uscis_error
+    - not_issued_i94_by_cbp
+    - mutilated_i94
+    - lost_stolen_i95
+    - lost_stolen_i94
     widgets:
       mutilated_i95:
         page: 2
@@ -5784,7 +10709,9 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].Pt2Line1d_Reason[0]
         on_state: D
-        caption: D
+        caption: I am applying to replace my Form I-95 because it was mutilated. I
+          have attached my original Form I-95.
+        x_petey_caption_source: page_choice
       military_not_issued_i94:
         page: 2
         rect:
@@ -5795,7 +10722,9 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].Pt2Line1g_Reason[0]
         on_state: G
-        caption: G
+        caption: I was not issued Form I-94 when I entered as a nonimmigrant member
+          of the military, and I am filing this application for an initial Form I-94.
+        x_petey_caption_source: page_choice
       uscis_error:
         page: 2
         rect:
@@ -5806,7 +10735,10 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].Pt2Line1f_Reason[0]
         on_state: F
-        caption: F
+        caption: I was issued Form I-94, Form I-94W, or Form I-95 by USCIS with an
+          error or incorrect information, and I am requesting that USCIS correct the
+          document. I have attached my original Form I-94, Form I-94W, or Form I-95.
+        x_petey_caption_source: page_choice
       not_issued_i94_by_cbp:
         page: 2
         rect:
@@ -5817,7 +10749,9 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].Pt2Line1e_Reason[0]
         on_state: E
-        caption: E
+        caption: I was not issued Form I-94 when I was admitted by CBP at a port-of-entry
+          in the United States (whether at a land border, airport, or seaport).
+        x_petey_caption_source: page_choice
       mutilated_i94:
         page: 2
         rect:
@@ -5828,7 +10762,9 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].Pt2Line1c_Reason[0]
         on_state: C
-        caption: C
+        caption: I am applying to replace my Form I-94 or Form I-94W because it was
+          mutilated. I have attached my original Form I-94 or Form I-94W.
+        x_petey_caption_source: page_choice
       lost_stolen_i95:
         page: 2
         rect:
@@ -5839,7 +10775,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].Pt2Line1b_Reason[0]
         on_state: B
-        caption: B
+        caption: I am applying to replace my lost or stolen Form I-95.
+        x_petey_caption_source: page_choice
       lost_stolen_i94:
         page: 2
         rect:
@@ -5850,7 +10787,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].Pt2Line1a_Reason[0]
         on_state: A
-        caption: A
+        caption: I am applying to replace my lost or stolen Form I-94 or Form I-94W.
+        x_petey_caption_source: page_choice
     description: Part 2. Reason for Application. Select the box that best describes
       your reason for requesting an initial or replacement document. (Select only
       one box). Check 1. D. I am applying to replace my Form I-95 because it was mutilated.
@@ -5858,6 +10796,17 @@ fields:
     x_petey_description_source: tooltip
     x_petey_retype:
     - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:52:21'
+      from:
+      - reason_for_application::mutilated_i95
+      - reason_for_application::military_not_issued_i94
+      - reason_for_application::uscis_error
+      - reason_for_application::not_issued_i94_by_cbp
+      - reason_for_application::mutilated_i94
+      - reason_for_application::lost_stolen_i95
+      - reason_for_application::lost_stolen_i94
   is_filing_with_other_petition_ind:
     x_petey_id: '2_15'
     type: category
@@ -5875,7 +10824,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].Line1a_No[0]
         on_state: N
-        caption: N
+        caption: 'No'
+        x_petey_caption_source: page_choice
       'yes':
         page: 2
         rect:
@@ -5886,12 +10836,19 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].Line1a_Yes[0]
         on_state: Y
-        caption: Y
+        caption: 'Yes'
+        x_petey_caption_source: page_choice
     description: Part 3. Processing Information. 1. A. Are you filing this application
       with any other petition or application? Check No.
     x_petey_description_source: tooltip
     x_petey_retype:
     - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:52:21'
+      from:
+      - is_filing_with_other_petition_ind::no
+      - is_filing_with_other_petition_ind::yes
   in_removal_proceedings:
     x_petey_id: '3_1'
     type: category
@@ -5909,7 +10866,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[2].Line2a_No[0]
         on_state: Y
-        caption: Y
+        caption: 'No'
+        x_petey_caption_source: page_choice
       'yes':
         page: 3
         rect:
@@ -5920,12 +10878,19 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[2].Line2a_Yes[0]
         on_state: Y
-        caption: Y
+        caption: 'Yes'
+        x_petey_caption_source: page_choice
     description: Part 3. Processing Information (continued). 2. A. Are you now in
       removal proceedings? Check No.
     x_petey_description_source: tooltip
     x_petey_retype:
     - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:52:21'
+      from:
+      - in_removal_proceedings::no
+      - in_removal_proceedings::yes
 x_petey_dedup_log:
   duplicate_labels_reassigned: 1
   collisions:
@@ -5980,13 +10945,19 @@ x_petey_emit_fixes:
   part_by_maxlen: 6
   description_from_tooltip: 7
 x_petey_page_check:
-  record: runs/judge_eval/form_runs/uscis_i_102.json
-  model: gemini-3.8-flash (round 0), claude-opus-5 (loop)
-  prompt: 1f223214
-  when: '2026-10-06 23:08:11'
+  when: '2026-10-16 13:02:01'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
   fields: 95
-  checked: 95
-  flagged: 2
+  flagged: 0
+  unanswered: 0
+  record: runs/page_check/uscis_i_102__2901d1__66fb5400.json
 x_petey_build:
   basis: step2flat-3+env6af728|claude-sonnet-4-6|4
   finder: step2flat-3+env6af728

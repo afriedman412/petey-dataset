@@ -21,7 +21,114 @@ authoring:
   labels: llm
   when: '2026-10-06 19:55:01'
 fields:
-  attorney_state_bar_number:
+  reviewed_by:
+    x_petey_id: '1_27'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 300.48
+      - 132.96
+      - 570.72
+      - 146.88
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: office_sweep
+      when: '2026-11-01 13:48:56'
+      geometry: 'finder; office sweep: candidate finder'
+      name_from: page text (left of the box)
+      caption: Reviewed By
+      finder: step2flat-3
+      sweep: office_use_2026-11-01
+    x_petey_identifiers:
+      subject: reviewed_by
+  group_p1:
+    x_petey_id: '1_32'
+    type: category
+    values:
+    - is_intending_ind
+    - is_not_ind
+    widgets:
+      is_intending_ind:
+        page: 1
+        rect:
+        - 42.01
+        - 138.0
+        - 48.01
+        - 144.0
+        widget_type: checkbox
+        path: null
+        caption: IS the intending
+        x_petey_caption_source: page_text
+      is_not_ind:
+        page: 1
+        rect:
+        - 150.24
+        - 138.24
+        - 155.52
+        - 143.52
+        widget_type: checkbox
+        path: null
+        caption: IS NOT the
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-09 10:22:18'
+      from:
+      - is_intending_ind
+      - is_not_ind
+    x_petey_identifiers:
+      subject: group_p1
+  location:
+    x_petey_id: '1_30'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 282.24
+      - 154.08
+      - 390.72
+      - 168.0
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: office_sweep
+      when: '2026-11-01 13:48:56'
+      geometry: 'finder; office sweep: candidate finder'
+      name_from: page text (left of the box)
+      caption: Location
+      finder: step2flat-3
+      sweep: office_use_2026-11-01
+    x_petey_identifiers:
+      subject: location
+  date:
+    x_petey_id: '1_31'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 1
+      rect:
+      - 480.0
+      - 154.08
+      - 570.72
+      - 168.0
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: office_sweep
+      when: '2026-11-01 13:48:56'
+      geometry: 'finder; office sweep: candidate finder'
+      name_from: page text (left of the box)
+      caption: Date (mm/dd/yyyy)
+      finder: step2flat-3
+      sweep: office_use_2026-11-01
+    x_petey_identifiers:
+      subject: date
+  attorney_state_bar_nbr:
     x_petey_id: '1_2'
     type: string
     widget:
@@ -39,7 +146,23 @@ fields:
     label_source: llm
     x_petey_retype:
     - wide_widget_short_pattern:width=132
-  attorney_uscis_online_account_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: attorney_state_bar_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: attorney_state_bar_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  attorney_uscis_online_account_nbr:
     x_petey_id: '1_3'
     type: string
     semantic_type: account_number
@@ -67,6 +190,22 @@ fields:
         ui:
         - text{999999999999}
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: attorney_uscis_online_account_number
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      to:
+        name: attorney_uscis_online_account_nbr
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
   form_g28_attached_ind:
     x_petey_id: '1_1'
     type: boolean
@@ -84,7 +223,7 @@ fields:
       Select this box if Form G- 28 or Form G- 28 I is attached.
     x_petey_description_source: tooltip
     label_source: llm
-  household_member_last_name:
+  household_member_last_nm:
     x_petey_id: '1_4'
     type: string
     semantic_type: last_name
@@ -101,7 +240,23 @@ fields:
       Name, Last Name.
     x_petey_description_source: tooltip
     label_source: llm
-  household_member_first_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: household_member_last_name
+        type: string
+        semantic_type: last_name
+        pattern: null
+      to:
+        name: household_member_last_nm
+        type: string
+        semantic_type: last_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  household_member_first_nm:
     x_petey_id: '1_5'
     type: string
     semantic_type: first_name
@@ -118,10 +273,25 @@ fields:
       Name, First Name.
     x_petey_description_source: tooltip
     label_source: llm
-  household_member_middle_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: household_member_first_name
+        type: string
+        semantic_type: first_name
+        pattern: null
+      to:
+        name: household_member_first_nm
+        type: string
+        semantic_type: first_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  household_member_middle_nm:
     x_petey_id: '1_6'
     type: string
-    semantic_type: person_name
     widget:
       page: 1
       rect:
@@ -135,10 +305,25 @@ fields:
       Name, if applicable.
     x_petey_description_source: tooltip
     label_source: llm
-  mailing_in_care_of_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: household_member_middle_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: household_member_middle_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  mailing_in_care_of_nm:
     x_petey_id: '1_7'
     type: string
-    semantic_type: person_name
     widget:
       page: 1
       rect:
@@ -152,7 +337,23 @@ fields:
       2. Current Physical Address. Enter In Care of Name if any.
     x_petey_description_source: tooltip
     label_source: llm
-  mailing_street_address:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: mailing_in_care_of_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: mailing_in_care_of_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  mailing_street_address_txt:
     x_petey_id: '1_8'
     type: string
     semantic_type: street_address
@@ -169,7 +370,23 @@ fields:
       2. Current Physical Address. Enter Street Number and Name.
     x_petey_description_source: tooltip
     label_source: llm
-  mailing_apt_ste_flr_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: mailing_street_address
+        type: string
+        semantic_type: street_address
+        pattern: null
+      to:
+        name: mailing_street_address_txt
+        type: string
+        semantic_type: street_address
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+  mailing_unit_nbr:
     x_petey_id: '1_9'
     type: string
     widget:
@@ -185,6 +402,22 @@ fields:
       2. Current Physical Address. Enter Apartment, Suite or Floor Number.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: mailing_apt_ste_flr_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: mailing_unit_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: apt_ste_flr_number -> unit_nbr'
   mailing_city_nm:
     x_petey_id: '1_11'
     type: string
@@ -220,7 +453,6 @@ fields:
       of States.
     x_petey_description_source: tooltip
     values:
-    - ''
     - AA
     - AE
     - AK
@@ -287,6 +519,132 @@ fields:
     label_source: llm
     x_petey_retype:
     - dropdown
+    - dropdown_options
+    options:
+      AA:
+        caption: AA
+      AE:
+        caption: AE
+      AK:
+        caption: AK
+      AL:
+        caption: AL
+      AP:
+        caption: AP
+      AR:
+        caption: AR
+      AS:
+        caption: AS
+      AZ:
+        caption: AZ
+      CA:
+        caption: CA
+      CO:
+        caption: CO
+      CT:
+        caption: CT
+      DC:
+        caption: DC
+      DE:
+        caption: DE
+      FL:
+        caption: FL
+      FM:
+        caption: FM
+      GA:
+        caption: GA
+      GU:
+        caption: GU
+      HI:
+        caption: HI
+      IA:
+        caption: IA
+      ID:
+        caption: ID
+      IL:
+        caption: IL
+      IN:
+        caption: IN
+      KS:
+        caption: KS
+      KY:
+        caption: KY
+      LA:
+        caption: LA
+      MA:
+        caption: MA
+      MD:
+        caption: MD
+      ME:
+        caption: ME
+      MH:
+        caption: MH
+      MI:
+        caption: MI
+      MN:
+        caption: MN
+      MO:
+        caption: MO
+      MP:
+        caption: MP
+      MS:
+        caption: MS
+      MT:
+        caption: MT
+      NC:
+        caption: NC
+      ND:
+        caption: ND
+      NE:
+        caption: NE
+      NH:
+        caption: NH
+      NJ:
+        caption: NJ
+      NM:
+        caption: NM
+      NV:
+        caption: NV
+      NY:
+        caption: NY
+      OH:
+        caption: OH
+      OK:
+        caption: OK
+      OR:
+        caption: OR
+      PA:
+        caption: PA
+      PR:
+        caption: PR
+      PW:
+        caption: PW
+      RI:
+        caption: RI
+      SC:
+        caption: SC
+      SD:
+        caption: SD
+      TN:
+        caption: TN
+      TX:
+        caption: TX
+      UT:
+        caption: UT
+      VA:
+        caption: VA
+      VI:
+        caption: VI
+      VT:
+        caption: VT
+      WA:
+        caption: WA
+      WI:
+        caption: WI
+      WV:
+        caption: WV
+      WY:
+        caption: WY
   mailing_zip_cd:
     x_petey_id: '1_13'
     type: string
@@ -314,7 +672,7 @@ fields:
         ui:
         - text{99999}
     label_source: llm
-  mailing_province:
+  mailing_province_txt:
     x_petey_id: '1_14'
     type: string
     widget:
@@ -330,6 +688,22 @@ fields:
       2. Current Physical Address. Enter Province.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: mailing_province
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: mailing_province_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: province -> province_txt'
   mailing_postal_cd:
     x_petey_id: '1_15'
     type: string
@@ -365,7 +739,7 @@ fields:
       2. Current Physical Address. Enter Country.
     x_petey_description_source: tooltip
     label_source: llm
-  physical_street_address:
+  physical_street_address_txt:
     x_petey_id: '1_18'
     type: string
     semantic_type: street_address
@@ -382,7 +756,23 @@ fields:
       4. Enter Street Number and Name.
     x_petey_description_source: tooltip
     label_source: llm
-  physical_apt_ste_flr_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: physical_street_address
+        type: string
+        semantic_type: street_address
+        pattern: null
+      to:
+        name: physical_street_address_txt
+        type: string
+        semantic_type: street_address
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+  physical_unit_nbr:
     x_petey_id: '1_19'
     type: string
     widget:
@@ -398,6 +788,22 @@ fields:
       4. Enter Apartment, Suite or Floor Number.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: physical_apt_ste_flr_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: physical_unit_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: apt_ste_flr_number -> unit_nbr'
   physical_city_nm:
     x_petey_id: '1_21'
     type: string
@@ -432,7 +838,6 @@ fields:
       4. This is a drop down menu. Select State from List of States.
     x_petey_description_source: tooltip
     values:
-    - ''
     - AA
     - AE
     - AK
@@ -499,6 +904,132 @@ fields:
     label_source: llm
     x_petey_retype:
     - dropdown
+    - dropdown_options
+    options:
+      AA:
+        caption: AA
+      AE:
+        caption: AE
+      AK:
+        caption: AK
+      AL:
+        caption: AL
+      AP:
+        caption: AP
+      AR:
+        caption: AR
+      AS:
+        caption: AS
+      AZ:
+        caption: AZ
+      CA:
+        caption: CA
+      CO:
+        caption: CO
+      CT:
+        caption: CT
+      DC:
+        caption: DC
+      DE:
+        caption: DE
+      FL:
+        caption: FL
+      FM:
+        caption: FM
+      GA:
+        caption: GA
+      GU:
+        caption: GU
+      HI:
+        caption: HI
+      IA:
+        caption: IA
+      ID:
+        caption: ID
+      IL:
+        caption: IL
+      IN:
+        caption: IN
+      KS:
+        caption: KS
+      KY:
+        caption: KY
+      LA:
+        caption: LA
+      MA:
+        caption: MA
+      MD:
+        caption: MD
+      ME:
+        caption: ME
+      MH:
+        caption: MH
+      MI:
+        caption: MI
+      MN:
+        caption: MN
+      MO:
+        caption: MO
+      MP:
+        caption: MP
+      MS:
+        caption: MS
+      MT:
+        caption: MT
+      NC:
+        caption: NC
+      ND:
+        caption: ND
+      NE:
+        caption: NE
+      NH:
+        caption: NH
+      NJ:
+        caption: NJ
+      NM:
+        caption: NM
+      NV:
+        caption: NV
+      NY:
+        caption: NY
+      OH:
+        caption: OH
+      OK:
+        caption: OK
+      OR:
+        caption: OR
+      PA:
+        caption: PA
+      PR:
+        caption: PR
+      PW:
+        caption: PW
+      RI:
+        caption: RI
+      SC:
+        caption: SC
+      SD:
+        caption: SD
+      TN:
+        caption: TN
+      TX:
+        caption: TX
+      UT:
+        caption: UT
+      VA:
+        caption: VA
+      VI:
+        caption: VI
+      VT:
+        caption: VT
+      WA:
+        caption: WA
+      WI:
+        caption: WI
+      WV:
+        caption: WV
+      WY:
+        caption: WY
   physical_zip_cd:
     x_petey_id: '1_23'
     type: string
@@ -526,7 +1057,7 @@ fields:
         ui:
         - text{99999}
     label_source: llm
-  physical_province:
+  physical_province_txt:
     x_petey_id: '1_24'
     type: string
     widget:
@@ -542,6 +1073,22 @@ fields:
       4. For International Addresses, Enter Province.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: physical_province
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: physical_province_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: province -> province_txt'
   physical_postal_cd:
     x_petey_id: '1_25'
     type: string
@@ -602,7 +1149,7 @@ fields:
         ui:
         - date{MM/DD/YYYY}|date{MMDDYYYY}|date{M/D/YYYY}|date{MM/DD/YY}|date{MMDDYY}
     label_source: llm
-  country_of_birth:
+  country_of_birth_cd:
     x_petey_id: '2_2'
     type: string
     semantic_type: country
@@ -619,6 +1166,22 @@ fields:
       6. Enter Country of Birth.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: country_of_birth
+        type: string
+        semantic_type: country
+        pattern: null
+      to:
+        name: country_of_birth_cd
+        type: string
+        semantic_type: country
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_cd (type)'
   ssn:
     x_petey_id: '2_3'
     type: string
@@ -672,7 +1235,7 @@ fields:
         ui:
         - null{}|zero{}|text{999999999}
     label_source: llm
-  uscis_online_account_num:
+  uscis_online_account_nbr:
     x_petey_id: '2_5'
     type: string
     semantic_type: account_number
@@ -699,7 +1262,23 @@ fields:
         ui:
         - null{}|zero{}|text{999999999999}
     label_source: llm
-  other_dependent_relationship:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: uscis_online_account_num
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      to:
+        name: uscis_online_account_nbr
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+  other_dependent_relationship_txt:
     x_petey_id: '2_8'
     type: string
     widget:
@@ -715,24 +1294,90 @@ fields:
       3. E. If Other dependent is selected, specify relationship.
     x_petey_description_source: tooltip
     label_source: llm
-  is_employed_ind:
-    x_petey_id: '2_10'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 61.0
-      - 435.99798583984375
-      - 71.0
-      - 445.99798583984375
-      widget_type: checkbox
-      path: form1[0].#subform[1].P3_Line1_Employment[0]
-    description: Part 3. Your (the Household Member's) Employment and Income. I am
-      currently. 1. Select Employed.
-    x_petey_description_source: tooltip
-    label_source: llm
-  employed_occupation:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: other_dependent_relationship
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: other_dependent_relationship_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: relationship -> relationship_txt'
+  group_p2:
+    x_petey_id: '2_20'
+    type: category
+    values:
+    - is_employed_ind
+    - is_self_employed_ind
+    - is_retired_ind
+    - is_unemployed_ind
+    widgets:
+      is_employed_ind:
+        page: 2
+        rect:
+        - 61.0
+        - 435.99798583984375
+        - 71.0
+        - 445.99798583984375
+        widget_type: checkbox
+        path: form1[0].#subform[1].P3_Line1_Employment[0]
+        on_state: A
+        caption: Employed as a/an
+        x_petey_caption_source: page_text
+      is_self_employed_ind:
+        page: 2
+        rect:
+        - 61.0
+        - 507.99798583984375
+        - 71.0
+        - 517.9979858398438
+        widget_type: checkbox
+        path: form1[0].#subform[1].P3_Line4_Employment[0]
+        on_state: B
+        caption: Self employed as a/an
+        x_petey_caption_source: page_text
+      is_retired_ind:
+        page: 2
+        rect:
+        - 61.0
+        - 530.9979858398438
+        - 71.0
+        - 540.9979858398438
+        widget_type: checkbox
+        path: form1[0].#subform[1].P3_Line5_Employment[0]
+        on_state: C
+        caption: Retired Since (mm/dd/yyyy)
+        x_petey_caption_source: page_text
+      is_unemployed_ind:
+        page: 2
+        rect:
+        - 61.0
+        - 556.0
+        - 71.0
+        - 566.0
+        widget_type: checkbox
+        path: form1[0].#subform[1].P3_Line6_Employment[0]
+        on_state: D
+        caption: Unemployed since (mm/dd/yyyy)
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-09 10:22:46'
+      from:
+      - is_employed_ind
+      - is_self_employed_ind
+      - is_retired_ind
+      - is_unemployed_ind
+    x_petey_identifiers:
+      subject: group_p2
+  employed_occupation_txt:
     x_petey_id: '2_9'
     type: string
     widget:
@@ -748,7 +1393,23 @@ fields:
       am currently Employed. Enter Occupation.
     x_petey_description_source: tooltip
     label_source: llm
-  employer_1_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: employed_occupation
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: employed_occupation_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  employer_1_nm:
     x_petey_id: '2_11'
     type: string
     semantic_type: organization_name
@@ -777,7 +1438,23 @@ fields:
         description: Part 3. Your (the Household Member's) Employment and Income.
           2. Enter Name of Employer Number 1.
       judged: 'kept: 1 -> 0'
-  employer_2_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: employer_1_name
+        type: string
+        semantic_type: organization_name
+        pattern: null
+      to:
+        name: employer_1_nm
+        type: string
+        semantic_type: organization_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  employer_2_nm:
     x_petey_id: '2_12'
     type: string
     semantic_type: organization_name
@@ -806,24 +1483,23 @@ fields:
         description: Part 3. Your (the Household Member's) Employment and Income.
           3. Enter Name of Employer Number 2, if applicable.
       judged: 'kept: 1 -> 0'
-  is_self_employed_ind:
-    x_petey_id: '2_14'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 61.0
-      - 507.99798583984375
-      - 71.0
-      - 517.9979858398438
-      widget_type: checkbox
-      path: form1[0].#subform[1].P3_Line4_Employment[0]
-    description: Part 3. Your (the Household Member's) Employment and Income. I am
-      currently. 4. Select Self employed.
-    x_petey_description_source: tooltip
-    label_source: llm
-  self_employed_occupation:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: employer_2_name
+        type: string
+        semantic_type: organization_name
+        pattern: null
+      to:
+        name: employer_2_nm
+        type: string
+        semantic_type: organization_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  self_employed_occupation_txt:
     x_petey_id: '2_13'
     type: string
     widget:
@@ -839,23 +1515,22 @@ fields:
       am currently Self employed. Enter Occupation.
     x_petey_description_source: tooltip
     label_source: llm
-  is_retired_ind:
-    x_petey_id: '2_15'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 61.0
-      - 530.9979858398438
-      - 71.0
-      - 540.9979858398438
-      widget_type: checkbox
-      path: form1[0].#subform[1].P3_Line5_Employment[0]
-    description: Part 3. Your (the Household Member's) Employment and Income. I am
-      currently. 5. Select Retired.
-    x_petey_description_source: tooltip
-    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: self_employed_occupation
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: self_employed_occupation_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
   retirement_dt:
     x_petey_id: '2_16'
     type: date
@@ -879,23 +1554,6 @@ fields:
         - date{MM/DD/YYYY}
         ui:
         - date{MM/DD/YYYY}|date{MMDDYYYY}|date{M/D/YYYY}|date{MM/DD/YY}|date{MMDDYY}
-    label_source: llm
-  is_unemployed_ind:
-    x_petey_id: '2_18'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 61.0
-      - 556.0
-      - 71.0
-      - 566.0
-      widget_type: checkbox
-      path: form1[0].#subform[1].P3_Line6_Employment[0]
-    description: Part 3. Your (the Household Member's) Employment and Income. I am
-      currently. 6. Select Unemployed.
-    x_petey_description_source: tooltip
     label_source: llm
   unemployment_dt:
     x_petey_id: '2_17'
@@ -1167,10 +1825,9 @@ fields:
     label_source: llm
     x_petey_retype:
     - money
-  sponsor_name:
+  sponsor_nm:
     x_petey_id: '3_12'
     type: string
-    semantic_type: person_name
     widget:
       page: 3
       rect:
@@ -1188,7 +1845,23 @@ fields:
       question, and answer on the application. Enter language.
     x_petey_description_source: tooltip
     label_source: llm
-  intending_immigrant_1_last_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: sponsor_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: sponsor_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  intending_immigrant_1_last_nm:
     x_petey_id: '3_13'
     type: string
     semantic_type: last_name
@@ -1206,7 +1879,23 @@ fields:
       Name (Last Name).
     x_petey_description_source: tooltip
     label_source: llm
-  intending_immigrant_1_first_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_1_last_name
+        type: string
+        semantic_type: last_name
+        pattern: null
+      to:
+        name: intending_immigrant_1_last_nm
+        type: string
+        semantic_type: last_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  intending_immigrant_1_first_nm:
     x_petey_id: '3_14'
     type: string
     semantic_type: first_name
@@ -1224,10 +1913,25 @@ fields:
       Name (First Name).
     x_petey_description_source: tooltip
     label_source: llm
-  intending_immigrant_1_middle_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_1_first_name
+        type: string
+        semantic_type: first_name
+        pattern: null
+      to:
+        name: intending_immigrant_1_first_nm
+        type: string
+        semantic_type: first_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  intending_immigrant_1_middle_nm:
     x_petey_id: '3_15'
     type: string
-    semantic_type: person_name
     widget:
       page: 3
       rect:
@@ -1242,6 +1946,22 @@ fields:
       Name (if applicable).
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_1_middle_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: intending_immigrant_1_middle_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
   intending_immigrant_1_birth_dt:
     x_petey_id: '3_16'
     type: date
@@ -1268,7 +1988,7 @@ fields:
         - date{MM/DD/YYYY}|date{MMDDYYYY}|date{MMDDYY}|date{MM/DD/YY}
       message: Enter 2 digit month, 2 digit day and 4 digit year.
     label_source: llm
-  intending_immigrant_1_alien_registration_number:
+  intending_immigrant_1_alien_registration_nbr:
     x_petey_id: '3_17'
     type: string
     widget:
@@ -1296,7 +2016,23 @@ fields:
         - null{}|zero{}|text{999999999}
       message: Invalid Social Security Number. Enter 9 digit social security number.
     label_source: llm
-  intending_immigrant_1_uscis_online_account_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_1_alien_registration_number
+        type: string
+        semantic_type: null
+        pattern: ^\d{9}$
+      to:
+        name: intending_immigrant_1_alien_registration_nbr
+        type: string
+        semantic_type: null
+        pattern: ^\d{9}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  intending_immigrant_1_uscis_online_account_nbr:
     x_petey_id: '3_18'
     type: string
     semantic_type: account_number
@@ -1324,7 +2060,23 @@ fields:
         ui:
         - null{}|zero{}|text{999999999999}
     label_source: llm
-  intending_immigrant_2_last_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_1_uscis_online_account_number
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      to:
+        name: intending_immigrant_1_uscis_online_account_nbr
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  intending_immigrant_2_last_nm:
     x_petey_id: '3_19'
     type: string
     semantic_type: last_name
@@ -1342,7 +2094,23 @@ fields:
       Name (Last Name).
     x_petey_description_source: tooltip
     label_source: llm
-  intending_immigrant_2_first_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_2_last_name
+        type: string
+        semantic_type: last_name
+        pattern: null
+      to:
+        name: intending_immigrant_2_last_nm
+        type: string
+        semantic_type: last_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  intending_immigrant_2_first_nm:
     x_petey_id: '3_20'
     type: string
     semantic_type: first_name
@@ -1360,10 +2128,25 @@ fields:
       Name (First Name).
     x_petey_description_source: tooltip
     label_source: llm
-  intending_immigrant_2_middle_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_2_first_name
+        type: string
+        semantic_type: first_name
+        pattern: null
+      to:
+        name: intending_immigrant_2_first_nm
+        type: string
+        semantic_type: first_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  intending_immigrant_2_middle_nm:
     x_petey_id: '3_21'
     type: string
-    semantic_type: person_name
     widget:
       page: 3
       rect:
@@ -1378,6 +2161,22 @@ fields:
       Name (if applicable).
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_2_middle_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: intending_immigrant_2_middle_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
   intending_immigrant_2_birth_dt:
     x_petey_id: '3_22'
     type: date
@@ -1404,7 +2203,7 @@ fields:
         - date{MM/DD/YYYY}|date{MMDDYYYY}|date{MMDDYY}|date{MM/DD/YY}
       message: Enter 2 digit month, 2 digit day and 4 digit year.
     label_source: llm
-  intending_immigrant_2_alien_registration_number:
+  intending_immigrant_2_alien_registration_nbr:
     x_petey_id: '3_23'
     type: string
     widget:
@@ -1432,7 +2231,23 @@ fields:
         - null{}|zero{}|text{999999999}
       message: Invalid Social Security Number. Enter 9 digit social security number.
     label_source: llm
-  intending_immigrant_2_uscis_online_account_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_2_alien_registration_number
+        type: string
+        semantic_type: null
+        pattern: ^\d{9}$
+      to:
+        name: intending_immigrant_2_alien_registration_nbr
+        type: string
+        semantic_type: null
+        pattern: ^\d{9}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  intending_immigrant_2_uscis_online_account_nbr:
     x_petey_id: '3_24'
     type: string
     semantic_type: account_number
@@ -1460,7 +2275,23 @@ fields:
         ui:
         - null{}|zero{}|text{999999999999}
     label_source: llm
-  intending_immigrant_3_last_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_2_uscis_online_account_number
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      to:
+        name: intending_immigrant_2_uscis_online_account_nbr
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  intending_immigrant_3_last_nm:
     x_petey_id: '3_25'
     type: string
     semantic_type: last_name
@@ -1478,7 +2309,23 @@ fields:
       Name (Last Name).
     x_petey_description_source: tooltip
     label_source: llm
-  intending_immigrant_3_first_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_3_last_name
+        type: string
+        semantic_type: last_name
+        pattern: null
+      to:
+        name: intending_immigrant_3_last_nm
+        type: string
+        semantic_type: last_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  intending_immigrant_3_first_nm:
     x_petey_id: '3_26'
     type: string
     semantic_type: first_name
@@ -1496,10 +2343,25 @@ fields:
       Name (First Name).
     x_petey_description_source: tooltip
     label_source: llm
-  intending_immigrant_3_middle_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_3_first_name
+        type: string
+        semantic_type: first_name
+        pattern: null
+      to:
+        name: intending_immigrant_3_first_nm
+        type: string
+        semantic_type: first_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  intending_immigrant_3_middle_nm:
     x_petey_id: '3_27'
     type: string
-    semantic_type: person_name
     widget:
       page: 3
       rect:
@@ -1514,6 +2376,22 @@ fields:
       Name (if applicable).
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_3_middle_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: intending_immigrant_3_middle_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
   intending_immigrant_3_birth_dt:
     x_petey_id: '3_28'
     type: date
@@ -1540,7 +2418,7 @@ fields:
         - date{MM/DD/YYYY}|date{MMDDYYYY}|date{MMDDYY}|date{MM/DD/YY}
       message: Enter 2 digit month, 2 digit day and 4 digit year.
     label_source: llm
-  intending_immigrant_3_alien_registration_number:
+  intending_immigrant_3_alien_registration_nbr:
     x_petey_id: '3_29'
     type: string
     widget:
@@ -1568,7 +2446,23 @@ fields:
         - null{}|zero{}|text{999999999}
       message: Invalid Social Security Number. Enter 9 digit social security number.
     label_source: llm
-  intending_immigrant_3_uscis_online_account_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_3_alien_registration_number
+        type: string
+        semantic_type: null
+        pattern: ^\d{9}$
+      to:
+        name: intending_immigrant_3_alien_registration_nbr
+        type: string
+        semantic_type: null
+        pattern: ^\d{9}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  intending_immigrant_3_uscis_online_account_nbr:
     x_petey_id: '3_30'
     type: string
     semantic_type: account_number
@@ -1596,27 +2490,23 @@ fields:
         ui:
         - null{}|zero{}|text{999999999999}
     label_source: llm
-  sponsor_statement_interpreter_ind:
-    x_petey_id: '4_8'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 4
-      rect:
-      - 61.1870002746582
-      - 252.9990234375
-      - 71.18699645996094
-      - 262.9990234375
-      widget_type: checkbox
-      path: form1[0].#subform[3].P5Line5_Checkbox[0]
-    description: 'Part 5. Sponsor''s Promise, Statement, Contact Information, Declaration,
-      Certification, and Signature. Sponsor''s Statement. 5. b. Select: The interpreter
-      named in Part 7. read to me every question and instruction on this contract
-      and my answer to every question in a language in which I am fluent, and I understood
-      everything.'
-    x_petey_description_source: tooltip
-    label_source: llm
-  interpreter_language:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_3_uscis_online_account_number
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      to:
+        name: intending_immigrant_3_uscis_online_account_nbr
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  interpreter_language_txt:
     x_petey_id: '4_9'
     type: string
     widget:
@@ -1632,49 +2522,78 @@ fields:
       Certification, and Signature. Sponsor's Statement. 5. b. Enter the Language.
     x_petey_description_source: tooltip
     label_source: llm
-  sponsor_statement_read_english_ind:
-    x_petey_id: '4_7'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 4
-      rect:
-      - 61.1870002746582
-      - 223.0
-      - 71.18699645996094
-      - 233.0
-      widget_type: checkbox
-      path: form1[0].#subform[3].P5Line5_Checkbox[1]
-    description: 'Part 5. Sponsor''s Promise, Statement, Contact Information, Declaration,
-      Certification, and Signature. Sponsor''s Statement. NOTE: Select the box for
-      either Item Number 5. a. or 5. b. If applicable, select the box for Item Number
-      6. 5. a. Select: I can read and understand English, I and have read and understand
-      every question and instruction on this contract and my answer to every question.'
-    x_petey_description_source: tooltip
-    label_source: llm
-  sponsor_statement_preparer_ind:
-    x_petey_id: '4_11'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 4
-      rect:
-      - 61.1870002746582
-      - 292.9989929199219
-      - 71.18699645996094
-      - 302.9989929199219
-      widget_type: checkbox
-      path: form1[0].#subform[3].P5Line5_Checkbox[2]
-    description: 'Part 5. Sponsor''s Promise, Statement, Contact Information, Declaration,
-      Certification, and Signature. Sponsor''s Statement. 5. c. Select: At my request,
-      the preparer named in Part 8., prepared this contract for me based only upon
-      information I provided or authorized.'
-    x_petey_description_source: tooltip
-    label_source: llm
-  preparer_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: interpreter_language
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: interpreter_language_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  sponsor_statement:
+    x_petey_id: '4_17'
+    type: category
+    values:
+    - sponsor_statement_read_english_ind
+    - sponsor_statement_interpreter_ind
+    - sponsor_statement_preparer_ind
+    widgets:
+      sponsor_statement_read_english_ind:
+        page: 4
+        rect:
+        - 61.1870002746582
+        - 223.0
+        - 71.18699645996094
+        - 233.0
+        widget_type: checkbox
+        path: form1[0].#subform[3].P5Line5_Checkbox[1]
+        on_state: A
+        caption: 5.a
+        x_petey_caption_source: page_text
+      sponsor_statement_interpreter_ind:
+        page: 4
+        rect:
+        - 61.1870002746582
+        - 252.9990234375
+        - 71.18699645996094
+        - 262.9990234375
+        widget_type: checkbox
+        path: form1[0].#subform[3].P5Line5_Checkbox[0]
+        on_state: B
+        caption: 5.b
+        x_petey_caption_source: page_text
+      sponsor_statement_preparer_ind:
+        page: 4
+        rect:
+        - 61.1870002746582
+        - 292.9989929199219
+        - 71.18699645996094
+        - 302.9989929199219
+        widget_type: checkbox
+        path: form1[0].#subform[3].P5Line5_Checkbox[2]
+        on_state: C
+        caption: NOTE
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-09 10:22:46'
+      from:
+      - sponsor_statement_read_english_ind
+      - sponsor_statement_interpreter_ind
+      - sponsor_statement_preparer_ind
+    x_petey_identifiers:
+      subject: sponsor_statement
+  preparer_nm:
     x_petey_id: '4_10'
     type: string
-    semantic_type: person_name
     widget:
       page: 4
       rect:
@@ -1689,7 +2608,23 @@ fields:
       Preparer.
     x_petey_description_source: tooltip
     label_source: llm
-  sponsor_mobile_phone_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: preparer_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: preparer_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  sponsor_mobile_phone_nbr:
     x_petey_id: '4_13'
     type: string
     semantic_type: phone_number
@@ -1723,7 +2658,23 @@ fields:
           Certification, and Signature. Sponsor's Contact Information. 8. Enter the
           Sponsor's Mobile Telephone Number. (if any). Include Area Code.
       judged: 'kept: 1 -> 0'
-  sponsor_email_address:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: sponsor_mobile_phone_number
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      to:
+        name: sponsor_mobile_phone_nbr
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  sponsor_email_address_txt:
     x_petey_id: '4_14'
     type: string
     semantic_type: email
@@ -1742,7 +2693,23 @@ fields:
       Email Address. (if any).
     x_petey_description_source: tooltip
     label_source: llm
-  sponsor_daytime_phone_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: sponsor_email_address
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      to:
+        name: sponsor_email_address_txt
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+  sponsor_daytime_phone_nbr:
     x_petey_id: '4_12'
     type: string
     semantic_type: phone_number
@@ -1776,6 +2743,22 @@ fields:
           Certification, and Signature. Sponsor's Contact Information. 7. Enter the
           Sponsor's Daytime Telephone Number. Include Area Code.
       judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: sponsor_daytime_phone_number
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      to:
+        name: sponsor_daytime_phone_nbr
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
   sponsor_signature:
     x_petey_id: '4_15'
     type: string
@@ -1807,6 +2790,9 @@ fields:
       this form and sign in ink.
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:23'
   sponsor_signature_dt:
     x_petey_id: '4_16'
     type: date
@@ -1833,10 +2819,9 @@ fields:
         ui: &id002
         - date{MM/DD/YYYY}|date{MMDDYYYY}|date{M/D/YYYY}|date{MM/DD/YY}|date{MMDDYY}
     label_source: llm
-  intending_immigrant_4_middle_name:
+  intending_immigrant_4_middle_nm:
     x_petey_id: '4_3'
     type: string
-    semantic_type: person_name
     widget:
       page: 4
       rect:
@@ -1851,7 +2836,23 @@ fields:
       Name (if applicable).
     x_petey_description_source: tooltip
     label_source: llm
-  intending_immigrant_4_first_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_4_middle_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: intending_immigrant_4_middle_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  intending_immigrant_4_first_nm:
     x_petey_id: '4_2'
     type: string
     semantic_type: first_name
@@ -1869,7 +2870,23 @@ fields:
       Name (First Name).
     x_petey_description_source: tooltip
     label_source: llm
-  intending_immigrant_4_last_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_4_first_name
+        type: string
+        semantic_type: first_name
+        pattern: null
+      to:
+        name: intending_immigrant_4_first_nm
+        type: string
+        semantic_type: first_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  intending_immigrant_4_last_nm:
     x_petey_id: '4_1'
     type: string
     semantic_type: last_name
@@ -1887,7 +2904,23 @@ fields:
       Name (Last Name).
     x_petey_description_source: tooltip
     label_source: llm
-  intending_immigrant_4_alien_registration_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_4_last_name
+        type: string
+        semantic_type: last_name
+        pattern: null
+      to:
+        name: intending_immigrant_4_last_nm
+        type: string
+        semantic_type: last_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  intending_immigrant_4_alien_registration_nbr:
     x_petey_id: '4_5'
     type: string
     widget:
@@ -1915,7 +2948,23 @@ fields:
         - null{}|zero{}|text{999999999}
       message: Invalid Social Security Number. Enter 9 digit social security number.
     label_source: llm
-  intending_immigrant_4_uscis_online_account_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_4_alien_registration_number
+        type: string
+        semantic_type: null
+        pattern: ^\d{9}$
+      to:
+        name: intending_immigrant_4_alien_registration_nbr
+        type: string
+        semantic_type: null
+        pattern: ^\d{9}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  intending_immigrant_4_uscis_online_account_nbr:
     x_petey_id: '4_6'
     type: string
     semantic_type: account_number
@@ -1943,6 +2992,22 @@ fields:
         ui:
         - null{}|zero{}|text{999999999999}
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: intending_immigrant_4_uscis_online_account_number
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      to:
+        name: intending_immigrant_4_uscis_online_account_nbr
+        type: string
+        semantic_type: account_number
+        pattern: ^\d{12}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
   intending_immigrant_4_birth_dt:
     x_petey_id: '4_4'
     type: date
@@ -1969,10 +3034,9 @@ fields:
         - date{MM/DD/YYYY}|date{MMDDYYYY}|date{MMDDYY}|date{MM/DD/YY}
       message: Enter 2 digit month, 2 digit day and 4 digit year.
     label_source: llm
-  household_member_full_name:
+  household_member_full_nm:
     x_petey_id: '5_1'
     type: string
-    semantic_type: person_name
     widget:
       page: 5
       rect:
@@ -1990,6 +3054,22 @@ fields:
       Enter the Full Name of the Household Member.'
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: household_member_full_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: household_member_full_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
   intending_immigrants_cnt:
     x_petey_id: '5_2'
     type: integer
@@ -2028,10 +3108,9 @@ fields:
       prepared this contract for me based only upon information I provided or authorized.'
     x_petey_description_source: tooltip
     label_source: llm
-  preparer_full_name:
+  preparer_full_nm:
     x_petey_id: '5_7'
     type: string
-    semantic_type: person_name
     widget:
       page: 5
       rect:
@@ -2046,27 +3125,23 @@ fields:
       Member's) Statement. 2. Enter the Preparer's Full Name.
     x_petey_description_source: tooltip
     label_source: llm
-  household_member_interpreter_used_ind:
-    x_petey_id: '5_4'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 5
-      rect:
-      - 61.1870002746582
-      - 505.00799560546875
-      - 71.18699645996094
-      - 515.0079956054688
-      widget_type: checkbox
-      path: form1[0].#subform[4].Part6_Line1_Checkbox[0]
-    description: 'Part 6. Your (the Household Member''s) Promise, Statement, Contact
-      Information, Declaration, Certification, and Signature. Your (the Household
-      Member''s) Statement. 1. b. Select: The interpreter named in Part 7. read to
-      me every question and instruction on this contract and my answer to every question
-      in a language in which I am fluent, and I understood everything.'
-    x_petey_description_source: tooltip
-    label_source: llm
-  household_member_interpreter_language:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: preparer_full_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: preparer_full_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  household_member_interpreter_language_txt:
     x_petey_id: '5_5'
     type: string
     widget:
@@ -2107,28 +3182,62 @@ fields:
       old_name: interpreter_language_2
       adjudicated: proposed
       judged: 'kept: 0 -> 0'
-  household_member_can_read_english_ind:
-    x_petey_id: '5_3'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 5
-      rect:
-      - 61.1870002746582
-      - 475.00799560546875
-      - 71.18699645996094
-      - 485.00799560546875
-      widget_type: checkbox
-      path: form1[0].#subform[4].Part6_Line1_Checkbox[1]
-    description: 'Part 6. Your (the Household Member''s) Promise, Statement, Contact
-      Information, Declaration, Certification, and Signature. Your (the Household
-      Member''s) Statement. NOTE: Select the box for either Item Number 1.a. or 1.b.
-      If applicable, select the box for Item Number 2. 1. a. Select: I can read and
-      understand English, and I have read and understand every question and instruction
-      on this contract and my answer to every question.'
-    x_petey_description_source: tooltip
-    label_source: llm
-  household_member_daytime_phone_num:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: household_member_interpreter_language
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: household_member_interpreter_language_txt
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: +_txt (type)'
+  household_member:
+    x_petey_id: '5_11'
+    type: category
+    values:
+    - household_member_can_read_english_ind
+    - household_member_interpreter_used_ind
+    widgets:
+      household_member_can_read_english_ind:
+        page: 5
+        rect:
+        - 61.1870002746582
+        - 475.00799560546875
+        - 71.18699645996094
+        - 485.00799560546875
+        widget_type: checkbox
+        path: form1[0].#subform[4].Part6_Line1_Checkbox[1]
+        on_state: A
+        caption: 1.a
+        x_petey_caption_source: page_text
+      household_member_interpreter_used_ind:
+        page: 5
+        rect:
+        - 61.1870002746582
+        - 505.00799560546875
+        - 71.18699645996094
+        - 515.0079956054688
+        widget_type: checkbox
+        path: form1[0].#subform[4].Part6_Line1_Checkbox[0]
+        on_state: B
+        caption: 1.b
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-09 10:22:46'
+      from:
+      - household_member_can_read_english_ind
+      - household_member_interpreter_used_ind
+    x_petey_identifiers:
+      subject: household_member
+  household_member_daytime_phone_nbr:
     x_petey_id: '5_8'
     type: string
     semantic_type: phone_number
@@ -2164,7 +3273,23 @@ fields:
           Member's) Contact Information. 3. Enter Your (the Household Member's) Daytime
           Telephone Number. Include Area Code.
       judged: 'kept: 1 -> 0'
-  household_member_mobile_phone_num:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: household_member_daytime_phone_num
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      to:
+        name: household_member_daytime_phone_nbr
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+  household_member_mobile_phone_nbr:
     x_petey_id: '5_9'
     type: string
     semantic_type: phone_number
@@ -2200,7 +3325,23 @@ fields:
           Member's) Contact Information. 3. Enter Your (the Household Member's) Mobile
           Telephone Number. Include Area Code.
       judged: 'kept: 1 -> 0'
-  household_member_email_address:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: household_member_mobile_phone_num
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      to:
+        name: household_member_mobile_phone_nbr
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+  household_member_email_address_txt:
     x_petey_id: '5_10'
     type: string
     semantic_type: email
@@ -2220,10 +3361,25 @@ fields:
       Address (if any).
     x_petey_description_source: tooltip
     label_source: llm
-  household_member_printed_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: household_member_email_address
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      to:
+        name: household_member_email_address_txt
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+  household_member_printed_nm:
     x_petey_id: '6_1'
     type: string
-    semantic_type: person_name
     widget:
       page: 6
       rect:
@@ -2238,7 +3394,23 @@ fields:
       Member's) Signature. 6. Enter Your (the Household Member's) Printed Name.
     x_petey_description_source: tooltip
     label_source: llm
-  interpreter_first_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: household_member_printed_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: household_member_printed_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  interpreter_first_nm:
     x_petey_id: '6_5'
     type: string
     semantic_type: first_name
@@ -2255,7 +3427,23 @@ fields:
       Interpreter's Full Name. 1. Enter the Interpreter's Given Name (First Name).
     x_petey_description_source: tooltip
     label_source: llm
-  interpreter_last_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: interpreter_first_name
+        type: string
+        semantic_type: first_name
+        pattern: null
+      to:
+        name: interpreter_first_nm
+        type: string
+        semantic_type: first_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  interpreter_last_nm:
     x_petey_id: '6_4'
     type: string
     semantic_type: last_name
@@ -2272,7 +3460,23 @@ fields:
       Interpreter's Full Name. 1. Enter the Interpreter's Family Name (Last Name).
     x_petey_description_source: tooltip
     label_source: llm
-  interpreter_business_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: interpreter_last_name
+        type: string
+        semantic_type: last_name
+        pattern: null
+      to:
+        name: interpreter_last_nm
+        type: string
+        semantic_type: last_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  interpreter_business_nm:
     x_petey_id: '6_6'
     type: string
     semantic_type: business_name
@@ -2290,6 +3494,22 @@ fields:
       any).
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: interpreter_business_name
+        type: string
+        semantic_type: business_name
+        pattern: null
+      to:
+        name: interpreter_business_nm
+        type: string
+        semantic_type: business_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
   household_member_signature:
     x_petey_id: '6_2'
     type: string
@@ -2311,6 +3531,9 @@ fields:
       kind: text
       join: shape
     label_source: llm
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:23'
   household_member_signature_dt:
     x_petey_id: '6_3'
     type: date
@@ -2336,7 +3559,7 @@ fields:
         format: *id001
         ui: *id002
     label_source: llm
-  interpreter_language_name:
+  interpreter_language_nm:
     x_petey_id: '7_4'
     type: string
     widget:
@@ -2375,7 +3598,23 @@ fields:
           every instruction, question, and answer on the contract. Enter the Language
           used.'
       judged: 'kept: 0 -> 0'
-  preparer_business_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: interpreter_language_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: interpreter_language_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  preparer_business_nm:
     x_petey_id: '7_9'
     type: string
     semantic_type: business_name
@@ -2393,7 +3632,23 @@ fields:
       Full Name. 2. Enter the Preparer's Business or Organization Name (if any).
     x_petey_description_source: tooltip
     label_source: llm
-  preparer_last_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: preparer_business_name
+        type: string
+        semantic_type: business_name
+        pattern: null
+      to:
+        name: preparer_business_nm
+        type: string
+        semantic_type: business_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  preparer_last_nm:
     x_petey_id: '7_7'
     type: string
     semantic_type: last_name
@@ -2411,7 +3666,23 @@ fields:
       Full Name. 1. Enter the Preparer's Family Name (Last Name).
     x_petey_description_source: tooltip
     label_source: llm
-  preparer_first_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: preparer_last_name
+        type: string
+        semantic_type: last_name
+        pattern: null
+      to:
+        name: preparer_last_nm
+        type: string
+        semantic_type: last_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  preparer_first_nm:
     x_petey_id: '7_8'
     type: string
     semantic_type: first_name
@@ -2429,7 +3700,23 @@ fields:
       Full Name. 1. Enter the Preparer's Given Name (First Name).
     x_petey_description_source: tooltip
     label_source: llm
-  preparer_email_address:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: preparer_first_name
+        type: string
+        semantic_type: first_name
+        pattern: null
+      to:
+        name: preparer_first_nm
+        type: string
+        semantic_type: first_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  preparer_email_address_txt:
     x_petey_id: '7_12'
     type: string
     semantic_type: email
@@ -2448,7 +3735,23 @@ fields:
       Contact Information. 5. Preparer's Email Address (if any).
     x_petey_description_source: tooltip
     label_source: llm
-  preparer_daytime_phone_num:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: preparer_email_address
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      to:
+        name: preparer_email_address_txt
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+  preparer_daytime_phone_nbr:
     x_petey_id: '7_10'
     type: string
     semantic_type: phone_number
@@ -2482,7 +3785,23 @@ fields:
           Person Preparing this Contract, if Other Than the Sponsor or Household Member.
           Preparer's Contact Information. 3. Preparer's Daytime Telephone Number.
       judged: 'kept: 1 -> 0'
-  preparer_mobile_phone_num:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: preparer_daytime_phone_num
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      to:
+        name: preparer_daytime_phone_nbr
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+  preparer_mobile_phone_nbr:
     x_petey_id: '7_11'
     type: string
     semantic_type: phone_number
@@ -2517,6 +3836,22 @@ fields:
           Preparer's Contact Information. 4. Preparer's Mobile Telephone Number (if
           any).
       judged: 'kept: 1 -> 0'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: preparer_mobile_phone_num
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      to:
+        name: preparer_mobile_phone_nbr
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
   interpreter_signature:
     x_petey_id: '7_5'
     type: string
@@ -2537,6 +3872,9 @@ fields:
       kind: text
       join: shape
     label_source: llm
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:23'
   interpreter_signature_dt:
     x_petey_id: '7_6'
     type: date
@@ -2589,6 +3927,9 @@ fields:
       kind: text
       join: shape
     label_source: llm
+    x_petey_printed:
+      source: signature_sweep
+      when: '2026-10-31 15:36:23'
   preparer_signature_dt:
     x_petey_id: '7_14'
     type: date
@@ -2614,7 +3955,7 @@ fields:
         format: *id001
         ui: *id002
     label_source: llm
-  interpreter_email_address:
+  interpreter_email_address_txt:
     x_petey_id: '7_3'
     type: string
     semantic_type: email
@@ -2632,7 +3973,23 @@ fields:
       Interpreter's Contact Information. 5. Interpreter's Email Address (if any).
     x_petey_description_source: tooltip
     label_source: llm
-  interpreter_daytime_phone_num:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: interpreter_email_address
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      to:
+        name: interpreter_email_address_txt
+        type: string
+        semantic_type: email
+        pattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: address -> address_txt'
+  interpreter_daytime_phone_nbr:
     x_petey_id: '7_1'
     type: string
     semantic_type: phone_number
@@ -2665,7 +4022,23 @@ fields:
           Signature. Interpreter's Contact Information. 3. Interpreter's Daytime Telephone
           Number.
       judged: 'kept: 1 -> 0'
-  interpreter_mobile_phone_num:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: interpreter_daytime_phone_num
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      to:
+        name: interpreter_daytime_phone_nbr
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
+  interpreter_mobile_phone_nbr:
     x_petey_id: '7_2'
     type: string
     semantic_type: phone_number
@@ -2700,21 +4073,22 @@ fields:
           Signature. Interpreter's Contact Information. 4. Interpreter's Mobile Telephone
           Number (if any).
       judged: 'kept: 1 -> 0'
-  item_5_additional_information:
-    x_petey_id: '8_16'
-    type: string
-    widget:
-      page: 8
-      rect:
-      - 54.41999816894531
-      - 486.0
-      - 575.8790283203125
-      - 576.0
-      widget_type: text
-      path: form1[0].#subform[7].Pt11Line5d_AdditionalInfo[0]
-    description: Part 9. Additional Information. 5. Enter Additional Information.
-    x_petey_description_source: tooltip
-    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: interpreter_mobile_phone_num
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      to:
+        name: interpreter_mobile_phone_nbr
+        type: string
+        semantic_type: phone_number
+        pattern: ^\d{1,10}$
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: num -> nbr'
   alien_registration_number:
     x_petey_id: '8_4'
     type: string
@@ -2742,7 +4116,7 @@ fields:
         ui:
         - null{}|zero{}|text{999999999}
     label_source: llm
-  item_3_page_number:
+  item_3_page_nbr:
     x_petey_id: '8_5'
     type: string
     widget:
@@ -2757,7 +4131,23 @@ fields:
     description: Part 9. Additional Information. 3. Enter Page Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item_3_part_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: item_3_page_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_3_page_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  item_3_part_nbr:
     x_petey_id: '8_6'
     type: string
     widget:
@@ -2772,7 +4162,23 @@ fields:
     description: Part 9. Additional Information. 3. Enter Part Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item_3_item_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: item_3_part_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_3_part_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  item_3_item_nbr:
     x_petey_id: '8_7'
     type: string
     widget:
@@ -2787,7 +4193,133 @@ fields:
     description: Part 9. Additional Information. 3. Enter Item Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item_6_page_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: item_3_item_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_3_item_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  item_3_additional_information_txt_line_1:
+    x_petey_id: '8_20'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 222.0
+      - 575.88
+      - 240.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 3. Enter Additional Information.
+      (line 1 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 1 of 5 of item_3_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_3_additional_information_txt_line_1
+  item_3_additional_information_txt_line_2:
+    x_petey_id: '8_21'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 240.0
+      - 575.88
+      - 258.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 3. Enter Additional Information.
+      (line 2 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 2 of 5 of item_3_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_3_additional_information_txt_line_2
+  item_3_additional_information_txt_line_3:
+    x_petey_id: '8_22'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 258.0
+      - 575.88
+      - 276.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 3. Enter Additional Information.
+      (line 3 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 3 of 5 of item_3_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_3_additional_information_txt_line_3
+  item_3_additional_information_txt_line_4:
+    x_petey_id: '8_23'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 276.0
+      - 575.88
+      - 294.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 3. Enter Additional Information.
+      (line 4 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 4 of 5 of item_3_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_3_additional_information_txt_line_4
+  item_3_additional_information_txt_line_5:
+    x_petey_id: '8_24'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 294.0
+      - 575.88
+      - 312.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 3. Enter Additional Information.
+      (line 5 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 5 of 5 of item_3_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_3_additional_information_txt_line_5
+  item_6_page_nbr:
     x_petey_id: '8_17'
     type: string
     widget:
@@ -2802,7 +4334,23 @@ fields:
     description: Part 9. Additional Information. 6. Enter Page Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item_6_part_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: item_6_page_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_6_page_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  item_6_part_nbr:
     x_petey_id: '8_18'
     type: string
     widget:
@@ -2817,7 +4365,23 @@ fields:
     description: Part 9. Additional Information. 6. Enter Part Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item_6_item_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: item_6_part_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_6_part_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  item_6_item_nbr:
     x_petey_id: '8_19'
     type: string
     widget:
@@ -2832,22 +4396,133 @@ fields:
     description: Part 9. Additional Information. 6. Enter Item Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item_6_additional_information:
-    x_petey_id: '8_20'
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: item_6_item_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_6_item_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  item_6_additional_information_txt_line_1:
+    x_petey_id: '8_35'
     type: string
     widget:
       page: 8
       rect:
-      - 54.41999816894531
-      - 618.0009765625
-      - 575.8790283203125
-      - 708.0009765625
+      - 54.42
+      - 618.0
+      - 575.88
+      - 636.0
       widget_type: text
-      path: form1[0].#subform[7].Pt11Line6d_AdditionalInfo[0]
+      path: null
     description: Part 9. Additional Information. 6. Enter Additional Information.
-    x_petey_description_source: tooltip
-    label_source: llm
-  item_5_item_number:
+      (line 1 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 1 of 5 of item_6_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_6_additional_information_txt_line_1
+  item_6_additional_information_txt_line_2:
+    x_petey_id: '8_36'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 636.0
+      - 575.88
+      - 654.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 6. Enter Additional Information.
+      (line 2 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 2 of 5 of item_6_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_6_additional_information_txt_line_2
+  item_6_additional_information_txt_line_3:
+    x_petey_id: '8_37'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 654.0
+      - 575.88
+      - 672.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 6. Enter Additional Information.
+      (line 3 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 3 of 5 of item_6_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_6_additional_information_txt_line_3
+  item_6_additional_information_txt_line_4:
+    x_petey_id: '8_38'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 672.0
+      - 575.88
+      - 690.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 6. Enter Additional Information.
+      (line 4 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 4 of 5 of item_6_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_6_additional_information_txt_line_4
+  item_6_additional_information_txt_line_5:
+    x_petey_id: '8_39'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 690.0
+      - 575.88
+      - 708.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 6. Enter Additional Information.
+      (line 5 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 5 of 5 of item_6_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_6_additional_information_txt_line_5
+  item_5_item_nbr:
     x_petey_id: '8_15'
     type: string
     widget:
@@ -2862,7 +4537,133 @@ fields:
     description: Part 9. Additional Information. 5. Enter Item Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item_5_part_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: item_5_item_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_5_item_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  item_5_additional_information_txt_line_1:
+    x_petey_id: '8_30'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 486.0
+      - 575.88
+      - 504.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 5. Enter Additional Information.
+      (line 1 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 1 of 5 of item_5_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_5_additional_information_txt_line_1
+  item_5_additional_information_txt_line_2:
+    x_petey_id: '8_31'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 504.0
+      - 575.88
+      - 522.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 5. Enter Additional Information.
+      (line 2 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 2 of 5 of item_5_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_5_additional_information_txt_line_2
+  item_5_additional_information_txt_line_3:
+    x_petey_id: '8_32'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 522.0
+      - 575.88
+      - 540.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 5. Enter Additional Information.
+      (line 3 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 3 of 5 of item_5_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_5_additional_information_txt_line_3
+  item_5_additional_information_txt_line_4:
+    x_petey_id: '8_33'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 540.0
+      - 575.88
+      - 558.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 5. Enter Additional Information.
+      (line 4 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 4 of 5 of item_5_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_5_additional_information_txt_line_4
+  item_5_additional_information_txt_line_5:
+    x_petey_id: '8_34'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 558.0
+      - 575.88
+      - 576.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 5. Enter Additional Information.
+      (line 5 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 5 of 5 of item_5_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_5_additional_information_txt_line_5
+  item_5_part_nbr:
     x_petey_id: '8_14'
     type: string
     widget:
@@ -2877,7 +4678,23 @@ fields:
     description: Part 9. Additional Information. 5. Enter Part Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item_5_page_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: item_5_part_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_5_part_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  item_5_page_nbr:
     x_petey_id: '8_13'
     type: string
     widget:
@@ -2892,7 +4709,23 @@ fields:
     description: Part 9. Additional Information. 5. Enter Page Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item_4_page_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: item_5_page_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_5_page_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  item_4_page_nbr:
     x_petey_id: '8_9'
     type: string
     widget:
@@ -2907,7 +4740,23 @@ fields:
     description: Part 9. Additional Information. 4. Enter Page Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item_4_part_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: item_4_page_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_4_page_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  item_4_part_nbr:
     x_petey_id: '8_10'
     type: string
     widget:
@@ -2922,7 +4771,23 @@ fields:
     description: Part 9. Additional Information. 4. Enter Part Number.
     x_petey_description_source: tooltip
     label_source: llm
-  item_4_item_number:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: item_4_part_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_4_part_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  item_4_item_nbr:
     x_petey_id: '8_11'
     type: string
     widget:
@@ -2937,7 +4802,133 @@ fields:
     description: Part 9. Additional Information. 4. Enter Item Number.
     x_petey_description_source: tooltip
     label_source: llm
-  last_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: item_4_item_number
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: item_4_item_nbr
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: number -> nbr'
+  item_4_additional_information_txt_line_1:
+    x_petey_id: '8_25'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 354.0
+      - 575.88
+      - 372.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 4. Enter Additional Information.
+      (line 1 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 1 of 5 of item_4_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_4_additional_information_txt_line_1
+  item_4_additional_information_txt_line_2:
+    x_petey_id: '8_26'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 372.0
+      - 575.88
+      - 390.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 4. Enter Additional Information.
+      (line 2 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 2 of 5 of item_4_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_4_additional_information_txt_line_2
+  item_4_additional_information_txt_line_3:
+    x_petey_id: '8_27'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 390.0
+      - 575.88
+      - 408.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 4. Enter Additional Information.
+      (line 3 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 3 of 5 of item_4_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_4_additional_information_txt_line_3
+  item_4_additional_information_txt_line_4:
+    x_petey_id: '8_28'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 408.0
+      - 575.88
+      - 426.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 4. Enter Additional Information.
+      (line 4 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 4 of 5 of item_4_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_4_additional_information_txt_line_4
+  item_4_additional_information_txt_line_5:
+    x_petey_id: '8_29'
+    type: string
+    widget:
+      page: 8
+      rect:
+      - 54.42
+      - 426.0
+      - 575.88
+      - 444.0
+      widget_type: text
+      path: null
+    description: Part 9. Additional Information. 4. Enter Additional Information.
+      (line 5 of 5)
+    label_source: hand
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 10:22:46'
+      geometry: 'split multi-line box: line 5 of 5 of item_4_additional_information_txt'
+      name_from: hand
+    x_petey_identifiers:
+      subject: item_4_additional_information_txt_line_5
+  last_nm:
     x_petey_id: '8_1'
     type: string
     semantic_type: last_name
@@ -2960,7 +4951,23 @@ fields:
       pre-filled from the first page.
     x_petey_description_source: tooltip
     label_source: llm
-  first_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: last_name
+        type: string
+        semantic_type: last_name
+        pattern: null
+      to:
+        name: last_nm
+        type: string
+        semantic_type: last_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  first_nm:
     x_petey_id: '8_2'
     type: string
     semantic_type: first_name
@@ -2977,10 +4984,25 @@ fields:
       is a read only field. It is pre-filled from the first page.
     x_petey_description_source: tooltip
     label_source: llm
-  middle_name:
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: first_name
+        type: string
+        semantic_type: first_name
+        pattern: null
+      to:
+        name: first_nm
+        type: string
+        semantic_type: first_name
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
+  middle_nm:
     x_petey_id: '8_3'
     type: string
-    semantic_type: person_name
     widget:
       page: 8
       rect:
@@ -2994,43 +5016,29 @@ fields:
       is a read only field. It is pre-filled from the first page.
     x_petey_description_source: tooltip
     label_source: llm
-  item_4_additional_information:
-    x_petey_id: '8_12'
-    type: string
-    widget:
-      page: 8
-      rect:
-      - 54.41999816894531
-      - 353.9960021972656
-      - 575.8790283203125
-      - 443.9960021972656
-      widget_type: text
-      path: form1[0].#subform[7].Pt11Line5d_AdditionalInfo[1]
-    description: Part 9. Additional Information. 4. Enter Additional Information.
-    x_petey_description_source: tooltip
-    label_source: llm
-  item_3_additional_information:
-    x_petey_id: '8_8'
-    type: string
-    widget:
-      page: 8
-      rect:
-      - 54.41999816894531
-      - 222.0009765625
-      - 575.8790283203125
-      - 312.0010070800781
-      widget_type: text
-      path: form1[0].#subform[7].Pt11Line5d_AdditionalInfo[2]
-    description: Part 9. Additional Information. 3. Enter Additional Information.
-    x_petey_description_source: tooltip
-    label_source: llm
+    x_petey_hand_edit:
+      when: '2026-10-16 12:50:49'
+      from:
+        name: middle_name
+        type: string
+        semantic_type: null
+        pattern: null
+      to:
+        name: middle_nm
+        type: string
+        semantic_type: null
+        pattern: null
+      record: eval/standardize_names.py
+      by: claude
+      kind: name
+      why: 'naming standard: name -> nm'
   mailing_unit_type:
     x_petey_id: '1_10'
     type: category
     values:
-    - apt
     - flr
     - ste
+    - apt
     widgets:
       flr:
         page: 1
@@ -3042,7 +5050,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].P1_Line2_Unit[0]
         on_state: ' FLR '
-        caption: ' FLR '
+        caption: Flr.
+        x_petey_caption_source: page_choice
       ste:
         page: 1
         rect:
@@ -3053,7 +5062,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].P1_Line2_Unit[1]
         on_state: ' STE '
-        caption: ' STE '
+        caption: Ste.
+        x_petey_caption_source: page_choice
       apt:
         page: 1
         rect:
@@ -3064,7 +5074,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].P1_Line2_Unit[2]
         on_state: ' APT '
-        caption: ' APT '
+        caption: Apt.
+        x_petey_caption_source: page_choice
     description: 'Part 1. Information About You (the Household Member). Item 2. Mailing
       Address. Unit type: Apt., Ste., or Flr.'
     x_petey_description_source: tooltip
@@ -3088,6 +5099,13 @@ fields:
         description: Part 1. Information About You (the Household Member). Mailing
           Address. 2. Physical Address. Select Floor.
       judged: 'kept: 0 -> 0'
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:52:38'
+      from:
+      - mailing_unit_type::flr
+      - mailing_unit_type::ste
+      - mailing_unit_type::apt
   mailing_address_same_as_physical:
     x_petey_id: '1_17'
     type: category
@@ -3105,7 +5123,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].P1_Line3_CB[0]
         on_state: N
-        caption: N
+        caption: 'No'
+        x_petey_caption_source: page_choice
       'yes':
         page: 1
         rect:
@@ -3116,20 +5135,27 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].P1_Line3_CB[1]
         on_state: Y
-        caption: Y
+        caption: 'Yes'
+        x_petey_caption_source: page_choice
     description: Part 1. Information About You (the Household Member). Mailing Address.
       3. Is your current mailing address the same as your physical address? Select
       No. If you answered "No" to Item Number 3., provide your physical address.
     x_petey_description_source: tooltip
     x_petey_retype:
     - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:52:38'
+      from:
+      - mailing_address_same_as_physical::no
+      - mailing_address_same_as_physical::yes
   physical_unit_type:
     x_petey_id: '1_20'
     type: category
     values:
     - apt
-    - flr
     - ste
+    - flr
     widgets:
       apt:
         page: 1
@@ -3141,7 +5167,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].P1_Line4_Unit[0]
         on_state: ' APT '
-        caption: ' APT '
+        caption: Apt.
+        x_petey_caption_source: page_choice
       ste:
         page: 1
         rect:
@@ -3152,7 +5179,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].P1_Line4_Unit[1]
         on_state: ' STE '
-        caption: ' STE '
+        caption: Ste.
+        x_petey_caption_source: page_choice
       flr:
         page: 1
         rect:
@@ -3163,7 +5191,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[0].P1_Line4_Unit[2]
         on_state: ' FLR '
-        caption: ' FLR '
+        caption: Flr.
+        x_petey_caption_source: page_choice
     description: 'Part 1. Information About You (the Household Member). Item 4. Physical
       Address. Unit type: Apt., Ste., or Flr.'
     x_petey_description_source: tooltip
@@ -3187,12 +5216,19 @@ fields:
         description: Part 1. Information About You (the Household Member). Physical
           Address. 4. Select Apartment.
       judged: 'kept: 3 -> 3'
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:52:38'
+      from:
+      - physical_unit_type::apt
+      - physical_unit_type::ste
+      - physical_unit_type::flr
   relationship_to_sponsor:
     x_petey_id: '2_6'
     type: category
     values:
-    - intending_immigrant_household_member
     - intending_immigrant_spouse
+    - intending_immigrant_household_member
     - not_intending_immigrant
     widgets:
       intending_immigrant_spouse:
@@ -3205,7 +5241,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].P2_Line1-3_Checkbox[0]
         on_state: A
-        caption: A
+        caption: I am the intending immigrant and also the sponsor's spouse.
+        x_petey_caption_source: page_choice
       intending_immigrant_household_member:
         page: 2
         rect:
@@ -3216,7 +5253,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].P2_Line1-3_Checkbox[1]
         on_state: B
-        caption: B
+        caption: I am the intending immigrant and also a member of the sponsor's household.
+        x_petey_caption_source: page_choice
       not_intending_immigrant:
         page: 2
         rect:
@@ -3227,22 +5265,31 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].P2_Line1-3_Checkbox[2]
         on_state: C
-        caption: C
+        caption: 'I am not the intending immigrant. I am the sponsor''s household
+          member. I am related to the sponsor as his/her:'
+        x_petey_caption_source: page_choice
     description: Part 2. Your (the Household Member's) Relationship to the Sponsor.
       Select Item Number 1., 2., or 3. 1. Select I am the intending immigrant and
       also the sponsor's spouse.
     x_petey_description_source: tooltip
     x_petey_retype:
     - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:52:38'
+      from:
+      - relationship_to_sponsor::intending_immigrant_spouse
+      - relationship_to_sponsor::intending_immigrant_household_member
+      - relationship_to_sponsor::not_intending_immigrant
   household_member_relationship:
     x_petey_id: '2_7'
     type: category
     values:
+    - spouse
+    - son_or_daughter
+    - parent
     - brother_or_sister
     - other_dependent
-    - parent
-    - son_or_daughter
-    - spouse
     widgets:
       spouse:
         page: 2
@@ -3266,6 +5313,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[1].P2_Line3_A_Relationship[1]
         on_state: '2'
+        caption: Son or Daughter (at least 18 years of age)
+        x_petey_caption_source: page_choice
       parent:
         page: 2
         rect:
@@ -3307,12 +5356,21 @@ fields:
     x_petey_description_source: tooltip
     x_petey_retype:
     - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:52:38'
+      from:
+      - household_member_relationship::spouse
+      - household_member_relationship::son_or_daughter
+      - household_member_relationship::parent
+      - household_member_relationship::brother_or_sister
+      - household_member_relationship::other_dependent
   filed_federal_tax_return_three_recent_years:
     x_petey_id: '3_1'
     type: category
     values:
-    - 'no'
     - 'yes'
+    - 'no'
     widgets:
       'yes':
         page: 3
@@ -3324,7 +5382,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[2].P4_Line1_CB[0]
         on_state: Y
-        caption: Y
+        caption: 'Yes'
+        x_petey_caption_source: page_choice
       'no':
         page: 3
         rect:
@@ -3335,7 +5394,8 @@ fields:
         widget_type: checkbox
         path: form1[0].#subform[2].P4_Line1_CB[1]
         on_state: N
-        caption: N
+        caption: 'No'
+        x_petey_caption_source: page_choice
     description: 'Part 4. Your (the Household Member''s) Federal Income Tax Information
       and Assets. 1. A. Have you filed a Federal income tax return for each of the
       three most recent tax years? Select Yes. NOTE: You MUST attach a photocopy or
@@ -3343,6 +5403,12 @@ fields:
     x_petey_description_source: tooltip
     x_petey_retype:
     - description_from_tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-10-16 12:52:38'
+      from:
+      - filed_federal_tax_return_three_recent_years::yes
+      - filed_federal_tax_return_three_recent_years::no
 x_petey_dedup_log:
   duplicate_labels_reassigned: 1
   collisions:
@@ -3415,13 +5481,22 @@ x_petey_emit_fixes:
   part_by_maxlen: 8
   description_from_tooltip: 6
 x_petey_page_check:
-  record: runs/judge_eval/form_runs/uscis_i_864a.json
-  model: gemini-3.8-flash (round 0), claude-opus-5 (loop)
-  prompt: 1f223214
-  when: '2026-10-06 20:02:04'
+  when: '2026-10-16 12:57:22'
+  model: claude-opus-5
+  prompt: bbf7099d
+  pages:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
   fields: 141
-  checked: 141
-  flagged: 5
+  flagged: 4
+  unanswered: 0
+  record: runs/page_check/uscis_i_864a__f8131f__4cc04626.json
 x_petey_build:
   basis: step2flat-3+env6af728|claude-sonnet-4-6|4
   finder: step2flat-3+env6af728

@@ -228,6 +228,33 @@ fields:
     description: '8. Comments: (optional)'
     x_petey_description_source: tooltip
     label_source: llm
+  signature:
+    x_petey_id: '1_25'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 36.0
+      - 655.2
+      - 216.96
+      - 669.12
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-08 13:28:23'
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-08 13:28:23'
+      geometry: finder
+      name_from: classifier caption
+      caption: Signature
+      page_class: signature
+      entity: applicant
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: signature
   filer_title:
     x_petey_id: '1_17'
     type: string
@@ -332,6 +359,11 @@ fields:
     description: Filer's Name (Printed
     x_petey_description_source: tooltip
     label_source: llm
+    x_petey_printed:
+      source: signature_sweep
+      sweep: signature_model_2026-11-09
+      score: 0.999
+      when: '2026-11-09 22:28:51'
   filer_telephone_number:
     x_petey_id: '1_19'
     type: string
@@ -524,48 +556,59 @@ fields:
     description: Mailing Address (if different from Street Address)
     x_petey_description_source: tooltip
     label_source: llm
-  officer1_id_type_drivers_lic_ind:
-    x_petey_id: '3_12'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 47.454498291015625
-      - 389.6730041503906
-      - 60.21820068359375
-      - 401.4540100097656
-      widget_type: checkbox
-      path: Check Box13.0
-    label_source: llm
-  officer1_id_type_state_id_ind:
-    x_petey_id: '3_13'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 101.4540023803711
-      - 389.6730041503906
-      - 114.21800231933594
-      - 401.4540100097656
-      widget_type: checkbox
-      path: Check Box13.1
-    label_source: llm
-  officer1_id_type_ssn_ind:
-    x_petey_id: '3_14'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 155.56399536132812
-      - 389.72698974609375
-      - 168.32699584960938
-      - 401.5090026855469
-      widget_type: checkbox
-      path: Check Box13.2
-    label_source: llm
+  officer1_id_type:
+    x_petey_id: '3_45'
+    type: category
+    values:
+    - officer1_id_type_drivers_lic_ind
+    - officer1_id_type_state_id_ind
+    - officer1_id_type_ssn_ind
+    widgets:
+      officer1_id_type_drivers_lic_ind:
+        page: 3
+        rect:
+        - 47.454498291015625
+        - 389.6730041503906
+        - 60.21820068359375
+        - 401.4540100097656
+        widget_type: checkbox
+        path: Check Box13.0
+        on_state: 'Yes'
+        caption: Driver’s Lic
+        x_petey_caption_source: page_text
+      officer1_id_type_state_id_ind:
+        page: 3
+        rect:
+        - 101.4540023803711
+        - 389.6730041503906
+        - 114.21800231933594
+        - 401.4540100097656
+        widget_type: checkbox
+        path: Check Box13.1
+        on_state: 'Yes'
+        caption: State ID
+        x_petey_caption_source: page_text
+      officer1_id_type_ssn_ind:
+        page: 3
+        rect:
+        - 155.56399536132812
+        - 389.72698974609375
+        - 168.32699584960938
+        - 401.5090026855469
+        widget_type: checkbox
+        path: Check Box13.2
+        on_state: 'Yes'
+        caption: Social Security No
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-08 13:28:48'
+      from:
+      - officer1_id_type_drivers_lic_ind
+      - officer1_id_type_state_id_ind
+      - officer1_id_type_ssn_ind
+    x_petey_identifiers:
+      subject: officer1_id_type
   officer1_id_state_cd:
     x_petey_id: '3_10'
     type: string
@@ -670,48 +713,59 @@ fields:
     description: Mailing Address
     x_petey_description_source: tooltip
     label_source: llm
-  officer2_id_type_drivers_lic_ind:
-    x_petey_id: '3_20'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 47.454498291015625
-      - 506.8370056152344
-      - 60.21820068359375
-      - 518.6180419921875
-      widget_type: checkbox
-      path: Check Box24
-    label_source: llm
-  officer2_id_type_state_id_ind:
-    x_petey_id: '3_21'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 101.4540023803711
-      - 506.6180114746094
-      - 114.21800231933594
-      - 518.4000244140625
-      widget_type: checkbox
-      path: Check Box25
-    label_source: llm
-  officer2_id_type_ssn_ind:
-    x_petey_id: '3_22'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 155.63600158691406
-      - 506.6180114746094
-      - 168.39999389648438
-      - 518.4000244140625
-      widget_type: checkbox
-      path: Check Box26
-    label_source: llm
+  officer2_id_type:
+    x_petey_id: '3_46'
+    type: category
+    values:
+    - officer2_id_type_drivers_lic_ind
+    - officer2_id_type_state_id_ind
+    - officer2_id_type_ssn_ind
+    widgets:
+      officer2_id_type_drivers_lic_ind:
+        page: 3
+        rect:
+        - 47.454498291015625
+        - 506.8370056152344
+        - 60.21820068359375
+        - 518.6180419921875
+        widget_type: checkbox
+        path: Check Box24
+        on_state: 'Yes'
+        caption: Driver’s Lic
+        x_petey_caption_source: page_text
+      officer2_id_type_state_id_ind:
+        page: 3
+        rect:
+        - 101.4540023803711
+        - 506.6180114746094
+        - 114.21800231933594
+        - 518.4000244140625
+        widget_type: checkbox
+        path: Check Box25
+        on_state: 'Yes'
+        caption: State ID
+        x_petey_caption_source: page_text
+      officer2_id_type_ssn_ind:
+        page: 3
+        rect:
+        - 155.63600158691406
+        - 506.6180114746094
+        - 168.39999389648438
+        - 518.4000244140625
+        widget_type: checkbox
+        path: Check Box26
+        on_state: 'Yes'
+        caption: Social Security No
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-08 13:28:48'
+      from:
+      - officer2_id_type_drivers_lic_ind
+      - officer2_id_type_state_id_ind
+      - officer2_id_type_ssn_ind
+    x_petey_identifiers:
+      subject: officer2_id_type
   officer2_id_state_cd:
     x_petey_id: '3_23'
     type: string
@@ -816,48 +870,59 @@ fields:
     description: Mailing Address
     x_petey_description_source: tooltip
     label_source: llm
-  officer3_id_type_drivers_lic_ind:
-    x_petey_id: '3_32'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 47.549598693847656
-      - 623.3939819335938
-      - 60.2406005859375
-      - 635.1390380859375
-      widget_type: checkbox
-      path: Check Box35
-    label_source: llm
-  officer3_id_type_state_id_ind:
-    x_petey_id: '3_33'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 101.42400360107422
-      - 623.5570068359375
-      - 114.11499786376953
-      - 635.302978515625
-      widget_type: checkbox
-      path: Check Box36
-    label_source: llm
-  officer3_id_type_ssn_ind:
-    x_petey_id: '3_34'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 155.5780029296875
-      - 623.530029296875
-      - 168.2689971923828
-      - 635.2760009765625
-      widget_type: checkbox
-      path: Check Box37
-    label_source: llm
+  officer3_id_type:
+    x_petey_id: '3_47'
+    type: category
+    values:
+    - officer3_id_type_drivers_lic_ind
+    - officer3_id_type_state_id_ind
+    - officer3_id_type_ssn_ind
+    widgets:
+      officer3_id_type_drivers_lic_ind:
+        page: 3
+        rect:
+        - 47.549598693847656
+        - 623.3939819335938
+        - 60.2406005859375
+        - 635.1390380859375
+        widget_type: checkbox
+        path: Check Box35
+        on_state: 'Yes'
+        caption: Driver’s Lic
+        x_petey_caption_source: page_text
+      officer3_id_type_state_id_ind:
+        page: 3
+        rect:
+        - 101.42400360107422
+        - 623.5570068359375
+        - 114.11499786376953
+        - 635.302978515625
+        widget_type: checkbox
+        path: Check Box36
+        on_state: 'Yes'
+        caption: State ID
+        x_petey_caption_source: page_text
+      officer3_id_type_ssn_ind:
+        page: 3
+        rect:
+        - 155.5780029296875
+        - 623.530029296875
+        - 168.2689971923828
+        - 635.2760009765625
+        widget_type: checkbox
+        path: Check Box37
+        on_state: 'Yes'
+        caption: Social Security No
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-08 13:28:48'
+      from:
+      - officer3_id_type_drivers_lic_ind
+      - officer3_id_type_state_id_ind
+      - officer3_id_type_ssn_ind
+    x_petey_identifiers:
+      subject: officer3_id_type
   officer3_id_state_cd:
     x_petey_id: '3_30'
     type: string
@@ -962,48 +1027,59 @@ fields:
     description: Mailing Address
     x_petey_description_source: tooltip
     label_source: llm
-  officer4_id_type_drivers_lic_ind:
-    x_petey_id: '3_40'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 47.50910186767578
-      - 740.290771484375
-      - 60.29090118408203
-      - 752.1181030273438
-      widget_type: checkbox
-      path: Check Box48
-    label_source: llm
-  officer4_id_type_state_id_ind:
-    x_petey_id: '3_41'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 101.34500122070312
-      - 740.290771484375
-      - 114.12699890136719
-      - 752.1181030273438
-      widget_type: checkbox
-      path: Check Box49
-    label_source: llm
-  officer4_id_type_ssn_ind:
-    x_petey_id: '3_42'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 155.49099731445312
-      - 740.290771484375
-      - 168.2729949951172
-      - 752.1181030273438
-      widget_type: checkbox
-      path: Check Box50
-    label_source: llm
+  officer4_id_type:
+    x_petey_id: '3_48'
+    type: category
+    values:
+    - officer4_id_type_drivers_lic_ind
+    - officer4_id_type_state_id_ind
+    - officer4_id_type_ssn_ind
+    widgets:
+      officer4_id_type_drivers_lic_ind:
+        page: 3
+        rect:
+        - 47.50910186767578
+        - 740.290771484375
+        - 60.29090118408203
+        - 752.1181030273438
+        widget_type: checkbox
+        path: Check Box48
+        on_state: 'Yes'
+        caption: Driver’s Lic
+        x_petey_caption_source: page_text
+      officer4_id_type_state_id_ind:
+        page: 3
+        rect:
+        - 101.34500122070312
+        - 740.290771484375
+        - 114.12699890136719
+        - 752.1181030273438
+        widget_type: checkbox
+        path: Check Box49
+        on_state: 'Yes'
+        caption: State ID
+        x_petey_caption_source: page_text
+      officer4_id_type_ssn_ind:
+        page: 3
+        rect:
+        - 155.49099731445312
+        - 740.290771484375
+        - 168.2729949951172
+        - 752.1181030273438
+        widget_type: checkbox
+        path: Check Box50
+        on_state: 'Yes'
+        caption: Social Security No
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-08 13:28:48'
+      from:
+      - officer4_id_type_drivers_lic_ind
+      - officer4_id_type_state_id_ind
+      - officer4_id_type_ssn_ind
+    x_petey_identifiers:
+      subject: officer4_id_type
   officer4_id_state_cd:
     x_petey_id: '3_43'
     type: string
@@ -1270,6 +1346,34 @@ fields:
     description: Mailing Address
     x_petey_description_source: tooltip
     label_source: llm
+  p4_text_43_661:
+    x_petey_id: '4_20'
+    type: string
+    semantic_type: text
+    widget:
+      page: 4
+      rect:
+      - 43.68
+      - 661.92
+      - 219.36
+      - 675.84
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-08 13:29:21'
+    label_source: placeholder
+    needs_review: true
+    x_petey_added:
+      source: field_add
+      when: '2026-11-08 13:29:21'
+      geometry: finder
+      name_from: placeholder
+      page_class: signature
+      entity: applicant
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: p4_text_43_661
   filer_title_2:
     x_petey_id: '4_15'
     type: string
@@ -1284,34 +1388,6 @@ fields:
       path: Title_6
     label_source: llm
   approved_by_3:
-    x_petey_id: '4_20'
-    type: string
-    widget:
-      page: 4
-      rect:
-      - 451.68
-      - 670.08
-      - 580.32
-      - 684.0
-      widget_type: text
-      path: null
-    x_petey_printed:
-      source: office_sweep
-      when: '2026-11-01 13:48:55'
-    label_source: classifier_caption
-    x_petey_added:
-      source: office_sweep
-      when: '2026-11-01 13:48:55'
-      geometry: 'finder; office sweep: candidate finder'
-      name_from: classifier caption
-      caption: Approved by
-      page_class: full_name
-      entity: other
-      finder: step2flat-3
-      sweep: office_use_2026-11-01
-    x_petey_identifiers:
-      subject: approved_by_3
-  approved_by_4:
     x_petey_id: '4_21'
     type: string
     widget:
@@ -1323,43 +1399,21 @@ fields:
       - 684.0
       widget_type: text
       path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-08 13:29:31'
     label_source: classifier_caption
     x_petey_added:
-      source: office_sweep
-      when: '2026-11-01 13:48:55'
-      geometry: 'finder; office sweep: candidate finder'
+      source: field_add
+      when: '2026-11-08 13:29:31'
+      geometry: finder
       name_from: classifier caption
       caption: Approved by
       page_class: full_name
       entity: other
       finder: step2flat-3
-      sweep: office_use_2026-11-01
     x_petey_identifiers:
-      subject: approved_by_4
-  remarks_2:
-    x_petey_id: '4_22'
-    type: string
-    widget:
-      page: 4
-      rect:
-      - 406.08
-      - 676.32
-      - 578.4
-      - 763.2
-      widget_type: text
-      path: null
-    label_source: classifier_caption
-    x_petey_added:
-      source: office_sweep
-      when: '2026-11-01 13:48:55'
-      geometry: 'finder; office sweep: candidate finder'
-      name_from: classifier caption
-      caption: Remarks
-      page_class: free_text
-      finder: step2flat-3
-      sweep: office_use_2026-11-01
-    x_petey_identifiers:
-      subject: remarks_2
+      subject: approved_by_3
   filer_nm_2:
     x_petey_id: '4_16'
     type: string
@@ -1393,6 +1447,28 @@ fields:
     description: Telephone Number
     x_petey_description_source: tooltip
     label_source: llm
+  remarks_2:
+    x_petey_id: '4_22'
+    type: string
+    widget:
+      page: 4
+      rect:
+      - 404.5
+      - 696.1
+      - 579.75
+      - 764.83
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-08 13:29:33'
+      geometry: selection
+      name_from: classifier caption
+      caption: Remarks
+      page_class: free_text
+    x_petey_identifiers:
+      subject: remarks_2
   email_address_txt:
     x_petey_id: '4_19'
     type: string
