@@ -147,16 +147,13 @@ fields:
     x_petey_identifiers:
       subject: residency_status
   eligibility_free_entry_declaration:
-    x_petey_id: '1_33'
-    type: multi_category
+    x_petey_id: '1_40'
+    type: category
     values:
-    - resident_nonresident_household_effects_used_one_year_ind
-    - nonresident_household_effects_used_one_year_ind
-    - instruments_tools_of_trade_free_entry_ind
-    - nonresident_vehicles_conveyance_ind
-    - resident_personal_effects_taken_abroad_ind
+    - eligibility_free_entry_declaration_resident_nonresident_household_effects_used_one_year_ind
+    - eligibility_free_entry_declaration_instruments_tools_of_trade_free_entry_ind
     widgets:
-      resident_nonresident_household_effects_used_one_year_ind:
+      eligibility_free_entry_declaration_resident_nonresident_household_effects_used_one_year_ind:
         page: 1
         rect:
         - 25.25200080871582
@@ -166,27 +163,7 @@ fields:
         widget_type: checkbox
         path: F[0].P1[0].CheckBoxA1[0]
         on_state: '1'
-        caption: All household effects acquired abroad for which free entry is sought
-          were used abroad for at least one year by me or my family in a household
-          of which I or my family was a resident member during such period of use,
-          and are not intended for any other person or for sale. (9804.00.05, HTSUSA)
-        x_petey_caption_source: page_choice
-      nonresident_household_effects_used_one_year_ind:
-        page: 1
-        rect:
-        - 319.25299072265625
-        - 415.4800109863281
-        - 329.25299072265625
-        - 425.4800109863281
-        widget_type: checkbox
-        path: F[0].P1[0].CheckBoxC1[0]
-        on_state: '1'
-        caption: All household effects acquired abroad for which free entry is sought
-          were used abroad for at least one year by me or my family in a household
-          of which I or my family was a resident member during such period of use,
-          and are not intended for any other person or for sale. (9804.00.05, HTSUSA)
-        x_petey_caption_source: page_choice
-      instruments_tools_of_trade_free_entry_ind:
+      eligibility_free_entry_declaration_instruments_tools_of_trade_free_entry_ind:
         page: 1
         rect:
         - 25.25200080871582
@@ -196,12 +173,32 @@ fields:
         widget_type: checkbox
         path: F[0].P1[0].CheckBoxA1[1]
         on_state: '1'
-        caption: All instruments, implements, or tools of trade, occupation or employment,
-          and all professional books for which free entry is sought were taken abroad
-          by me or for my account or I am an emigrant who owned and used them abroad.
-          (9804.00.10,9804.00.15, HTSUSA)
-        x_petey_caption_source: page_choice
-      nonresident_vehicles_conveyance_ind:
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-05 16:11:00'
+      from:
+      - eligibility_free_entry_declaration_resident_nonresident_household_effects_used_one_year_ind
+      - eligibility_free_entry_declaration_instruments_tools_of_trade_free_entry_ind
+    x_petey_identifiers:
+      subject: eligibility_free_entry_declaration
+  eligibility_free_entry_declaration_nonresident:
+    x_petey_id: '1_41'
+    type: category
+    values:
+    - eligibility_free_entry_declaration_nonresident_household_effects_used_one_year_ind
+    - eligibility_free_entry_declaration_nonresident_vehicles_conveyance_ind
+    widgets:
+      eligibility_free_entry_declaration_nonresident_household_effects_used_one_year_ind:
+        page: 1
+        rect:
+        - 319.25299072265625
+        - 415.4800109863281
+        - 329.25299072265625
+        - 425.4800109863281
+        widget_type: checkbox
+        path: F[0].P1[0].CheckBoxC1[0]
+        on_state: '1'
+      eligibility_free_entry_declaration_nonresident_vehicles_conveyance_ind:
         page: 1
         rect:
         - 319.25299072265625
@@ -211,54 +208,50 @@ fields:
         widget_type: checkbox
         path: F[0].P1[0].CheckBoxC2[0]
         on_state: '1'
-        caption: Any vehicles, trailers, bicycles or other means of conveyance being
-          imported are for the transport of me and my family and such incidental carriage
-          of articles as are appropriate to my personal use of the conveyance. (9804.00.35,
-          HTSUSA)
-        x_petey_caption_source: page_choice
-      resident_personal_effects_taken_abroad_ind:
-        page: 1
-        rect:
-        - 25.25200080871582
-        - 505.4800109863281
-        - 35.25199890136719
-        - 515.47998046875
-        widget_type: checkbox
-        path: F[0].P1[0].CheckBoxB1[0]
-        on_state: '1'
-        caption: All personal effects for which free entry is sought were taken abroad
-          by me or for my account. (9804.00.45, HTSUSA)
-        x_petey_caption_source: page_choice
-    label_source: llm
     x_petey_grouping:
       source: group_review
-      when: '2026-10-14 20:40:17'
+      when: '2026-11-05 16:11:02'
       from:
-      - resident_nonresident_household_effects_used_one_year_ind
-      - nonresident_household_effects_used_one_year_ind
-      - instruments_tools_of_trade_free_entry_ind
-      - nonresident_vehicles_conveyance_ind
-      - resident_personal_effects_taken_abroad_ind
-      name_from: labeler
+      - eligibility_free_entry_declaration_nonresident_household_effects_used_one_year_ind
+      - eligibility_free_entry_declaration_nonresident_vehicles_conveyance_ind
     x_petey_identifiers:
-      subject: eligibility_free_entry_declaration
+      subject: eligibility_free_entry_declaration_nonresident
+  eligibility_free_entry_declaration_resident_personal_effects_taken_abroad_ind:
+    x_petey_id: '1_39'
+    type: boolean
+    semantic_type: indicator
+    widget:
+      page: 1
+      rect:
+      - 25.25200080871582
+      - 505.4800109863281
+      - 35.25199890136719
+      - 515.47998046875
+      widget_type: checkbox
+      path: F[0].P1[0].CheckBoxB1[0]
+      on_state: '1'
+    description: All personal effects for which free entry is sought were taken abroad
+      by me or for my account. (9804.00.45, HTSUSA)
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-05 16:10:57'
+      from:
+      - eligibility_free_entry_declaration::resident_personal_effects_taken_abroad_ind
+    x_petey_identifiers:
+      suffix: ind
+      subject: eligibility_free_entry_declaration_resident_personal_effects_taken_abroad
   part_iv_articles_subject_to_duty_declaration:
-    x_petey_id: '1_34'
-    type: multi_category
+    x_petey_id: '1_42'
+    type: category
     values:
-    - articles_for_account_of_other_person_ind
-    - articles_for_sale_or_commercial_use_ind
-    - foreign_household_effects_used_less_than_one_year_ind
-    - foreign_household_effects_used_more_than_one_year_ind
-    - firearms_ammunition_ind
-    - alcoholic_articles_tobacco_products_ind
-    - personal_effects_acquired_abroad_ind
-    - fruits_plants_seeds_meats_birds_ind
-    - fish_wildlife_animal_products_ind
-    - foreign_made_articles_previously_declared_ind
-    - articles_altered_repaired_abroad_ind
+    - part_iv_articles_subject_to_duty_declaration_articles_for_account_of_other_person_ind
+    - part_iv_articles_subject_to_duty_declaration_articles_for_sale_or_commercial_use_ind
+    - part_iv_articles_subject_to_duty_declaration_firearms_ammunition_ind
+    - part_iv_articles_subject_to_duty_declaration_alcoholic_articles_tobacco_products_ind
+    - part_iv_articles_subject_to_duty_declaration_fruits_plants_seeds_meats_birds_ind
+    - part_iv_articles_subject_to_duty_declaration_fish_wildlife_animal_products_ind
     widgets:
-      articles_for_account_of_other_person_ind:
+      part_iv_articles_subject_to_duty_declaration_articles_for_account_of_other_person_ind:
         page: 1
         rect:
         - 25.25200080871582
@@ -268,9 +261,7 @@ fields:
         widget_type: checkbox
         path: F[0].P1[0].CheckBoxA1a[0]
         on_state: '1'
-        caption: Articles for the account of other person.
-        x_petey_caption_source: page_choice
-      articles_for_sale_or_commercial_use_ind:
+      part_iv_articles_subject_to_duty_declaration_articles_for_sale_or_commercial_use_ind:
         page: 1
         rect:
         - 151.2550048828125
@@ -280,35 +271,9 @@ fields:
         widget_type: checkbox
         path: F[0].P1[0].CheckBoxA2a[0]
         on_state: '1'
-        caption: Articles for sale or commercial use.
-        x_petey_caption_source: page_choice
-      foreign_household_effects_used_less_than_one_year_ind:
-        page: 1
-        rect:
-        - 289.62200927734375
-        - 673.4810180664062
-        - 299.62200927734375
-        - 683.4810180664062
-        widget_type: checkbox
-        path: F[0].P1[0].CheckBoxB7[0]
-        on_state: '1'
-        caption: Foreign household effects acquired abroad and used less than one
-          year.
-        x_petey_caption_source: page_choice
-      foreign_household_effects_used_more_than_one_year_ind:
-        page: 1
-        rect:
-        - 439.25201416015625
-        - 673.4810180664062
-        - 449.25201416015625
-        - 683.4810180664062
-        widget_type: checkbox
-        path: F[0].P1[0].CheckBoxB8[0]
-        on_state: '1'
-        caption: Foreign household effects acquired abroad and used more than one
-          year.
-        x_petey_caption_source: page_choice
-      firearms_ammunition_ind:
+        caption: Residents
+        x_petey_caption_source: page_text
+      part_iv_articles_subject_to_duty_declaration_firearms_ammunition_ind:
         page: 1
         rect:
         - 25.2549991607666
@@ -318,9 +283,9 @@ fields:
         widget_type: checkbox
         path: F[0].P1[0].CheckBoxA3a[0]
         on_state: '1'
-        caption: Firearms and/or ammunition.
-        x_petey_caption_source: page_choice
-      alcoholic_articles_tobacco_products_ind:
+        caption: (3) Firearms and/or
+        x_petey_caption_source: page_text
+      part_iv_articles_subject_to_duty_declaration_alcoholic_articles_tobacco_products_ind:
         page: 1
         rect:
         - 151.2550048828125
@@ -330,21 +295,9 @@ fields:
         widget_type: checkbox
         path: F[0].P1[0].CheckBoxA4a[0]
         on_state: '1'
-        caption: Alcoholic articles of all types or tobacco products.
-        x_petey_caption_source: page_choice
-      personal_effects_acquired_abroad_ind:
-        page: 1
-        rect:
-        - 289.2539978027344
-        - 708.625
-        - 299.2539978027344
-        - 718.625
-        widget_type: checkbox
-        path: F[0].P1[0].CheckBoxC9[0]
-        on_state: '1'
-        caption: Personal effects acquired abroad.
-        x_petey_caption_source: page_choice
-      fruits_plants_seeds_meats_birds_ind:
+        caption: (4) Alcoholic articles of all
+        x_petey_caption_source: page_text
+      part_iv_articles_subject_to_duty_declaration_fruits_plants_seeds_meats_birds_ind:
         page: 1
         rect:
         - 25.2549991607666
@@ -354,9 +307,9 @@ fields:
         widget_type: checkbox
         path: F[0].P1[0].CheckBoxA5a[0]
         on_state: '1'
-        caption: Fruits, plants, seeds, meats, or birds.
-        x_petey_caption_source: page_choice
-      fish_wildlife_animal_products_ind:
+        caption: (5) Fruits, plants, seeds,
+        x_petey_caption_source: page_text
+      part_iv_articles_subject_to_duty_declaration_fish_wildlife_animal_products_ind:
         page: 1
         rect:
         - 151.2550048828125
@@ -366,9 +319,78 @@ fields:
         widget_type: checkbox
         path: F[0].P1[0].CheckBoxA6a[0]
         on_state: '1'
-        caption: Fish, wildlife, animal products thereof.
-        x_petey_caption_source: page_choice
-      foreign_made_articles_previously_declared_ind:
+        caption: (6) Fish, wildlife, animal
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-05 16:11:19'
+      from:
+      - part_iv_articles_subject_to_duty_declaration_articles_for_account_of_other_person_ind
+      - part_iv_articles_subject_to_duty_declaration_articles_for_sale_or_commercial_use_ind
+      - part_iv_articles_subject_to_duty_declaration_firearms_ammunition_ind
+      - part_iv_articles_subject_to_duty_declaration_alcoholic_articles_tobacco_products_ind
+      - part_iv_articles_subject_to_duty_declaration_fruits_plants_seeds_meats_birds_ind
+      - part_iv_articles_subject_to_duty_declaration_fish_wildlife_animal_products_ind
+    x_petey_identifiers:
+      subject: part_iv_articles_subject_to_duty_declaration
+  part_iv_articles_subject_to_duty_declaration_foreign_household_effects_used:
+    x_petey_id: '1_43'
+    type: category
+    values:
+    - part_iv_articles_subject_to_duty_declaration_foreign_household_effects_used_less_than_one_year_ind
+    - part_iv_articles_subject_to_duty_declaration_foreign_household_effects_used_more_than_one_year_ind
+    widgets:
+      part_iv_articles_subject_to_duty_declaration_foreign_household_effects_used_less_than_one_year_ind:
+        page: 1
+        rect:
+        - 289.62200927734375
+        - 673.4810180664062
+        - 299.62200927734375
+        - 683.4810180664062
+        widget_type: checkbox
+        path: F[0].P1[0].CheckBoxB7[0]
+        on_state: '1'
+      part_iv_articles_subject_to_duty_declaration_foreign_household_effects_used_more_than_one_year_ind:
+        page: 1
+        rect:
+        - 439.25201416015625
+        - 673.4810180664062
+        - 449.25201416015625
+        - 683.4810180664062
+        widget_type: checkbox
+        path: F[0].P1[0].CheckBoxB8[0]
+        on_state: '1'
+        caption: ONLY
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-05 16:11:19'
+      from:
+      - part_iv_articles_subject_to_duty_declaration_foreign_household_effects_used_less_than_one_year_ind
+      - part_iv_articles_subject_to_duty_declaration_foreign_household_effects_used_more_than_one_year_ind
+    x_petey_identifiers:
+      subject: part_iv_articles_subject_to_duty_declaration_foreign_household_effects_used
+  part_iv_articles_subject_to_duty_declaration_2:
+    x_petey_id: '1_44'
+    type: category
+    values:
+    - part_iv_articles_subject_to_duty_declaration_personal_effects_acquired_abroad_ind
+    - part_iv_articles_subject_to_duty_declaration_foreign_made_articles_previously_declared_ind
+    - part_iv_articles_subject_to_duty_declaration_articles_altered_repaired_abroad_ind
+    widgets:
+      part_iv_articles_subject_to_duty_declaration_personal_effects_acquired_abroad_ind:
+        page: 1
+        rect:
+        - 289.2539978027344
+        - 708.625
+        - 299.2539978027344
+        - 718.625
+        widget_type: checkbox
+        path: F[0].P1[0].CheckBoxC9[0]
+        on_state: '1'
+        caption: (9) Personal effects acquired abroad
+        x_petey_caption_source: page_text
+      part_iv_articles_subject_to_duty_declaration_foreign_made_articles_previously_declared_ind:
         page: 1
         rect:
         - 289.2539978027344
@@ -378,11 +400,7 @@ fields:
         widget_type: checkbox
         path: F[0].P1[0].CheckBoxC10[0]
         on_state: '1'
-        caption: Foreign made articles acquired in the United States and taken abroad
-          on this trip or acquired abroad on another trip that was previously declared
-          to CBP
-        x_petey_caption_source: page_choice
-      articles_altered_repaired_abroad_ind:
+      part_iv_articles_subject_to_duty_declaration_articles_altered_repaired_abroad_ind:
         page: 1
         rect:
         - 289.2539978027344
@@ -392,27 +410,15 @@ fields:
         widget_type: checkbox
         path: F[0].P1[0].CheckBoxC11[0]
         on_state: '1'
-        caption: Articles taken abroad for which alterations or repairs were performed
-          abroad.
-        x_petey_caption_source: page_choice
-    label_source: llm
     x_petey_grouping:
       source: group_review
-      when: '2026-10-14 20:40:17'
+      when: '2026-11-05 16:11:19'
       from:
-      - articles_for_account_of_other_person_ind
-      - articles_for_sale_or_commercial_use_ind
-      - foreign_household_effects_used_less_than_one_year_ind
-      - foreign_household_effects_used_more_than_one_year_ind
-      - firearms_ammunition_ind
-      - alcoholic_articles_tobacco_products_ind
-      - personal_effects_acquired_abroad_ind
-      - fruits_plants_seeds_meats_birds_ind
-      - fish_wildlife_animal_products_ind
-      - foreign_made_articles_previously_declared_ind
-      - articles_altered_repaired_abroad_ind
-      name_from: labeler
+      - part_iv_articles_subject_to_duty_declaration_personal_effects_acquired_abroad_ind
+      - part_iv_articles_subject_to_duty_declaration_foreign_made_articles_previously_declared_ind
+      - part_iv_articles_subject_to_duty_declaration_articles_altered_repaired_abroad_ind
     x_petey_identifiers:
+      iteration: '2'
       subject: part_iv_articles_subject_to_duty_declaration
   importer_last_nm:
     x_petey_id: '1_1'
@@ -962,46 +968,45 @@ fields:
     x_petey_identifiers:
       subject: importer_middle_initial
       suffix: nm
-  part6_authorized_agent_ind:
-    x_petey_id: '2_43'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 25.25200080871582
-      - 655.4810180664062
-      - 35.25199890136719
-      - 665.4810180664062
-      widget_type: checkbox
-      path: F[0].P2[0].A_AuthorizedAgent[0]
-    description: PART 6 - CERTIFICATION TO BE COMPLETED BY ALL PERSONS SEEKING FREE
-      ENTRY. I, the undersigned, certify that this declaration is correct and complete.
-      1. "X" One. A. Authorized Agent (From facts obtained from the importer).
-    x_petey_description_source: tooltip
-    label_source: llm
+  part6:
+    x_petey_id: '2_49'
+    type: category
+    values:
+    - part6_authorized_agent_ind
+    - part6_importer_ind
+    widgets:
+      part6_authorized_agent_ind:
+        page: 2
+        rect:
+        - 25.25200080871582
+        - 655.4810180664062
+        - 35.25199890136719
+        - 665.4810180664062
+        widget_type: checkbox
+        path: F[0].P2[0].A_AuthorizedAgent[0]
+        on_state: '1'
+        caption: '"X"'
+        x_petey_caption_source: page_text
+      part6_importer_ind:
+        page: 2
+        rect:
+        - 277.25201416015625
+        - 655.4810180664062
+        - 287.25201416015625
+        - 665.4810180664062
+        widget_type: checkbox
+        path: F[0].P2[0].B_Importer[0]
+        on_state: '1'
+        caption: 1. B. Importer.
+        x_petey_caption_source: tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-05 16:10:44'
+      from:
+      - part6_authorized_agent_ind
+      - part6_importer_ind
     x_petey_identifiers:
-      subject: part6_authorized_agent
-      suffix: ind
-  part6_importer_ind:
-    x_petey_id: '2_44'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 277.25201416015625
-      - 655.4810180664062
-      - 287.25201416015625
-      - 665.4810180664062
-      widget_type: checkbox
-      path: F[0].P2[0].B_Importer[0]
-    description: 1. B. Importer.
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: part6_importer
-      suffix: ind
+      subject: part6
   line1_description_of_merchandise:
     x_petey_id: '2_2'
     type: string
@@ -2065,6 +2070,11 @@ fields:
     x_petey_identifiers:
       subject: part5_agent_last
       suffix: nm
+    x_petey_printed:
+      source: signature_sweep
+      sweep: signature_model_2026-11-09
+      score: 1.0
+      when: '2026-11-09 22:28:51'
   part5_agent_first_nm:
     x_petey_id: '2_39'
     type: string
@@ -2109,6 +2119,11 @@ fields:
     x_petey_identifiers:
       subject: part5_agent_first
       suffix: nm
+    x_petey_printed:
+      source: signature_sweep
+      sweep: signature_model_2026-11-09
+      score: 0.997
+      when: '2026-11-09 22:28:51'
   part5_agent_middle_initial_nm:
     x_petey_id: '2_40'
     type: string

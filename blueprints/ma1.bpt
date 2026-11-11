@@ -1017,46 +1017,41 @@ fields:
     x_petey_identifiers:
       subject: dependent_exemption
       suffix: amt
-  age_65_over_taxpayer_ind:
-    x_petey_id: '1_52'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 155.14599609375
-      - 565.3709716796875
-      - 168.4550018310547
-      - 572.0260009765625
-      widget_type: checkbox
-      path: line 2c taxpayer age 65 or over before 2026
-    description: line 2c taxpayer age 65 or over before 2026
-    x_petey_description_source: tooltip
-    x_petey_retype:
-    - description_from_tooltip
+  age_65_over:
+    x_petey_id: '1_71'
+    type: category
+    values:
+    - age_65_over_taxpayer_ind
+    - age_65_over_spouse_ind
+    widgets:
+      age_65_over_taxpayer_ind:
+        page: 1
+        rect:
+        - 155.14599609375
+        - 565.3709716796875
+        - 168.4550018310547
+        - 572.0260009765625
+        widget_type: checkbox
+        path: line 2c taxpayer age 65 or over before 2026
+        on_state: 'Yes'
+      age_65_over_spouse_ind:
+        page: 1
+        rect:
+        - 209.1820068359375
+        - 565.3270263671875
+        - 222.49099731445312
+        - 571.9819946289062
+        widget_type: checkbox
+        path: line 2c taxpayer's spouse age 65 or over before 2026
+        on_state: 'Yes'
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-08 17:11:17'
+      from:
+      - age_65_over_taxpayer_ind
+      - age_65_over_spouse_ind
     x_petey_identifiers:
-      subject: age_65_over_taxpayer
-      suffix: ind
-  age_65_over_spouse_ind:
-    x_petey_id: '1_53'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 209.1820068359375
-      - 565.3270263671875
-      - 222.49099731445312
-      - 571.9819946289062
-      widget_type: checkbox
-      path: line 2c taxpayer's spouse age 65 or over before 2026
-    description: line 2c taxpayer's spouse age 65 or over before 2026
-    x_petey_description_source: tooltip
-    x_petey_retype:
-    - description_from_tooltip
-    x_petey_identifiers:
-      subject: age_65_over_spouse
-      suffix: ind
+      subject: age_65_over
   age_65_over_total_count:
     x_petey_id: '1_50'
     type: integer
@@ -1098,46 +1093,45 @@ fields:
     x_petey_identifiers:
       subject: age_65_over_exemption
       suffix: amt
-  blindness_taxpayer_ind:
-    x_petey_id: '1_56'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 154.96400451660156
-      - 585.9089965820312
-      - 168.2729949951172
-      - 592.56396484375
-      widget_type: checkbox
-      path: line 2d taxpayer blindness exemption
-    description: line 2d taxpayer blindness exemption
-    x_petey_description_source: tooltip
-    x_petey_retype:
-    - description_from_tooltip
+  blindness:
+    x_petey_id: '1_72'
+    type: category
+    values:
+    - blindness_taxpayer_ind
+    - blindness_spouse_ind
+    widgets:
+      blindness_taxpayer_ind:
+        page: 1
+        rect:
+        - 154.96400451660156
+        - 585.9089965820312
+        - 168.2729949951172
+        - 592.56396484375
+        widget_type: checkbox
+        path: line 2d taxpayer blindness exemption
+        on_state: 'Yes'
+        caption: line 2d taxpayer blindness exemption
+        x_petey_caption_source: tooltip
+      blindness_spouse_ind:
+        page: 1
+        rect:
+        - 209.072998046875
+        - 585.6909790039062
+        - 222.3820037841797
+        - 592.3460083007812
+        widget_type: checkbox
+        path: line 2d taxpayer's spouse blindness exemption
+        on_state: 'Yes'
+        caption: line 2d taxpayer's spouse blindness exemption
+        x_petey_caption_source: tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-08 17:11:17'
+      from:
+      - blindness_taxpayer_ind
+      - blindness_spouse_ind
     x_petey_identifiers:
-      subject: blindness_taxpayer
-      suffix: ind
-  blindness_spouse_ind:
-    x_petey_id: '1_57'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 209.072998046875
-      - 585.6909790039062
-      - 222.3820037841797
-      - 592.3460083007812
-      widget_type: checkbox
-      path: line 2d taxpayer's spouse blindness exemption
-    description: line 2d taxpayer's spouse blindness exemption
-    x_petey_description_source: tooltip
-    x_petey_retype:
-    - description_from_tooltip
-    x_petey_identifiers:
-      subject: blindness_spouse
-      suffix: ind
+      subject: blindness
   blindness_total_count:
     x_petey_id: '1_54'
     type: integer
@@ -1245,6 +1239,30 @@ fields:
     x_petey_identifiers:
       subject: total_exemptions
       suffix: amt
+  taxpayer_s_e_mail_address:
+    x_petey_id: '1_73'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 28.0
+      - 690.24
+      - 257.0
+      - 704.24
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-08 17:11:24'
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-08 17:11:24'
+      geometry: underline
+      name_from: page text (under the line)
+      caption: TAXPAYER’S E-MAIL ADDRESS
+    x_petey_identifiers:
+      subject: taxpayer_s_e_mail_address
   taxpayer_signature_dt:
     x_petey_id: '1_61'
     type: date
@@ -1266,6 +1284,32 @@ fields:
     x_petey_identifiers:
       subject: taxpayer_signature
       suffix: dt
+  p1_text_279_690:
+    x_petey_id: '1_74'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 279.22
+      - 690.24
+      - 527.99
+      - 704.24
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-08 17:11:24'
+    label_source: placeholder
+    needs_review: true
+    x_petey_added:
+      source: field_add
+      when: '2026-11-08 17:11:24'
+      geometry: underline
+      name_from: placeholder
+      caption: /
+    x_petey_identifiers:
+      subject: p1_text_279_690
   spouse_signature_dt:
     x_petey_id: '1_62'
     type: date
@@ -3470,6 +3514,11 @@ fields:
     x_petey_identifiers:
       subject: paid_preparer
       suffix: nm
+    x_petey_printed:
+      source: signature_sweep
+      sweep: signature_model_2026-11-09
+      score: 1.0
+      when: '2026-11-09 22:28:51'
   paid_preparer_ssn_or_ptin:
     x_petey_id: '4_31'
     type: string
