@@ -9,6 +9,11 @@ Three measures, none using any model's scores (petey/docs/RESULTS_LEAKAGE_2026-1
     ltsim     LTSim (Otani et al. 2024): the page's fields (box scaled 0..1, kind) matched by optimal transport,
               element cost 1 - (delta_bbox + delta_label) / 2, delta_bbox = (1 + GIoU) / 2; score exp(-EMD),
               about 0.37 (nothing alike) to 1; blind to shifted or rescaled copies, which SSCD catches  BAR_LTSIM
+    formatting  INFORMATION ONLY, no bar: the page's house style, read from the blank page (fonts by family, size and
+              weight; rule widths; colours and shading; paper, margins, densities), FMT_WEIGHTS blend of the four
+              blocks. A style measure, not a copy test: unrelated office forms in one font score 1.0 on typography
+              (runs/leakage/formatting_2026-11-11/report.md). Reported beside the three so how the measures combine
+              can be decided later.
 
 The bars come from fake revisions of real pages (`field_fakes`, `image_fakes`): what a lightly edited copy scores,
 against what unrelated forms score. Every check run recomputes that calibration so the bars can be re-read.
@@ -165,6 +170,182 @@ def best_ltsim(queries: list, library: list, workers: int = 8) -> tuple[np.ndarr
         with Pool(workers, initializer=_init, initargs=(library,)) as pool:
             res = pool.map(_best_one, queries, chunksize=4)
     return np.array([r[0] for r in res], np.float32), np.array([r[1] for r in res], int)
+
+
+# ---- formatting (information only) ----
+
+FMT_WEIGHTS = {"typography": 0.45, "rules": 0.25, "palette": 0.10, "geometry": 0.20}
+FAMILIES = ["helvetica", "arial", "times", "calibri", "cambria", "garamond", "myriad", "frutiger", "univers", "verdana",
+            "tahoma", "courier", "georgia", "futura", "gill", "optima", "segoe", "franklin", "century", "antiqua",
+            "palatino", "minion", "interstate", "trebuchet", "lucida", "aptos", "roboto", "opensans", "open sans",
+            "lato", "source", "proxima", "avenir", "dejavu", "liberation", "nimbus", "swiss", "dutch", "arimo",
+            "tinos", "gotham", "bookman", "baskerville", "akzidenz", "officina", "meta", "rotis", "corbel", "candara",
+            "constantia", "consolas", "ocr", "barcode", "code39", "free3of9"]
+DINGBAT = re.compile(r"zapf|dingbat|wingding|webding|symbol|msam|marlett", re.I)
+PAPERS = ["letter", "legal", "A4", "other"]
+TEXT_COLOURS, STROKE_COLOURS, SHADES = ("black", "grey", "colour"), ("grey", "colour"), ("light", "mid", "dark", "colour")
+
+
+def font_family(name: str) -> str:
+    """A PDF font name -> its family (subset prefix and foundry variants dropped), as the 11-08 style pass read them."""
+    n = re.sub(r"^[A-Z]{6}\+", "", name or "").lower().replace(" ", "")
+    for f in FAMILIES:
+        if f.replace(" ", "") in n:
+            return {"swiss": "helvetica", "arimo": "arial", "liberation": "arial", "nimbus": "helvetica",
+                    "dutch": "times", "tinos": "times", "opensans": "open sans"}.get(f, f)
+    if DINGBAT.search(n):
+        return "dingbat"
+    return re.split(r"[-,]", n)[0][:20] or "?"
+
+
+def _shade(c) -> Optional[str]:
+    if c is None:
+        return None
+    if max(c) - min(c) >= 0.08:
+        return "colour"
+    g = sum(c) / 3
+    return "white" if g > 0.97 else "light" if g > 0.75 else "mid" if g > 0.35 else "dark"
+
+
+def page_formatting(page) -> dict:
+    """A page's formatting fingerprint from a pymupdf page (widgets baked first, so a flattened form counts its boxes):
+    typo {family|size|style: characters}, tcol {text colour: characters}, rules {width|h/v(d)ashed: length},
+    scol {stroke colour: drawings}, fills {shade: page area}, geom [paper, landscape, left, right, top, bottom text
+    margin (share of the page, to 0.5), text density, rule density]."""
+    W, H = page.rect.width or 612, page.rect.height or 792
+    typo, tcol = {}, {}
+    chars, x0, y0, x1, y1 = 0, W, H, 0, 0
+    for b in page.get_text("dict").get("blocks", []):
+        if b.get("type") != 0:
+            continue
+        for ln in b.get("lines", []):
+            for sp in ln.get("spans", []):
+                t = sp["text"].strip(); n = len(t)
+                if not n:
+                    continue
+                fn = sp["font"].lower()
+                style = ("b" if (sp["flags"] & 16 or re.search(r"bold|black|heavy", fn)) else "") + \
+                        ("i" if (sp["flags"] & 2 or re.search(r"italic|oblique", fn)) else "")
+                k = f"{font_family(sp['font'])}|{round(sp['size'] * 2) / 2:g}|{style}"
+                typo[k] = typo.get(k, 0) + n; chars += n
+                c = sp.get("color", 0); r, g, bl = (c >> 16) & 255, (c >> 8) & 255, c & 255
+                tc = "black" if max(r, g, bl) < 60 else "grey" if max(r, g, bl) - min(r, g, bl) < 20 else "colour"
+                tcol[tc] = tcol.get(tc, 0) + n
+                bb = sp["bbox"]; x0, y0, x1, y1 = min(x0, bb[0]), min(y0, bb[1]), max(x1, bb[2]), max(y1, bb[3])
+    rules, scol, fills = {}, {}, {}
+    n_segs = 0
+
+    def add(d, k, v):
+        d[k] = d.get(k, 0) + v
+    for d in page.get_drawings():
+        w = d.get("width") or 0
+        wb = f"{min(round(w * 4) / 4, 3):g}"
+        dashed = "d" if (d.get("dashes") or "[] 0") not in ("[] 0", "") else ""
+        stroked = d.get("type") in ("s", "fs")
+        if stroked and d.get("color") is not None:
+            add(scol, "colour" if _shade(d["color"]) == "colour" else "grey", 1)
+        fi = d.get("fill")
+        if fi is not None and d.get("type") in ("f", "fs") and _shade(fi) != "white":
+            r = d["rect"]; add(fills, _shade(fi), max(r.width, 0) * max(r.height, 0) / (W * H))
+        for it in d["items"]:
+            if it[0] == "l":
+                p, q = it[1], it[2]
+                if abs(p.y - q.y) < 0.6:
+                    add(rules, f"{wb}|h{dashed}", abs(q.x - p.x)); n_segs += 1
+                elif abs(p.x - q.x) < 0.6:
+                    add(rules, f"{wb}|v{dashed}", abs(q.y - p.y)); n_segs += 1
+                else:
+                    add(rules, f"{wb}|o", ((q.x - p.x) ** 2 + (q.y - p.y) ** 2) ** 0.5)
+            elif it[0] == "re":
+                r = it[1]
+                if r.height < 1.6 and r.width > 3:                       # a thin filled rectangle drawn as a rule
+                    add(rules, f"{min(round(r.height * 4) / 4, 3):g}|h", r.width); n_segs += 1
+                elif r.width < 1.6 and r.height > 3:
+                    add(rules, f"{min(round(r.width * 4) / 4, 3):g}|v", r.height); n_segs += 1
+                elif stroked:
+                    add(rules, f"{wb}|h{dashed}", 2 * r.width); add(rules, f"{wb}|v{dashed}", 2 * r.height); n_segs += 4
+            elif it[0] == "c":
+                add(rules, f"{wb}|c", 1)
+    paper = ("letter" if (round(W), round(H)) in ((612, 792), (792, 612)) else
+             "legal" if 1000 <= max(W, H) <= 1010 else "A4" if abs(W - 595) < 3 or abs(H - 595) < 3 else "other")
+    margins = [max(0, min(0.5, v)) for v in (x0 / W, 1 - x1 / W, y0 / H, 1 - y1 / H)] if chars else [0.5] * 4
+    return {"typo": typo, "tcol": tcol, "rules": {k: round(v, 1) for k, v in rules.items()}, "scol": scol,
+            "fills": {k: round(v, 4) for k, v in fills.items()},
+            "geom": [paper, W > H] + [round(m, 3) for m in margins] + [round(min(chars / 5000, 1), 3),
+                                                                         round(min(n_segs / 500, 1), 3)]}
+
+
+def _unit(X: np.ndarray) -> np.ndarray:
+    n = np.linalg.norm(X, axis=1, keepdims=True)
+    return X / np.where(n > 0, n, 1)
+
+
+def _hist(recs: list[dict], key: str) -> np.ndarray:
+    keys = sorted({k for r in recs for k in r[key]}); ki = {k: i for i, k in enumerate(keys)}
+    X = np.zeros((len(recs), max(len(keys), 1)), np.float32)
+    for i, r in enumerate(recs):
+        for k, v in r[key].items():
+            X[i, ki[k]] = v
+    return _unit(X)
+
+
+class Formatting:
+    """Formatting vectors for a list of page_formatting records; pages are indices into that list. Block scores:
+    cosine for typography, rules and palette; 1 - mean absolute difference for geometry; FMT_WEIGHTS blend."""
+
+    def __init__(self, recs: list[dict]):
+        self.T, self.R = _hist(recs, "typo"), _hist(recs, "rules")
+        self.P = _unit(np.concatenate([_hist(recs, "tcol"), _hist(recs, "scol"), _hist(recs, "fills")], 1))
+        self.G = np.array([[PAPERS.index(r["geom"][0]), float(r["geom"][1])] + [2 * m for m in r["geom"][2:6]] + list(r["geom"][6:8])
+                           for r in recs], np.float32)
+
+    def _geom(self, ga, gb):
+        d = np.abs(ga[..., 2:] - gb[..., 2:]).sum(-1) + (ga[..., 0] != gb[..., 0]) + (ga[..., 1] != gb[..., 1])
+        return 1 - d / 8
+
+    def parts(self, ai, bi, chunk: int = 2000) -> dict[str, np.ndarray]:
+        """Block scores of the pairs (ai[k], bi[k])."""
+        ai, bi = np.asarray(ai, int), np.asarray(bi, int)
+        out = {k: np.zeros(len(ai), np.float32) for k in FMT_WEIGHTS}
+        for s in range(0, len(ai), chunk):
+            a, b = ai[s:s + chunk], bi[s:s + chunk]
+            out["typography"][s:s + chunk] = (self.T[a] * self.T[b]).sum(1)
+            out["rules"][s:s + chunk] = (self.R[a] * self.R[b]).sum(1)
+            out["palette"][s:s + chunk] = (self.P[a] * self.P[b]).sum(1)
+            out["geometry"][s:s + chunk] = self._geom(self.G[a], self.G[b])
+        return out
+
+    def sim(self, ai, bi) -> np.ndarray:
+        return sum(FMT_WEIGHTS[k] * v for k, v in self.parts(ai, bi).items())
+
+    def best(self, Q, T, chunk: int = 512) -> tuple[np.ndarray, np.ndarray]:
+        """Each page in Q: its best formatting score against the pages in T, and which (an index into T)."""
+        Q, T = np.asarray(Q, int), np.asarray(T, int)
+        best, arg = np.zeros(len(Q), np.float32), np.zeros(len(Q), int)
+        for s in range(0, len(Q), chunk):
+            a = Q[s:s + chunk]
+            S = (FMT_WEIGHTS["typography"] * (self.T[a] @ self.T[T].T) + FMT_WEIGHTS["rules"] * (self.R[a] @ self.R[T].T)
+                 + FMT_WEIGHTS["palette"] * (self.P[a] @ self.P[T].T)
+                 + FMT_WEIGHTS["geometry"] * self._geom(self.G[a][:, None, :], self.G[T][None, :, :]))
+            arg[s:s + chunk] = S.argmax(1); best[s:s + chunk] = S.max(1)
+        return best, arg
+
+
+def formatting_pairs(forms: list[str], groups: list, rng, cap: int = 20000) -> dict[str, list[tuple[int, int]]]:
+    """Pairs of pages (indices) for the calibration: sibling pages of one form, other forms of the same format group,
+    and unrelated pages (another form, another group; a page with no group is its own group)."""
+    by_form, by_grp = {}, {}
+    for i, (f, g) in enumerate(zip(forms, groups)):
+        by_form.setdefault(f, []).append(i); by_grp.setdefault(g or f, []).append(i)
+    sib = [(i, j) for ids in by_form.values() for i in ids for j in ids if i < j]
+    grp = [(i, j) for ids in by_grp.values() for i in ids for j in ids if i < j and forms[i] != forms[j]]
+    unrel, n = [], len(forms)
+    while n > 1 and len(unrel) < cap:
+        i, j = rng.randrange(n), rng.randrange(n)
+        if forms[i] != forms[j] and (groups[i] or forms[i]) != (groups[j] or forms[j]):
+            unrel.append((i, j))
+    return {"sibling pages": rng.sample(sib, min(cap, len(sib))), "same format group, other form": rng.sample(grp, min(cap, len(grp))),
+            "unrelated forms": unrel}
 
 
 # ---- fake revisions (the calibration) ----

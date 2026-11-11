@@ -85,3 +85,40 @@ def test_failures_flags_each_measure_at_its_bar():
             {"page": "c__p1", "wording": 0.1, "sscd": None, "ltsim": 0.5}]
     f = {r["page"]: r["failed"] for r in LK.failures(rows)}
     assert f == {"a__p1": ["wording"], "b__p1": ["ltsim"]}
+
+
+FMT_A = {"typo": {"arial|10|": 100, "arial|12|b": 20}, "tcol": {"black": 120}, "rules": {"0.5|h": 500, "0.5|v": 200},
+         "scol": {"grey": 10}, "fills": {}, "geom": ["letter", False, .06, .06, .05, .05, .3, .2]}
+FMT_B = {"typo": {"times|9|": 100}, "tcol": {"colour": 100}, "rules": {"1|h": 300}, "scol": {"colour": 3},
+         "fills": {"light": .1}, "geom": ["A4", True, .1, .1, .1, .1, .5, .1]}
+
+
+def test_formatting_same_is_one_and_unlike_is_low():
+    F = LK.Formatting([FMT_A, FMT_A, FMT_B])
+    assert F.sim([0], [1])[0] == pytest.approx(1, abs=1e-6)
+    parts = F.parts([0], [2])
+    assert parts["typography"][0] == 0 and parts["rules"][0] == 0 and parts["palette"][0] == 0
+    assert 0 <= F.sim([0], [2])[0] < 0.2
+    best, arg = F.best([2], [0, 1])
+    assert best[0] == pytest.approx(F.sim([0], [2])[0], abs=1e-6) and arg[0] in (0, 1)
+    assert sum(LK.FMT_WEIGHTS.values()) == pytest.approx(1)
+
+
+def test_formatting_pairs_kinds():
+    forms = ["f1", "f1", "f2", "f3", "f4"]; groups = ["g", "g", "g", None, None]
+    prs = LK.formatting_pairs(forms, groups, random.Random(0), cap=50)
+    assert prs["sibling pages"] == [(0, 1)]
+    assert sorted(prs["same format group, other form"]) == [(0, 2), (1, 2)]
+    assert all(forms[i] != forms[j] and (groups[i] or forms[i]) != (groups[j] or forms[j]) for i, j in prs["unrelated forms"])
+
+
+def test_page_formatting_reads_fonts_and_rules():
+    pymupdf = pytest.importorskip("pymupdf")
+    doc = pymupdf.open(); page = doc.new_page(width=612, height=792)
+    page.insert_text((72, 100), "Name of applicant", fontname="helv", fontsize=10)
+    page.draw_line((72, 110), (540, 110), width=0.5)
+    r = LK.page_formatting(page)
+    assert r["geom"][0] == "letter" and r["geom"][1] is False
+    assert list(r["typo"]) == ["helvetica|10|"] and r["typo"]["helvetica|10|"] == len("Name of applicant")
+    assert r["rules"]["0.5|h"] == pytest.approx(468, abs=1)
+    assert LK.font_family("ABCDEF+TimesNewRomanPS-BoldMT") == "times" and LK.font_family("Wingdings") == "dingbat"

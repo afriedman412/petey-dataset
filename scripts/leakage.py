@@ -3,14 +3,16 @@ petey/docs/RESULTS_LEAKAGE_2026-11-10.md). Three steps, each cached under runs/l
 new or changed pages:
 
     pages    every validated form's pages with fields: fields (box scaled 0..1, kind) from the current blueprint (the
-             key builder's reader), printed words, the page image (the training export's rendering: widgets baked,
-             144 dpi; the export's JPEG reused when there is one) and its ink by strip      -> cache/pages.json
+             key builder's reader), printed words, the formatting fingerprint (fonts, rules, colours, margins), the
+             page image (the training export's rendering: widgets baked, 144 dpi; the export's JPEG reused when
+             there is one) and its ink by strip                                             -> cache/pages.json
     embed    SSCD vectors (whole page + five strips) for pages without one, and for fake revisions of a sample of
              val / test pages (the calibration). Needs torch: run with ~/.venvs/commonforms/bin/python, or install
              petey-dataset's `embed` extra                                                  -> cache/sscd.npz, sscd_fakes.npz
-    check    every val / test page against every training page by wording, SSCD and LTSim; the fake-revision
-             calibration and the unrelated-forms baseline; a report with review-page links -> runs/leakage/<split>_<date>/
-             Exits 1 when a page crosses a bar or a split page has no SSCD vector yet.
+    check    every val / test page against every training page by wording, SSCD and LTSim, and by formatting
+             (information only, no bar); the fake-revision calibration, the unrelated-forms baseline and the
+             formatting calibration (siblings / same format group / unrelated); a report with review-page links
+             -> runs/leakage/<split>_<date>/.  Exits 1 when a page crosses a bar or a split page has no SSCD vector yet.
 
 Sides: the split file's (default runs/inventory/formats/v2/split.json); validated forms not in it count as train
 when they are scraped (wild__, safe__), as the training export does, else they are left out.
@@ -50,6 +52,11 @@ def link(pid: str) -> str:
 
 def sides(split_path: Path) -> dict[str, str]:
     return json.load(split_path.open())["split"]
+
+
+def groups(split_path: Path) -> dict[str, str]:
+    """Form -> format group, when the split file records one."""
+    return json.load(split_path.open()).get("group", {})
 
 
 def side_of(bid: str, split: dict) -> str | None:
@@ -112,7 +119,8 @@ def _form_pages(job):
                         "fields": [[round((f["rect"][0] - r.x0) / w, 4), round((f["rect"][1] - r.y0) / h, 4),
                                     round((f["rect"][2] - r.x0) / w, 4), round((f["rect"][3] - r.y0) / h, 4), f["kind"]]
                                    for f in fs],
-                        "vocab": LK.vocab(texts[pg]), "ink": [round(x, 5) for x in LK.ink_by_strip(gray)]}
+                        "vocab": LK.vocab(texts[pg]), "ink": [round(x, 5) for x in LK.ink_by_strip(gray)],
+                        "fmt": LK.page_formatting(page)}
         doc.close()
         return bid, out
     except Exception as e:  # noqa
@@ -137,7 +145,7 @@ def cmd_pages(a):
     for bid, p in sorted(forms.items()):
         st = p.stat(); stamp = f"{st.st_mtime_ns}:{st.st_size}"
         old = by_form.get(bid)
-        if old and all(r["stamp"] == stamp for r in old.values()):
+        if old and all(r["stamp"] == stamp and "fmt" in r for r in old.values()):
             continue
         jobs.append((bid, p, stamp, ignored))
     print(f"{len(forms)} validated forms in the split; {len(jobs)} new or changed", flush=True)
@@ -256,6 +264,10 @@ def cmd_check(a):
     lib = [fa(p) for p in train]
     lb, la = LK.best_ltsim([fa(p) for p in query], lib, a.workers)
     print(f"LTSim {time.time() - t:.0f}s", flush=True)
+    # formatting (information only, no bar)
+    allp = train + query
+    FM = LK.Formatting([pages[p]["fmt"] for p in allp])
+    fb, fa_ = FM.best(range(len(train), len(allp)), range(len(train)))
     rows = []
     for i, p in enumerate(query):
         s = sscd.get(p)
@@ -263,12 +275,17 @@ def cmd_check(a):
                      "wording": round(float(wb[i]), 4), "wording_nn": train[wa[i]],
                      "sscd": round(s[0], 4) if s else None, "sscd_nn": s[1] if s else None,
                      "strips": round(s[2], 4) if s and s[2] >= 0 else None, "strips_nn": s[3] if s else None,
-                     "ltsim": round(float(lb[i]), 4), "ltsim_nn": train[la[i]]})
+                     "ltsim": round(float(lb[i]), 4), "ltsim_nn": train[la[i]],
+                     "formatting": round(float(fb[i]), 4), "formatting_nn": train[fa_[i]]})
     fails = LK.failures(rows)
     strips_listed = sorted([r for r in rows if r["strips"] is not None and r["strips"] >= LK.STRIP_LIST], key=lambda r: -r["strips"])
 
     # calibration: fake revisions, and unrelated forms
-    cal = {"sscd_whole": {}, "sscd_strips": {}, "ltsim": {}, "unrelated": {}}
+    cal = {"sscd_whole": {}, "sscd_strips": {}, "ltsim": {}, "unrelated": {}, "formatting": {}}
+    grp = groups(a.split)
+    for name, prs in LK.formatting_pairs([pages[p]["form"] for p in allp], [grp.get(pages[p]["form"]) for p in allp],
+                                         random.Random(13)).items():
+        cal["formatting"][name] = LK.percentiles(FM.sim([x for x, _ in prs], [y for _, y in prs]), (10, 50, 90)) if prs else None
     fz = CACHE / "sscd_fakes.npz"
     if fz.exists():
         z = np.load(fz); ids = [str(x) for x in z["ids"]]
@@ -307,7 +324,7 @@ def cmd_check(a):
     name = f"{a.split.parent.name}_{a.split.stem}_{datetime.date.today().isoformat()}"
     d = OUT / name; d.mkdir(parents=True, exist_ok=True)
     json.dump({"split": str(a.split), "bars": {"wording": LK.BAR_WORDING, "sscd": LK.BAR_SSCD, "ltsim": LK.BAR_LTSIM,
-                                               "strips_listed": LK.STRIP_LIST},
+                                               "strips_listed": LK.STRIP_LIST, "formatting": None},
                "n_train": len(train), "n_query": len(query), "missing_vectors": missing, "failures": fails,
                "strips_listed": strips_listed, "calibration": cal, "rows": rows}, (d / "report.json").open("w"), indent=1)
     (d / "report.md").write_text(report_md(a.split, train, query, rows, fails, strips_listed, missing, cal))
@@ -327,7 +344,8 @@ def report_md(split_path, train, query, rows, fails, strips, missing, cal) -> st
          f"| wording (TF-IDF cosine) | {LK.BAR_WORDING} | {best('wording')} |",
          f"| SSCD, whole page | {LK.BAR_SSCD} | {best('sscd')} |",
          f"| SSCD, strips (listed, never failed) | {LK.STRIP_LIST} | {best('strips')} |",
-         f"| LTSim (fields) | {LK.BAR_LTSIM} | {best('ltsim')} |", ""]
+         f"| LTSim (fields) | {LK.BAR_LTSIM} | {best('ltsim')} |",
+         f"| formatting (house style; information only) | none | {best('formatting')} |", ""]
     if fails:
         L += ["## Over a bar", "", "| page | side | failed | wording | SSCD | LTSim | closest training page (per measure) |", "|---|---|---|---|---|---|---|"]
         for r in sorted(fails, key=lambda r: -max(r[m] or 0 for m in ("wording", "sscd", "ltsim"))):
@@ -349,6 +367,15 @@ def report_md(split_path, train, query, rows, fails, strips, missing, cal) -> st
     L += ["", "Unrelated forms: each sampled val / test page's closest page on another form (percentiles 50 / 90 / 95 / 99 / max):", ""]
     for k, v in cal["unrelated"].items():
         L.append(f"- {k}: {v}")
+    L += ["", "Formatting, what pairs of each kind score (percentiles 10 / 50 / 90; a style measure, not a copy test):", ""]
+    for k, v in cal.get("formatting", {}).items():
+        L.append(f"- {k}: {v}")
+    if rows:
+        top = sorted((r for r in rows if r.get("formatting") is not None), key=lambda r: -r["formatting"])[:15]
+        L += ["", "Closest val / test to training pages by formatting (information only):", "",
+              "| page | formatting | SSCD | wording | closest training page |", "|---|---|---|---|---|"]
+        L += [f"| {link(r['page'])} | {r['formatting']:.3f} | {r['sscd'] if r['sscd'] is not None else 'n/a'} | "
+              f"{r['wording']:.3f} | {link(r['formatting_nn'])} |" for r in top]
     return "\n".join(L) + "\n"
 
 
