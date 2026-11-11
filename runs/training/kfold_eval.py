@@ -40,6 +40,8 @@ def score(name, pids):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--folds", type=int, default=5); ap.add_argument("--cut", type=float, default=0.4)
     ap.add_argument("--no-hybrid", action="store_true")
+    ap.add_argument("--models-dir", default="kfold_models", help="per-fold constants folder under runs/training (kfold_models_v2: key pages + detector boxes)")
+    ap.add_argument("--suffix", default="_hybrid", help="hybrid output suffix (e.g. _hybrid_v2)")
     a = ap.parse_args()
     rows = []; pooled = collections.Counter(); pooled_h = collections.Counter()
     for k in range(a.folds):
@@ -55,9 +57,9 @@ if __name__ == "__main__":
         row = {"fold": k, "pages": len(pids), "predicted": n, "key_fields": c["found_key"], "F1": F, "P": P, "R": R}
         if not a.no_hybrid and n:
             pf = T / f"fold{k}_pids.json"; json.dump(pids, pf.open("w"))
-            subprocess.run([sys.executable, str(T / "hybrid.py"), f"rfdetr_fold{k}", "--models", str(T / "kfold_models" / f"fold{k}"),
-                            "--pids", str(pf), "--suffix", "_hybrid"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            ch, _ = score(f"rfdetr_fold{k}_hybrid", pids); pooled_h += ch
+            subprocess.run([sys.executable, str(T / "hybrid.py"), f"rfdetr_fold{k}", "--models", str(T / a.models_dir / f"fold{k}"),
+                            "--pids", str(pf), "--suffix", a.suffix], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            ch, _ = score(f"rfdetr_fold{k}{a.suffix}", pids); pooled_h += ch
             row.update({"hybrid_F1": f1(ch)[0], "typed": ch["kind_right"] / max(ch["found_hit"], 1),
                         "grouped_F1": (lambda tp, fp, fn: 2 * tp / max(2 * tp + fp + fn, 1))(ch["group_tp"], ch["group_fp"], ch["group_fn"]),
                         "splits_R": ch["split_hit"] / max(ch["split_key"], 1)})
@@ -70,9 +72,9 @@ if __name__ == "__main__":
         comp = collections.defaultdict(collections.Counter)
         for k in range(a.folds):
             pids = folds[str(k)]["test_pids"]
-            shared = [p for p in pids if all((PRED / (d or f"rfdetr_fold{k}_hybrid") / f"{p}.json").exists() for d in base.values())]
+            shared = [p for p in pids if all((PRED / (d or f"rfdetr_fold{k}{a.suffix}") / f"{p}.json").exists() for d in base.values())]
             for lab, d in base.items():
-                comp[lab] += score(d or f"rfdetr_fold{k}_hybrid", shared)[0]
+                comp[lab] += score(d or f"rfdetr_fold{k}{a.suffix}", shared)[0]
         print(f"\non the held-out pages every method predicted ({comp['fold hybrid']['found_key']} key fields, pooled over folds):")
         print(f"  {'method':16s} {'fields F1':>10s} {'typed right':>12s} {'grouped F1':>11s} {'splits R':>9s}")
         for lab, c in comp.items():
@@ -83,4 +85,4 @@ if __name__ == "__main__":
         print(f"\nfields found F1 across folds: mean {statistics.mean(fs):.1%}, sd {statistics.pstdev(fs):.1%}, min {min(fs):.1%}, max {max(fs):.1%}; pooled {f1(pooled)[0]:.1%}")
     if pooled_h:
         print("pooled hybrid report:"); print("\n".join(report(pooled_h)))
-    json.dump(rows, (T / "kfold_results.json").open("w"), indent=1)
+    json.dump(rows, (T / f"kfold_results{a.suffix}.json").open("w"), indent=1)
