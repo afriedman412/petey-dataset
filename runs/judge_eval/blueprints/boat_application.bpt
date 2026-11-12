@@ -140,22 +140,30 @@ fields:
     x_petey_identifiers:
       subject: applicant_name_and_address
       suffix: txt
-  naic_cd:
-    x_petey_id: '1_5'
+  naic_code:
+    x_petey_id: '1_155'
     type: string
     widget:
       page: 1
       rect:
-      - 507.6000061035156
-      - 60.84002685546875
-      - 592.7999877929688
-      - 84.0
+      - 472.32
+      - 68.16
+      - 592.8
+      - 83.04
       widget_type: text
-      path: NAIC CODE
-    label_source: llm
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:17:27'
+      geometry: finder
+      name_from: classifier caption
+      caption: NAIC CODE
+      page_class: other_id
+      entity: insurer
+      finder: step2flat-3
     x_petey_identifiers:
-      subject: naic
-      suffix: cd
+      subject: naic_code
   producer_name_and_address_txt:
     x_petey_id: '1_6'
     type: string
@@ -190,40 +198,29 @@ fields:
     x_petey_identifiers:
       subject: producer_name_and_address
       suffix: txt
-  policy_nbr:
-    x_petey_id: '1_7'
+  policy_number:
+    x_petey_id: '1_156'
     type: string
     widget:
       page: 1
       rect:
-      - 524.0399780273438
-      - 84.96002197265625
-      - 592.7999877929688
-      - 107.760009765625
+      - 472.32
+      - 92.64
+      - 592.8
+      - 107.04
       widget_type: text
-      path: POLICY NUMBER
-    description: POLICY NUMBER
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: policy_number
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: policy_nbr
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number -> nbr'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:17:27'
+      geometry: finder
+      name_from: classifier caption
+      caption: POLICY NUMBER
+      page_class: other_id
+      finder: step2flat-3
     x_petey_identifiers:
-      subject: policy
-      suffix: nbr
+      subject: policy_number
   producer_cd:
     x_petey_id: '1_11'
     type: string
@@ -288,73 +285,6 @@ fields:
     x_petey_identifiers:
       subject: producer_sub
       suffix: cd
-  company_or_plan_cd:
-    x_petey_id: '1_8'
-    type: string
-    semantic_type: business_name
-    widget:
-      page: 1
-      rect:
-      - 277.1679992675781
-      - 108.635009765625
-      - 383.6400146484375
-      - 130.635009765625
-      widget_type: text
-      path: CO/PLAN
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: company_or_plan_code
-        type: string
-        semantic_type: business_name
-        pattern: null
-      to:
-        name: company_or_plan_cd
-        type: string
-        semantic_type: business_name
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: code -> cd'
-    x_petey_identifiers:
-      subject: company_or_plan
-      suffix: cd
-  applicant_home_phone_nbr:
-    x_petey_id: '1_9'
-    type: string
-    semantic_type: phone
-    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
-    widget:
-      page: 1
-      rect:
-      - 436.3659973144531
-      - 108.98199462890625
-      - 538.7449951171875
-      - 130.98199462890625
-      widget_type: text
-      path: HOME PHONE
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: applicant_home_phone_no
-        type: string
-        semantic_type: phone
-        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
-      to:
-        name: applicant_home_phone_nbr
-        type: string
-        semantic_type: phone
-        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: no -> nbr'
-    x_petey_identifiers:
-      subject: applicant_home_phone
-      suffix: nbr
   home_phone_time_of_day:
     x_petey_id: '1_135'
     type: category
@@ -394,38 +324,55 @@ fields:
       name_from: labeler
     x_petey_identifiers:
       subject: home_phone_time_of_day
-  agency_customer_nbr:
-    x_petey_id: '1_14'
+  co_plan:
+    x_petey_id: '1_157'
     type: string
     widget:
       page: 1
       rect:
-      - 91.11740112304688
-      - 134.28302001953125
-      - 243.7220001220703
-      - 154.051025390625
+      - 245.76
+      - 116.16
+      - 384.48
+      - 131.04
       widget_type: text
-      path: AGENCY CUSTOMER ID
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: agency_customer_id
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: agency_customer_nbr
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: id -> nbr'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:17:27'
+      geometry: finder
+      name_from: classifier caption
+      caption: CO/PLAN
+      page_class: other
+      finder: step2flat-3
     x_petey_identifiers:
-      subject: agency_customer
-      suffix: nbr
+      subject: co_plan
+  home_phone:
+    x_petey_id: '1_158'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 385.92
+      - 114.24
+      - 539.52
+      - 131.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:17:27'
+      geometry: finder
+      name_from: classifier caption
+      caption: 'HOME PHONE #'
+      page_class: phone
+      entity: applicant
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: home_phone
   policy_expiration_dt:
     x_petey_id: '1_17'
     type: date
@@ -445,6 +392,32 @@ fields:
     x_petey_identifiers:
       subject: policy_expiration
       suffix: dt
+  business_phone:
+    x_petey_id: '1_160'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    widget:
+      page: 1
+      rect:
+      - 385.92
+      - 138.24
+      - 539.52
+      - 155.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:17:27'
+      geometry: finder
+      name_from: classifier caption
+      caption: 'BUSINESS PHONE #'
+      page_class: phone
+      entity: applicant
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: business_phone
   business_phone_contact_time:
     x_petey_id: '1_136'
     type: category
@@ -484,6 +457,30 @@ fields:
       name_from: labeler
     x_petey_identifiers:
       subject: business_phone_contact_time
+  agency_customer_id:
+    x_petey_id: '1_159'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 19.2
+      - 140.16
+      - 243.84
+      - 155.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:17:27'
+      geometry: finder
+      name_from: classifier caption
+      caption: AGENCY CUSTOMER ID
+      page_class: other_id
+      entity: applicant
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: agency_customer_id
   policy_effective_date:
     x_petey_id: '1_133'
     type: date
@@ -521,40 +518,6 @@ fields:
       record: runs/hand_review/je__boat_application.json
     x_petey_identifiers:
       subject: policy_effective_date
-  applicant_business_phone_nbr:
-    x_petey_id: '1_15'
-    type: string
-    semantic_type: phone
-    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
-    widget:
-      page: 1
-      rect:
-      - 449.9460144042969
-      - 133.16497802734375
-      - 537.8150024414062
-      - 155.16497802734375
-      widget_type: text
-      path: BUS. PHONE
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: applicant_business_phone_no
-        type: string
-        semantic_type: phone
-        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
-      to:
-        name: applicant_business_phone_nbr
-        type: string
-        semantic_type: phone
-        pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: no -> nbr'
-    x_petey_identifiers:
-      subject: applicant_business_phone
-      suffix: nbr
   boat_hull_nbr:
     x_petey_id: '1_19'
     type: string
@@ -607,40 +570,6 @@ fields:
     x_petey_identifiers:
       subject: boat_model
       suffix: yr
-  boat_manufacturer_model_txt:
-    x_petey_id: '1_25'
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 123.23999786376953
-      - 216.96002197265625
-      - 272.760009765625
-      - 239.8800048828125
-      widget_type: text
-      path: MANUFACTURERMODEL
-    description: MANUFACTURER/MODEL
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: boat_manufacturer_model
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: boat_manufacturer_model_txt
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: +_txt (type)'
-    x_petey_identifiers:
-      subject: boat_manufacturer_model
-      suffix: txt
   boat_length_txt:
     x_petey_id: '1_27'
     type: string
@@ -758,58 +687,29 @@ fields:
     x_petey_identifiers:
       subject: boat_present_value
       suffix: amt
-  boat_nm:
-    x_petey_id: '1_32'
+  manufacturer_model:
+    x_petey_id: '1_138'
     type: string
     widget:
       page: 1
       rect:
-      - 66.12000274658203
-      - 240.96002197265625
-      - 135.9600067138672
-      - 263.8800048828125
+      - 47.52
+      - 228.48
+      - 272.64
+      - 239.04
       widget_type: text
-      path: NAME OF BOAT
-    description: NAME OF BOAT
-    x_petey_description_source: tooltip
-    label_source: llm
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:15:31'
+      geometry: finder
+      name_from: classifier caption
+      caption: MANUFACTURER/MODEL
+      page_class: other
+      finder: step2flat-3
     x_petey_identifiers:
-      subject: boat
-      suffix: nm
-  boat_registration_nbr:
-    x_petey_id: '1_33'
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 211.9199981689453
-      - 240.96002197265625
-      - 251.16000366210938
-      - 263.8800048828125
-      widget_type: text
-      path: REGISTRATION NUMBER
-    description: REGISTRATION NUMBER
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: boat_registration_number
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: boat_registration_nbr
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number -> nbr'
-    x_petey_identifiers:
-      subject: boat_registration
-      suffix: nbr
+      subject: manufacturer_model
   boat_hull_identification_nbr:
     x_petey_id: '1_36'
     type: string
@@ -844,40 +744,29 @@ fields:
     x_petey_identifiers:
       subject: boat_hull_identification
       suffix: nbr
-  waters_navigated_txt:
-    x_petey_id: '1_34'
+  waters_navigated:
+    x_petey_id: '1_139'
     type: string
     widget:
       page: 1
       rect:
-      - 432.1199951171875
-      - 240.96002197265625
-      - 517.5599975585938
-      - 263.8800048828125
+      - 368.16
+      - 248.16
+      - 517.44
+      - 263.04
       widget_type: text
-      path: WATERS NAVIGATED
-    description: WATERS NAVIGATED
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: waters_navigated
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: waters_navigated_txt
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: +_txt (type)'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:15:36'
+      geometry: finder
+      name_from: classifier caption
+      caption: WATERS NAVIGATED
+      page_class: free_text
+      finder: step2flat-3
     x_petey_identifiers:
       subject: waters_navigated
-      suffix: txt
   territory_txt:
     x_petey_id: '1_35'
     type: string
@@ -910,106 +799,52 @@ fields:
     x_petey_identifiers:
       subject: territory
       suffix: txt
-  berth_storage_location_txt:
-    x_petey_id: '1_37'
+  name_of_boat:
+    x_petey_id: '1_141'
     type: string
     widget:
       page: 1
       rect:
-      - 104.5199966430664
-      - 264.96002197265625
-      - 395.1600036621094
-      - 287.6400146484375
+      - 19.2
+      - 248.16
+      - 135.84
+      - 263.04
       widget_type: text
-      path: BERTHSTORAGE LOCATION
-    description: BERTH/STORAGE LOCATION
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: berth_storage_location
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: berth_storage_location_txt
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: +_txt (type)'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:15:45'
+      geometry: finder
+      name_from: classifier caption
+      caption: NAME OF BOAT
+      page_class: other
+      finder: step2flat-3
     x_petey_identifiers:
-      subject: berth_storage_location
-      suffix: txt
-  lay_up_period_txt:
-    x_petey_id: '1_39'
+      subject: name_of_boat
+  registration_number:
+    x_petey_id: '1_140'
     type: string
     widget:
       page: 1
       rect:
-      - 446.7860107421875
-      - 268.21697998046875
-      - 543.2119750976562
-      - 284.2640075683594
+      - 137.76
+      - 248.16
+      - 251.04
+      - 263.04
       widget_type: text
-      path: LAY-UP
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: lay_up_period
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: lay_up_period_txt
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: +_txt (type)'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:15:41'
+      geometry: finder
+      name_from: classifier caption
+      caption: REGISTRATION NUMBER
+      page_class: other_id
+      finder: step2flat-3
     x_petey_identifiers:
-      subject: lay_up_period
-      suffix: txt
-  engine_1_manufacturer_model_txt:
-    x_petey_id: '1_41'
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 127.5790023803711
-      - 306.9110107421875
-      - 413.0010070800781
-      - 322.9590148925781
-      widget_type: text
-      path: MANU/MODEL
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: engine1_manufacturer_model
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: engine_1_manufacturer_model_txt
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number split off; +_txt (type)'
-    x_petey_identifiers:
-      block_prefix: engine
-      block_iteration: '1'
-      subject: manufacturer_model
-      suffix: txt
+      subject: registration_number
   engine_1_cost_amt:
     x_petey_id: '1_45'
     type: number
@@ -1181,6 +1016,29 @@ fields:
       block_iteration: '2'
       subject: cost
       suffix: amt
+  other:
+    x_petey_id: '1_147'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 400.32
+      - 392.16
+      - 592.8
+      - 407.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:16:13'
+      geometry: finder
+      name_from: classifier caption
+      caption: OTHER
+      page_class: other
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: other
   engine_2_present_value_amt:
     x_petey_id: '1_55'
     type: number
@@ -1216,42 +1074,29 @@ fields:
       block_iteration: '2'
       subject: present_value
       suffix: amt
-  engine_1_serial_nbr:
-    x_petey_id: '1_40'
+  manufacturer_model_2:
+    x_petey_id: '1_143'
     type: string
     widget:
       page: 1
       rect:
-      - 466.0799865722656
-      - 301.20001220703125
-      - 592.9199829101562
-      - 323.8800048828125
+      - 47.5
+      - 309.13
+      - 413.5
+      - 323.5
       widget_type: text
-      path: SERIAL NUMBER
-    description: SERIAL NUMBER
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: engine1_serial_number
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: engine_1_serial_nbr
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number split off; number -> nbr'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:16:00'
+      geometry: finder
+      name_from: classifier caption
+      caption: MANUFACTURER/MODEL
+      page_class: other
+      finder: step2flat-3
     x_petey_identifiers:
-      block_prefix: engine
-      block_iteration: '1'
-      subject: serial
-      suffix: nbr
+      subject: manufacturer_model_2
   engine_2_manufacturer_model_txt:
     x_petey_id: '1_49'
     type: string
@@ -1286,6 +1131,29 @@ fields:
       block_iteration: '2'
       subject: manufacturer_model
       suffix: txt
+  serial_number_2:
+    x_petey_id: '1_146'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 414.72
+      - 368.16
+      - 592.8
+      - 383.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:16:08'
+      geometry: finder
+      name_from: classifier caption
+      caption: SERIAL NUMBER
+      page_class: other_id
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: serial_number_2
   engine_1_purchased_dt:
     x_petey_id: '1_44'
     type: date
@@ -1323,77 +1191,52 @@ fields:
       block_iteration: '1'
       subject: purchased
       suffix: dt
-  engine_1_other_txt:
-    x_petey_id: '1_43'
-    type: string
-    semantic_type: text
-    widget:
-      page: 1
-      rect:
-      - 423.6000061035156
-      - 324.9599914550781
-      - 592.9199829101562
-      - 347.6400146484375
-      widget_type: text
-      path: OTHER
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: engine1_other_txt
-        type: string
-        semantic_type: text
-        pattern: null
-      to:
-        name: engine_1_other_txt
-        type: string
-        semantic_type: text
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number split off'
-    x_petey_identifiers:
-      block_prefix: engine
-      block_iteration: '1'
-      subject: other
-      suffix: txt
-  engine_2_serial_nbr:
-    x_petey_id: '1_47'
+  other_2:
+    x_petey_id: '1_161'
     type: string
     widget:
       page: 1
       rect:
-      - 466.0799865722656
-      - 361.20001220703125
-      - 592.9199829101562
-      - 383.8800048828125
+      - 400.32
+      - 332.16
+      - 592.8
+      - 347.04
       widget_type: text
-      path: SERIAL NUMBER_2
-    description: SERIAL NUMBER
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: engine2_serial_number
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: engine_2_serial_nbr
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number split off; number -> nbr'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:17:48'
+      geometry: finder
+      name_from: classifier caption
+      caption: OTHER
+      page_class: other
+      finder: step2flat-3
     x_petey_identifiers:
-      block_prefix: engine
-      block_iteration: '2'
-      subject: serial
-      suffix: nbr
+      subject: other_2
+  horsepower:
+    x_petey_id: '1_144'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 19.2
+      - 332.64
+      - 63.84
+      - 347.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:16:00'
+      geometry: finder
+      name_from: classifier caption
+      caption: HORSEPOWER
+      page_class: number
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: horsepower
   engine_2_purchased_dt:
     x_petey_id: '1_53'
     type: date
@@ -1431,41 +1274,6 @@ fields:
       block_iteration: '2'
       subject: purchased
       suffix: dt
-  engine_2_other_txt:
-    x_petey_id: '1_51'
-    type: string
-    semantic_type: text
-    widget:
-      page: 1
-      rect:
-      - 423.6000061035156
-      - 384.9599914550781
-      - 592.9199829101562
-      - 407.6400146484375
-      widget_type: text
-      path: OTHER_2
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: engine2_other_txt
-        type: string
-        semantic_type: text
-        pattern: null
-      to:
-        name: engine_2_other_txt
-        type: string
-        semantic_type: text
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number split off'
-    x_petey_identifiers:
-      block_prefix: engine
-      block_iteration: '2'
-      subject: other
-      suffix: txt
   trailer_model_yr:
     x_petey_id: '1_58'
     type: string
@@ -1484,74 +1292,29 @@ fields:
     x_petey_identifiers:
       subject: trailer_model
       suffix: yr
-  trailer_manufacturer_model_txt:
-    x_petey_id: '1_56'
+  serial_number_3:
+    x_petey_id: '1_148'
     type: string
     widget:
       page: 1
       rect:
-      - 123.23999786376953
-      - 421.20001220703125
-      - 229.55999755859375
-      - 443.6400146484375
+      - 231.36
+      - 428.16
+      - 344.64
+      - 443.04
       widget_type: text
-      path: MANUFACTURERMODEL_2
-    description: MANUFACTURER/MODEL
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: trailer_manufacturer_model
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: trailer_manufacturer_model_txt
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: +_txt (type)'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:16:21'
+      geometry: finder
+      name_from: classifier caption
+      caption: SERIAL NUMBER
+      page_class: other_id
+      finder: step2flat-3
     x_petey_identifiers:
-      subject: trailer_manufacturer_model
-      suffix: txt
-  trailer_serial_nbr:
-    x_petey_id: '1_57'
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 282.4800109863281
-      - 421.20001220703125
-      - 344.760009765625
-      - 443.6400146484375
-      widget_type: text
-      path: SERIAL NUMBER_3
-    description: SERIAL NUMBER
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: trailer_serial_number
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: trailer_serial_nbr
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number -> nbr'
-    x_petey_identifiers:
-      subject: trailer_serial
-      suffix: nbr
+      subject: serial_number_3
   trailer_axles_cnt:
     x_petey_id: '1_59'
     type: integer
@@ -1620,6 +1383,52 @@ fields:
     x_petey_identifiers:
       subject: trailer_purchased
       suffix: dt
+  manufacturer_model_3:
+    x_petey_id: '1_149'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 47.5
+      - 429.12
+      - 229.75
+      - 443.5
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:16:21'
+      geometry: finder
+      name_from: classifier caption
+      caption: MANUFACTURER/MODEL
+      page_class: other
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: manufacturer_model_3
+  date_purchased:
+    x_petey_id: '1_162'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 1
+      rect:
+      - 529.38
+      - 429.21
+      - 593.75
+      - 444.84
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:17:48'
+      geometry: selection
+      name_from: classifier caption
+      caption: DATE PURCHASED
+      page_class: date
+    x_petey_identifiers:
+      subject: date_purchased
   hull_coverage_limit_amt:
     x_petey_id: '1_62'
     type: number
@@ -1972,6 +1781,29 @@ fields:
     x_petey_identifiers:
       subject: portable_accessories_deductible
       suffix: amt
+  premium:
+    x_petey_id: '1_153'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 234.72
+      - 504.96
+      - 305.28
+      - 515.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:16:55'
+      geometry: finder
+      name_from: classifier caption
+      caption: PREMIUM
+      page_class: money
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: premium
   other_coverage_1_description_txt:
     x_petey_id: '1_82'
     type: string
@@ -2028,6 +1860,29 @@ fields:
       block_iteration: '1'
       subject: coverage_limit
       suffix: amt
+  deductible:
+    x_petey_id: '1_152'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 465.12
+      - 504.96
+      - 521.28
+      - 515.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:16:51'
+      geometry: finder
+      name_from: classifier caption
+      caption: DEDUCTIBLE
+      page_class: money
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: deductible
   other_coverage_1_premium_amt:
     x_petey_id: '1_84'
     type: number
@@ -2153,6 +2008,30 @@ fields:
       block_iteration: '2'
       subject: premium
       suffix: amt
+  p1_text_401_525:
+    x_petey_id: '1_151'
+    type: string
+    semantic_type: text
+    widget:
+      page: 1
+      rect:
+      - 401.25
+      - 525.19
+      - 463.13
+      - 537.69
+      widget_type: text
+      path: null
+    label_source: placeholder
+    needs_review: true
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:16:47'
+      geometry: selection
+      name_from: placeholder
+      caption: $
+      page_class: money
+    x_petey_identifiers:
+      subject: p1_text_401_525
   other_coverage_2_description_txt:
     x_petey_id: '1_88'
     type: string
@@ -2207,23 +2086,28 @@ fields:
     x_petey_identifiers:
       subject: credit
       suffix: amt
-  total_premium_amt:
-    x_petey_id: '1_90'
-    type: number
-    semantic_type: money
+  total:
+    x_petey_id: '1_150'
+    type: string
     widget:
       page: 1
       rect:
-      - 567.5999755859375
-      - 516.9599609375
-      - 592.9199829101562
-      - 539.6400146484375
+      - 531.25
+      - 523.94
+      - 592.5
+      - 538.31
       widget_type: text
-      path: TOTAL
-    label_source: llm
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:16:47'
+      geometry: selection
+      name_from: classifier caption
+      caption: TOTAL
+      page_class: money
     x_petey_identifiers:
-      subject: total_premium
-      suffix: amt
+      subject: total
   other_coverages_and_endorsements_to_apply_txt:
     x_petey_id: '1_94'
     type: string
@@ -2368,150 +2252,6 @@ fields:
       name_from: labeler
     x_petey_identifiers:
       subject: billing_plan
-  additional_interest_1_name_and_address_txt:
-    x_petey_id: '1_104'
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 154.8000030517578
-      - 661.2000122070312
-      - 488.760009765625
-      - 683.8800048828125
-      widget_type: text
-      path: NAME AND ADDRESS
-    description: NAME AND ADDRESS
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 13:43:13'
-      from:
-        name: additional_interest_1_name_and_address_txt
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: additional_interest_1_name_and_address_txt
-        type: string
-        semantic_type: name_and_address
-        pattern: null
-      record: petey/semantic_types.py
-      by: claude
-      kind: type
-      why: 'a name with its mailing address in one box: the new name_and_address semantic
-        type (Andrew, 2026-10-16)'
-    semantic_type: name_and_address
-    x_petey_identifiers:
-      block_prefix: additional_interest
-      block_iteration: '1'
-      subject: name_and_address
-      suffix: txt
-  additional_interest_1_loan_nbr:
-    x_petey_id: '1_105'
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 536.760009765625
-      - 661.2000122070312
-      - 592.9199829101562
-      - 683.8800048828125
-      widget_type: text
-      path: LOAN NUMBER
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: additional_interest_1_loan_number
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: additional_interest_1_loan_nbr
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number -> nbr'
-    x_petey_identifiers:
-      block_prefix: additional_interest
-      block_iteration: '1'
-      subject: loan
-      suffix: nbr
-  additional_interest_2_name_and_address_txt:
-    x_petey_id: '1_107'
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 154.8000030517578
-      - 684.9600219726562
-      - 488.760009765625
-      - 707.6400146484375
-      widget_type: text
-      path: NAME AND ADDRESS_2
-    description: NAME AND ADDRESS
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 13:43:13'
-      from:
-        name: additional_interest_2_name_and_address_txt
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: additional_interest_2_name_and_address_txt
-        type: string
-        semantic_type: name_and_address
-        pattern: null
-      record: petey/semantic_types.py
-      by: claude
-      kind: type
-      why: 'a name with its mailing address in one box: the new name_and_address semantic
-        type (Andrew, 2026-10-16)'
-    semantic_type: name_and_address
-    x_petey_identifiers:
-      block_prefix: additional_interest
-      block_iteration: '2'
-      subject: name_and_address
-      suffix: txt
-  additional_interest_2_loan_nbr:
-    x_petey_id: '1_108'
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 536.760009765625
-      - 684.9600219726562
-      - 592.9199829101562
-      - 707.6400146484375
-      widget_type: text
-      path: LOAN NUMBER_2
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 13:07:50'
-      from:
-        name: additional_interest_2_loan_number
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: additional_interest_2_loan_nbr
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number -> nbr'
-    x_petey_identifiers:
-      block_prefix: additional_interest
-      block_iteration: '2'
-      subject: loan
-      suffix: nbr
   underwriting_hull_nbr:
     x_petey_id: '1_109'
     type: string
@@ -6672,6 +6412,29 @@ fields:
       why: split into YES / NO boxes as the page lays them out
     x_petey_identifiers:
       subject: other_insurance_with_company
+  remarks:
+    x_petey_id: '2_127'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 19.2
+      - 428.16
+      - 467.04
+      - 491.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:18:25'
+      geometry: finder
+      name_from: classifier caption
+      caption: REMARKS
+      page_class: free_text
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: remarks
   arson_conviction:
     x_petey_id: '2_110'
     type: category
@@ -6791,30 +6554,6 @@ fields:
       - attachment_inspection_ind
     x_petey_identifiers:
       subject: attachment
-  inspection_2:
-    x_petey_id: '2_113'
-    type: string
-    widget:
-      page: 2
-      rect:
-      - 523.7
-      - 480.8
-      - 593.5
-      - 491.5
-      widget_type: text
-      path: null
-    label_source: page_caption
-    x_petey_added:
-      source: office_sweep
-      when: '2026-11-01 13:48:49'
-      geometry: 'selection; office sweep: candidate finder'
-      name_from: page text (left of the box)
-      caption: INSPECTION
-      page_class: none
-      finder: step2flat-3
-      sweep: office_use_2026-11-01
-    x_petey_identifiers:
-      subject: inspection_2
   attachments_ind:
     x_petey_id: '2_125'
     type: boolean
@@ -6875,6 +6614,30 @@ fields:
     x_petey_identifiers:
       subject: attachment_inspection_note
       suffix: txt
+  for_company_use_only:
+    x_petey_id: '2_128'
+    type: string
+    semantic_type: business_name
+    widget:
+      page: 2
+      rect:
+      - 19.2
+      - 500.16
+      - 467.04
+      - 515.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:18:25'
+      geometry: finder
+      name_from: classifier caption
+      caption: FOR COMPANY USE ONLY
+      page_class: free_text
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: for_company_use_only
   for_company_use_only_ind:
     x_petey_id: '2_115'
     type: boolean
@@ -6924,86 +6687,6 @@ fields:
       sweep: office_use_2026-11-01
     x_petey_identifiers:
       subject: inspection
-  binder_signature:
-    x_petey_id: '2_117'
-    type: string
-    widget:
-      page: 2
-      rect:
-      - 106.6
-      - 516.8
-      - 593.5
-      - 527.5
-      widget_type: text
-      path: null
-    x_petey_printed:
-      source: office_sweep
-      when: '2026-11-01 13:48:49'
-    label_source: classifier_caption
-    x_petey_added:
-      source: office_sweep
-      when: '2026-11-01 13:48:49'
-      geometry: 'selection; office sweep: candidate finder'
-      name_from: classifier caption
-      caption: BINDER/SIGNATURE
-      page_class: none
-      finder: step2flat-3
-      sweep: office_use_2026-11-01
-    x_petey_identifiers:
-      suffix: signature
-      subject: binder
-  binder_signature_2:
-    x_petey_id: '2_118'
-    type: string
-    widget:
-      page: 2
-      rect:
-      - 18.0
-      - 528.5
-      - 54.08
-      - 540.0
-      widget_type: text
-      path: null
-    x_petey_printed:
-      source: office_sweep
-      when: '2026-11-01 13:48:49'
-    label_source: page_caption
-    x_petey_added:
-      source: office_sweep
-      when: '2026-11-01 13:48:49'
-      geometry: 'finder; office sweep: candidate finder'
-      name_from: page text (above the box)
-      caption: BINDER/SIGNATURE
-      finder: step2flat-3
-      sweep: office_use_2026-11-01
-    x_petey_identifiers:
-      iteration: '2'
-      suffix: signature
-      subject: binder
-  insurance_binder:
-    x_petey_id: '2_119'
-    type: string
-    widget:
-      page: 2
-      rect:
-      - 115.7
-      - 529.0
-      - 150.2
-      - 539.0
-      widget_type: text
-      path: null
-    label_source: classifier_caption
-    x_petey_added:
-      source: office_sweep
-      when: '2026-11-01 13:48:49'
-      geometry: 'selection; office sweep: candidate finder'
-      name_from: classifier caption
-      caption: INSURANCE BINDER
-      page_class: none
-      finder: step2flat-3
-      sweep: office_use_2026-11-01
-    x_petey_identifiers:
-      subject: insurance_binder
   binder_effective_dt:
     x_petey_id: '2_102'
     type: date
@@ -7188,29 +6871,6 @@ fields:
       sweep: office_use_2026-11-01
     x_petey_identifiers:
       subject: coverage_is_not_bound
-  subject_to_verification_adjustment_when_necessary:
-    x_petey_id: '2_124'
-    type: string
-    widget:
-      page: 2
-      rect:
-      - 458.94
-      - 593.89
-      - 594.0
-      - 600.0
-      widget_type: text
-      path: null
-    label_source: page_caption
-    x_petey_added:
-      source: office_sweep
-      when: '2026-11-01 13:48:49'
-      geometry: 'finder; office sweep: candidate finder'
-      name_from: page text (left of the box)
-      caption: SUBJECT TO VERIFICATION AND ADJUSTMENT, WHEN NECESSARY, BY THE COMPANY
-      finder: step2flat-3
-      sweep: office_use_2026-11-01
-    x_petey_identifiers:
-      subject: subject_to_verification_adjustment_when_necessary
   applicant_signature:
     x_petey_id: '2_107'
     type: string
@@ -7677,6 +7337,75 @@ fields:
     description: LAY-UP PERIOD
     x_petey_identifiers:
       subject: lay_up_storage
+  berth_storage_location:
+    x_petey_id: '1_154'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 19.2
+      - 272.16
+      - 395.04
+      - 287.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:17:04'
+      geometry: finder
+      name_from: classifier caption
+      caption: BERTH/STORAGE LOCATION
+      page_class: free_text
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: berth_storage_location
+  lay_up_period:
+    x_petey_id: '1_142'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 396.96
+      - 272.16
+      - 546.24
+      - 287.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:15:49'
+      geometry: finder
+      name_from: classifier caption
+      caption: LAY-UP PERIOD
+      page_class: other
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: lay_up_period
+  serial_number:
+    x_petey_id: '1_145'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 414.72
+      - 308.16
+      - 592.8
+      - 323.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:16:05'
+      geometry: finder
+      name_from: classifier caption
+      caption: SERIAL NUMBER
+      page_class: other_id
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: serial_number
   engine_1_fuel_type:
     x_petey_id: '1_42'
     type: category
@@ -8016,6 +7745,53 @@ fields:
       - additional_interest_1_type::loss_payee
     x_petey_identifiers:
       subject: additional_interest_1_type
+  loan_number:
+    x_petey_id: '1_163'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 490.56
+      - 668.16
+      - 592.8
+      - 683.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:18:00'
+      geometry: finder
+      name_from: classifier caption
+      caption: LOAN NUMBER
+      page_class: other_id
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: loan_number
+  name_address:
+    x_petey_id: '1_164'
+    type: string
+    semantic_type: name_and_address
+    widget:
+      page: 1
+      rect:
+      - 90.72
+      - 672.48
+      - 488.64
+      - 683.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:18:00'
+      geometry: finder
+      name_from: classifier caption
+      caption: NAME AND ADDRESS
+      page_class: address_block
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: name_address
   additional_interest_2_type:
     x_petey_id: '1_106'
     type: category
@@ -8055,6 +7831,53 @@ fields:
       - additional_interest_2_type::loss_payee
     x_petey_identifiers:
       subject: additional_interest_2_type
+  loan_number_2:
+    x_petey_id: '1_165'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 490.56
+      - 692.16
+      - 592.8
+      - 707.04
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:18:00'
+      geometry: finder
+      name_from: classifier caption
+      caption: LOAN NUMBER
+      page_class: other_id
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: loan_number_2
+  name_address_2:
+    x_petey_id: '1_166'
+    type: string
+    semantic_type: name_and_address
+    widget:
+      page: 1
+      rect:
+      - 90.75
+      - 693.1
+      - 489.0
+      - 707.5
+      widget_type: text
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-12 13:18:00'
+      geometry: finder
+      name_from: classifier caption
+      caption: NAME AND ADDRESS
+      page_class: address_block
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: name_address_2
   boat_used_for_waterskiing:
     x_petey_id: '2_84'
     type: category

@@ -1066,12 +1066,15 @@ fields:
       finder: step2flat-3
       jev_is_field: 0.95
     x_petey_id: '64'
-  p4_o1:
+  group_p4_3:
+    x_petey_id: '4_8'
     type: category
     values:
     - opt1
+    - p4_f29
     - opt2
     - opt3
+    - non_conforming_ind
     - opt4
     widgets:
       opt1:
@@ -1083,6 +1086,19 @@ fields:
         - 502.56
         widget_type: checkbox
         path: null
+        caption: 0wner(s) & Agent (if applicable)
+        x_petey_caption_source: page_text
+      p4_f29:
+        page: 4
+        rect:
+        - 351.36
+        - 495.84
+        - 358.56
+        - 503.52
+        widget_type: checkbox
+        path: null
+        caption: CLASSIFICATION
+        x_petey_caption_source: page_text
       opt2:
         page: 4
         rect:
@@ -1092,6 +1108,8 @@ fields:
         - 513.6
         widget_type: checkbox
         path: null
+        caption: CERTIFICATE
+        x_petey_caption_source: page_text
       opt3:
         page: 4
         rect:
@@ -1101,6 +1119,19 @@ fields:
         - 525.12
         widget_type: checkbox
         path: null
+        caption: Complete Inventory of Proposed Structl.lres
+        x_petey_caption_source: page_text
+      non_conforming_ind:
+        page: 4
+        rect:
+        - 348.25
+        - 517.59
+        - 357.5
+        - 526.84
+        widget_type: checkbox
+        path: null
+        caption: non-conforming
+        x_petey_caption_source: page_text
       opt4:
         page: 4
         rect:
@@ -1110,32 +1141,21 @@ fields:
         - 536.16
         widget_type: checkbox
         path: null
-    x_petey_geometry:
-      source: finder
-      finder: step2flat-3
-      jev_is_field:
-      - 0.92
-      - 0.88
-      - 0.95
-      - 0.96
-    x_petey_id: '65'
-  p4_f29:
-    type: boolean
-    widget:
-      page: 4
-      rect:
-      - 351.36
-      - 495.84
-      - 358.56
-      - 503.52
-      widget_type: checkbox
-      path: null
-    semantic_type: indicator
-    x_petey_geometry:
-      source: finder
-      finder: step2flat-3
-      jev_is_field: 0.91
-    x_petey_id: '66'
+        caption: Applicant's Certification
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-11 23:36:49'
+      from:
+      - p4_o1::opt1
+      - p4_f29
+      - p4_o1::opt2
+      - p4_o1::opt3
+      - non_conforming_ind
+      - p4_o1::opt4
+    x_petey_identifiers:
+      iteration: '3'
+      subject: group_p4
   p4_f30:
     type: string
     widget:
@@ -1206,23 +1226,43 @@ fields:
     x_petey_printed:
       source: signature_sweep
       when: '2026-10-31 15:52:20'
-  p4_f34:
-    type: boolean
-    widget:
-      page: 4
-      rect:
-      - 220.8
-      - 611.52
-      - 228.0
-      - 619.68
-      widget_type: checkbox
-      path: null
-    semantic_type: indicator
-    x_petey_geometry:
-      source: finder
-      finder: step2flat-3
-      jev_is_field: 0.97
-    x_petey_id: '71'
+  group_p4:
+    x_petey_id: '4_6'
+    type: category
+    values:
+    - p4_f34
+    - designee_ind
+    widgets:
+      p4_f34:
+        page: 4
+        rect:
+        - 220.8
+        - 611.52
+        - 228.0
+        - 619.68
+        widget_type: checkbox
+        path: null
+        caption: CDP COMPLIANCE
+        x_petey_caption_source: page_text
+      designee_ind:
+        page: 4
+        rect:
+        - 219.75
+        - 622.21
+        - 228.75
+        - 631.96
+        widget_type: checkbox
+        path: null
+        caption: or Designee
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-11 23:36:38'
+      from:
+      - p4_f34
+      - designee_ind
+    x_petey_identifiers:
+      subject: group_p4
   p4_f35:
     type: string
     widget:
@@ -1287,25 +1327,30 @@ fields:
       finder: step2flat-3
       jev_is_field: 0.8
     x_petey_id: '75'
-  p4_f39:
+  signature_of_county_engineer_designee:
+    x_petey_id: '4_4'
     type: string
     widget:
       page: 4
       rect:
-      - 444.48
-      - 648.48
-      - 595.2
-      - 690.72
+      - 445.63
+      - 651.09
+      - 588.13
+      - 662.96
       widget_type: text
       path: null
-    x_petey_geometry:
-      source: finder
-      finder: step2flat-3
-      jev_is_field: 0.96
-    x_petey_id: '76'
     x_petey_printed:
-      source: signature_sweep
-      when: '2026-10-31 15:52:20'
+      source: field_add
+      when: '2026-11-11 23:36:24'
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-11 23:36:24'
+      geometry: selection
+      name_from: page text (left of the box)
+      caption: Signature of County Engineer or Designee
+    x_petey_identifiers:
+      subject: signature_of_county_engineer_designee
   p4_o2:
     type: category
     values:
@@ -1337,6 +1382,28 @@ fields:
       - 0.94
       - 0.96
     x_petey_id: '77'
+  date:
+    x_petey_id: '4_5'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 4
+      rect:
+      - 445.92
+      - 664.22
+      - 587.52
+      - 674.64
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-11 23:36:24'
+      geometry: underline
+      name_from: page text (left of the box)
+      caption: Date
+    x_petey_identifiers:
+      subject: date
   p4_f40:
     type: string
     widget:
@@ -1369,25 +1436,6 @@ fields:
       finder: step2flat-3
       jev_is_field: 0.97
     x_petey_id: '79'
-  p4_f42:
-    type: string
-    widget:
-      page: 4
-      rect:
-      - 428.64
-      - 693.12
-      - 595.68
-      - 732.96
-      widget_type: text
-      path: null
-    x_petey_geometry:
-      source: finder
-      finder: step2flat-3
-      jev_is_field: 0.93
-    x_petey_id: '80'
-    x_petey_printed:
-      source: signature_sweep
-      when: '2026-10-31 15:52:20'
   p4_f43:
     type: string
     widget:
@@ -1407,23 +1455,44 @@ fields:
     x_petey_printed:
       source: signature_sweep
       when: '2026-10-31 15:52:20'
-  p4_f44:
-    type: boolean
-    widget:
-      page: 4
-      rect:
-      - 219.84
-      - 704.16
-      - 227.04
-      - 711.84
-      widget_type: checkbox
-      path: null
-    semantic_type: indicator
-    x_petey_geometry:
-      source: finder
-      finder: step2flat-3
-      jev_is_field: 0.97
-    x_petey_id: '82'
+  group_p4_2:
+    x_petey_id: '4_7'
+    type: category
+    values:
+    - p4_f44
+    - ono_ind
+    widgets:
+      p4_f44:
+        page: 4
+        rect:
+        - 219.84
+        - 704.16
+        - 227.04
+        - 711.84
+        widget_type: checkbox
+        path: null
+        caption: APPROVED FOR NEW
+        x_petey_caption_source: page_text
+      ono_ind:
+        page: 4
+        rect:
+        - 219.0
+        - 714.59
+        - 228.25
+        - 723.84
+        widget_type: checkbox
+        path: null
+        caption: ONO
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-11 23:36:38'
+      from:
+      - p4_f44
+      - ono_ind
+    x_petey_identifiers:
+      iteration: '2'
+      subject: group_p4
   p4_f45:
     type: string
     widget:
@@ -1440,6 +1509,28 @@ fields:
       finder: step2flat-3
       jev_is_field: 0.92
     x_petey_id: '83'
+  comments:
+    x_petey_id: '4_3'
+    type: string
+    semantic_type: text
+    widget:
+      page: 4
+      rect:
+      - 320.0
+      - 717.96
+      - 589.38
+      - 730.46
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-11 23:36:07'
+      geometry: selection
+      name_from: page text (left of the box)
+      caption: Comments
+    x_petey_identifiers:
+      subject: comments
   p5_f1:
     type: string
     widget:
@@ -1505,10 +1596,9 @@ fields:
       jev_is_field: 0.96
     x_petey_id: '87'
     x_petey_printed:
-      source: signature_sweep
-      sweep: signature_model_2026-11-09
-      score: 0.998
-      when: '2026-11-09 22:28:51'
+      source: signature_judge
+      when: '2026-11-11 22:45:49'
+      checked: gold_marks_sheet 2026-11-11
   p5_f5:
     type: string
     widget:
@@ -1854,6 +1944,7 @@ fields:
     x_petey_printed:
       source: signature_sweep
       when: '2026-10-31 15:52:20'
+      checked: gold_unmarks_sheet 2026-11-11
   p6_f14:
     type: string
     widget:
