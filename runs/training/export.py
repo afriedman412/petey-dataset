@@ -29,7 +29,7 @@ A rerun skips pages already in the labels file (by page, so a changed decide.jso
     PYTHONPATH=.:acquisition venv/bin/python <petey-dataset>/runs/training/export.py [wild|ours] [--workers 6]
         [--limit N] [--probe]        --probe: no decide.json yet, take the first N screened forms whole
 """
-import argparse, collections, json, random, sys, time
+import argparse, collections, json, os, random, sys, time
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -40,7 +40,7 @@ SP = Path(__file__).parent
 WR = D.RUNS / "inventory" / "wild_review"
 INV = D.RUNS / "inventory" / "formats" / "v2"
 ACQ = D.RUNS / "acquisition"
-OUT = D.RUNS / "training" / "v1"
+OUT = D.RUNS / "training" / os.environ.get("TRAINING_SET", "v1")   # v2 (2026-11-12): the bulk forms + the cleaned labels
 DPI = 144
 SCALE = DPI / 72
 JPEG_Q = 85
@@ -191,7 +191,7 @@ def ours_jobs(limit, test_side=False):
     rng = random.Random(SEED)
     out, skipped = [], collections.Counter()
     for bid, p in sorted(validated_forms().items()):
-        side = split.get(bid) or ("train" if bid.startswith(("wild__", "safe__")) else None)
+        side = split.get(bid) or ("train" if bid.startswith(("wild__", "safe__", "bulk__")) else None)
         if side not in ("train", "val") and not (test_side and side == "test"):
             skipped["test side" if side == "test" else "not in the split"] += 1
             continue

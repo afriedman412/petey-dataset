@@ -95,6 +95,9 @@ def _set_of(bid: str, business: set, gov: set) -> Optional[str]:
         return "first batch"
     if bid.startswith("lib__"):
         return "library"
+    # scraped forms Andrew validated (Andrew, 2026-11-12: "lets give them sides"): their val / test pages are scored
+    if bid.startswith(("bulk__", "wild__", "safe__")):
+        return "scraped"
     return None
 
 

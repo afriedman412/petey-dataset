@@ -24,4 +24,20 @@ Back home: `/data/out/predictions/` and each arm's `log.txt` + `run.json` into
 `petey-dataset/runs/benchmark/predictions/` and `runs/training/remote_out/`, then `cut_and_score.py` picks the cut on
 the val side and scores the test side once per arm with `eval/benchmark_score.py`.
 
+## Training set v2 (2026-11-12)
+
+A second set beside v1, chosen with `TRAINING_SET=v2` for export.py, coco.py and test_pages.py (v1 stays the default).
+v2's own pages (your forms, the key pages) are exported fresh; its scraped pages are v1's, filtered
+(`bulk_screen_2026-11-12/wild_v2.py`), and `v2/images/wild` is a relative link to `../../v1/images/wild`, so the painted
+images on the box serve both sets. Build the COCO files at home (coco.py reads the screen's decide.json), then:
+
+    COPYFILE_DISABLE=1 tar czf v2.tgz v2        # from runs/training: 1.2 GB, the link travels as a link
+    scp v2.tgz <box>:/data/ && ssh <box> 'cd /data && tar xzf v2.tgz'
+    scp remote/v2_both.sh <box>:~ && ssh <box> 'nohup ~/v2_both.sh > /data/out/v2_both.nohup 2>&1 < /dev/null &'
+
+`v2_both.sh` trains the both arm from COCO weights at 1120 px (the L4's settings), predicts the new model and the
+previous COCO-start model on `v2/key_pages`, then stops the box 45 minutes later. The L4 takes about 65 minutes an
+epoch for v2's 41,076 images. To stop a run, kill its python processes by id: `pkill -f` on the run's own command
+line also matches the ssh command that carries it.
+
 Nothing here is started without Andrew: paid compute.

@@ -5,13 +5,13 @@ once per model. Writes runs/training/v1/key_pages/<page id>.jpg and manifest.jso
 
     venv/bin/python runs/training/test_pages.py [--all]      --all: every key page (the k-fold scores train-side forms too)
 """
-import json, sys
+import json, os, sys
 from pathlib import Path
 import pymupdf
 import petey_dataset as D
 
 pymupdf.TOOLS.mupdf_display_errors(False)
-OUT = Path(__file__).parent / "v1" / "key_pages"
+OUT = Path(__file__).parent / os.environ.get("TRAINING_SET", "v1") / "key_pages"
 SCALE = 2.0
 split = json.load((D.RUNS / "inventory/formats/v2/split.json").open())["split"]
 OUT.mkdir(parents=True, exist_ok=True)
