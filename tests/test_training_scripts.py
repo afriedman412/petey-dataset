@@ -22,3 +22,10 @@ def test_near_empty_is_judged_against_the_page_boxes():
     assert not decide.near_empty(busy)
     few = {"n_cand_empty": 6, "n_cov_empty": 0, "n_pub": 0}         # under CAND_MIN uncovered places: no call
     assert not decide.near_empty(few)
+
+
+def test_train_takes_resume():
+    import subprocess
+    out = subprocess.run([sys.executable, str(ROOT / "runs" / "training" / "remote" / "train.py"), "--help"],
+                         capture_output=True, text=True, check=True).stdout
+    assert "--resume" in out                       # a finished run carries on to more epochs (Andrew 2026-11-10)

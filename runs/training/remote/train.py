@@ -7,7 +7,8 @@ is) from FFDETR's weights on one data arm of runs/training/v1/coco (ours | both;
 --weights FFDetr downloads jbarrow/FFDetr from the Hugging Face hub (needs no token); a path takes a local checkpoint;
 "rf-detr-medium.pth" is the plain COCO-pretrained start. --wandb logs the run to Weights & Biases (project
 petey-detector, run <arm>-<time>). Checkpoints and the log land in <out>/<arm>/ (rfdetr writes
-checkpoint_best_total.pth, checkpoint_best_ema.pth, checkpoint_best_regular.pth and log.txt). Needs: pip install
+checkpoint_best_total.pth, checkpoint_best_ema.pth, checkpoint_best_regular.pth and log.txt). --resume <out>/<arm>/
+checkpoint.pth carries a finished run on to --epochs in total (the learning rate is flat until epoch 100). Needs: pip install
 "rfdetr[train]" huggingface_hub (the commonforms venv at home has rfdetr 1.11 / 2.14; either runs this).
 """
 import argparse, json, time
@@ -32,23 +33,25 @@ if __name__ == "__main__":
     ap.add_argument("--grad-accum", type=int, default=2)
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--resolution", type=int, default=576)
+    ap.add_argument("--classes", type=int, default=1, help="3: text / choice / printed (coco.py with CLASSES=3, 2026-11-13)")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--workers", type=int, default=4, help="the g6e.xlarge has 4 vCPUs")
     ap.add_argument("--aug-backend", default="kornia", help="kornia = augmentation on the GPU (the 4-core box is CPU-bound with cpu)")
     ap.add_argument("--patience", type=int, default=5, help="early stopping on the valid metric")
     ap.add_argument("--wandb", action="store_true", help="log to Weights & Biases (WANDB_API_KEY or ~/.netrc on the box)")
     ap.add_argument("--project", default="petey-detector")
+    ap.add_argument("--resume", default=None, help="a checkpoint.pth to carry on from (--epochs counts the total)")
     a = ap.parse_args()
     from rfdetr import RFDETRMedium
     out = Path(a.out) / a.arm
     out.mkdir(parents=True, exist_ok=True)
     w = weights(a.weights)
-    model = RFDETRMedium(pretrain_weights=w, num_classes=1, resolution=a.resolution)
+    model = RFDETRMedium(pretrain_weights=w, num_classes=a.classes, resolution=a.resolution)
     t0 = time.time()
     model.train(dataset_dir=str(Path(a.data) / "coco" / a.arm), epochs=a.epochs, batch_size=a.batch,
                 grad_accum_steps=a.grad_accum, lr=a.lr, output_dir=str(out), device=a.device, num_workers=a.workers,
                 early_stopping=True, early_stopping_patience=a.patience, tensorboard=False, wandb=a.wandb, project=a.project,
-                augmentation_backend=a.aug_backend,
+                augmentation_backend=a.aug_backend, resume=a.resume,
                 run=f"{a.arm}-{time.strftime('%m%d-%H%M')}",
                 notes={"arm": a.arm, "weights": a.weights, "data": "petey training v1 2026-11-09"})
     json.dump({"arm": a.arm, "weights": w, "epochs": a.epochs, "batch": a.batch, "grad_accum": a.grad_accum, "lr": a.lr,

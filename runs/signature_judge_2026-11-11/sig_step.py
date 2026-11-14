@@ -89,9 +89,11 @@ def jev_jobs(item):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("name"); ap.add_argument("--pids", required=True)
+    ap.add_argument("--no-jev", action="store_true", help="fully offline: the judge decides every box (Andrew, "
+                    "2026-11-14: the issue is fully offline, not the cost) -> predictions/<name>_sigl")
     a = ap.parse_args()
     pids = json.loads(Path(a.pids).read_text())
-    src, dst = PRED / a.name, PRED / f"{a.name}_sig"
+    src, dst = PRED / a.name, PRED / f"{a.name}_{'sigl' if a.no_jev else 'sig'}"
     dst.mkdir(exist_ok=True)
     preds = {p: json.loads((src / f"{p}.json").read_text()) for p in pids if (src / f"{p}.json").exists()}
     recs = []
@@ -101,7 +103,7 @@ def main():
     X = T.matrix(recs, m["num_names"], np.array(m["mean"]), np.array(m["std"]), m["vocab"])
     prob = T.prob(X, np.array(m["w"]), m["b"])
     ask = {}
-    for r, q in zip(recs, prob):
+    for r, q in ([] if a.no_jev else zip(recs, prob)):
         near = any(J.SIG.search(r["ctx"][s]["text"]) and (s == "I" or r["ctx"][s]["gap"] < 20) for s in "ILRAB")
         if 0.05 <= q <= 0.95 or (near and q >= 0.02):
             ask.setdefault(r["pid"], []).append(r["j"])
@@ -124,7 +126,8 @@ def main():
                 v = ((res.get("answers") or {}).get(qid) or {}).get("noul")
                 if v is not None:
                     jev[f"{j[0]}|{jj}"] = v
-    (PRED / f"{a.name}_sig_jev.json").write_text(json.dumps(jev))
+    if not a.no_jev:
+        (PRED / f"{a.name}_sig_jev.json").write_text(json.dumps(jev))
     sig = {}
     for r, q in zip(recs, prob):
         jv = jev.get(f"{r['pid']}|{r['j']}")

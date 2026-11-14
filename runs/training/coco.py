@@ -17,6 +17,12 @@ from pathlib import Path
 
 OUT = Path(__file__).parent / os.environ.get("TRAINING_SET", "v1")
 MIN_BOXES = 1
+# CLASSES=3 (2026-11-13, the three-class detector): a category a kind, text / choice / printed (hand-written)
+CLASSES = int(os.environ.get("CLASSES", "1"))
+CATEGORY = {"text": 1, "choice": 2, "checkbox": 2, "radio": 2, "printed": 3, "signature": 3}
+CATEGORIES = ([{"id": 1, "name": "field", "supercategory": "none"}] if CLASSES == 1 else
+              [{"id": 1, "name": "text", "supercategory": "field"}, {"id": 2, "name": "choice", "supercategory": "field"},
+               {"id": 3, "name": "printed", "supercategory": "field"}])
 ARMS = {"ours": ("ours",), "both": ("ours", "wild")}      # two arms (Andrew, 2026-11-09: "ours and both is fine")
 
 
@@ -44,10 +50,10 @@ def write(split_dir, pages):
                        "form": r["form"], "page": r["page"], "set": r["set"], "side": r["side"]})
         for (x0, y0, x1, y1), kind in r["boxes"]:
             w, h = max(1.0, x1 - x0), max(1.0, y1 - y0)
-            anns.append({"id": len(anns), "image_id": i, "category_id": 1, "bbox": [round(x0, 1), round(y0, 1), round(w, 1), round(h, 1)],
+            anns.append({"id": len(anns), "image_id": i, "category_id": 1 if CLASSES == 1 else CATEGORY.get(kind, 1), "bbox": [round(x0, 1), round(y0, 1), round(w, 1), round(h, 1)],
                          "area": round(w * h, 1), "iscrowd": 0, "kind": kind})
     json.dump({"info": {"description": f"Petey field detector training data {OUT.name}", "made": "2026-11-09"},
-               "categories": [{"id": 1, "name": "field", "supercategory": "none"}], "images": images, "annotations": anns},
+               "categories": CATEGORIES, "images": images, "annotations": anns},
               (split_dir / "_annotations.coco.json").open("w"))
     return len(images), len(anns), sum(1 for r in pages if r["negative"])
 
