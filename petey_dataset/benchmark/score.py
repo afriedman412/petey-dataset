@@ -19,7 +19,11 @@ combining splits"; not blocks or grids):
                       half their width in common (2026-11-02, question 15: a text field's height, and which side of a
                       caption inside its box it takes, are arbitrary on a flat page); the plain overlap count is
                       reported alongside
-    typed right       text / choice / printed right, of the fields found; and a line a type, found and typed it
+    boxes found       beside fields found (2026-11-14, Andrew: "let's encode this as part of the regular scoring"):
+                      every field on its own, groups ignored on both sides, so whether boxes were joined into one
+                      answer neither earns nor costs anything; a date's three boxes found loose all count, one key
+                      box handed in as joined pieces costs the extra pieces
+    typed right      text / choice / printed right, of the fields found; and a line a type, found and typed it
                       end to end (precision over the system's fields of that type, recall over the key's)
     grouped           option groups: pairs of the key's choice boxes found as choice boxes, grouped alike or not
                       (precision / recall), and key groups rebuilt exactly (every box found, all in one found group
@@ -157,6 +161,7 @@ def score_page(key: dict, pred: Optional[dict], at: float = IOU) -> collections.
     m = match(k_units, p_units, at, whole=whole)                    # found unit -> key unit
     c["found_key"], c["found_found"], c["found_hit"] = len(k_units), len(p_units), len(m)
     c["found_hit_iou"] = len(match(k_units, p_units, at, loose=False))   # plain overlap, reported alongside
+    c["box_key"], c["box_found"], c["box_hit"] = len(k_rect), len(p_rect), len(match(k_rect, p_rect, at))  # groups ignored
     c["kind_right"] = sum(p_ukind[f] == k_ukind[k] for f, k in m.items())
     for t in KINDS:
         c[f"type_{t}_key"] = sum(v == t for v in k_ukind.values())
@@ -217,6 +222,8 @@ def report(c: collections.Counter) -> list[str]:
     tp = c["group_tp"]
     return [f"  fields found      {_pr(c['found_hit'], c['found_found'], c['found_key'])}   ({c['found_key']} in the key)",
             f"    plain overlap   {_pr(c['found_hit_iou'], c['found_found'], c['found_key'])}",
+            f"  boxes found       {_pr(c['box_hit'], c['box_found'], c['box_key'])}   ({c['box_key']} in the key; "
+            f"groups ignored)",
             f"  typed right       {c['kind_right'] / max(c['found_hit'], 1):6.1%} of those found",
             *(f"    {t:15} {_pr(c[f'type_{t}_hit'], c[f'type_{t}_found'], c[f'type_{t}_key'])}   "
               f"({c[f'type_{t}_key']} in the key)" for t in KINDS),

@@ -29,6 +29,21 @@ def f1(c):
     return (2 * p * r / (p + r) if p + r else 0.0), p, r
 
 
+def merge_types(fields):
+    """A box the detector listed under more than one type (same rect, a score each) as one field: the higher type and
+    its score, every listed type's score kept in `types` ({kind: score}; a type not listed scored under the 0.05
+    floor). 2026-11-14 (Andrew: keep the higher score): 30,157 such boxes in rfdetr_3c_e15_all."""
+    by = {}
+    for x in fields:
+        k = tuple(x["rect"])
+        f = by.setdefault(k, {**x, "types": {}})
+        kind = x.get("kind", "text")
+        f["types"][kind] = max(f["types"].get(kind, 0.0), x.get("score", 1))
+        if x.get("score", 1) > f.get("score", 1):
+            f.update({"id": x["id"], "kind": kind, "score": x["score"]})
+    return list(by.values())
+
+
 def score(name, side, cut, write=False, without_seen=False, fixed=False):
     tot = collections.Counter(); miss = 0
     for pid in pages(side):
@@ -42,7 +57,7 @@ def score(name, side, cut, write=False, without_seen=False, fixed=False):
             pred = json.load(f.open())
         else:
             d = json.load(f.open())
-            pred = {"fields": [x for x in d["fields"] if x.get("score", 1) >= cut], "groups": []}
+            pred = {"fields": [x for x in merge_types(d["fields"]) if x.get("score", 1) >= cut], "groups": []}
             if write:
                 (PRED / name).mkdir(exist_ok=True)
                 json.dump(pred, (PRED / name / f"{pid}.json").open("w"))
@@ -66,6 +81,8 @@ if __name__ == "__main__":
         for lab, c in (("test", t), ("test without CommonForms-seen pages", tn)):
             F, P, R = f1(c)
             print(f"  {lab:38s} fields found F1 {F:6.1%}  P {P:6.1%}  R {R:6.1%}   ({c['found_key']} in the key, {c['found_found']} found)")
+            B, BP, BR = f1({"found_hit": c["box_hit"], "found_found": c["box_found"], "found_key": c["box_key"]})
+            print(f"  {'':38s} boxes found  F1 {B:6.1%}  P {BP:6.1%}  R {BR:6.1%}   ({c['box_key']} in the key, {c['box_found']} found; groups ignored)")
         if miss:
             print(f"  {miss} test pages without a prediction file (scored empty)")
     for name in a.fixed:
@@ -75,5 +92,7 @@ if __name__ == "__main__":
         for lab, c in (("test", t), ("test without CommonForms-seen pages", tn)):
             F, P, R = f1(c)
             print(f"  {lab:38s} fields found F1 {F:6.1%}  P {P:6.1%}  R {R:6.1%}   ({c['found_key']} in the key, {c['found_found']} found)")
+            B, BP, BR = f1({"found_hit": c["box_hit"], "found_found": c["box_found"], "found_key": c["box_key"]})
+            print(f"  {'':38s} boxes found  F1 {B:6.1%}  P {BP:6.1%}  R {BR:6.1%}   ({c['box_key']} in the key, {c['box_found']} found; groups ignored)")
         if miss:
             print(f"  {miss} test pages without a prediction file (scored empty)")

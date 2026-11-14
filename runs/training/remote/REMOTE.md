@@ -40,4 +40,7 @@ previous COCO-start model on `v2/key_pages`, then stops the box 45 minutes later
 epoch for v2's 41,076 images. To stop a run, kill its python processes by id: `pkill -f` on the run's own command
 line also matches the ssh command that carries it.
 
+RF-DETR's early stopping (patience 5) watches mAP, not the F1 we report: the three-class run stopped after pass 21 on
+a mAP best at pass 16 while val F1 was still level (2026-11-14). `checkpoint_best_total.pth` is the mAP best.
+
 Nothing here is started without Andrew: paid compute.

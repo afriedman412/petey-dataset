@@ -40,6 +40,24 @@ class TestScore:
         c = S.score_page(k, p)
         assert c["found_hit"] == 4 and c["found_found"] == 7 and c["split_hit"] == 0
 
+    def test_date_parts_found_loose_count_as_boxes(self):
+        k = _page()
+        p = _page()
+        p["groups"] = [["yes", "no"]]
+        c = S.score_page(k, p)
+        assert c["box_hit"] == c["box_key"] == c["box_found"] == 7
+
+    def test_one_key_box_handed_in_as_joined_pieces_costs_boxes_not_fields(self):
+        k = _page()
+        p = _page()
+        p["fields"] = [f for f in p["fields"] if f["id"] != "nm"] + \
+            [{"id": "nm1", "rect": [100, 130, 200, 142], "kind": "text"},
+             {"id": "nm2", "rect": [200, 130, 300, 142], "kind": "text"}]
+        p["groups"] = p["groups"] + [["nm1", "nm2"]]
+        c = S.score_page(k, p)
+        assert c["found_hit"] == c["found_key"] == 5 and c["found_found"] == 5
+        assert c["box_key"] == 7 and c["box_found"] == 8 and c["box_hit"] == 7
+
     def test_combining_two_separate_answers_is_not_a_split(self):
         k = _page()
         p = _page()
