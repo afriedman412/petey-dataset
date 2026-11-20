@@ -6,7 +6,9 @@ A page's key:
 
     {"page_id": "bm__sd_531654__p1", "form": "bm__sd_531654", "page": 1, "set": "government (corpus)",
      "source_pdf": ..., "size": [w, h],
-     "fields": [{"id", "rect": [x0, y0, x1, y1], "kind": "text" | "choice" | "printed"}],   points, top left origin
+     "fields": [{"id", "rect": [x0, y0, x1, y1], "kind": "text" | "choice" | "printed", "open": true}],
+                                           points, top left origin; `open` (2026-11-20, cells.py): a text field the
+                                           page draws no box of its own around, scored height-free
      "groups": [[field id, ...]]}          the fields that make one answer: an option group's boxes (choice), a Split
                                            Field's parts (text). What a grouping is, is not graded (2026-10-30)
 
@@ -62,6 +64,7 @@ from pathlib import Path
 from typing import Optional
 
 import petey_dataset as D
+from petey_dataset.benchmark import cells
 
 OUT = D.KEY
 DEV_OUT = D.DEV_KEY
@@ -332,6 +335,10 @@ def main() -> int:
                     skipped["no blank for the page PDF"] += 1
                 else:
                     k["size"] = write_page_pdf(blank, pg, args.out / "pages" / f"{pid}.pdf")
+            if (page_pdf := args.out / "pages" / f"{pid}.pdf").exists():
+                notes["open-line text fields"] += cells.mark_open(k, page_pdf)
+            else:
+                notes["pages with no page PDF: open lines not marked"] += 1
             args.out.mkdir(parents=True, exist_ok=True)
             (args.out / f"{pid}.json").write_text(json.dumps(k, indent=1))
             index.append({"page_id": pid, "set": sset, "fields": len(k["fields"]), "groups": len(k["groups"]),

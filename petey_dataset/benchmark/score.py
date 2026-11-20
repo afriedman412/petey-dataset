@@ -14,11 +14,12 @@ combining splits"; not blocks or grids):
                       (signatures, initials, printed names; 2026-10-31) are text answers of their own type. Values graded whole
                       (2026-10-29): found and key fields match when their boxes (around all their parts) overlap by
                       `IOU` or more (intersection over union), one to one, best overlaps first, whatever their kind;
-                      so a comb, a date in three boxes and one box over the whole date are the same answer. Short of
-                      that, they still match when one box sits mostly inside the other or the two share a line with
-                      half their width in common (2026-11-02, question 15: a text field's height, and which side of a
-                      caption inside its box it takes, are arbitrary on a flat page); the plain overlap count is
-                      reported alongside
+                      so a comb, a date in three boxes and one box over the whole date are the same answer. A key
+                      text field the page draws no box of its own around (marked `open` by the key builder, cells.py:
+                      on an underline, in open space, sharing a box) also matches a single found box covering the
+                      same stretch of its line whatever the heights (`on_line`; 2026-11-20, agreed 2026-11-16:
+                      nothing on the page sets its height). The 11-02 looser tests (one box mostly inside the other,
+                      a shared line for any field) are retired; the plain overlap count is reported alongside
     boxes found       beside fields found (2026-11-14, Andrew: "let's encode this as part of the regular scoring"):
                       every field on its own, groups ignored on both sides, so whether boxes were joined into one
                       answer neither earns nor costs anything; a date's three boxes found loose all count, one key
@@ -84,20 +85,39 @@ def _same_line(a, b) -> bool:
     return w >= 0.5 and (b[1] <= ma <= b[3] or a[1] <= mb <= a[3])
 
 
-def overlap(a, b, at: float = IOU, loose: bool = True) -> float:
-    """`iou`, or `at` (a match, ranked below every true overlap match) when the boxes fall short of `at` but one sits
-    mostly inside the other or they share a line (2026-11-02, question 15: a text field's height and the side of a
-    caption it is drawn on are arbitrary on a flat page)."""
+LINE_WIDTH = 0.8       # an open-line key field: the found box shares this much of the wider one's width ...
+LINE_HEIGHT = 0.5      # ... and overlaps it by this much of the shorter one's height
+
+
+def on_line(key, found) -> bool:
+    """The open-line test (2026-11-20, agreed 2026-11-16): the two boxes cover the same stretch of the line, whatever
+    their heights; the height check keeps a box on the line above or below out."""
+    w = min(key[2], found[2]) - max(key[0], found[0])
+    h = min(key[3], found[3]) - max(key[1], found[1])
+    return (w >= LINE_WIDTH * max(key[2] - key[0], found[2] - found[0])
+            and h >= LINE_HEIGHT * min(key[3] - key[1], found[3] - found[1]))
+
+
+def overlap(a, b, at: float = IOU, loose: bool = True, line: bool = False) -> float:
+    """`iou`, or `at` (a match, ranked below every true overlap match) when the boxes fall short of `at` but pass a
+    looser test: `line`, the open-line test (key `a` marked `open`: on an underline or in open space, where nothing on
+    the page sets a field's height; the scorer's rule since 2026-11-20), or `loose`, one box mostly inside the other or
+    the two sharing a line (2026-11-02, question 15; retired from the scorer 2026-11-20, kept for the small models'
+    training labels, eval/type_train.py and its kin)."""
     v = iou(a, b)
-    return at if loose and v < at and (_inside(a, b) or _same_line(a, b)) else v
+    if v >= at:
+        return v
+    return at if (line and on_line(a, b)) or (loose and (_inside(a, b) or _same_line(a, b))) else v
 
 
 def match(keys: dict[str, list], found: dict[str, list], at: float, loose: bool = True,
-          whole: tuple = ((), ())) -> dict[str, str]:
-    """{found id: key id}, one to one, best overlaps first, `overlap` >= `at` (`loose=False`: plain iou). Values made
-    of several fields (`whole`: the key's, the system's) match by plain iou only: one part of a date inside the
-    date's area, or two answers joined over one, is not the value."""
-    pairs = sorted(((overlap(fr, kr, at, loose and k not in whole[0] and f not in whole[1]), f, k)
+          whole: tuple = ((), ()), line: frozenset = frozenset()) -> dict[str, str]:
+    """{found id: key id}, one to one, best overlaps first, `overlap` >= `at` (`loose=False`: no inside / same-line
+    test); `line`: the key ids marked open, matched by the open-line test too. Values made of several fields (`whole`:
+    the key's, the system's) match by plain iou only: one part of a date inside the date's area, or two answers joined
+    over one, is not the value."""
+    pairs = sorted(((overlap(kr, fr, at, loose and k not in whole[0] and f not in whole[1],
+                             k in line and f not in whole[1]), f, k)
                     for f, fr in found.items() for k, kr in keys.items()
                     if fr[0] < kr[2] and kr[0] < fr[2] and fr[1] < kr[3] and kr[1] < fr[3]), reverse=True)
     out, used = {}, set()
@@ -163,10 +183,12 @@ def score_page(key: dict, pred: Optional[dict], at: float = IOU) -> collections.
     p_ukind = _unit_kinds(p_units, p_vals, p_unit, p_kind)
     whole = tuple({u for u, n in collections.Counter(un[f] for f in kd if kd[f] != "choice").items() if n >= 2}
                   for un, kd in ((k_unit, k_kind), (p_unit, p_kind)))          # values of two or more fields
-    m = match(k_units, p_units, at, whole=whole)                    # found unit -> key unit
+    line = frozenset(f["id"] for f in key.get("fields") or [] if f.get("open"))      # open-line fields (cells.py)
+    m = match(k_units, p_units, at, loose=False, whole=whole, line=line)          # found unit -> key unit
     c["found_key"], c["found_found"], c["found_hit"] = len(k_units), len(p_units), len(m)
     c["found_hit_iou"] = len(match(k_units, p_units, at, loose=False))   # plain overlap, reported alongside
-    c["box_key"], c["box_found"], c["box_hit"] = len(k_rect), len(p_rect), len(match(k_rect, p_rect, at))  # groups ignored
+    c["box_key"], c["box_found"] = len(k_rect), len(p_rect)
+    c["box_hit"] = len(match(k_rect, p_rect, at, loose=False, line=line))                          # groups ignored
     c["kind_right"] = sum(p_ukind[f] == k_ukind[k] for f, k in m.items())
     for t in KINDS:
         c[f"type_{t}_key"] = sum(v == t for v in k_ukind.values())

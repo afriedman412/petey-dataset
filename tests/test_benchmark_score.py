@@ -93,25 +93,39 @@ class TestScore:
                        for f in p["fields"]]
         assert S.score_page(k, p)["found_hit"] == 5
 
-    def test_a_text_box_on_the_line_matches_a_taller_key_box(self):
-        """2026-11-02, question 15: a text field's height is arbitrary; the band on the line (overlap 0.42) is the
-        answer, and the plain overlap count is kept alongside."""
-        k = {"fields": [{"id": "a", "rect": [100, 100, 300, 124], "kind": "text"}], "groups": []}
+    def test_an_open_line_matches_whatever_the_height(self):
+        """2026-11-20 (agreed 11-16): on an underline nothing sets a field's height; a box over the same stretch of
+        the line matches (overlap 0.42), and the plain overlap count is kept alongside."""
+        k = {"fields": [{"id": "a", "rect": [100, 100, 300, 124], "kind": "text", "open": True}], "groups": []}
         p = {"fields": [{"id": "a", "rect": [100, 114, 300, 124], "kind": "text"}], "groups": []}
         c = S.score_page(k, p)
-        assert c["found_hit"] == 1 and c["found_hit_iou"] == 0
+        assert c["found_hit"] == c["box_hit"] == 1 and c["found_hit_iou"] == 0
 
-    def test_either_way_around_a_caption_in_the_box_matches(self):
-        """A caption in a drawn box's top-left corner: the band below it or the band beside it are both the answer."""
-        k = {"fields": [{"id": "a", "rect": [0, 0, 50, 30], "kind": "text"}], "groups": []}
-        for band in ([0, 10, 50, 30], [38, 0, 50, 30]):
-            p = {"fields": [{"id": "b", "rect": band, "kind": "text"}], "groups": []}
-            assert S.score_page(k, p)["found_hit"] == 1
+    def test_a_drawn_box_is_plain_overlap(self):
+        """The same short band in a field the page draws a box around is not the field; nor is a partial box inside
+        it (the 11-02 inside / same-line tests are retired)."""
+        k = {"fields": [{"id": "a", "rect": [100, 100, 300, 124], "kind": "text"}], "groups": []}
+        for found in ([100, 114, 300, 124], [100, 100, 180, 124]):
+            p = {"fields": [{"id": "b", "rect": found, "kind": "text"}], "groups": []}
+            assert S.score_page(k, p)["found_hit"] == 0
+
+    def test_an_open_line_needs_most_of_its_width(self):
+        k = {"fields": [{"id": "a", "rect": [100, 100, 300, 112], "kind": "text", "open": True}], "groups": []}
+        for found, hit in (([110, 90, 300, 112], 1),       # 95% of the width, taller: the line
+                           ([100, 90, 220, 112], 0),       # 60% of the width: part of the line
+                           ([100, 90, 500, 112], 0)):      # twice as wide: the line and more
+            p = {"fields": [{"id": "b", "rect": found, "kind": "text"}], "groups": []}
+            assert S.score_page(k, p)["found_hit"] == hit, found
 
     def test_a_box_on_another_line_does_not_match(self):
-        k = {"fields": [{"id": "a", "rect": [100, 100, 300, 112], "kind": "text"}], "groups": []}
+        k = {"fields": [{"id": "a", "rect": [100, 100, 300, 112], "kind": "text", "open": True}], "groups": []}
         p = {"fields": [{"id": "b", "rect": [100, 108, 300, 132], "kind": "text"}], "groups": []}
         assert S.score_page(k, p)["found_hit"] == 0
+
+    def test_the_old_lenient_match_is_kept_for_training_labels(self):
+        """eval/type_train.py and its kin call match(keys, found, IOU) for labels: the 11-02 tests still apply there."""
+        assert S.match({"k": [0, 0, 50, 30]}, {"f": [38, 0, 50, 30]}, S.IOU) == {"f": "k"}
+        assert S.match({"k": [0, 0, 50, 30]}, {"f": [38, 0, 50, 30]}, S.IOU, loose=False) == {}
 
     def test_no_prediction_scores_zero(self):
         c = S.score_page(_page(), None)
@@ -340,6 +354,44 @@ class TestTuningSet:
         assert K.pick_pages(keys) == [3, 1]
         assert K.pick_pages(keys, spare=True) == [5, 2]            # page 4: under SPARE_MIN fields
         assert not set(K.pick_pages(keys)) & set(K.pick_pages(keys, spare=True))
+
+
+class TestCells:
+    """cells.py (2026-11-20): which key text fields the page draws a box of their own around."""
+
+    @staticmethod
+    def _page(tmp_path, gray=0.0):
+        import pymupdf
+        doc = pymupdf.open()
+        pg = doc.new_page(width=612, height=792)
+        ink = (gray, gray, gray)
+        pg.draw_rect(pymupdf.Rect(100, 100, 300, 130), color=ink, width=0.75)            # a cell, one field
+        pg.draw_rect(pymupdf.Rect(100, 200, 400, 230), color=ink, width=0.75)            # a cell, two fields
+        pg.draw_line((100, 312), (300, 312), color=ink, width=0.75)                      # an underline
+        pg.draw_rect(pymupdf.Rect(100, 400, 300, 420), color=None, fill=(0.88, 0.92, 1))  # a tinted band, no rule
+        pg.insert_text((102, 110), "Name", fontsize=7)                                   # a caption in the cell
+        p = tmp_path / "page.pdf"
+        doc.save(p)
+        return p
+
+    FIELDS = [{"id": "cell", "rect": [101, 104, 299, 129], "kind": "text"},
+              {"id": "left", "rect": [101, 201, 240, 229], "kind": "text"},
+              {"id": "right", "rect": [260, 201, 399, 229], "kind": "printed"},
+              {"id": "line", "rect": [100, 300, 300, 312], "kind": "text"},
+              {"id": "tint", "rect": [100, 400, 300, 420], "kind": "text"},
+              {"id": "box", "rect": [500, 100, 510, 110], "kind": "choice"}]
+
+    def test_open_marks(self, tmp_path):
+        from petey_dataset.benchmark import cells
+        page = {"fields": [dict(f) for f in self.FIELDS]}
+        assert cells.mark_open(page, self._page(tmp_path)) == 4
+        assert {f["id"] for f in page["fields"] if f.get("open")} == {"left", "right", "line", "tint"}
+
+    def test_pale_gray_rules_still_close_a_cell(self, tmp_path):
+        from petey_dataset.benchmark import cells
+        page = {"fields": [dict(f) for f in self.FIELDS]}
+        cells.mark_open(page, self._page(tmp_path, gray=0.86))        # gray level ~219: under PALE, over INK
+        assert not page["fields"][0].get("open")
 
 
 def test_default_key_is_the_datasets():
