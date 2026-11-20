@@ -25,9 +25,11 @@ combining splits"; not blocks or grids):
                       box handed in as joined pieces costs the extra pieces
     typed right      text / choice / printed right, of the fields found; and a line a type, found and typed it
                       end to end (precision over the system's fields of that type, recall over the key's)
-    grouped           option groups: pairs of the key's choice boxes found as choice boxes, grouped alike or not
-                      (precision / recall), and key groups rebuilt exactly (every box found, all in one found group
-                      holding nothing else)
+    grouped           option groups (docs/GROUPING_METRICS.md; 2026-11-20): B-cubed (the headline), joins (MUC) and
+                      exact groups, each over the boxes found as choice boxes and with finding (missed boxes left
+                      alone, unmatched boxes junk); by group size, joins by distance, boxes proximity misleads. The
+                      older pairs score is kept: pairs of the key's choice boxes found as choice boxes, grouped alike
+                      or not (precision / recall)
     splits combined   recall: the key's text values of two or more fields found whole; precision: the system's
                       combinations of two or more text fields that are a key value
 
@@ -44,6 +46,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import math
 import sys
 from pathlib import Path
 from typing import Optional
@@ -53,6 +56,8 @@ import petey_dataset as D
 KEY = D.KEY            # the dataset's key (not beside this module: it moved into the package on 2026-11-05)
 IOU = 0.5
 IGNORED_SHARE = 0.5
+SIZE_BANDS = ((3, "2"), (6, "3-5"), (10, "6-9"), (math.inf, "10+"))         # boxes in a group, upper bound excluded
+GAP_BANDS = ((1, "<1"), (3, "1-3"), (10, "3-10"), (math.inf, "10+"))        # a join's gap in checkbox heights
 
 
 def iou(a, b) -> float:
@@ -189,6 +194,8 @@ def score_page(key: dict, pred: Optional[dict], at: float = IOU) -> collections.
         us = {p_grp.get(f) for f in fs}
         if len(us) == 1 and None not in us:
             c["group_exact"] += p_size[us.pop()] == len(fs)
+    c.update(_group_scores(k_grp, p_grp, k_rect, junk={f: p_unit[f] for f in p_rect if p_kind[f] == "choice"
+                                                         and not (f in m and m[f] in k_grp)}))
 
     # combining splits: the key's text values of two or more fields, found whole (a found value over the same area:
     # its parts combined, or one box over the whole); the found combinations that are a key value
@@ -202,6 +209,104 @@ def score_page(key: dict, pred: Optional[dict], at: float = IOU) -> collections.
     return c
 
 
+def _band(x: float, bands: tuple) -> str:
+    return next(name for top, name in bands if x < top)
+
+
+def _gap(a, b) -> float:
+    """The gap between two boxes in checkbox heights (the mean of their shorter sides); 0 when they touch."""
+    dx = max(0.0, b[0] - a[2], a[0] - b[2])
+    dy = max(0.0, b[1] - a[3], a[1] - b[3])
+    unit = (min(a[2] - a[0], a[3] - a[1]) + min(b[2] - b[0], b[3] - b[1])) / 2
+    return math.hypot(dx, dy) / max(unit, 1e-9)
+
+
+def _centre_dist(a, b) -> float:
+    return math.hypot((a[0] + a[2] - b[0] - b[2]) / 2, (a[1] + a[3] - b[1] - b[3]) / 2)
+
+
+def _joins(ids: list, rect: dict) -> list[tuple[str, str, float]]:
+    """A group's joins: the shortest links that tie it together (its minimum spanning tree, Prim), with their gaps."""
+    best = {i: (_gap(rect[ids[0]], rect[i]), ids[0]) for i in ids[1:]}
+    out = []
+    while best:
+        i = min(best, key=lambda j: best[j][0])
+        g, j = best.pop(i)
+        out.append((j, i, g))
+        for k in best:
+            if (g2 := _gap(rect[i], rect[k])) < best[k][0]:
+                best[k] = (g2, i)
+    return out
+
+
+def _cluster_counts(key_of: dict, found_of: dict, pre: str, key_size: Optional[dict] = None,
+                    mislead: set = frozenset()) -> collections.Counter:
+    """B-cubed, joins (MUC) and exact groups over the same items in `key_of` (item -> key group) and `found_of` (item
+    -> found group); a singleton has a label of its own. Recall runs over the key's groups of two or more, precision
+    over the system's. `key_size` (key group -> its full size): B-cubed also by group size (recall by the key group's,
+    precision by the found group's). `mislead`: B-cubed also over just these items."""
+    c = collections.Counter()
+    key_g, found_g = collections.defaultdict(set), collections.defaultdict(set)
+    for i in key_of:
+        key_g[key_of[i]].add(i)
+        found_g[found_of[i]].add(i)
+    for side, groups, other in (("r", key_g, found_of), ("p", found_g, key_of)):
+        for lab, items in groups.items():
+            if len(items) < 2:
+                continue
+            pieces = collections.Counter(other[i] for i in items)
+            c[f"{pre}muc_{side}_num"] += len(items) - len(pieces)
+            c[f"{pre}muc_{side}_den"] += len(items) - 1
+            c[f"{pre}exact_{side}_n"] += 1
+            if side == "r":     # rebuilt exactly: one found group, holding nothing else
+                c[f"{pre}exact_hit"] += len(pieces) == 1 and len(found_g[next(iter(pieces))]) == len(items)
+            band = None
+            if key_size is not None:
+                band = _band(key_size[lab] if side == "r" else len(items), SIZE_BANDS)
+            for i in items:
+                share = pieces[other[i]] / len(items)
+                for tag in ("", *([f"size_{band}_"] if band else []), *(["mislead_"] if i in mislead else [])):
+                    c[f"{pre}{tag}b3_{side}_sum"] += share
+                    c[f"{pre}{tag}b3_{side}_n"] += 1
+    return c
+
+
+def _group_scores(k_grp: dict, p_grp: dict, k_rect: dict, junk: dict) -> collections.Counter:
+    """Option groups (docs/GROUPING_METRICS.md). `k_grp`: key choice box -> its key group (itself when alone);
+    `p_grp`: key choice box found as a choice box -> the found group (unit) of the box that found it; `junk`: found
+    choice boxes that found no key choice box -> their found group."""
+    c = collections.Counter()
+    k_size = collections.Counter(k_grp.values())
+    grouped = [a for a in k_grp if k_size[k_grp[a]] >= 2]
+    # boxes proximity misleads: the nearest other key checkbox answers another question, or none
+    mislead = set()
+    for a in grouped:
+        near = min((b for b in k_grp if b != a), key=lambda b: (_gap(k_rect[a], k_rect[b]),
+                                                                 _centre_dist(k_rect[a], k_rect[b])))
+        if k_grp[near] != k_grp[a]:
+            mislead.add(a)
+    c["grp_key_boxes"], c["grp_mislead_key"] = len(grouped), len(mislead)
+    # boxes found: the joining alone
+    c.update(_cluster_counts({a: k_grp[a] for a in p_grp}, p_grp, "grp_found_", key_size=k_size,
+                             mislead=mislead & set(p_grp)))
+    # with finding: a missed key box is left alone, a junk box belongs to no key group
+    key_of = {**{("k", a): k_grp[a] for a in k_grp}, **{("p", f): ("junk", f) for f in junk}}
+    found_of = {**{("k", a): p_grp.get(a, ("miss", a)) for a in k_grp}, **{("p", f): u for f, u in junk.items()}}
+    c.update(_cluster_counts(key_of, found_of, "grp_all_"))
+    # joins by distance, over the key's own joins (the same for every system)
+    members = collections.defaultdict(list)
+    for a in grouped:
+        members[k_grp[a]].append(a)
+    for ids in members.values():
+        for a, b, g in _joins(sorted(ids), k_rect):
+            band = _band(g, GAP_BANDS)
+            c[f"grp_join_{band}_key"] += 1
+            if a in p_grp and b in p_grp:
+                c[f"grp_join_{band}_found"] += 1
+                c[f"grp_join_{band}_made"] += p_grp[a] == p_grp[b]
+    return c
+
+
 def _unit_kinds(units_: dict, vals: dict, unit: dict, kind: dict) -> dict[str, str]:
     """A unit's type: choice for a choice box; a value is printed when all its fields are, else text."""
     parts = collections.defaultdict(set)
@@ -211,11 +316,52 @@ def _unit_kinds(units_: dict, vals: dict, unit: dict, kind: dict) -> dict[str, s
     return {u: ("printed" if parts[u] == {"printed"} else "text") if u in vals else "choice" for u in units_}
 
 
-def _pr(tp: int, found: int, key: int) -> str:
-    p = tp / found if found else 0.0
-    r = tp / key if key else 0.0
+def _prf(p: float, r: float) -> str:
     f = 2 * p * r / (p + r) if p + r else 0.0
     return f"P {p:6.1%}  R {r:6.1%}  F1 {f:6.1%}"
+
+
+def _pr(tp: int, found: int, key: int) -> str:
+    return _prf(tp / found if found else 0.0, tp / key if key else 0.0)
+
+
+def _ratio(c: collections.Counter, num: str, den: str) -> float:
+    return c[num] / c[den] if c[den] else 0.0
+
+
+def _b3(c: collections.Counter, pre: str) -> str:
+    return _prf(_ratio(c, f"{pre}b3_p_sum", f"{pre}b3_p_n"), _ratio(c, f"{pre}b3_r_sum", f"{pre}b3_r_n"))
+
+
+def _muc(c: collections.Counter, pre: str) -> str:
+    return _prf(_ratio(c, f"{pre}muc_p_num", f"{pre}muc_p_den"), _ratio(c, f"{pre}muc_r_num", f"{pre}muc_r_den"))
+
+
+def _exact(c: collections.Counter, pre: str) -> str:
+    return _pr(c[f"{pre}exact_hit"], c[f"{pre}exact_p_n"], c[f"{pre}exact_r_n"])
+
+
+def group_report(c: collections.Counter) -> list[str]:
+    """Option groups (docs/GROUPING_METRICS.md): each measure over the boxes found as checkboxes, then with finding."""
+    f, a = "grp_found_", "grp_all_"
+    sizes = "  ".join(f"{name}: R {_ratio(c, f'{f}size_{name}_b3_r_sum', f'{f}size_{name}_b3_r_n'):.0%} "
+                      f"P {_ratio(c, f'{f}size_{name}_b3_p_sum', f'{f}size_{name}_b3_p_n'):.0%}"
+                      for _, name in SIZE_BANDS)
+    joins = sum(c[f"grp_join_{name}_key"] for _, name in GAP_BANDS)
+    gaps = "  ".join(f"{name}: {_ratio(c, f'grp_join_{name}_made', f'grp_join_{name}_found'):.0%} "
+                     f"({c[f'grp_join_{name}_key'] / max(joins, 1):.0%} of joins)" for _, name in GAP_BANDS)
+    return [f"  grouped, B-cubed  {_b3(c, f)}   ({c['grp_key_boxes']} boxes in key groups, "
+            f"{c[f + 'b3_r_n']} of them found as checkboxes)",
+            f"    with finding    {_b3(c, a)}",
+            f"    joins (MUC)     {_muc(c, f)}   ({c[a + 'muc_r_den']} joins in the key)",
+            f"      with finding  {_muc(c, a)}",
+            f"    exact groups    {_exact(c, f)}   ({c[a + 'exact_r_n']} key groups)",
+            f"      with finding  {_exact(c, a)}",
+            f"    by group size   {sizes}   (B-cubed, boxes found)",
+            f"    joins by gap    {gaps}   (made, of joins with both boxes found; gap in box heights)",
+            f"    proximity misleads  {_b3(c, f + 'mislead_')}   ({c['grp_mislead_key']} of the boxes in key "
+            f"groups, {c['grp_mislead_key'] / max(c['grp_key_boxes'], 1):.0%}: nearest checkbox in another "
+            f"question; B-cubed, boxes found)"]
 
 
 def report(c: collections.Counter) -> list[str]:
@@ -227,6 +373,7 @@ def report(c: collections.Counter) -> list[str]:
             f"  typed right       {c['kind_right'] / max(c['found_hit'], 1):6.1%} of those found",
             *(f"    {t:15} {_pr(c[f'type_{t}_hit'], c[f'type_{t}_found'], c[f'type_{t}_key'])}   "
               f"({c[f'type_{t}_key']} in the key)" for t in KINDS),
+            *group_report(c),
             f"  grouped (pairs)   {_pr(tp, tp + c['group_fp'], tp + c['group_fn'])}   "
             f"groups rebuilt exactly {c['group_exact']} of {c['group_key']}",
             f"  splits combined   P {c['split_found_hit'] / max(c['split_found'], 1):6.1%}  "

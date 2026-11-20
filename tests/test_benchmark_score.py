@@ -117,6 +117,111 @@ class TestScore:
         c = S.score_page(_page(), None)
         assert c["found_hit"] == 0 and c["found_key"] == 5 and c["split_key"] == 1
 
+def _boxes(groups: list, lone: tuple = ()) -> dict:
+    """A page of 8 pt checkboxes: `groups` lists of (id, x, y), `lone` (id, x, y) boxes in no group."""
+    fields = [{"id": i, "rect": [x, y, x + 8, y + 8], "kind": "choice"} for g in groups for i, x, y in g]
+    fields += [{"id": i, "rect": [x, y, x + 8, y + 8], "kind": "choice"} for i, x, y in lone]
+    return {"fields": fields, "groups": [[i for i, _, _ in g] for g in groups]}
+
+
+def _row(prefix: str, n: int, y: float = 100, step: float = 20) -> list:
+    return [(f"{prefix}{k}", 100 + step * k, y) for k in range(n)]
+
+
+def _regroup(page: dict, groups: list) -> dict:
+    return {**page, "groups": groups}
+
+
+def _b3(c, pre="grp_found_"):
+    return c[pre + "b3_p_sum"] / c[pre + "b3_p_n"], c[pre + "b3_r_sum"] / c[pre + "b3_r_n"]
+
+
+def _muc(c, pre="grp_found_"):
+    return c[pre + "muc_p_num"] / c[pre + "muc_p_den"], c[pre + "muc_r_num"] / c[pre + "muc_r_den"]
+
+
+class TestGroupMetrics:
+    """docs/GROUPING_METRICS.md (2026-11-20): B-cubed, joins (MUC), exact groups; by size, joins by gap, proximity."""
+
+    def test_key_against_itself_is_perfect(self):
+        k = _boxes([_row("a", 6), _row("b", 2, y=200)], lone=[("x", 100, 300)])
+        c = S.score_page(k, k)
+        for pre in ("grp_found_", "grp_all_"):
+            assert _b3(c, pre) == (1.0, 1.0) and _muc(c, pre) == (1.0, 1.0)
+            assert c[pre + "exact_hit"] == c[pre + "exact_r_n"] == c[pre + "exact_p_n"] == 2
+        assert c["grp_key_boxes"] == 8 and c["grp_all_muc_r_den"] == 6
+
+    def test_twelve_boxes_found_as_three_groups_of_four(self):
+        k = _boxes([_row("a", 12)])
+        ids = [f"a{n}" for n in range(12)]
+        c = S.score_page(k, _regroup(k, [ids[:4], ids[4:8], ids[8:]]))
+        p, r = _b3(c)
+        assert p == 1.0 and abs(r - 1 / 3) < 1e-9
+        assert _muc(c) == (1.0, 9 / 11)
+        assert c["grp_found_exact_hit"] == 0 and c["grp_found_exact_p_n"] == 3
+
+    def test_eleven_and_one_beats_six_and_six_on_b_cubed_not_on_joins(self):
+        k = _boxes([_row("a", 12)])
+        ids = [f"a{n}" for n in range(12)]
+        c1 = S.score_page(k, _regroup(k, [ids[:11]]))
+        c2 = S.score_page(k, _regroup(k, [ids[:6], ids[6:]]))
+        assert abs(_b3(c1)[1] - 122 / 144) < 1e-9 and abs(_b3(c2)[1] - 0.5) < 1e-9
+        assert _muc(c1)[1] == _muc(c2)[1] == 10 / 11
+
+    def test_two_questions_merged_cost_b_cubed_more_than_joins(self):
+        k = _boxes([_row("a", 6), _row("b", 6, y=200)])
+        c = S.score_page(k, _regroup(k, [[f"a{n}" for n in range(6)] + [f"b{n}" for n in range(6)]]))
+        p, r = _b3(c)
+        assert r == 1.0 and abs(p - 0.5) < 1e-9
+        assert _muc(c) == (10 / 11, 1.0)
+
+    def test_a_grouped_junk_box_costs_precision_with_finding_only(self):
+        k = _boxes([_row("a", 2)])
+        p = _boxes([_row("a", 2) + [("junk", 500, 100)]])
+        c = S.score_page(k, p)
+        assert _b3(c, "grp_found_") == (1.0, 1.0)
+        bp, br = _b3(c, "grp_all_")
+        assert br == 1.0 and abs(bp - 5 / 9) < 1e-9          # 2/3, 2/3 and the junk box's 1/3
+        assert c["grp_found_exact_hit"] == 1 and c["grp_all_exact_hit"] == 0
+
+    def test_a_missed_box_costs_recall_with_finding_only(self):
+        k = _boxes([_row("a", 3)])
+        p = _boxes([_row("a", 2)])
+        c = S.score_page(k, p)
+        assert _b3(c, "grp_found_") == (1.0, 1.0) and _muc(c, "grp_found_") == (1.0, 1.0)
+        assert _muc(c, "grp_all_") == (1.0, 1 / 2) and abs(_b3(c, "grp_all_")[1] - 5 / 9) < 1e-9
+
+    def test_by_group_size(self):
+        k = _boxes([_row("a", 2), _row("b", 12, y=200)])
+        c = S.score_page(k, _regroup(k, [["a0", "a1"]]))
+        assert c["grp_found_size_2_b3_r_sum"] / c["grp_found_size_2_b3_r_n"] == 1.0
+        assert abs(c["grp_found_size_10+_b3_r_sum"] / c["grp_found_size_10+_b3_r_n"] - 1 / 12) < 1e-9
+
+    def test_joins_by_gap(self):
+        """Adjacent boxes (gap 0.5 box heights) joined; two options 25 box heights apart left loose."""
+        k = _boxes([[("a0", 100, 100), ("a1", 112, 100)], [("b0", 100, 300), ("b1", 308, 300)]])
+        c = S.score_page(k, _regroup(k, [["a0", "a1"]]))
+        assert c["grp_join_<1_key"] == c["grp_join_<1_made"] == 1
+        assert c["grp_join_10+_key"] == c["grp_join_10+_found"] == 1 and c["grp_join_10+_made"] == 0
+        assert S._joins(["a", "b", "c"], {"a": [0, 0, 8, 8], "b": [100, 0, 108, 8], "c": [12, 0, 20, 8]}) == \
+            [("a", "c", 0.5), ("c", "b", 10.0)]
+
+    def test_boxes_proximity_misleads(self):
+        """Two Yes / No questions stacked close: each Yes sits nearer the other question's Yes than its own No."""
+        k = _boxes([[("y1", 100, 100), ("n1", 140, 100)], [("y2", 100, 112), ("n2", 140, 112)]])
+        assert S.score_page(k, k)["grp_mislead_key"] == 4
+        c = S.score_page(k, _regroup(k, [["y1", "y2"], ["n1", "n2"]]))      # grouped by proximity: all wrong
+        assert c["grp_found_mislead_b3_p_sum"] / c["grp_found_mislead_b3_p_n"] == 0.5
+        spaced = _boxes([[("y1", 100, 100), ("n1", 112, 100)], [("y2", 100, 200), ("n2", 112, 200)]])
+        assert S.score_page(spaced, spaced)["grp_mislead_key"] == 0
+
+    def test_report_has_the_grouping_lines(self):
+        k = _boxes([_row("a", 3)])
+        lines = S.report(S.score_page(k, k))
+        for head in ("grouped, B-cubed", "joins (MUC)", "exact groups", "by group size", "joins by gap",
+                     "proximity misleads", "grouped (pairs)"):
+            assert any(ln.strip().startswith(head) for ln in lines), head
+
 class TestKey:
     BP = {"fields": {
         "yn": {"x_petey_id": "1", "type": "category", "widgets": {

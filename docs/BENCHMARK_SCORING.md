@@ -76,13 +76,21 @@ means, not what kind of group a group is, not grids or blocks.
 2. **Typed right:** of the answers found, the share with the right type, and precision and recall for each of the
    three types. A text group counts as printed only when all its fields are printed.
 
-3. **Choice groups:**
+3. **Choice groups** (2026-11-20; definitions, pros and cons in `petey-dataset/docs/GROUPING_METRICS.md`):
 
-   - **Pairs.** Over the key's checkboxes that were found as checkboxes: two boxes grouped together by both the key
-     and the system count as right. Grouped by the system only, it counts against precision. Grouped by the key only,
-     it counts against recall.
-   - **Rebuilt exactly.** A key group counts when every one of its boxes was found, all in one found group that holds
-     nothing else.
+   - **B-cubed F1, the headline.** Per box: how much of its key group ended up in its found group (recall), and how
+     much of its found group belongs to its key group (precision). Every box counts once, so a group counts in step
+     with its size, and a wrongly merged question costs heavily.
+   - **Joins (MUC F1), as review effort.** A group of n boxes needs n - 1 joins; recall is the joins made, precision
+     the joins that are right. Each missing join is one merge on the review page, each wrong one a split.
+   - **Exact groups.** Key groups rebuilt exactly (recall) and found groups that are exactly a key group (precision).
+   - Each over the boxes found as checkboxes (the joining alone) and **with finding** (a missed box counts as left
+     alone, a grouped junk box costs precision: what a user gets).
+   - **Breakdowns:** by group size; the key's joins by the gap between the two boxes (in box heights); and the boxes
+     whose nearest checkbox answers another question, where proximity misleads.
+   - **Pairs**, kept for continuity with older numbers: two boxes grouped together by both the key and the system
+     count as right. It grows with the square of group size, so the 87 groups of ten or more boxes held 64% of all
+     pairs.
 
 4. **Text groups combined:**
 
@@ -94,14 +102,10 @@ means, not what kind of group a group is, not grids or blocks.
 
 ## Agreed, not built yet
 
-From question 18 (2026-10-30 and 10-31). Andrew still wanted to look at the first point more carefully.
+From question 18 (2026-10-30 and 10-31); the choice-group points were settled and built on 2026-11-20 (above).
 
-- **Text groups all or nothing, choice groups with partial credit.** A text group is found whole or it is not, as
-  scored now. A choice group gets partial credit: its pair score averaged per group, so one 126-box group counts as
-  one group rather than as 7,875 pairs. Today 87 groups of ten boxes or more hold 64% of all pairs.
-- **"Rebuilt exactly" becomes the headline grouping score, with precision as well as recall.** A found group that
-  matches no key group is a false positive, a group made only of junk boxes included.
-- **Choice and text groups reported as one "grouped" score** with a choice and text breakdown, since both are groups.
+- **Text groups stay out of the grouping score** (2026-11-20): the key has them only where the Groups tab was used,
+  and one value can be drawn several right ways. "Splits combined" stays as information.
 
 ## Open
 
