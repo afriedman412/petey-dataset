@@ -2,6 +2,8 @@
 # Mirror the local source_pdfs/ tree into the blanks bucket (see fetch_blanks.sh). Sync never deletes: a blank
 # removed locally stays in the bucket, and the bucket is versioned, so an overwrite keeps the previous object.
 # _inbox/ is a local drop folder (unsorted downloads), never pushed. Manifests live in registry/sources/, not here.
+# After a push, rewrite the checksum list a dataset build reads: scripts/pdf_manifest.py source_pdfs (registry/pdfs/).
+# The bulk scraped PDFs went up once (2026-11-22) to bulk_pdfs/wild_gov and bulk_pdfs/wild_private, listed the same way.
 set -e
 cd "$(dirname "$0")/.."
 BUCKET=${PETEY_BLANKS_BUCKET:-petey-source-pdfs-2026}

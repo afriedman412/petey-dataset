@@ -7,7 +7,9 @@ name = "petey-dataset"
 version = "0.1.0"
 description = "The Petey form dataset: blueprints, review records, the flat-structure benchmark key, and the reader that every consumer (the petey package, the review page, the benchmark runner) shares."
 requires-python = ">=3.12"
-dependencies = ["pyyaml", "pymupdf>=1.24", "numpy", "scipy", "pillow", "pot"]
+# pymupdf and pillow pinned (2026-11-22): a dataset build renders and saves the page images, and a build of one commit
+# must give the same bytes everywhere (petey/docs/PLAN_DATASET_BUILD_2026-11-22.md); boto3 fetches the pinned PDFs
+dependencies = ["pyyaml", "pymupdf==1.28.2", "numpy", "scipy", "pillow==12.3.0", "pot", "boto3"]
 
 [project.optional-dependencies]
 # the leakage check's SSCD step (scripts/leakage.py embed); several hundred MB, so not installed by default
