@@ -26,10 +26,19 @@ CATEGORIES = ([{"id": 1, "name": "field", "supercategory": "none"}] if CLASSES =
 ARMS = {"ours": ("ours",), "both": ("ours", "wild")}      # two arms (Andrew, 2026-11-09: "ours and both is fine")
 
 
+def drop_ignored(rows, ignored):
+    """Rows of forms ignored on the review page left out (Andrew, 2026-11-21: "ignored is ignored, stays out of
+    everything"), matched on the id after the section prefix, so a scraped form ignored as bulk__wg_x drops wild__wg_x."""
+    gone = {k.split("__", 1)[-1] for k in ignored}
+    return [r for r in rows if r["form"].split("__", 1)[-1] not in gone]
+
+
 def rows(which):
-    """The set's exported pages; the wild set filtered to what decide.json keeps now (export may hold more)."""
+    """The set's exported pages, ignored forms left out; the wild set filtered to what decide.json keeps now (export may
+    hold more)."""
+    from petey_dataset import ignored_forms
     f = OUT / "labels" / f"{which}.jsonl"
-    out = [json.loads(l) for l in f.open()] if f.exists() else []
+    out = drop_ignored([json.loads(l) for l in f.open()] if f.exists() else [], ignored_forms.load())
     if which == "wild":
         dec = json.load((OUT.parent / "screen" / "decide.json").open())
         keep = {f"wild__{'wg_' if src == 'wild_gov' else 'wp_'}{uid}__p{pg}" for src, uid, pg in dec["kept"] + dec["negatives"]}

@@ -26,6 +26,20 @@ def pages(side):
     return [e["page_id"] for e in json.load((D.KEY / "index.json").open()) if split.get(e["page_id"].rsplit("__p", 1)[0]) == side]
 
 
+def with_scores(pred, det):
+    """The detector's score and per-type scores on each output field, matched to the detector's boxes by rect (the
+    build moves no given box: line splits are off for given boxes). Test output only: blueprints carry no scores
+    (2026-11-14, Andrew: "I don't think blueprints should include the scores")."""
+    by = {tuple(round(float(c), 2) for c in f["rect"]): f for f in det}
+    for f in pred["fields"]:
+        d = by.get(tuple(f["rect"]))
+        if d and d.get("score") is not None:
+            f["score"] = d["score"]
+        if d and d.get("types"):
+            f["types"] = d["types"]
+    return pred
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("name"); ap.add_argument("--limit", type=int); ap.add_argument("--side", default="test")
@@ -60,7 +74,7 @@ if __name__ == "__main__":
         try:
             bp, info = FL.build(pdf, f"{a.name}:{pid}", workers=4, boxes=boxes)
             bp["source_pdf"] = str(pdf.resolve())
-            (out / f"{pid}.json").write_text(json.dumps(BL.to_prediction(bp)))
+            (out / f"{pid}.json").write_text(json.dumps(with_scores(BL.to_prediction(bp), pred["fields"])))
             tok += info.get("tokens", 0) or 0
             log.write(json.dumps({"page_id": pid, "tokens": info.get("tokens"), "kept": info.get("kept"), "splits": info.get("split_values")}) + "\n"); log.flush()
         except Exception as e:  # noqa

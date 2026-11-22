@@ -14,6 +14,29 @@ checkpoint.pth carries a finished run on to --epochs in total (the learning rate
 import argparse, json, time
 from pathlib import Path
 
+# --aug (2026-11-21, Andrew: no mirroring; "small tilts, speckle and noise", amounts chosen on val by pilot runs).
+# "default" = rfdetr's own (a left-right flip of half the pages); the others never flip. Noise std is on the 0-1 image
+# (10/255 = 0.04, 20/255 = 0.08); speckle is the share of pixels; levels from the 11-21 robustness test, where damage
+# starts to cost at about 1 degree, 0.5% speckle and heavy noise.
+AUG = {
+    "default": None,
+    "none": {},
+    "light": {"Rotate": {"limit": 0.5, "p": 0.25}, "GaussNoise": {"std_range": (0.04, 0.04), "p": 0.25},
+              "SaltAndPepper": {"amount": (0.002, 0.005), "p": 0.25}},
+    "medium": {"Rotate": {"limit": 1.0, "p": 0.33}, "GaussNoise": {"std_range": (0.08, 0.08), "p": 0.33},
+               "SaltAndPepper": {"amount": (0.004, 0.01), "p": 0.33}},
+}
+
+
+def register_speckle():
+    """rfdetr's GPU (Kornia) backend has no salt-and-pepper key: add one backed by K.RandomSaltAndPepperNoise."""
+    import rfdetr.datasets.kornia_transforms as kt
+    def make(params):
+        from kornia.augmentation import RandomSaltAndPepperNoise
+        return RandomSaltAndPepperNoise(amount=tuple(params.get("amount", (0.002, 0.005))), salt_vs_pepper=(0.5, 0.5),
+                                        p=params.get("p", 0.5))
+    kt._REGISTRY.setdefault("SaltAndPepper", make)
+
 
 def weights(name: str) -> str:
     if name.lower() == "ffdetr":
@@ -41,8 +64,12 @@ if __name__ == "__main__":
     ap.add_argument("--wandb", action="store_true", help="log to Weights & Biases (WANDB_API_KEY or ~/.netrc on the box)")
     ap.add_argument("--project", default="petey-detector")
     ap.add_argument("--resume", default=None, help="a checkpoint.pth to carry on from (--epochs counts the total)")
+    ap.add_argument("--aug", default="default", choices=sorted(AUG), help="training image damage (see AUG); default = rfdetr's flip")
+    ap.add_argument("--seed", type=int, default=None, help="recorded in run.json; rfdetr leaves runs unseeded without it")
     a = ap.parse_args()
     from rfdetr import RFDETRMedium
+    if a.aug in ("light", "medium"):
+        register_speckle()
     out = Path(a.out) / a.arm
     out.mkdir(parents=True, exist_ok=True)
     w = weights(a.weights)
@@ -51,9 +78,10 @@ if __name__ == "__main__":
     model.train(dataset_dir=str(Path(a.data) / "coco" / a.arm), epochs=a.epochs, batch_size=a.batch,
                 grad_accum_steps=a.grad_accum, lr=a.lr, output_dir=str(out), device=a.device, num_workers=a.workers,
                 early_stopping=True, early_stopping_patience=a.patience, tensorboard=False, wandb=a.wandb, project=a.project,
-                augmentation_backend=a.aug_backend, resume=a.resume,
-                run=f"{a.arm}-{time.strftime('%m%d-%H%M')}",
-                notes={"arm": a.arm, "weights": a.weights, "data": "petey training v1 2026-11-09"})
+                augmentation_backend=a.aug_backend, resume=a.resume, aug_config=AUG[a.aug], seed=a.seed,
+                run=f"{a.arm}-{a.aug}-{time.strftime('%m%d-%H%M')}",
+                notes={"arm": a.arm, "weights": a.weights, "aug": a.aug, "data": a.data})
     json.dump({"arm": a.arm, "weights": w, "epochs": a.epochs, "batch": a.batch, "grad_accum": a.grad_accum, "lr": a.lr,
-               "resolution": a.resolution, "seconds": round(time.time() - t0)}, (out / "run.json").open("w"), indent=1)
+               "resolution": a.resolution, "aug": a.aug, "aug_config": AUG[a.aug], "seed": a.seed,
+               "seconds": round(time.time() - t0)}, (out / "run.json").open("w"), indent=1)
     print("done", a.arm, f"{(time.time() - t0) / 3600:.1f} h")

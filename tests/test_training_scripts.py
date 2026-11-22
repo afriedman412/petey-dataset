@@ -29,3 +29,51 @@ def test_train_takes_resume():
     out = subprocess.run([sys.executable, str(ROOT / "runs" / "training" / "remote" / "train.py"), "--help"],
                          capture_output=True, text=True, check=True).stdout
     assert "--resume" in out                       # a finished run carries on to more epochs (Andrew 2026-11-10)
+
+
+def test_a_box_listed_under_two_types_keeps_the_higher():
+    # Andrew, 2026-11-14: one field, the higher type, every type's score kept
+    import cut_and_score
+    got = cut_and_score.merge_types([
+        {"id": "w0", "kind": "text", "score": 0.2, "rect": [1, 2, 3, 4]},
+        {"id": "w1", "kind": "choice", "score": 0.7, "rect": [1, 2, 3, 4]},
+        {"id": "w2", "kind": "text", "score": 0.9, "rect": [5, 6, 7, 8]}])
+    assert len(got) == 2
+    a = next(f for f in got if f["rect"] == [1, 2, 3, 4])
+    assert a["kind"] == "choice" and a["score"] == 0.7 and a["id"] == "w1" and a["types"] == {"text": 0.2, "choice": 0.7}
+    b = next(f for f in got if f["rect"] == [5, 6, 7, 8])
+    assert b["kind"] == "text" and b["types"] == {"text": 0.9}
+
+
+def test_hybrid_output_carries_the_scores():
+    # test output only, matched to the detector's boxes by rect; blueprints carry no scores (Andrew, 2026-11-14)
+    import hybrid
+    det = [{"id": "w0", "rect": [10.0, 20.0, 30.0, 40.0], "score": 0.9, "types": {"text": 0.9}},
+           {"id": "w1", "rect": [50.004, 60.0, 70.0, 80.0], "score": 0.6, "types": {"choice": 0.6, "text": 0.3}}]
+    pred = {"fields": [{"id": "p1_f1", "rect": [10.0, 20.0, 30.0, 40.0]}, {"id": "p1_o1.opt1", "rect": [50.0, 60.0, 70.0, 80.0]},
+                       {"id": "p1_f2", "rect": [1.0, 2.0, 3.0, 4.0]}], "groups": []}
+    out = {f["id"]: f for f in hybrid.with_scores(pred, det)["fields"]}
+    assert out["p1_f1"]["score"] == 0.9 and out["p1_f1"]["types"] == {"text": 0.9}
+    assert out["p1_o1.opt1"]["score"] == 0.6 and out["p1_o1.opt1"]["types"] == {"choice": 0.6, "text": 0.3}
+    assert "score" not in out["p1_f2"]                 # no detector box there: nothing added
+
+
+def test_train_aug_settings_never_flip():
+    # Andrew, 2026-11-21: no mirroring; small tilts, speckle and noise picked on val by pilot runs
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("train", ROOT / "runs" / "training" / "remote" / "train.py")
+    train = importlib.util.module_from_spec(spec); spec.loader.exec_module(train)
+    assert train.AUG["default"] is None and train.AUG["none"] == {}
+    for name in ("light", "medium"):
+        cfg = train.AUG[name]
+        assert "HorizontalFlip" not in cfg and "VerticalFlip" not in cfg
+        assert cfg["Rotate"]["limit"] <= 1.0                       # small tilts only: big ones fatten long boxes
+    assert train.AUG["light"]["Rotate"]["limit"] < train.AUG["medium"]["Rotate"]["limit"]
+
+
+def test_ignored_forms_stay_out_of_training():
+    # Andrew, 2026-11-21: "ignored is ignored, stays out of everything"; a scraped form ignored under one section prefix
+    # drops its rows under another
+    import coco
+    rows = [{"form": "bm__sd_1"}, {"form": "wild__wg_2"}, {"form": "bm__pb_3"}]
+    assert coco.drop_ignored(rows, {"bm__sd_1": {}, "bulk__wg_2": {}}) == [{"form": "bm__pb_3"}]

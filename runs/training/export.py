@@ -184,13 +184,16 @@ def validated_forms():
 
 
 def ours_jobs(limit, test_side=False):
-    from petey_dataset import ignored_pages
+    from petey_dataset import ignored_forms, ignored_pages
     _mods()
     split = json.load((INV / "split.json").open())["split"]
-    ign_p = ignored_pages.load()
+    ign_p, ign_f = ignored_pages.load(), ignored_forms.load()
     rng = random.Random(SEED)
     out, skipped = [], collections.Counter()
     for bid, p in sorted(validated_forms().items()):
+        if bid in ign_f:                          # ignored is ignored, stays out of everything (Andrew, 2026-11-21)
+            skipped["ignored forms"] += 1
+            continue
         side = split.get(bid) or ("train" if bid.startswith(("wild__", "safe__", "bulk__")) else None)
         if side not in ("train", "val") and not (test_side and side == "test"):
             skipped["test side" if side == "test" else "not in the split"] += 1
