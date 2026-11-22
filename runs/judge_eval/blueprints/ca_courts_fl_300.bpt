@@ -2179,41 +2179,45 @@ fields:
     x_petey_identifiers:
       subject: restraining_order_other_case
       suffix: nbr
-  child_custody_2_ind:
-    x_petey_id: '2_21'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 56.1510009765625
-      - 281.52899169921875
-      - 65.1510009765625
-      - 290.52899169921875
-      widget_type: checkbox
-      path: FL-300[0].Page2[0].List2[0].CheckBoxCC[0]
-    description: CHILD CUSTODY
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 12:18:30'
+  group_p2:
+    x_petey_id: '2_66'
+    type: category
+    values:
+    - child_custody_2_ind
+    - visitation_parenting_time_2_ind
+    widgets:
+      child_custody_2_ind:
+        page: 2
+        rect:
+        - 56.1510009765625
+        - 281.52899169921875
+        - 65.1510009765625
+        - 290.52899169921875
+        widget_type: checkbox
+        path: FL-300[0].Page2[0].List2[0].CheckBoxCC[0]
+        on_state: '1'
+        caption: CHILD CUSTODY
+        x_petey_caption_source: tooltip
+      visitation_parenting_time_2_ind:
+        page: 2
+        rect:
+        - 56.1510009765625
+        - 292.98699951171875
+        - 65.1510009765625
+        - 301.98699951171875
+        widget_type: checkbox
+        path: FL-300[0].Page2[0].List2[0].CheckBoxvisit[0]
+        on_state: '1'
+        caption: VISITATION (PARENTING TIME)
+        x_petey_caption_source: tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-17 14:15:07'
       from:
-        name: child_custody_ind_2
-        type: boolean
-        semantic_type: indicator
-        pattern: null
-      to:
-        name: child_custody_2_ind
-        type: boolean
-        semantic_type: indicator
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number moved before the suffix'
+      - child_custody_2_ind
+      - visitation_parenting_time_2_ind
     x_petey_identifiers:
-      subject: child_custody_2
-      suffix: ind
+      subject: group_p2
   request_temporary_emergency_orders_ind:
     x_petey_id: '2_22'
     type: boolean
@@ -2232,41 +2236,6 @@ fields:
     label_source: llm
     x_petey_identifiers:
       subject: request_temporary_emergency_orders
-      suffix: ind
-  visitation_parenting_time_2_ind:
-    x_petey_id: '2_23'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 56.1510009765625
-      - 292.98699951171875
-      - 65.1510009765625
-      - 301.98699951171875
-      widget_type: checkbox
-      path: FL-300[0].Page2[0].List2[0].CheckBoxvisit[0]
-    description: VISITATION (PARENTING TIME)
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 12:18:30'
-      from:
-        name: visitation_parenting_time_ind_2
-        type: boolean
-        semantic_type: indicator
-        pattern: null
-      to:
-        name: visitation_parenting_time_2_ind
-        type: boolean
-        semantic_type: indicator
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number moved before the suffix'
-    x_petey_identifiers:
-      subject: visitation_parenting_time_2
       suffix: ind
   custody:
     x_petey_id: '2_61'
@@ -2991,25 +2960,45 @@ fields:
       - visitation_orders_ind
     x_petey_identifiers:
       subject: orders_2
-  orders_specified_in_attached_forms_ind:
-    x_petey_id: '2_46'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 139.78799438476562
-      - 411.4330139160156
-      - 148.78799438476562
-      - 420.4330139160156
-      widget_type: checkbox
-      path: FL-300[0].Page2[0].List2[0].Li2[0].List[0].Li1[0].fl305_cb[0]
-    description: 'Specified in the attached forms:'
-    x_petey_description_source: tooltip
-    label_source: llm
+  orders:
+    x_petey_id: '2_65'
+    type: category
+    values:
+    - orders_specified_in_attached_forms_ind
+    - orders_as_follows_ind
+    widgets:
+      orders_specified_in_attached_forms_ind:
+        page: 2
+        rect:
+        - 139.78799438476562
+        - 411.4330139160156
+        - 148.78799438476562
+        - 420.4330139160156
+        widget_type: checkbox
+        path: FL-300[0].Page2[0].List2[0].Li2[0].List[0].Li1[0].fl305_cb[0]
+        on_state: '1'
+        caption: 'Specified in the attached forms:'
+        x_petey_caption_source: tooltip
+      orders_as_follows_ind:
+        page: 2
+        rect:
+        - 139.78799438476562
+        - 452.5830078125
+        - 148.78799438476562
+        - 461.5830078125
+        widget_type: checkbox
+        path: FL-300[0].Page2[0].List2[0].Li2[0].List[0].Li2[0].CheckBoxfollow[0]
+        on_state: '1'
+        caption: 'As follows (specify):'
+        x_petey_caption_source: tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-17 14:14:57'
+      from:
+      - orders_specified_in_attached_forms_ind
+      - orders_as_follows_ind
     x_petey_identifiers:
-      subject: orders_specified_in_attached_forms
-      suffix: ind
+      subject: orders
   attached_form:
     x_petey_id: '2_64'
     type: category
@@ -3151,25 +3140,6 @@ fields:
     x_petey_identifiers:
       subject: attached_form_other_specify
       suffix: txt
-  orders_as_follows_ind:
-    x_petey_id: '2_55'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 139.78799438476562
-      - 452.5830078125
-      - 148.78799438476562
-      - 461.5830078125
-      widget_type: checkbox
-      path: FL-300[0].Page2[0].List2[0].Li2[0].List[0].Li2[0].CheckBoxfollow[0]
-    description: 'As follows (specify):'
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: orders_as_follows
-      suffix: ind
   custody_visitation_attachment_2b_ind:
     x_petey_id: '2_56'
     type: boolean
@@ -3404,25 +3374,45 @@ fields:
     x_petey_identifiers:
       subject: change_current_order_custody_visitation
       suffix: ind
-  custody_order_filed_ind:
-    x_petey_id: '3_7'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 137.9029998779297
-      - 101.78900146484375
-      - 146.9029998779297
-      - 110.78900146484375
-      widget_type: checkbox
-      path: FL-300[0].Page3[0].List2Cont[0].Li1[0].List[0].Li1[0].CheckBox61[0]
-    description: The order for legal or physical custody was filed on
-    x_petey_description_source: tooltip
-    label_source: llm
+  group_p3:
+    x_petey_id: '3_44'
+    type: category
+    values:
+    - custody_order_filed_ind
+    - visitation_order_filed_ind
+    widgets:
+      custody_order_filed_ind:
+        page: 3
+        rect:
+        - 137.9029998779297
+        - 101.78900146484375
+        - 146.9029998779297
+        - 110.78900146484375
+        widget_type: checkbox
+        path: FL-300[0].Page3[0].List2Cont[0].Li1[0].List[0].Li1[0].CheckBox61[0]
+        on_state: '1'
+        caption: (1)
+        x_petey_caption_source: page_text
+      visitation_order_filed_ind:
+        page: 3
+        rect:
+        - 138.63999938964844
+        - 149.08197021484375
+        - 147.63999938964844
+        - 158.08197021484375
+        widget_type: checkbox
+        path: FL-300[0].Page3[0].List2Cont[0].Li1[0].List[0].Li2[0].CheckBox61[0]
+        on_state: '1'
+        caption: The visitation (parenting time) order was filed on
+        x_petey_caption_source: tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-17 14:15:14'
+      from:
+      - custody_order_filed_ind
+      - visitation_order_filed_ind
     x_petey_identifiers:
-      subject: custody_order_filed
-      suffix: ind
+      subject: group_p3
   custody_order_filed_dt:
     x_petey_id: '3_8'
     type: date
@@ -3464,25 +3454,6 @@ fields:
     x_petey_identifiers:
       subject: custody_order_specified
       suffix: txt
-  visitation_order_filed_ind:
-    x_petey_id: '3_10'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 138.63999938964844
-      - 149.08197021484375
-      - 147.63999938964844
-      - 158.08197021484375
-      widget_type: checkbox
-      path: FL-300[0].Page3[0].List2Cont[0].Li1[0].List[0].Li2[0].CheckBox61[0]
-    description: The visitation (parenting time) order was filed on
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: visitation_order_filed
-      suffix: ind
   visitation_order_filed_dt:
     x_petey_id: '3_11'
     type: date
@@ -4188,25 +4159,60 @@ fields:
     x_petey_identifiers:
       subject: spousal_or_domestic_partner_support
       suffix: ind
-  spousal_support_amount_requested_ind:
-    x_petey_id: '3_35'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 96.24199676513672
-      - 551.8079833984375
-      - 105.24199676513672
-      - 560.8079833984375
-      widget_type: checkbox
-      path: FL-300[0].Page3[0].List4[0].Li1[0].CheckBox61[0]
-    description: 'Amount requested (monthly):'
-    x_petey_description_source: tooltip
-    label_source: llm
+  group_p3_2:
+    x_petey_id: '3_45'
+    type: category
+    values:
+    - spousal_support_amount_requested_ind
+    - change_or_end_spousal_support_order_ind
+    - modify_spousal_support_after_judgment_ind
+    widgets:
+      spousal_support_amount_requested_ind:
+        page: 3
+        rect:
+        - 96.24199676513672
+        - 551.8079833984375
+        - 105.24199676513672
+        - 560.8079833984375
+        widget_type: checkbox
+        path: FL-300[0].Page3[0].List4[0].Li1[0].CheckBox61[0]
+        on_state: '1'
+        caption: 'Amount requested (monthly):'
+        x_petey_caption_source: tooltip
+      change_or_end_spousal_support_order_ind:
+        page: 3
+        rect:
+        - 96.24199676513672
+        - 567.1229858398438
+        - 105.24199676513672
+        - 576.1229858398438
+        widget_type: checkbox
+        path: FL-300[0].Page3[0].List4[0].Li2[0].CheckBox61[0]
+        on_state: '1'
+        caption: I want the court to
+        x_petey_caption_source: tooltip
+      modify_spousal_support_after_judgment_ind:
+        page: 3
+        rect:
+        - 96.24199676513672
+        - 593.08203125
+        - 105.24199676513672
+        - 602.08203125
+        widget_type: checkbox
+        path: FL-300[0].Page3[0].List4[0].Li3[0].CheckBox61[0]
+        on_state: '1'
+        caption: c
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-17 14:15:24'
+      from:
+      - group_p3_2::spousal_support_amount_requested_ind
+      - group_p3_2::change_or_end_spousal_support_order_ind
+      - modify_spousal_support_after_judgment_ind
     x_petey_identifiers:
-      subject: spousal_support_amount_requested
-      suffix: ind
+      iteration: '2'
+      subject: group_p3
   spousal_support_monthly_amt:
     x_petey_id: '3_36'
     type: number
@@ -4233,25 +4239,6 @@ fields:
     x_petey_identifiers:
       subject: spousal_support_monthly
       suffix: amt
-  change_or_end_spousal_support_order_ind:
-    x_petey_id: '3_37'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 96.24199676513672
-      - 567.1229858398438
-      - 105.24199676513672
-      - 576.1229858398438
-      widget_type: checkbox
-      path: FL-300[0].Page3[0].List4[0].Li2[0].CheckBox61[0]
-    description: I want the court to
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: change_or_end_spousal_support_order
-      suffix: ind
   current_spousal_support_order_filed_dt:
     x_petey_id: '3_39'
     type: date
@@ -4300,28 +4287,6 @@ fields:
     x_petey_identifiers:
       subject: current_spousal_support_order
       suffix: amt
-  modify_spousal_support_after_judgment_ind:
-    x_petey_id: '3_41'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 96.24199676513672
-      - 593.08203125
-      - 105.24199676513672
-      - 602.08203125
-      widget_type: checkbox
-      path: FL-300[0].Page3[0].List4[0].Li3[0].CheckBox61[0]
-    description: This request is to modify (change) spousal or partner support after
-      entry of a judgment. I have completed and attached Spousal or Partner Support
-      Declaration Attachment (form ) or a declaration that addresses the same factors
-      covered in form FL-157.
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: modify_spousal_support_after_judgment
-      suffix: ind
   spousal_support_orders_reasons_txt:
     x_petey_id: '3_43'
     type: string
@@ -5541,25 +5506,45 @@ fields:
     x_petey_identifiers:
       subject: time_for_service_time_until_hearing
       suffix: ind
-  time_for_service_no_less_than_days_ind:
-    x_petey_id: '4_40'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 4
-      rect:
-      - 95.04900360107422
-      - 456.44500732421875
-      - 104.04900360107422
-      - 465.44500732421875
-      widget_type: checkbox
-      path: FL-300[0].Page4[0].List8[0].Li1[0].CheckBox61[0]
-    description: To serve the Request for Order no less than
-    x_petey_description_source: tooltip
-    label_source: llm
+  group_p4:
+    x_petey_id: '4_53'
+    type: category
+    values:
+    - time_for_service_no_less_than_days_ind
+    - hearing_date_and_service_sooner_ind
+    widgets:
+      time_for_service_no_less_than_days_ind:
+        page: 4
+        rect:
+        - 95.04900360107422
+        - 456.44500732421875
+        - 104.04900360107422
+        - 465.44500732421875
+        widget_type: checkbox
+        path: FL-300[0].Page4[0].List8[0].Li1[0].CheckBox61[0]
+        on_state: '1'
+        caption: To serve the
+        x_petey_caption_source: page_text
+      hearing_date_and_service_sooner_ind:
+        page: 4
+        rect:
+        - 95.21900177001953
+        - 468.30999755859375
+        - 104.21900177001953
+        - 477.30999755859375
+        widget_type: checkbox
+        path: FL-300[0].Page4[0].List8[0].Li2[0].CheckBox61[0]
+        on_state: '1'
+        caption: b
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-17 14:15:30'
+      from:
+      - time_for_service_no_less_than_days_ind
+      - hearing_date_and_service_sooner_ind
     x_petey_identifiers:
-      subject: time_for_service_no_less_than_days
-      suffix: ind
+      subject: group_p4
   time_for_service_days_count_cnt:
     x_petey_id: '4_41'
     type: integer
@@ -5595,25 +5580,6 @@ fields:
     x_petey_identifiers:
       subject: time_for_service_days_count
       suffix: cnt
-  hearing_date_and_service_sooner_ind:
-    x_petey_id: '4_42'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 4
-      rect:
-      - 95.21900177001953
-      - 468.30999755859375
-      - 104.21900177001953
-      - 477.30999755859375
-      widget_type: checkbox
-      path: FL-300[0].Page4[0].List8[0].Li2[0].CheckBox61[0]
-    description: The hearing date and service of the the Request for Order to be sooner.
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: hearing_date_and_service_sooner
-      suffix: ind
   time_for_service_reasons_specify_txt:
     x_petey_id: '4_44'
     type: string

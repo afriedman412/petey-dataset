@@ -22,6 +22,29 @@ authoring:
   names: position
   when: '2026-10-27 22:41:06'
 fields:
+  local_account_number:
+    x_petey_id: '1_60'
+    type: string
+    semantic_type: account_number
+    pattern: ^\d{8,17}$
+    widget:
+      page: 1
+      rect:
+      - 501.75
+      - 29.0
+      - 595.0
+      - 41.75
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-15 15:14:33'
+      geometry: selection
+      name_from: page text (left of the box)
+      caption: Local Account Number
+    x_petey_identifiers:
+      subject: local_account_number
   p1_f1:
     type: string
     widget:
@@ -850,10 +873,10 @@ fields:
       social_security_number_ind_2:
         page: 1
         rect:
-        - 508.8
-        - 529.44
-        - 512.64
-        - 536.16
+        - 507.25
+        - 528.3
+        - 514.25
+        - 537.3
         widget_type: checkbox
         path: null
         caption: FEIN
@@ -1022,33 +1045,27 @@ fields:
       caption: Email Address
     x_petey_identifiers:
       subject: email_address_2
-  p1_b1_c1:
-    x_petey_id: '1_11'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 267.84
-      - 592.8
-      - 273.12
-      - 600.0
-      widget_type: checkbox
-      path: null
-    x_petey_grouping:
-      source: group_review
-      when: '2026-11-01 18:01:45'
-      from:
-      - p1_b1_c1::s2
   group_p1_3:
     x_petey_id: '1_12'
     type: category
     values:
+    - p1_b1_c1
     - s3
     - partner_ind_2
     - partner_ind
     - owner_company_ind
     widgets:
+      p1_b1_c1:
+        page: 1
+        rect:
+        - 267.0
+        - 591.65
+        - 273.75
+        - 600.65
+        widget_type: checkbox
+        path: null
+        caption: Member
+        x_petey_caption_source: page_text
       s3:
         page: 1
         rect:
@@ -1095,12 +1112,13 @@ fields:
         x_petey_caption_source: page_text
     x_petey_grouping:
       source: group_review
-      when: '2026-11-01 18:01:45'
+      when: '2026-11-18 10:22:01'
       from:
-      - p1_b1_c1::s3
-      - partner_ind_2
-      - partner_ind
-      - owner_company_ind
+      - p1_b1_c1
+      - group_p1_3::s3
+      - group_p1_3::partner_ind_2
+      - group_p1_3::partner_ind
+      - group_p1_3::owner_company_ind
     x_petey_identifiers:
       iteration: '3'
       subject: group_p1
@@ -1299,33 +1317,27 @@ fields:
       finder: step2flat-3
     x_petey_identifiers:
       subject: email_address
-  p1_b1_c2:
-    x_petey_id: '1_14'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 267.84
-      - 684.0
-      - 273.12
-      - 691.2
-      widget_type: checkbox
-      path: null
-    x_petey_grouping:
-      source: group_review
-      when: '2026-11-01 18:01:45'
-      from:
-      - p1_b1_c2::s2
   group_p1_2:
     x_petey_id: '1_15'
     type: category
     values:
+    - p1_b1_c2
     - s3
     - partner_ind_3
     - owner_individual_ind
     - owner_company_ind_2
     widgets:
+      p1_b1_c2:
+        page: 1
+        rect:
+        - 267.0
+        - 682.85
+        - 273.75
+        - 691.85
+        widget_type: checkbox
+        path: null
+        caption: Member
+        x_petey_caption_source: page_text
       s3:
         page: 1
         rect:
@@ -1372,34 +1384,87 @@ fields:
         x_petey_caption_source: page_text
     x_petey_grouping:
       source: group_review
-      when: '2026-11-01 18:01:45'
+      when: '2026-11-18 10:22:03'
       from:
-      - p1_b1_c2::s3
-      - partner_ind_3
-      - owner_individual_ind
-      - owner_company_ind_2
+      - p1_b1_c2
+      - group_p1_2::s3
+      - group_p1_2::partner_ind_3
+      - group_p1_2::owner_individual_ind
+      - group_p1_2::owner_company_ind_2
     x_petey_identifiers:
       iteration: '2'
       subject: group_p1
-  p1_f23:
+  p1_f23_signature_of_owner_partner:
+    x_petey_id: '1_61'
     type: string
     widget:
       page: 1
       rect:
       - 21.6
       - 740.64
+      - 374.08
+      - 754.56
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-15 15:14:46'
+    description: Signature of Owner, Partner, or Officer (Do Not Print or Use Stamp)
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-15 15:14:46'
+      geometry: 'split at labels below, justified left: ''Signature of Owner, Partner,
+        or Officer (Do Not Print or Use Stamp)'', part 1 of 3 of p1_f23'
+      name_from: page caption
+      caption: Signature of Owner, Partner, or Officer (Do Not Print or Use Stamp)
+    x_petey_identifiers:
+      subject: p1_f23_signature_of_owner_partner
+  p1_f23_title:
+    x_petey_id: '1_62'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 374.08
+      - 740.64
+      - 504.06
+      - 754.56
+      widget_type: text
+      path: null
+    description: Title
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-15 15:14:46'
+      geometry: 'split at labels below, justified left: ''Title'', part 2 of 3 of
+        p1_f23'
+      name_from: page caption
+      caption: Title
+    x_petey_identifiers:
+      subject: p1_f23_title
+  p1_f23_date:
+    x_petey_id: '1_63'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 504.06
+      - 740.64
       - 591.36
       - 754.56
       widget_type: text
       path: null
-    x_petey_geometry:
-      source: finder
-      finder: step2flat-3
-      jev_is_field: 0.79
-    x_petey_id: '32'
-    x_petey_printed:
-      source: signature_sweep
-      when: '2026-10-31 15:52:13'
+    description: Date
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-15 15:14:46'
+      geometry: 'split at labels below, justified left: ''Date'', part 3 of 3 of p1_f23'
+      name_from: page caption
+      caption: Date
+    x_petey_identifiers:
+      subject: p1_f23_date
   group_p1_6:
     x_petey_id: '1_40'
     type: category

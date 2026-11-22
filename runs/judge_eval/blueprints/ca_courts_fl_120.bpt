@@ -75,25 +75,59 @@ fields:
       - amended::and_request_for_ind
     x_petey_identifiers:
       subject: amended
-  dissolution_ind:
-    x_petey_id: '1_22'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 47.39799880981445
-      - 245.56201171875
-      - 57.39799880981445
-      - 255.56201171875
-      widget_type: checkbox
-      path: FL-120[0].Page1[0].Caption_sf[0].FormTitle[0].DissolutionOf_cb[0]
-    description: 'Dissolution (Divorce) of:'
-    x_petey_description_source: tooltip
-    label_source: llm
+  group_p1:
+    x_petey_id: '1_72'
+    type: category
+    values:
+    - dissolution_ind
+    - legal_separation_ind_1
+    - nullity_ind
+    widgets:
+      dissolution_ind:
+        page: 1
+        rect:
+        - 47.39799880981445
+        - 245.56201171875
+        - 57.39799880981445
+        - 255.56201171875
+        widget_type: checkbox
+        path: FL-120[0].Page1[0].Caption_sf[0].FormTitle[0].DissolutionOf_cb[0]
+        on_state: '1'
+        caption: 'Dissolution (Divorce) of:'
+        x_petey_caption_source: tooltip
+      legal_separation_ind_1:
+        page: 1
+        rect:
+        - 47.39799880981445
+        - 257.2039794921875
+        - 57.39799880981445
+        - 267.2039794921875
+        widget_type: checkbox
+        path: FL-120[0].Page1[0].Caption_sf[0].FormTitle[0].LegalSeparationOf_cb[0]
+        on_state: '1'
+        caption: 'Legal Separation of:'
+        x_petey_caption_source: tooltip
+      nullity_ind:
+        page: 1
+        rect:
+        - 47.04399871826172
+        - 269.9749755859375
+        - 57.04399871826172
+        - 279.9749755859375
+        widget_type: checkbox
+        path: FL-120[0].Page1[0].Caption_sf[0].FormTitle[0].NullityOf_cb[0]
+        on_state: '1'
+        caption: Nullity of
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-17 14:13:49'
+      from:
+      - dissolution_ind
+      - legal_separation_ind_1
+      - nullity_ind
     x_petey_identifiers:
-      subject: dissolution
-      suffix: ind
+      subject: group_p1
   dissolution:
     x_petey_id: '1_67'
     type: category
@@ -133,23 +167,6 @@ fields:
       - dissolution_domestic_partnership_ind
     x_petey_identifiers:
       subject: dissolution
-  nullity_ind:
-    x_petey_id: '1_28'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 47.04399871826172
-      - 269.9749755859375
-      - 57.04399871826172
-      - 279.9749755859375
-      widget_type: checkbox
-      path: FL-120[0].Page1[0].Caption_sf[0].FormTitle[0].NullityOf_cb[0]
-    label_source: llm
-    x_petey_identifiers:
-      subject: nullity
-      suffix: ind
   nullity:
     x_petey_id: '1_69'
     type: category
@@ -189,40 +206,6 @@ fields:
       - nullity_domestic_partnership_ind
     x_petey_identifiers:
       subject: nullity
-  legal_separation_ind_1:
-    x_petey_id: '1_25'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 47.39799880981445
-      - 257.2039794921875
-      - 57.39799880981445
-      - 267.2039794921875
-      widget_type: checkbox
-      path: FL-120[0].Page1[0].Caption_sf[0].FormTitle[0].LegalSeparationOf_cb[0]
-    description: 'Legal Separation of:'
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 12:14:24'
-      from:
-        name: legal_separation_ind
-        type: boolean
-        semantic_type: indicator
-        pattern: null
-      to:
-        name: legal_separation_ind_1
-        type: boolean
-        semantic_type: indicator
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: first of a numbered set gets 1'
-    x_petey_identifiers:
-      subject: legal_separation_ind_1
   legal_separation:
     x_petey_id: '1_68'
     type: category
@@ -678,6 +661,29 @@ fields:
     x_petey_identifiers:
       subject: attorney_state_bar
       suffix: nbr
+  for_court_use_only:
+    x_petey_id: '1_71'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 396.96
+      - 56.64
+      - 575.04
+      - 226.08
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: office_sweep
+      when: '2026-11-01 13:48:49'
+      geometry: 'finder; office sweep: candidate finder'
+      name_from: page text (above the box)
+      caption: FOR COURT USE ONLY
+      finder: step2flat-3
+      sweep: office_use_2026-11-01
+    x_petey_identifiers:
+      subject: for_court_use_only
   court_county_nm:
     x_petey_id: '1_12'
     type: string
@@ -982,44 +988,46 @@ fields:
     x_petey_identifiers:
       subject: case_1
       suffix: nbr
-  no_minor_children_ind:
-    x_petey_id: '1_48'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 71.85800170898438
-      - 544.7440185546875
-      - 81.85800170898438
-      - 554.7440185546875
-      widget_type: checkbox
-      path: FL-120[0].Page1[0].ThereAreNoMinorChildren_cb[0]
-    description: There are no minor children.
-    x_petey_description_source: tooltip
-    label_source: llm
+  group_p1_3:
+    x_petey_id: '1_74'
+    type: category
+    values:
+    - no_minor_children_ind
+    - minor_children_are_ind
+    widgets:
+      no_minor_children_ind:
+        page: 1
+        rect:
+        - 71.85800170898438
+        - 544.7440185546875
+        - 81.85800170898438
+        - 554.7440185546875
+        widget_type: checkbox
+        path: FL-120[0].Page1[0].ThereAreNoMinorChildren_cb[0]
+        on_state: '1'
+        caption: There are no minor children.
+        x_petey_caption_source: tooltip
+      minor_children_are_ind:
+        page: 1
+        rect:
+        - 71.85800170898438
+        - 559.238037109375
+        - 81.85800170898438
+        - 569.238037109375
+        widget_type: checkbox
+        path: FL-120[0].Page1[0].MinorChildren_sf[0].MinorChildrenList_cb[0]
+        on_state: '1'
+        caption: 'The minor children are:'
+        x_petey_caption_source: tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-17 14:13:49'
+      from:
+      - no_minor_children_ind
+      - minor_children_are_ind
     x_petey_identifiers:
-      subject: no_minor_children
-      suffix: ind
-  minor_children_are_ind:
-    x_petey_id: '1_49'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 71.85800170898438
-      - 559.238037109375
-      - 81.85800170898438
-      - 569.238037109375
-      widget_type: checkbox
-      path: FL-120[0].Page1[0].MinorChildren_sf[0].MinorChildrenList_cb[0]
-    description: 'The minor children are:'
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: minor_children_are
-      suffix: ind
+      iteration: '3'
+      subject: group_p1
   child_nm_1:
     x_petey_id: '1_50'
     type: string
@@ -1651,44 +1659,46 @@ fields:
     x_petey_identifiers:
       subject: marriage_separation
       suffix: dt
-  marriage_date_ind:
-    x_petey_id: '1_38'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 71.85800170898438
-      - 468.37298583984375
-      - 81.85800170898438
-      - 478.37298583984375
-      widget_type: checkbox
-      path: FL-120[0].Page1[0].CheckBox61[0]
-    description: (1) Date of marriage
-    x_petey_description_source: tooltip
-    label_source: llm
+  group_p1_2:
+    x_petey_id: '1_73'
+    type: category
+    values:
+    - marriage_date_ind
+    - domestic_partnership_registration_date_ind
+    widgets:
+      marriage_date_ind:
+        page: 1
+        rect:
+        - 71.85800170898438
+        - 468.37298583984375
+        - 81.85800170898438
+        - 478.37298583984375
+        widget_type: checkbox
+        path: FL-120[0].Page1[0].CheckBox61[0]
+        on_state: '1'
+        caption: (1) Date of marriage
+        x_petey_caption_source: tooltip
+      domestic_partnership_registration_date_ind:
+        page: 1
+        rect:
+        - 71.85800170898438
+        - 492.15899658203125
+        - 81.85800170898438
+        - 502.15899658203125
+        widget_type: checkbox
+        path: FL-120[0].Page1[0].CheckBox61[1]
+        on_state: '1'
+        caption: (1) Registration date of domestic partnership
+        x_petey_caption_source: tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-17 14:13:49'
+      from:
+      - marriage_date_ind
+      - domestic_partnership_registration_date_ind
     x_petey_identifiers:
-      subject: marriage_date
-      suffix: ind
-  domestic_partnership_registration_date_ind:
-    x_petey_id: '1_43'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 71.85800170898438
-      - 492.15899658203125
-      - 81.85800170898438
-      - 502.15899658203125
-      widget_type: checkbox
-      path: FL-120[0].Page1[0].CheckBox61[1]
-    description: (1) Registration date of domestic partnership
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: domestic_partnership_registration_date
-      suffix: ind
+      iteration: '2'
+      subject: group_p1
   domestic_partnership_separation_dt:
     x_petey_id: '1_45'
     type: date
@@ -1962,25 +1972,6 @@ fields:
       - spousal_support_terminate_petitioner_ind
     x_petey_identifiers:
       subject: spousal_support_terminate
-  spousal_support_terminate_ind:
-    x_petey_id: '2_35'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 71.85800170898438
-      - 527.4229736328125
-      - 80.85800170898438
-      - 536.4229736328125
-      widget_type: checkbox
-      path: FL-120[0].Page2[0].EndJurixReSupport[0]
-    description: Terminate (end) the court's ability to award support to
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: spousal_support_terminate
-      suffix: ind
   spousal_support_payable_to:
     x_petey_id: '2_61'
     type: category
@@ -2020,44 +2011,73 @@ fields:
       - spousal_support_payable_to_respondent_ind
     x_petey_identifiers:
       subject: spousal_support_payable_to
-  spousal_support_payable_ind:
-    x_petey_id: '2_32'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 71.85800170898438
-      - 512.2540283203125
-      - 80.85800170898438
-      - 521.2540283203125
-      widget_type: checkbox
-      path: FL-120[0].Page2[0].PaySupport_cb[0]
-    description: Spousal or domestic partner support payable to
-    x_petey_description_source: tooltip
-    label_source: llm
+  spousal_support:
+    x_petey_id: '2_67'
+    type: category
+    values:
+    - spousal_support_payable_ind
+    - spousal_support_terminate_ind
+    - spousal_support_reserve_ind
+    - spousal_support_other_ind
+    widgets:
+      spousal_support_payable_ind:
+        page: 2
+        rect:
+        - 71.85800170898438
+        - 512.2540283203125
+        - 80.85800170898438
+        - 521.2540283203125
+        widget_type: checkbox
+        path: FL-120[0].Page2[0].PaySupport_cb[0]
+        on_state: '1'
+        caption: Spousal or domestic partner support payable to
+        x_petey_caption_source: tooltip
+      spousal_support_terminate_ind:
+        page: 2
+        rect:
+        - 71.85800170898438
+        - 527.4229736328125
+        - 80.85800170898438
+        - 536.4229736328125
+        widget_type: checkbox
+        path: FL-120[0].Page2[0].EndJurixReSupport[0]
+        on_state: '1'
+        caption: b
+        x_petey_caption_source: page_text
+      spousal_support_reserve_ind:
+        page: 2
+        rect:
+        - 71.85800170898438
+        - 542.7100219726562
+        - 80.85800170898438
+        - 551.7100219726562
+        widget_type: checkbox
+        path: FL-120[0].Page2[0].PartiesSignedVoluntaryPaternityDec_cb[0]
+        on_state: '1'
+        caption: c
+        x_petey_caption_source: page_text
+      spousal_support_other_ind:
+        page: 2
+        rect:
+        - 71.85800170898438
+        - 558.9749755859375
+        - 80.85800170898438
+        - 567.9749755859375
+        widget_type: checkbox
+        path: FL-120[0].Page2[0].Other_cb[0]
+        on_state: '1'
+        caption: 'Other (specify):'
+        x_petey_caption_source: tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-17 14:13:49'
+      from:
+      - spousal_support_payable_ind
+      - spousal_support_terminate_ind
+      - spousal_support_reserve_ind
+      - spousal_support_other_ind
     x_petey_identifiers:
-      subject: spousal_support_payable
-      suffix: ind
-  spousal_support_reserve_ind:
-    x_petey_id: '2_38'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 71.85800170898438
-      - 542.7100219726562
-      - 80.85800170898438
-      - 551.7100219726562
-      widget_type: checkbox
-      path: FL-120[0].Page2[0].PartiesSignedVoluntaryPaternityDec_cb[0]
-    description: Reserve for future determination the issue of support payable to
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: spousal_support_reserve
-      suffix: ind
+      subject: spousal_support
   spousal_support_reserve:
     x_petey_id: '2_63'
     type: category
@@ -2116,25 +2136,6 @@ fields:
     x_petey_identifiers:
       subject: spousal_support_other
       suffix: txt
-  spousal_support_other_ind:
-    x_petey_id: '2_41'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 71.85800170898438
-      - 558.9749755859375
-      - 80.85800170898438
-      - 567.9749755859375
-      widget_type: checkbox
-      path: FL-120[0].Page2[0].Other_cb[0]
-    description: 'Other (specify):'
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: spousal_support_other
-      suffix: ind
   case_nbr_2:
     x_petey_id: '2_2'
     type: string
@@ -2547,63 +2548,14 @@ fields:
       - divorce_legal_separation_permanent_legal_incapacity_ind
     x_petey_identifiers:
       subject: divorce_legal_separation
-  separate_property_confirm_ind:
-    x_petey_id: '2_44'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 71.85800170898438
-      - 625.3399658203125
-      - 80.85800170898438
-      - 634.3399658203125
-      widget_type: checkbox
-      path: FL-120[0].Page2[0].ConfirmSeparateProperty_sf[0].ConfirmSeparateProperty_cb[0]
-    description: Confirm as separate property the assets and debts in
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: separate_property_confirm
-      suffix: ind
-  separate_property_list_ind:
-    x_petey_id: '2_47'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 97.59100341796875
-      - 638.3770141601562
-      - 106.59100341796875
-      - 647.3770141601562
-      widget_type: checkbox
-      path: FL-120[0].Page2[0].ConfirmSeparateProperty_sf[0].WhereSPListed_cb[0]
-    description: the following list.
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: separate_property_list
-      suffix: ind
   separate_property:
     x_petey_id: '2_64'
     type: category
     values:
-    - separate_property_attachment_9b_ind
     - separate_property_form_fl_160_ind
+    - separate_property_attachment_9b_ind
+    - separate_property_list_ind
     widgets:
-      separate_property_attachment_9b_ind:
-        page: 2
-        rect:
-        - 490.8699951171875
-        - 625.5499877929688
-        - 499.8699951171875
-        - 634.5499877929688
-        widget_type: checkbox
-        path: FL-120[0].Page2[0].ConfirmSeparateProperty_sf[0].WhereSPListed_cb5[0]
-        on_state: '2'
-        caption: Attachment 9b.
-        x_petey_caption_source: tooltip
       separate_property_form_fl_160_ind:
         page: 2
         rect:
@@ -2616,12 +2568,37 @@ fields:
         on_state: '1'
         caption: Property Declaration (form FL-160).
         x_petey_caption_source: tooltip
+      separate_property_attachment_9b_ind:
+        page: 2
+        rect:
+        - 490.8699951171875
+        - 625.5499877929688
+        - 499.8699951171875
+        - 634.5499877929688
+        widget_type: checkbox
+        path: FL-120[0].Page2[0].ConfirmSeparateProperty_sf[0].WhereSPListed_cb5[0]
+        on_state: '2'
+        caption: Attachment 9b.
+        x_petey_caption_source: tooltip
+      separate_property_list_ind:
+        page: 2
+        rect:
+        - 97.59100341796875
+        - 638.3770141601562
+        - 106.59100341796875
+        - 647.3770141601562
+        widget_type: checkbox
+        path: FL-120[0].Page2[0].ConfirmSeparateProperty_sf[0].WhereSPListed_cb[0]
+        on_state: '3'
+        caption: the following list.
+        x_petey_caption_source: tooltip
     x_petey_grouping:
       source: group_review
-      when: '2026-10-16 12:14:13'
+      when: '2026-11-17 14:13:49'
       from:
-      - separate_property_attachment_9b_ind
-      - separate_property_form_fl_160_ind
+      - separate_property::separate_property_form_fl_160_ind
+      - separate_property::separate_property_attachment_9b_ind
+      - separate_property_list_ind
     x_petey_identifiers:
       subject: separate_property
   separate_property_item_1_txt:
@@ -2965,26 +2942,46 @@ fields:
       suffix: txt
       iteration: '2'
       grid: p2-G2
-  separate_property_none_ind:
-    x_petey_id: '2_43'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 2
-      rect:
-      - 71.85800170898438
-      - 608.8800048828125
-      - 80.85800170898438
-      - 617.8800048828125
-      widget_type: checkbox
-      path: FL-120[0].Page2[0].NoSeparateProperty_cb[0]
-    description: There are no such assets or debts that I know of to be confirmed
-      by the court.
-    x_petey_description_source: tooltip
-    label_source: llm
+  separate_property_2:
+    x_petey_id: '2_68'
+    type: category
+    values:
+    - separate_property_none_ind
+    - separate_property_confirm_ind
+    widgets:
+      separate_property_none_ind:
+        page: 2
+        rect:
+        - 71.85800170898438
+        - 608.8800048828125
+        - 80.85800170898438
+        - 617.8800048828125
+        widget_type: checkbox
+        path: FL-120[0].Page2[0].NoSeparateProperty_cb[0]
+        on_state: '1'
+        caption: a
+        x_petey_caption_source: page_text
+      separate_property_confirm_ind:
+        page: 2
+        rect:
+        - 71.85800170898438
+        - 625.3399658203125
+        - 80.85800170898438
+        - 634.3399658203125
+        widget_type: checkbox
+        path: FL-120[0].Page2[0].ConfirmSeparateProperty_sf[0].ConfirmSeparateProperty_cb[0]
+        on_state: '1'
+        caption: b
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-17 14:13:49'
+      from:
+      - separate_property_none_ind
+      - separate_property_confirm_ind
     x_petey_identifiers:
-      subject: separate_property_none
-      suffix: ind
+      iteration: '2'
+      subject: separate_property
   child_support_other_txt:
     x_petey_id: '2_31'
     type: string
@@ -3386,26 +3383,46 @@ fields:
       caption: (SIGNATURE OF ATTORNEY FOR RESPONDENT)
     x_petey_identifiers:
       subject: p3_text_330_504
-  no_community_assets_debts_ind:
-    x_petey_id: '3_4'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 71.85800170898438
-      - 103.87298583984375
-      - 80.85800170898438
-      - 112.87298583984375
-      widget_type: checkbox
-      path: FL-120[0].Page3[0].NoCommOrQuasiCommProperty_cb[0]
-    description: There are no such assets or debts that I know of to be divided by
-      the court.
-    x_petey_description_source: tooltip
-    label_source: llm
+  group_p3_2:
+    x_petey_id: '3_24'
+    type: category
+    values:
+    - no_community_assets_debts_ind
+    - determine_community_assets_debts_ind
+    widgets:
+      no_community_assets_debts_ind:
+        page: 3
+        rect:
+        - 71.85800170898438
+        - 103.87298583984375
+        - 80.85800170898438
+        - 112.87298583984375
+        widget_type: checkbox
+        path: FL-120[0].Page3[0].NoCommOrQuasiCommProperty_cb[0]
+        on_state: '1'
+        caption: a
+        x_petey_caption_source: page_text
+      determine_community_assets_debts_ind:
+        page: 3
+        rect:
+        - 71.85800170898438
+        - 118.32098388671875
+        - 80.85800170898438
+        - 127.32098388671875
+        widget_type: checkbox
+        path: FL-120[0].Page3[0].CommQuasiProperty_sf[0].PropertyListed_cb[0]
+        on_state: '1'
+        caption: Determine rights to community and quasi-community
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-17 14:13:49'
+      from:
+      - no_community_assets_debts_ind
+      - determine_community_assets_debts_ind
     x_petey_identifiers:
-      subject: no_community_assets_debts
-      suffix: ind
+      iteration: '2'
+      subject: group_p3
   community_assets_debts_specify_txt:
     x_petey_id: '3_9'
     type: string
@@ -3440,26 +3457,6 @@ fields:
     x_petey_identifiers:
       subject: community_assets_debts_specify
       suffix: txt
-  determine_community_assets_debts_ind:
-    x_petey_id: '3_5'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 71.85800170898438
-      - 118.32098388671875
-      - 80.85800170898438
-      - 127.32098388671875
-      widget_type: checkbox
-      path: FL-120[0].Page3[0].CommQuasiProperty_sf[0].PropertyListed_cb[0]
-    description: Determine rights to community and quasi-community assets and debts.
-      All such assets and debts are listed
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: determine_community_assets_debts
-      suffix: ind
   community_assets_debts:
     x_petey_id: '3_21'
     type: category
@@ -3513,44 +3510,59 @@ fields:
       - community_assets_debts_as_follows_ind
     x_petey_identifiers:
       subject: community_assets_debts
-  attorney_fees_and_costs_ind:
-    x_petey_id: '3_10'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 71.85800170898438
-      - 316.7969970703125
-      - 80.85800170898438
-      - 325.7969970703125
-      widget_type: checkbox
-      path: FL-120[0].Page3[0].FeesAndCost_cb[0]
-    description: Attorney's fees and costs payable by
-    x_petey_description_source: tooltip
-    label_source: llm
+  group_p3:
+    x_petey_id: '3_25'
+    type: category
+    values:
+    - attorney_fees_and_costs_ind
+    - restore_former_name_ind
+    - other_requests_ind
+    widgets:
+      attorney_fees_and_costs_ind:
+        page: 3
+        rect:
+        - 71.85800170898438
+        - 316.7969970703125
+        - 80.85800170898438
+        - 325.7969970703125
+        widget_type: checkbox
+        path: FL-120[0].Page3[0].FeesAndCost_cb[0]
+        on_state: '1'
+        caption: Attorney's fees and costs payable by
+        x_petey_caption_source: tooltip
+      restore_former_name_ind:
+        page: 3
+        rect:
+        - 71.85800170898438
+        - 331.9630126953125
+        - 80.85800170898438
+        - 340.9630126953125
+        widget_type: checkbox
+        path: FL-120[0].Page3[0].RestoreFormerName_cb[0]
+        on_state: '1'
+        caption: Respondent's former name be restored to
+        x_petey_caption_source: tooltip
+      other_requests_ind:
+        page: 3
+        rect:
+        - 71.85800170898438
+        - 347.30499267578125
+        - 80.85800170898438
+        - 356.30499267578125
+        widget_type: checkbox
+        path: FL-120[0].Page3[0].OtherRequests_cb[0]
+        on_state: '1'
+        caption: 'Other (specify):'
+        x_petey_caption_source: tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-17 14:13:49'
+      from:
+      - attorney_fees_and_costs_ind
+      - restore_former_name_ind
+      - other_requests_ind
     x_petey_identifiers:
-      subject: attorney_fees_and_costs
-      suffix: ind
-  restore_former_name_ind:
-    x_petey_id: '3_12'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 71.85800170898438
-      - 331.9630126953125
-      - 80.85800170898438
-      - 340.9630126953125
-      widget_type: checkbox
-      path: FL-120[0].Page3[0].RestoreFormerName_cb[0]
-    description: Respondent's former name be restored to
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: restore_former_name
-      suffix: ind
+      subject: group_p3
   restored_former_nm:
     x_petey_id: '3_13'
     type: string
@@ -3635,25 +3647,6 @@ fields:
     label_source: llm
     x_petey_identifiers:
       subject: other_requests_continued_attachment_11c
-      suffix: ind
-  other_requests_ind:
-    x_petey_id: '3_14'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 71.85800170898438
-      - 347.30499267578125
-      - 80.85800170898438
-      - 356.30499267578125
-      widget_type: checkbox
-      path: FL-120[0].Page3[0].OtherRequests_cb[0]
-    description: 'Other (specify):'
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: other_requests
       suffix: ind
   legal_relationship_married_ind:
     x_petey_id: '1_31'

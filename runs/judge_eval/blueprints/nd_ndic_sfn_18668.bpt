@@ -13,32 +13,50 @@ authoring:
   geometry: acroform
   labels: llm
 fields:
-  page_number:
-    x_petey_id: '1_1'
+  page_2:
+    x_petey_id: '1_111'
     type: string
     widget:
       page: 1
       rect:
-      - 490.9930114746094
-      - 60.9990234375
-      - 531.9920043945312
-      - 75.9990234375
+      - 488.64
+      - 65.07
+      - 533.96
+      - 76.32
       widget_type: text
-      path: page
-    label_source: llm
-  total_pages:
-    x_petey_id: '1_2'
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-20 15:42:11'
+      geometry: finder
+      name_from: page text (above the box)
+      caption: Page
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: page_2
+  page:
+    x_petey_id: '1_112'
     type: string
     widget:
       page: 1
       rect:
-      - 545.0289916992188
-      - 60.927001953125
-      - 586.7509765625
-      - 76.82098388671875
+      - 542.26
+      - 65.07
+      - 588.0
+      - 76.32
       widget_type: text
-      path: pages
-    label_source: llm
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-20 15:42:11'
+      geometry: underline
+      name_from: classifier caption
+      caption: Page
+      page_class: number
+    x_petey_identifiers:
+      subject: page
   amended_ind:
     x_petey_id: '1_3'
     type: boolean
@@ -54,159 +72,228 @@ fields:
       path: amended_cb
     label_source: llm
   for_month_year:
-    x_petey_id: '1_4'
+    x_petey_id: '1_113'
     type: string
-    semantic_type: month_year
-    pattern: ^(0[1-9]|1[0-2])/\d{4}$
+    semantic_type: year
+    pattern: ^\d{4}$
     widget:
       page: 1
       rect:
-      - 488.7380065917969
-      - 153.25
-      - 586.0880126953125
-      - 168.48199462890625
+      - 489.12
+      - 155.04
+      - 586.56
+      - 166.08
       widget_type: text
-      path: month_year
-    label_source: llm
-    description: Reporting month and year covered by the report, as MM/YYYY.
-    x_petey_review:
-      model: claude-opus-5
-      changed:
-      - semantic_type
-      - pattern
-      - description
-      reason: Caption and publisher field name both say 'Month/Year', so a 4-digit
-        year pattern and 'year' semantic type are too narrow; name already matches
-        the caption.
-      before:
-        type: string
-        semantic_type: year
-        pattern: ^\d{4}$
-      judged: 'kept: 3 -> 3'
-  unit_name:
-    x_petey_id: '1_5'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-20 15:42:11'
+      geometry: finder
+      name_from: classifier caption
+      caption: For Month/Year
+      page_class: other
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: for_month_year
+  unit:
+    x_petey_id: '1_114'
     type: string
-    semantic_type: person_name
     widget:
       page: 1
       rect:
-      - 25.1653995513916
-      - 175.7540283203125
-      - 586.0880126953125
-      - 189.6610107421875
+      - 25.44
+      - 177.12
+      - 586.56
+      - 188.16
       widget_type: text
-      path: unit
-    label_source: llm
-  operator_name:
-    x_petey_id: '1_6'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-20 15:42:11'
+      geometry: finder
+      name_from: classifier caption
+      caption: Unit
+      page_class: other
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: unit
+  operator:
+    x_petey_id: '1_118'
     type: string
-    semantic_type: organization_name
     widget:
       page: 1
       rect:
-      - 24.99959945678711
-      - 196.99700927734375
-      - 487.32598876953125
-      - 211.33001708984375
+      - 25.44
+      - 201.12
+      - 487.2
+      - 210.24
       widget_type: text
-      path: operator_name
-    label_source: llm
-    x_petey_review:
-      model: claude-opus-5
-      changed:
-      - semantic_type
-      reason: Caption 'Unit Operator' identifies a company, not a person; semantic
-        type corrected to organization_name. Name stays.
-      before:
-        type: string
-        semantic_type: person_name
-      judged: 'kept: 1 -> 0'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-20 15:42:25'
+      geometry: finder
+      name_from: classifier caption
+      caption: Operator
+      page_class: business_name
+      entity: applicant
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: operator
   telephone_number:
-    x_petey_id: '1_7'
+    x_petey_id: '1_115'
     type: string
     semantic_type: phone
     pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
     widget:
       page: 1
       rect:
-      - 488.9930114746094
-      - 195.99700927734375
-      - 586.9910278320312
-      - 210.99700927734375
+      - 489.12
+      - 201.12
+      - 586.56
+      - 210.24
       widget_type: text
-      path: operator_telephone
-    label_source: llm
-  address_line_1_txt:
-    x_petey_id: '1_8'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-20 15:42:17'
+      geometry: finder
+      name_from: classifier caption
+      caption: Telephone Number
+      page_class: phone
+      entity: applicant
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: telephone_number
+  address:
+    x_petey_id: '1_119'
     type: string
     semantic_type: street_address
     widget:
       page: 1
       rect:
-      - 24.99959945678711
-      - 219.99700927734375
-      - 321.6619873046875
-      - 233.66302490234375
+      - 25.44
+      - 221.28
+      - 321.6
+      - 232.32
       widget_type: text
-      path: operator_address
-    label_source: llm
-  city_nm:
-    x_petey_id: '1_9'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-20 15:42:25'
+      geometry: finder
+      name_from: classifier caption
+      caption: Address
+      page_class: street
+      entity: applicant
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: address
+  city:
+    x_petey_id: '1_120'
     type: string
     semantic_type: city
     widget:
       page: 1
       rect:
-      - 323.9949951171875
-      - 219.9959716796875
-      - 442.3269958496094
-      - 233.66302490234375
+      - 323.52
+      - 223.2
+      - 443.04
+      - 232.32
       widget_type: text
-      path: operator_city
-    label_source: llm
-  state_abbreviation_cd:
-    x_petey_id: '1_10'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-20 15:42:25'
+      geometry: finder
+      name_from: classifier caption
+      caption: City
+      page_class: city
+      entity: applicant
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: city
+  state:
+    x_petey_id: '1_116'
     type: string
     semantic_type: state_abbr
     pattern: ^[A-Z]{2}$
     widget:
       page: 1
       rect:
-      - 445.9930114746094
-      - 219.99700927734375
-      - 485.9930114746094
-      - 232.9959716796875
+      - 444.96
+      - 221.28
+      - 487.2
+      - 232.32
       widget_type: text
-      path: operator_state
-    label_source: llm
-  zip_cd:
-    x_petey_id: '1_11'
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-20 15:42:17'
+      geometry: finder
+      name_from: classifier caption
+      caption: State
+      page_class: state
+      entity: applicant
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: state
+  zip_code:
+    x_petey_id: '1_117'
     type: string
     semantic_type: zip
     pattern: ^\d{5}(-\d{4})?$
     widget:
       page: 1
       rect:
-      - 488.9930114746094
-      - 219.9959716796875
-      - 585.6580200195312
-      - 233.66302490234375
+      - 489.12
+      - 223.2
+      - 586.56
+      - 232.32
       widget_type: text
-      path: operator_zip
-    label_source: llm
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-20 15:42:17'
+      geometry: finder
+      name_from: classifier caption
+      caption: Zip Code
+      page_class: zip
+      entity: applicant
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: zip_code
   injection_zone:
-    x_petey_id: '1_12'
+    x_petey_id: '1_121'
     type: string
     widget:
       page: 1
       rect:
-      - 24.99959945678711
-      - 239.9959716796875
-      - 587.323974609375
-      - 254.9959716796875
+      - 25.44
+      - 245.28
+      - 586.56
+      - 254.4
       widget_type: text
-      path: injection_zone
-    label_source: llm
+      path: null
+    label_source: classifier_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-20 15:42:25'
+      geometry: finder
+      name_from: classifier caption
+      caption: Injection Zone
+      page_class: free_text
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: injection_zone
   row1_well_name_and_number:
     x_petey_id: '1_13'
     type: string

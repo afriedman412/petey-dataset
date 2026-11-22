@@ -323,44 +323,97 @@ fields:
       why: 'naming standard: date -> dt'
     x_petey_identifiers:
       suffix: dt
-  served_as_individual_defendant_ind:
-    x_petey_id: '1_8'
-    type: boolean
-    semantic_type: indicator
+  clerk_by:
+    x_petey_id: '1_19'
+    type: string
     widget:
       page: 1
       rect:
-      - 189.3719940185547
-      - 621.2319946289062
-      - 198.3719940185547
-      - 630.2319946289062
-      widget_type: checkbox
-      path: SUM-100[0].Page1[0].Noticeto[0].List[0].Li1[0].ServiceDef_cb[0]
-    description: 'NOTICE TO THE PERSON SERVED: You are served as an individual defendant.'
-    x_petey_description_source: tooltip
-    label_source: llm
+      - 357.84
+      - 564.62
+      - 532.32
+      - 578.62
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-17 14:16:27'
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-17 14:16:27'
+      geometry: underline
+      name_from: page text (left of the box)
+      caption: Clerk, by (Secretario)
     x_petey_identifiers:
-      subject: served_as_individual_defendant
-      suffix: ind
-  served_under_fictitious_name_ind:
-    x_petey_id: '1_9'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 189.3719940185547
-      - 634.6170043945312
-      - 198.3719940185547
-      - 643.6170043945312
-      widget_type: checkbox
-      path: SUM-100[0].Page1[0].Noticeto[0].List[0].Li2[0].ServiceDef_cb[0]
-    description: as the person sued under the fictitious name of
-    x_petey_description_source: tooltip
-    label_source: llm
+      subject: clerk_by
+  served:
+    x_petey_id: '1_18'
+    type: category
+    values:
+    - served_as_individual_defendant_ind
+    - served_under_fictitious_name_ind
+    - served_on_behalf_of_ind
+    - served_by_personal_delivery_ind
+    widgets:
+      served_as_individual_defendant_ind:
+        page: 1
+        rect:
+        - 189.3719940185547
+        - 621.2319946289062
+        - 198.3719940185547
+        - 630.2319946289062
+        widget_type: checkbox
+        path: SUM-100[0].Page1[0].Noticeto[0].List[0].Li1[0].ServiceDef_cb[0]
+        on_state: '1'
+        caption: as an individual defendant
+        x_petey_caption_source: page_text
+      served_under_fictitious_name_ind:
+        page: 1
+        rect:
+        - 189.3719940185547
+        - 634.6170043945312
+        - 198.3719940185547
+        - 643.6170043945312
+        widget_type: checkbox
+        path: SUM-100[0].Page1[0].Noticeto[0].List[0].Li2[0].ServiceDef_cb[0]
+        on_state: '2'
+        caption: NOTICE
+        x_petey_caption_source: page_text
+      served_on_behalf_of_ind:
+        page: 1
+        rect:
+        - 189.3719940185547
+        - 656.8070068359375
+        - 198.3719940185547
+        - 665.8070068359375
+        widget_type: checkbox
+        path: SUM-100[0].Page1[0].Noticeto[0].List[0].Li3[0].ServiceDef_cb[0]
+        on_state: '1'
+        caption: on behalf of
+        x_petey_caption_source: tooltip
+      served_by_personal_delivery_ind:
+        page: 1
+        rect:
+        - 189.37399291992188
+        - 722.6530151367188
+        - 198.37399291992188
+        - 731.6530151367188
+        widget_type: checkbox
+        path: SUM-100[0].Page1[0].Noticeto[0].List[0].Li4[0].PersDelivery_cb[0]
+        on_state: '1'
+        caption: by personal delivery
+        x_petey_caption_source: tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-17 14:16:24'
+      from:
+      - served_as_individual_defendant_ind
+      - served_under_fictitious_name_ind
+      - served_on_behalf_of_ind
+      - served_by_personal_delivery_ind
     x_petey_identifiers:
-      subject: served_under_fictitious_name
-      suffix: ind
+      subject: served
   fictitious_nm:
     x_petey_id: '1_10'
     type: string
@@ -393,25 +446,6 @@ fields:
     x_petey_identifiers:
       subject: fictitious
       suffix: nm
-  served_on_behalf_of_ind:
-    x_petey_id: '1_11'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 189.3719940185547
-      - 656.8070068359375
-      - 198.3719940185547
-      - 665.8070068359375
-      widget_type: checkbox
-      path: SUM-100[0].Page1[0].Noticeto[0].List[0].Li3[0].ServiceDef_cb[0]
-    description: on behalf of
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: served_on_behalf_of
-      suffix: ind
   on_behalf_of_txt:
     x_petey_id: '1_12'
     type: string
@@ -476,25 +510,6 @@ fields:
     x_petey_identifiers:
       subject: served_under_other_specify
       suffix: txt
-  served_by_personal_delivery_ind:
-    x_petey_id: '1_15'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 189.37399291992188
-      - 722.6530151367188
-      - 198.37399291992188
-      - 731.6530151367188
-      widget_type: checkbox
-      path: SUM-100[0].Page1[0].Noticeto[0].List[0].Li4[0].PersDelivery_cb[0]
-    description: by personal delivery
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: served_by_personal_delivery
-      suffix: ind
   personal_delivery_dt:
     x_petey_id: '1_16'
     type: date

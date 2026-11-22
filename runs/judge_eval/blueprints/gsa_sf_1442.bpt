@@ -15,40 +15,29 @@ authoring:
   labels: llm
   when: '2026-10-06 21:43:10'
 fields:
-  solicitation_nbr:
-    x_petey_id: '1_2'
+  p1_text_212_29:
+    x_petey_id: '1_28'
     type: string
+    semantic_type: text
     widget:
       page: 1
       rect:
-      - 215.41000366210938
-      - 50.57598876953125
-      - 320.25799560546875
-      - 64.57598876953125
+      - 212.5
+      - 29.56
+      - 324.0
+      - 66.0
       widget_type: text
-      path: topmostSubform[0].Page1[0].SolicitationNo[0]
-    description: 1. Enter the Solicitation Number.
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 12:05:42'
-      from:
-        name: solicitation_number
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: solicitation_nbr
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number -> nbr'
+      path: null
+    label_source: placeholder
+    needs_review: true
+    x_petey_added:
+      source: field_add
+      when: '2026-11-17 14:42:26'
+      geometry: selection
+      name_from: placeholder
+      caption: (Construction, AND SOLICITATION, Alteration, AWARD or OFFER, Repair)
     x_petey_identifiers:
-      subject: solicitation
-      suffix: nbr
+      subject: p1_text_212_29
   contract_nbr:
     x_petey_id: '1_6'
     type: string
@@ -433,39 +422,6 @@ fields:
     x_petey_identifiers:
       subject: total_pages
       suffix: cnt
-  date_issued_dt:
-    x_petey_id: '1_3'
-    type: date
-    semantic_type: iso_date
-    widget:
-      page: 1
-      rect:
-      - 434.40399169921875
-      - 50.57598876953125
-      - 497.4779968261719
-      - 64.57598876953125
-      widget_type: text
-      path: topmostSubform[0].Page1[0].DateIssued[0]
-    description: 3. Enter the Date Issued (enter 2 digit month, 2 digit day and 4
-      digit year).
-    x_petey_description_source: tooltip
-    x_petey_xfa:
-      kind: date
-      pictures:
-        format:
-        - MM/DD/YYYY
-        validate:
-        - MM/DD/YYYY
-        ui:
-        - date{MM/DD/YYYY}|date{MMDDYYYY}|date{M/D/YYYY}|date{MM DD YYYY}|date{M D
-          YYYY}|date{MM-DD-YYYY}|date{M-D-YYYY}|date{MM,DD,YYYY}|date{M,D,YYYY}|date{MM.DD.YYYY}|date{M.D.YYYY}|date{DD
-          MMM YYYY}|date{M/D/YY}|date{M-D-YY}|date{M D YY}|date{MM/DD/YY}|date{MM-DD-YY}|date{MMDDYY}|date{MM
-          DD YY}
-      message: Invalid Date. Enter 2 digit month, 2 digit day and 4 digit year.
-    label_source: llm
-    x_petey_identifiers:
-      subject: date_issued
-      suffix: dt
   offers_due_dt:
     x_petey_id: '1_24'
     type: date
@@ -592,6 +548,28 @@ fields:
       subject: acceptance_calendar
       suffix: days
       iteration: '1'
+  name_address_of_offeror:
+    x_petey_id: '2_51'
+    type: string
+    semantic_type: name_and_address
+    widget:
+      page: 2
+      rect:
+      - 23.16
+      - 41.0
+      - 295.35
+      - 111.78
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-17 14:42:57'
+      geometry: selection
+      name_from: page text (above the box)
+      caption: NAME AND ADDRESS OF OFFEROR (Include ZIP Code)
+    x_petey_identifiers:
+      subject: name_address_of_offeror
   offers_due_time:
     x_petey_id: '1_23'
     type: string
@@ -719,56 +697,6 @@ fields:
       why: 'naming standard: +_txt (type)'
     x_petey_identifiers:
       subject: performance_period_clause
-      suffix: txt
-  offeror_name_and_address_txt:
-    x_petey_id: '2_1'
-    type: string
-    widget:
-      page: 2
-      rect:
-      - 23.198999404907227
-      - 43.010009765625
-      - 292.5069885253906
-      - 118.32098388671875
-      widget_type: text
-      path: topmostSubform[0].Page2[0].NameofOfferor[0]
-    description: 14. Enter the Name and Address of the Offeror (include the offeror's
-      Zone Improvement Plan (ZIP) Code).
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_review:
-      model: claude-opus-5
-      changed:
-      - -semantic_type
-      reason: Caption '14. NAME AND ADDRESS OF OFFEROR (Include ZIP Code)' is a name-and-address
-        block, not a bare person name; the person_name semantic type is wrong. Name
-        and description already correct.
-      before:
-        type: string
-        semantic_type: person_name
-        description: 14. Enter the Name and Address of the Offeror (include the offeror's
-          Zone Improvement Plan (ZIP) Code).
-      judged: 'kept: 1 -> 0'
-    x_petey_hand_edit:
-      when: '2026-10-16 13:43:13'
-      from:
-        name: offeror_name_and_address_txt
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: offeror_name_and_address_txt
-        type: string
-        semantic_type: name_and_address
-        pattern: null
-      record: petey/semantic_types.py
-      by: claude
-      kind: type
-      why: 'a name with its mailing address in one box: the new name_and_address semantic
-        type (Andrew, 2026-10-16)'
-    semantic_type: name_and_address
-    x_petey_identifiers:
-      subject: offeror_name_and_address
       suffix: txt
   offeror_telephone_nbr:
     x_petey_id: '2_2'
@@ -2006,39 +1934,6 @@ fields:
     x_petey_identifiers:
       subject: offer
       suffix: dt
-  contractor_signed_dt:
-    x_petey_id: '2_48'
-    type: date
-    semantic_type: iso_date
-    widget:
-      page: 2
-      rect:
-      - 225.5919952392578
-      - 712.4879760742188
-      - 283.7250061035156
-      - 725.2440185546875
-      widget_type: text
-      path: topmostSubform[0].Page2[0].Date30c[0]
-    description: 30c. If you are the person authorized to sign, enter the Date you
-      signed this form (enter 2 digit month, 2 digit day and 4 digit year).
-    x_petey_description_source: tooltip
-    x_petey_xfa:
-      kind: date
-      pictures:
-        format:
-        - date{M/D/YYYY}
-        validate:
-        - date{MM/DD/YYYY}
-        ui:
-        - date{MM/DD/YYYY}|date{MMDDYYYY}|date{M/D/YYYY}|date{MM DD YYYY}|date{M D
-          YYYY}|date{MM-DD-YYYY}|date{M-D-YYYY}|date{MM,DD,YYYY}|date{M,D,YYYY}|date{MM.DD.YYYY}|date{M.D.YYYY}|date{DD
-          MMM YYYY}|date{M/D/YY}|date{M-D-YY}|date{M D YY}|date{MM/DD/YY}|date{MM-DD-YY}|date{MMDDYY}|date{MM
-          DD YY}
-      message: Invalid Date. Enter 2 digit month, 2 digit day and 4 digit year.
-    label_source: llm
-    x_petey_identifiers:
-      subject: contractor_signed
-      suffix: dt
   contracting_officer_nm:
     x_petey_id: '2_45'
     type: string
@@ -2097,39 +1992,28 @@ fields:
     x_petey_printed:
       source: signature_sweep
       when: '2026-10-31 15:36:18'
-  contracting_officer_signed_dt:
-    x_petey_id: '2_49'
+  date_2:
+    x_petey_id: '2_53'
     type: date
     semantic_type: iso_date
     widget:
       page: 2
       rect:
-      - 514.5789794921875
-      - 712.4879760742188
-      - 572.5700073242188
-      - 725.2440185546875
+      - 511.96
+      - 701.56
+      - 591.91
+      - 726.03
       widget_type: text
-      path: topmostSubform[0].Page2[0].Date31c[0]
-    description: 31c. If you are the Contracting Officer, enter the Date you signed
-      this form (enter 2 digit month, 2 digit day and 4 digit year).
-    x_petey_description_source: tooltip
-    x_petey_xfa:
-      kind: date
-      pictures:
-        format:
-        - date{M/D/YYYY}
-        validate:
-        - date{MM/DD/YYYY}
-        ui:
-        - date{MM/DD/YYYY}|date{MMDDYYYY}|date{M/D/YYYY}|date{MM DD YYYY}|date{M D
-          YYYY}|date{MM-DD-YYYY}|date{M-D-YYYY}|date{MM,DD,YYYY}|date{M,D,YYYY}|date{MM.DD.YYYY}|date{M.D.YYYY}|date{DD
-          MMM YYYY}|date{M/D/YY}|date{M-D-YY}|date{M D YY}|date{MM/DD/YY}|date{MM-DD-YY}|date{MMDDYY}|date{MM
-          DD YY}
-      message: Invalid Date. Enter 2 digit month, 2 digit day and 4 digit year.
-    label_source: llm
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-17 14:43:26'
+      geometry: selection
+      name_from: page text (above the box)
+      caption: DATE
     x_petey_identifiers:
-      subject: contracting_officer_signed
-      suffix: dt
+      subject: date_2
   amendment_nbr_10:
     x_petey_id: '2_17'
     type: string
@@ -2536,6 +2420,28 @@ fields:
     x_petey_printed:
       source: signature_sweep
       when: '2026-10-31 15:36:18'
+  date:
+    x_petey_id: '2_52'
+    type: date
+    semantic_type: iso_date
+    widget:
+      page: 2
+      rect:
+      - 223.75
+      - 701.49
+      - 296.0
+      - 727.18
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-17 14:43:14'
+      geometry: selection
+      name_from: page text (above the box)
+      caption: DATE
+    x_petey_identifiers:
+      subject: date
   authorized_person_signature:
     x_petey_id: '2_29'
     type: string
@@ -2601,6 +2507,27 @@ fields:
       - solicitation_type::negotiated
     x_petey_identifiers:
       subject: solicitation_type
+  sealed_request_invitation_bid_negotiated_for:
+    x_petey_id: '1_29'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 432.0
+      - 29.2
+      - 511.5
+      - 66.0
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-17 14:42:26'
+      geometry: selection
+      name_from: page text (left of the box)
+      caption: SEALED REQUEST INVITATION BID NEGOTIATED FOR FOR (IFB) (RFP) BID
+    x_petey_identifiers:
+      subject: sealed_request_invitation_bid_negotiated_for
   notice_type:
     x_petey_id: '1_17'
     type: category

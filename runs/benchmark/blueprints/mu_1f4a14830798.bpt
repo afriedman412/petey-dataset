@@ -140,6 +140,28 @@ fields:
       - 0.91
       - 0.94
     x_petey_id: '5'
+  payee_name:
+    x_petey_id: '1_1'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 36.75
+      - 190.57
+      - 388.25
+      - 205.25
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 14:18:17'
+      geometry: finder
+      name_from: page text (above the box)
+      caption: Payee’s name
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: payee_name
   p1_f5:
     type: string
     widget:
@@ -204,6 +226,29 @@ fields:
       finder: step2flat-3
       jev_is_field: 0.7
     x_petey_id: '9'
+  city:
+    x_petey_id: '1_2'
+    type: string
+    semantic_type: city
+    widget:
+      page: 1
+      rect:
+      - 36.75
+      - 238.57
+      - 388.25
+      - 253.25
+      widget_type: text
+      path: null
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 14:18:17'
+      geometry: finder
+      name_from: page text (above the box)
+      caption: City (If you have a foreign address, see instructions.)
+      finder: step2flat-3
+    x_petey_identifiers:
+      subject: city
   p1_f9:
     type: string
     widget:
@@ -236,60 +281,90 @@ fields:
       finder: step2flat-3
       jev_is_field: 0.91
     x_petey_id: '11'
-  p1_f11:
-    type: boolean
-    widget:
-      page: 1
-      rect:
-      - 158.88
-      - 269.28
-      - 165.12
-      - 275.52
-      widget_type: checkbox
-      path: null
-    semantic_type: indicator
-    x_petey_geometry:
-      source: finder
-      finder: step2flat-3
-      jev_is_field: 0.82
-    x_petey_id: '12'
+  group_p1:
+    x_petey_id: '1_8'
+    type: category
+    values:
+    - nonresident_ind
+    - p1_f11
+    - political_ind
+    - limited_liability_company_ind
+    - estate_trust_ind
+    widgets:
+      nonresident_ind:
+        page: 1
+        rect:
+        - 37.25
+        - 268.31
+        - 45.25
+        - 276.31
+        widget_type: checkbox
+        path: null
+        caption: Nonresident
+        x_petey_caption_source: page_text
+      p1_f11:
+        page: 1
+        rect:
+        - 158.88
+        - 269.28
+        - 165.12
+        - 275.52
+        widget_type: checkbox
+        path: null
+        caption: (Check
+        x_petey_caption_source: page_text
+      political_ind:
+        page: 1
+        rect:
+        - 234.25
+        - 268.44
+        - 242.25
+        - 276.44
+        widget_type: checkbox
+        path: null
+        caption: POLITICAL
+        x_petey_caption_source: page_text
+      limited_liability_company_ind:
+        page: 1
+        rect:
+        - 309.5
+        - 268.44
+        - 317.25
+        - 276.44
+        widget_type: checkbox
+        path: null
+        caption: Limited liability company (LLC)
+        x_petey_caption_source: page_text
+      estate_trust_ind:
+        page: 1
+        rect:
+        - 452.75
+        - 268.44
+        - 460.5
+        - 276.44
+        widget_type: checkbox
+        path: null
+        caption: Estate or trust
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-18 12:13:15'
+      from:
+      - nonresident_ind
+      - p1_f11
+      - political_ind
+      - limited_liability_company_ind
+      - estate_trust_ind
+    x_petey_identifiers:
+      subject: group_p1
   p1_o2:
     type: category
     values:
     - opt1
-    - opt2
-    widgets:
-      opt1:
-        page: 1
-        rect:
-        - 36.73
-        - 315.04
-        - 45.07
-        - 323.38
-        widget_type: checkbox
-        path: null
-      opt2:
-        page: 1
-        rect:
-        - 36.73
-        - 339.0
-        - 45.07
-        - 347.34
-        widget_type: checkbox
-        path: null
-    x_petey_geometry:
-      source: finder
-      finder: step2flat-3
-      jev_is_field:
-      - 0.98
-      - 0.98
-    x_petey_id: '13'
-  p1_o3:
-    type: category
-    values:
-    - opt1
+    - opt1_2
     - opt2
     - opt3
+    - opt2_2
     widgets:
       opt1:
         page: 1
@@ -298,6 +373,15 @@ fields:
         - 314.85
         - 320.26
         - 323.19
+        widget_type: checkbox
+        path: null
+      opt1_2:
+        page: 1
+        rect:
+        - 36.73
+        - 315.04
+        - 45.07
+        - 323.38
         widget_type: checkbox
         path: null
       opt2:
@@ -318,14 +402,33 @@ fields:
         - 346.64
         widget_type: checkbox
         path: null
+        caption: Other (Describe)__________________________________________________
+        x_petey_caption_source: page_text
+      opt2_2:
+        page: 1
+        rect:
+        - 36.73
+        - 339.0
+        - 45.07
+        - 347.34
+        widget_type: checkbox
+        path: null
     x_petey_geometry:
       source: finder
       finder: step2flat-3
       jev_is_field:
-      - 0.97
       - 0.98
-      - 0.97
-    x_petey_id: '14'
+      - 0.98
+    x_petey_id: '13'
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-18 12:13:15'
+      from:
+      - p1_o3::opt1
+      - p1_o2::opt1
+      - p1_o3::opt2
+      - p1_o3::opt3
+      - p1_o2::opt2
   p1_f12:
     type: string
     widget:
@@ -342,7 +445,8 @@ fields:
       finder: step2flat-3
       jev_is_field: 0.84
     x_petey_id: '15'
-  p1_f13:
+  goods_goods_materials_services:
+    x_petey_id: '1_7'
     type: string
     widget:
       page: 1
@@ -353,11 +457,16 @@ fields:
       - 452.16
       widget_type: text
       path: null
-    x_petey_geometry:
-      source: finder
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-09 14:18:30'
+      geometry: finder
+      name_from: page text (left of the box)
+      caption: 'Goods and Goods/materials services: (no withholding required)'
       finder: step2flat-3
-      jev_is_field: 0.82
-    x_petey_id: '16'
+    x_petey_identifiers:
+      subject: goods_goods_materials_services
   p1_g1_r1c1:
     type: string
     widget:
@@ -780,22 +889,6 @@ fields:
     x_petey_printed:
       source: signature_sweep
       when: '2026-10-31 15:52:11'
-  p1_f14:
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 360.48
-      - 731.04
-      - 396.0
-      - 744.96
-      widget_type: text
-      path: null
-    x_petey_geometry:
-      source: finder
-      finder: step2flat-3
-      jev_is_field: 0.67
-    x_petey_id: '43'
 x_petey_source:
   corpus: live scrape (acquisition/municipal_scrape.py)
   url_id: 1f4a14830798
