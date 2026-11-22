@@ -42,7 +42,9 @@ The pick is permanent (Andrew, 2026-11-04: "the benchmark pages should be stable
 the key should do is select pages from new forms and encode them to the appropriate set"): runs/benchmark/picks.json
 records each form's key pages and tuning pages the first time the form is built (seeded from the indexes as they
 stood on 2026-11-04), and later builds take the pick from there, whatever the pages' field counts are now, and whether
-or not the form still has its S or has been ignored since (counted and printed, not acted on). A picked page is still
+or not the form still has its S (counted and printed, not acted on). A form ignored on the review page is left out
+whether or not it was picked (Andrew, 2026-11-21: "ignored is ignored, stays out of everything"); its pick stays in
+the record, so it comes back as it was if un-ignored. A picked page is still
 left out of the encoding while it is ignored on the review page, and comes back when it is not; nothing replaces it.
 
     PYTHONPATH=. venv/bin/python eval/benchmark_key.py [--pdfs] [--forms ID ...] [--spare] [--picks FILE]
@@ -298,8 +300,8 @@ def main() -> int:
     unconfirmed = 0
     for bid, sset in todo:
         old = bid in picks                               # picked before: encoded whatever its standing now
-        if not old and bid in ignored_f:                 # the whole form ignored on the review page (2026-11-03)
-            skipped["form ignored"] += 1
+        if bid in ignored_f:                             # the whole form ignored on the review page, picked or not
+            skipped["form ignored"] += 1                 # (2026-11-03; 2026-11-21: "ignored is ignored")
             continue
         v = D.load_verdicts(bid)
         if not old and not v.get("verdicts") and not v.get("structure"):
@@ -310,9 +312,7 @@ def main() -> int:
         if not old and not in_key(v, p):
             skipped["no structure check"] += 1
             continue
-        if old and bid in ignored_f:
-            notes["picked forms ignored since"] += 1
-        elif old and not in_key(v, p):
+        if old and not in_key(v, p):
             notes["picked forms whose S is stale or gone"] += 1
         keys = page_keys(bp, D.split_values(bp))
         for pg in [pg for pg in keys if f"{bid}__p{pg}" in ignored]:      # ignored on the review page, before the pick
@@ -343,6 +343,7 @@ def main() -> int:
             (args.out / f"{pid}.json").write_text(json.dumps(k, indent=1))
             index.append({"page_id": pid, "set": sset, "fields": len(k["fields"]), "groups": len(k["groups"]),
                           "printed": sum(f["kind"] == "printed" for f in k["fields"])})
+    args.out.mkdir(parents=True, exist_ok=True)               # a build with no pages still writes its (empty) index
     (args.out / "index.json").write_text(json.dumps(index, indent=1))
     if new_picks or not args.picks.exists():
         args.picks.parent.mkdir(parents=True, exist_ok=True)

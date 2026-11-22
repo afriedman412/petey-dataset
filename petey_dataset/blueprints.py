@@ -38,6 +38,16 @@ SOURCES = {"lib": BLUEPRINTS, "je": RUNS / "judge_eval" / "blueprints", "rl": RU
            # added last night (11/3 pm) in one section"): 26 hand-picked (source_pdfs/manual_dl_110326) and 129 big
            # publishers', moved from mg / bm; later stagings go to their usual sections
            "nov3": RUNS / "nov3" / "blueprints",
+           # a sample of the training-set scrape of 2026-11-08, drafts made from the publishers' own fields (Andrew,
+           # 2026-11-08: "let's ingest a couple hundred (put them under a new section)"): the .gov sites, ids
+           # wild__wg_<sha12>; the SafeDocs non-government forms in their own section ("can you pull some from the
+           # safedocs and give them their own section?" ... "50 is fine"), ids safe__wp_<corpus id>
+           "wild": RUNS / "wild" / "blueprints",
+           "safe": RUNS / "wild_safedocs" / "blueprints",
+           # bulk (scraped) forms the training run takes whole: every page with fields passed the training screen, no
+           # duplicates (Andrew, 2026-11-11: "can you add some of the bulk fields into the review app under their own
+           # section?" ... "200, half and half"), ids bulk__wg_<sha12> / bulk__wp_<corpus id>
+           "bulk": RUNS / "bulk" / "blueprints",
            # the library before the naming standard's renames, kept to check against (Andrew, 2026-10-24: "let's keep
            # the old copies around so I can do a little more validation against old versions before we let them slide")
            "old": RUNS / "naming_2026-10-24" / "before"}

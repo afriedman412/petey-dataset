@@ -37,3 +37,19 @@ def test_the_record_is_seeded_from_the_indexes_then_read_as_written(tmp_path):
     (key / "index.json").write_text("[]")                     # the indexes no longer matter once the record exists
     assert bk.load_picks(record, key, dev) == picks
     assert bk.load_picks(tmp_path / "none.json", tmp_path / "no", tmp_path / "no") == {}
+
+
+def test_an_ignored_form_stays_out_even_when_picked(tmp_path, monkeypatch):
+    # Andrew, 2026-11-21: "ignored is ignored, stays out of everything"; the pick is kept, so it returns if un-ignored
+    from petey_dataset import ignored_fields, ignored_forms, ignored_pages
+    picks = tmp_path / "picks.json"
+    picks.write_text(json.dumps({"t__form": {"key": [1], "spare": []}}))
+    monkeypatch.setattr(bk, "candidates", lambda: [("t__form", "municipal")])
+    monkeypatch.setattr(ignored_forms, "load", lambda: {"t__form": {"reason": "messy"}})
+    monkeypatch.setattr(ignored_pages, "load", lambda: {})
+    monkeypatch.setattr(ignored_fields, "load", lambda: {})
+    monkeypatch.setattr(bk.D, "blueprint_paths", lambda: {})
+    monkeypatch.setattr(sys, "argv", ["benchmark_key.py", "--out", str(tmp_path / "key"), "--picks", str(picks)])
+    assert bk.main() == 0
+    assert json.loads((tmp_path / "key" / "index.json").read_text()) == []
+    assert json.loads(picks.read_text()) == {"t__form": {"key": [1], "spare": []}}

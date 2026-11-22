@@ -1,6 +1,6 @@
 PYTHON := venv/bin/python
 
-.PHONY: test hooks key
+.PHONY: test hooks key key-preview
 
 test:
 	@PYTHONPATH=. $(PYTHON) -m pytest
@@ -9,5 +9,7 @@ hooks:
 	git config core.hooksPath .githooks
 
 key:
-	PYTHONPATH=. $(PYTHON) eval/benchmark_key.py --pdfs
-	PYTHONPATH=. $(PYTHON) eval/benchmark_key.py --spare --pdfs
+	PYTHONPATH=. $(PYTHON) scripts/update_key.py
+
+key-preview:
+	PYTHONPATH=. $(PYTHON) scripts/update_key.py --preview

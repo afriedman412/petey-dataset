@@ -31,7 +31,8 @@ import numpy as np
 
 BAR_WORDING = 0.6
 BAR_SSCD = 0.8
-BAR_LTSIM = 0.85
+BAR_LTSIM = 0.9          # 2026-11-10 plan, built 2026-11-22: and only between pages with LTSIM_MIN_FIELDS or more each
+LTSIM_MIN_FIELDS = 5
 STRIP_LIST = 0.95
 BANDS = [(0, 1 / 3), (1 / 6, 1 / 2), (1 / 3, 2 / 3), (1 / 2, 5 / 6), (2 / 3, 1)]
 INK_MIN = 0.005      # a strip with less ink than this (share of dark pixels) is blank
@@ -392,6 +393,51 @@ def failures(rows: list[dict]) -> list[dict]:
         if hit:
             out.append({**r, "failed": hit})
     return out
+
+
+def copies(query: list[str], pages: dict, vec_of: dict, bar_wording: float = BAR_WORDING,
+           bar_sscd: float = BAR_SSCD, chunk: int = 256) -> list[dict]:
+    """Copies of the `query` pages among every other form's pages, for giving a new form its side (petey_dataset.split):
+    for each query page and each other form, its best page at or over a copy bar, by wording (IDF over all `pages`) and
+    by SSCD whole page (pages with a vector in `vec_of`). `pages` as the leakage cache holds them ({page id: {form,
+    vocab}}). [{page, form, other, other_form, measure, score}], strongest first."""
+    ids = sorted(pages)
+    idx = {p: i for i, p in enumerate(ids)}
+    form = np.array([pages[p]["form"] for p in ids])
+    q = [p for p in query if p in idx]
+    best: dict[tuple, dict] = {}
+
+    def keep(p, j, others, measure, score):
+        k = (p, others[j][1])
+        if score > best.get(k, {}).get("score", -1):
+            best[k] = {"page": p, "form": pages[p]["form"], "other": others[j][0], "other_form": others[j][1],
+                       "measure": measure, "score": round(float(score), 4)}
+
+    X = wording_vectors([pages[p]["vocab"] for p in ids])
+    pairs = list(zip(ids, form))
+    for s in range(0, len(q), chunk):
+        part = q[s:s + chunk]
+        W = (X[[idx[p] for p in part]] @ X.T).toarray()
+        for r, p in enumerate(part):
+            w = W[r]
+            w[form == pages[p]["form"]] = -1
+            for j in np.nonzero(w >= bar_wording)[0]:
+                keep(p, j, pairs, "wording", w[j])
+    hv = [p for p in ids if p in vec_of]
+    if hv:
+        V = np.stack([np.asarray(vec_of[p])[0] for p in hv])
+        hform = np.array([pages[p]["form"] for p in hv])
+        hpairs = list(zip(hv, hform))
+        qv = [p for p in q if p in vec_of]
+        for s in range(0, len(qv), chunk):
+            part = qv[s:s + chunk]
+            S = np.stack([np.asarray(vec_of[p])[0] for p in part]) @ V.T
+            for r, p in enumerate(part):
+                v = S[r]
+                v[hform == pages[p]["form"]] = -1
+                for j in np.nonzero(v >= bar_sscd)[0]:
+                    keep(p, j, hpairs, "sscd", v[j])
+    return sorted(best.values(), key=lambda r: (-r["score"], r["page"], r["other_form"]))
 
 
 def percentiles(x, qs=(1, 5, 25, 50)) -> Optional[list[float]]:

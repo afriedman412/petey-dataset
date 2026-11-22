@@ -2,19 +2,22 @@
 petey/docs/RESULTS_LEAKAGE_2026-11-10.md). Three steps, each cached under runs/leakage/cache so a rerun only does
 new or changed pages:
 
-    pages    every validated form's pages with fields: fields (box scaled 0..1, kind) from the current blueprint (the
+    pages    every validated form's pages with fields, sides or not (a new form's pages are what the side assigner's
+             copy check reads, petey_dataset.split): fields (box scaled 0..1, kind) from the current blueprint (the
              key builder's reader), printed words, the formatting fingerprint (fonts, rules, colours, margins), the
              page image (the training export's rendering: widgets baked, 144 dpi; the export's JPEG reused when
              there is one) and its ink by strip                                             -> cache/pages.json
     embed    SSCD vectors (whole page + five strips) for pages without one, and for fake revisions of a sample of
              val / test pages (the calibration). Needs torch: run with ~/.venvs/commonforms/bin/python, or install
              petey-dataset's `embed` extra                                                  -> cache/sscd.npz, sscd_fakes.npz
-    check    every val / test page against every training page by wording, SSCD and LTSim, and by formatting
+    check    every val / test page against every training page by wording, SSCD and LTSim (pages with
+             LTSIM_MIN_FIELDS fields or more on both sides, 2026-11-22), and by formatting
              (information only, no bar); the fake-revision calibration, the unrelated-forms baseline and the
              formatting calibration (siblings / same format group / unrelated); a report with review-page links
              -> runs/leakage/<split>_<date>/.  Exits 1 when a page crosses a bar or a split page has no SSCD vector yet.
 
-Sides: the split file's (default runs/inventory/formats/v2/split.json); validated forms not in it count as train
+Sides: the split file's (default runs/benchmark/split.json, petey_dataset.split; split v2's older shape is read too);
+validated forms not in it count as train
 when they are scraped (wild__, safe__), as the training export does, else they are left out.
 
     venv/bin/python scripts/leakage.py pages
@@ -32,10 +35,11 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import petey_dataset as D  # noqa: E402
 from petey_dataset import leakage as LK  # noqa: E402
+from petey_dataset import split as SP  # noqa: E402
 
 OUT = D.RUNS / "leakage"
 CACHE = OUT / "cache"
-SPLIT = D.RUNS / "inventory/formats/v2/split.json"
+SPLIT = SP.FILE
 EXPORT = D.RUNS / "training/v1"          # the training export's JPEGs, reused when present
 SCALE = 144 / 72
 SSCD_URL = "https://dl.fbaipublicfiles.com/sscd-copy-detection/sscd_disc_mixup.torchscript.pt"
@@ -51,12 +55,14 @@ def link(pid: str) -> str:
 
 
 def sides(split_path: Path) -> dict[str, str]:
-    return json.load(split_path.open())["split"]
+    d = json.load(split_path.open())
+    return {f: r["side"] for f, r in d["forms"].items()} if "forms" in d else d["split"]
 
 
 def groups(split_path: Path) -> dict[str, str]:
     """Form -> format group, when the split file records one."""
-    return json.load(split_path.open()).get("group", {})
+    d = json.load(split_path.open())
+    return {f: r.get("group") for f, r in d["forms"].items()} if "forms" in d else d.get("group", {})
 
 
 def side_of(bid: str, split: dict) -> str | None:
@@ -139,7 +145,7 @@ def cmd_pages(a):
     by_form = {}
     for pid, r in cache.items():
         by_form.setdefault(r["form"], {})[pid] = r
-    forms = {bid: p for bid, p in validated_forms().items() if side_of(bid, split)}
+    forms = validated_forms()
     ignored = set(ignored_pages.load())
     jobs = []
     for bid, p in sorted(forms.items()):
@@ -148,7 +154,8 @@ def cmd_pages(a):
         if old and all(r["stamp"] == stamp and "fmt" in r for r in old.values()):
             continue
         jobs.append((bid, p, stamp, ignored))
-    print(f"{len(forms)} validated forms in the split; {len(jobs)} new or changed", flush=True)
+    print(f"{len(forms)} validated forms ({sum(1 for b in forms if side_of(b, split))} with a side); "
+          f"{len(jobs)} new or changed", flush=True)
     t = time.time(); errors = {}
     keep = {pid: r for pid, r in cache.items() if r["form"] in forms and r["form"] not in {j[0] for j in jobs}}
     with Pool(a.workers) as pool:
@@ -261,8 +268,10 @@ def cmd_check(a):
     sscd = {p: (float(sb[i]), tv[sa[i]], float(xb[i]), tv[xa[i]]) for i, p in enumerate(qv)}
     print(f"wording + SSCD {time.time() - t:.0f}s; LTSim, every val / test page against every training page ...", flush=True)
     fa = lambda p: LK.field_array(pages[p]["fields"])
-    lib = [fa(p) for p in train]
-    lb, la = LK.best_ltsim([fa(p) for p in query], lib, a.workers)
+    big = lambda p: len(pages[p]["fields"]) >= LK.LTSIM_MIN_FIELDS      # LTSim only between pages this full
+    ltrain, lquery = [p for p in train if big(p)], [p for p in query if big(p)]
+    lb_, la_ = LK.best_ltsim([fa(p) for p in lquery], [fa(p) for p in ltrain], a.workers)
+    lt = {p: (float(lb_[i]), ltrain[la_[i]]) for i, p in enumerate(lquery)} if ltrain else {}
     print(f"LTSim {time.time() - t:.0f}s", flush=True)
     # formatting (information only, no bar)
     allp = train + query
@@ -275,7 +284,7 @@ def cmd_check(a):
                      "wording": round(float(wb[i]), 4), "wording_nn": train[wa[i]],
                      "sscd": round(s[0], 4) if s else None, "sscd_nn": s[1] if s else None,
                      "strips": round(s[2], 4) if s and s[2] >= 0 else None, "strips_nn": s[3] if s else None,
-                     "ltsim": round(float(lb[i]), 4), "ltsim_nn": train[la[i]],
+                     "ltsim": round(lt[p][0], 4) if p in lt else None, "ltsim_nn": lt[p][1] if p in lt else None,
                      "formatting": round(float(fb[i]), 4), "formatting_nn": train[fa_[i]]})
     fails = LK.failures(rows)
     strips_listed = sorted([r for r in rows if r["strips"] is not None and r["strips"] >= LK.STRIP_LIST], key=lambda r: -r["strips"])
@@ -299,7 +308,7 @@ def cmd_check(a):
             cal["sscd_whole"][k] = LK.percentiles((Fk[:, 0] * O[:, 0]).sum(-1))
             cal["sscd_strips"][k] = LK.percentiles([LK.strip_scores(Fk[i:i + 1], O[i:i + 1], io_[i:i + 1], io_[i:i + 1])[0, 0]
                                                     for i in range(len(ok))])
-    rng = random.Random(7); samp = fake_sample(pages, split)
+    rng = random.Random(7); samp = [p for p in fake_sample(pages, split) if big(p)]
     fk = {}
     for p in samp:
         for k, fl in LK.field_fakes(pages[p]["fields"], rng).items():
@@ -307,7 +316,7 @@ def cmd_check(a):
     cal["ltsim"] = {k: LK.percentiles(v) for k, v in fk.items()}
     # unrelated: a sample of val / test pages against the val / test pages of other forms
     us = random.Random(5).sample(query, min(300, len(query)))
-    other = lambda p: [q for q in query if pages[q]["form"] != pages[p]["form"]]
+    other = lambda p, only_big=False: [q for q in query if pages[q]["form"] != pages[p]["form"] and (big(q) or not only_big)]
     qi = {p: i for i, p in enumerate(query)}; Xq = X[len(train):]
     uw, us_, ul = [], [], []
     for p in us:
@@ -315,8 +324,8 @@ def cmd_check(a):
         uw.append(float((Xq[qi[p]] @ Xq[[qi[q] for q in o]].T).toarray().max()))
         if p in vec_of:
             us_.append(float(max(vec_of[p][0] @ vec_of[q][0] for q in o if q in vec_of)))
-    for p in us[:100]:                                   # LTSim is the slow one: 100 pages are enough for a baseline
-        ul.append(float(LK.best_ltsim([fa(p)], [fa(q) for q in other(p)], 1)[0][0]))
+    for p in [p for p in us if big(p)][:100]:            # LTSim is the slow one: 100 pages are enough for a baseline
+        ul.append(float(LK.best_ltsim([fa(p)], [fa(q) for q in other(p, True)], 1)[0][0]))
     q5 = (50, 90, 95, 99, 100)
     cal["unrelated"] = {"wording": LK.percentiles(uw, q5), "sscd_whole": LK.percentiles(us_, q5),
                         "ltsim": LK.percentiles(ul, q5)}
@@ -324,6 +333,7 @@ def cmd_check(a):
     name = f"{a.split.parent.name}_{a.split.stem}_{datetime.date.today().isoformat()}"
     d = OUT / name; d.mkdir(parents=True, exist_ok=True)
     json.dump({"split": str(a.split), "bars": {"wording": LK.BAR_WORDING, "sscd": LK.BAR_SSCD, "ltsim": LK.BAR_LTSIM,
+                                               "ltsim_min_fields": LK.LTSIM_MIN_FIELDS,
                                                "strips_listed": LK.STRIP_LIST, "formatting": None},
                "n_train": len(train), "n_query": len(query), "missing_vectors": missing, "failures": fails,
                "strips_listed": strips_listed, "calibration": cal, "rows": rows}, (d / "report.json").open("w"), indent=1)
@@ -344,14 +354,15 @@ def report_md(split_path, train, query, rows, fails, strips, missing, cal) -> st
          f"| wording (TF-IDF cosine) | {LK.BAR_WORDING} | {best('wording')} |",
          f"| SSCD, whole page | {LK.BAR_SSCD} | {best('sscd')} |",
          f"| SSCD, strips (listed, never failed) | {LK.STRIP_LIST} | {best('strips')} |",
-         f"| LTSim (fields) | {LK.BAR_LTSIM} | {best('ltsim')} |",
+         f"| LTSim (fields; pages with {LK.LTSIM_MIN_FIELDS}+ fields) | {LK.BAR_LTSIM} | {best('ltsim')} |",
          f"| formatting (house style; information only) | none | {best('formatting')} |", ""]
     if fails:
         L += ["## Over a bar", "", "| page | side | failed | wording | SSCD | LTSim | closest training page (per measure) |", "|---|---|---|---|---|---|---|"]
         for r in sorted(fails, key=lambda r: -max(r[m] or 0 for m in ("wording", "sscd", "ltsim"))):
             nn = ", ".join(sorted({link(r[m + "_nn"]) for m in r["failed"] if r.get(m + "_nn")}))
             L.append(f"| {link(r['page'])} | {r['side']} | {', '.join(r['failed'])} | {r['wording']:.3f} | "
-                     f"{r['sscd'] if r['sscd'] is not None else 'n/a'} | {r['ltsim']:.3f} | {nn} |")
+                     f"{r['sscd'] if r['sscd'] is not None else 'n/a'} | "
+                     f"{format(r['ltsim'], '.3f') if r['ltsim'] is not None else 'n/a'} | {nn} |")
         L.append("")
     if strips:
         L += ["## Strip matches (check by eye: generic pages of empty fields also score high)", "",
