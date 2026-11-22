@@ -147,10 +147,10 @@ fields:
     widget:
       page: 1
       rect:
-      - 61.52750015258789
-      - 199.63702392578125
-      - 589.8569946289062
-      - 221.63702392578125
+      - 61.5
+      - 201.8
+      - 589.9
+      - 219.5
       widget_type: text
       path: Text5
     label_source: llm
@@ -173,6 +173,15 @@ fields:
     x_petey_identifiers:
       subject: applicant_address
       suffix: txt
+    x_petey_snap:
+      source: snap_sweep
+      sweep: snap_2026-11-03
+      from:
+      - 61.52750015258789
+      - 199.63702392578125
+      - 589.8569946289062
+      - 221.63702392578125
+      when: '2026-11-03 16:19:02'
   applicant_phone_nbr:
     x_petey_id: '1_6'
     type: string
@@ -215,10 +224,10 @@ fields:
     widget:
       page: 1
       rect:
-      - 377.67401123046875
-      - 219.27398681640625
-      - 589.2020263671875
-      - 241.27398681640625
+      - 377.7
+      - 221.17
+      - 589.2
+      - 238.8
       widget_type: text
       path: Text7
     label_source: llm
@@ -241,6 +250,15 @@ fields:
     x_petey_identifiers:
       subject: applicant_email
       suffix: txt
+    x_petey_snap:
+      source: snap_sweep
+      sweep: snap_2026-11-03
+      from:
+      - 377.67401123046875
+      - 219.27398681640625
+      - 589.2020263671875
+      - 241.27398681640625
+      when: '2026-11-03 16:19:02'
   property_owner_nm:
     x_petey_id: '1_8'
     type: string
@@ -344,10 +362,10 @@ fields:
     widget:
       page: 1
       rect:
-      - 111.9280014038086
-      - 276.8740234375
-      - 589.2020263671875
-      - 298.8739929199219
+      - 111.9
+      - 280.2
+      - 589.2
+      - 297.8
       widget_type: text
       path: Text11
     label_source: llm
@@ -370,6 +388,15 @@ fields:
     x_petey_identifiers:
       subject: purpose_of_opening
       suffix: txt
+    x_petey_snap:
+      source: snap_sweep
+      sweep: snap_2026-11-03
+      from:
+      - 111.9280014038086
+      - 276.8740234375
+      - 589.2020263671875
+      - 298.8739929199219
+      when: '2026-11-03 16:19:02'
   opening_length_txt:
     x_petey_id: '1_12'
     type: string
@@ -599,6 +626,7 @@ fields:
     x_petey_printed:
       source: signature_sweep
       when: '2026-10-31 15:36:38'
+      checked: gold_unmarks_sheet 2026-11-11
   permit:
     x_petey_id: '1_26'
     type: string
@@ -638,9 +666,6 @@ fields:
     x_petey_identifiers:
       subject: owner
       suffix: signature
-    x_petey_printed:
-      source: signature_sweep
-      when: '2026-10-31 15:36:38'
   cash_bond:
     x_petey_id: '1_25'
     type: string
@@ -712,95 +737,53 @@ fields:
       finder: step2flat-3
     x_petey_identifiers:
       subject: date
-  infrared_restoration_required_ind:
-    x_petey_id: '1_19'
-    type: boolean
-    widget:
-      page: 1
-      rect:
-      - 386.1839904785156
-      - 433.3110046386719
-      - 404.1839904785156
-      - 451.3110046386719
-      widget_type: checkbox
-      path: Check
-    x_petey_appearances: 3
-    x_petey_adjudication:
-      verdict: proposed
-      proposed: infrared_restoration_required_ind
-      reason: The caption directly beside the outlined box reads 'Infrared Restoration
-        Required', making this a checkbox (ind) for that specific requirement; the
-        current name 'paving_required' does not match this caption.
-      model: claude-sonnet-4-6
-      contested: the page check says the name or type does not fit the box
-    description: Check if infrared restoration is required.
-    x_petey_review:
-      model: claude-opus-5
-      changed:
-      - description
-      - name
-      reason: The page check read the caption printed beside this checkbox as 'Infrared
-        Restoration Required', and the nearby printed text mentions Infrared pricing;
-        the current name points at paving, a different item, so the name is corrected
-        while the boolean type stands.
-      before:
-        type: boolean
-      old_name: paving_required
-      adjudicated: proposed
-      judged: 'kept: 1 -> 0'
+  group_p1:
+    x_petey_id: '1_29'
+    type: category
+    values:
+    - infrared_restoration_required_ind
+    - lf_full_paving_required_ind
+    - intersection_to_intersection_paving_required_ind
+    widgets:
+      infrared_restoration_required_ind:
+        page: 1
+        rect:
+        - 386.1839904785156
+        - 433.3110046386719
+        - 404.1839904785156
+        - 451.3110046386719
+        widget_type: checkbox
+        path: Check
+        on_state: 'Yes'
+      lf_full_paving_required_ind:
+        page: 1
+        rect:
+        - 386.1839904785156
+        - 460.1470031738281
+        - 404.1839904785156
+        - 478.1470031738281
+        widget_type: checkbox
+        path: Check
+        on_state: 'Yes'
+      intersection_to_intersection_paving_required_ind:
+        page: 1
+        rect:
+        - 386.8380126953125
+        - 493.52899169921875
+        - 404.8380126953125
+        - 511.52899169921875
+        widget_type: checkbox
+        path: Check
+        on_state: 'Yes'
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-18 13:19:49'
+      from:
+      - infrared_restoration_required_ind
+      - lf_full_paving_required_ind
+      - intersection_to_intersection_paving_required_ind
     x_petey_identifiers:
-      subject: infrared_restoration_required
-      suffix: ind
-  lf_full_paving_required_ind:
-    x_petey_id: '1_23'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 386.1839904785156
-      - 460.1470031738281
-      - 404.1839904785156
-      - 478.1470031738281
-      widget_type: checkbox
-      path: Check
-      on_state: 'Yes'
-    description: LF Full Paving Required
-    label_source: page_caption
-    x_petey_added:
-      source: field_add
-      when: '2026-10-15 19:42:48'
-      geometry: widget
-      name_from: option caption
-      caption: LF Full Paving Required
-    x_petey_identifiers:
-      subject: lf_full_paving_required
-      suffix: ind
-  intersection_to_intersection_paving_required_ind:
-    x_petey_id: '1_24'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 386.8380126953125
-      - 493.52899169921875
-      - 404.8380126953125
-      - 511.52899169921875
-      widget_type: checkbox
-      path: Check
-      on_state: 'Yes'
-    description: Intersection to Intersection Paving Required
-    label_source: page_caption
-    x_petey_added:
-      source: field_add
-      when: '2026-10-15 19:42:51'
-      geometry: widget
-      name_from: option caption
-      caption: Intersection to Intersection Paving Required
-    x_petey_identifiers:
-      subject: intersection_to_intersection_paving_required
-      suffix: ind
+      subject: group_p1
 x_petey_page_check:
   when: '2026-10-15 13:09:55'
   model: claude-opus-5

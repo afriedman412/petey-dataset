@@ -16,26 +16,6 @@ authoring:
   labels: llm
   when: '2026-10-06 18:59:08'
 fields:
-  voluntary_declaration_parentage_signed_ind:
-    x_petey_id: '1_65'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 71.10099792480469
-      - 699.5590209960938
-      - 80.10099792480469
-      - 708.5590209960938
-      widget_type: checkbox
-      path: FL-100[0].Page1[0].PartiesSignedVoluntaryPaternityDec_cb[0]
-    description: Petitioner and Respondent signed a voluntary declaration of parentage
-      or paternity. (Attach a copy if available.)
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: voluntary_declaration_parentage_signed
-      suffix: ind
   amended_petition_ind:
     x_petey_id: '1_19'
     type: boolean
@@ -259,6 +239,121 @@ fields:
     x_petey_identifiers:
       subject: attorney_for
       suffix: nm
+  superior_court_of_california_county_of:
+    x_petey_id: '1_73'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 230.39500427246094
+      - 143.5009765625
+      - 391.50201416015625
+      - 153.50201416015625
+      widget_type: text
+      path: FL-100[0].Page1[0].CaptionP1_sf[0].CourtInfo[0].CrtCounty_ft[0]
+    description: SUPERIOR COURT OF CALIFORNIA, COUNTY OF
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-21 14:06:12'
+      geometry: widget
+      name_from: page text (left of the box)
+      caption: SUPERIOR COURT OF CALIFORNIA, COUNTY OF
+    x_petey_identifiers:
+      subject: superior_court_of_california_county_of
+  attorney_street_address_txt_2:
+    x_petey_id: '1_74'
+    type: string
+    semantic_type: street_address
+    widget:
+      page: 1
+      rect:
+      - 111.56600189208984
+      - 153.7030029296875
+      - 391.50201416015625
+      - 163.7039794921875
+      widget_type: text
+      path: FL-100[0].Page1[0].CaptionP1_sf[0].CourtInfo[0].Street_ft[0]
+    description: 'STREET ADDRESS:'
+    label_source: twin
+    x_petey_added:
+      source: field_add
+      when: '2026-11-21 14:06:12'
+      geometry: widget
+      name_from: 'twin: same tooltip'
+      caption: STREET ADDRESS
+    x_petey_identifiers:
+      iteration: '2'
+      suffix: txt
+      subject: attorney_street_address
+  mailing_address:
+    x_petey_id: '1_75'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 111.33999633789062
+      - 163.9019775390625
+      - 391.50201416015625
+      - 173.90301513671875
+      widget_type: text
+      path: FL-100[0].Page1[0].CaptionP1_sf[0].CourtInfo[0].MailingAdd_ft[0]
+    description: 'MAILING ADDRESS:'
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-21 14:06:12'
+      geometry: widget
+      name_from: page text (left of the box)
+      caption: MAILING ADDRESS
+    x_petey_identifiers:
+      subject: mailing_address
+  city_zip_code:
+    x_petey_id: '1_76'
+    type: string
+    semantic_type: zip
+    pattern: ^\d{5}(-\d{4})?$
+    widget:
+      page: 1
+      rect:
+      - 111.55500030517578
+      - 174.10400390625
+      - 391.50201416015625
+      - 184.10498046875
+      widget_type: text
+      path: FL-100[0].Page1[0].CaptionP1_sf[0].CourtInfo[0].CityZip_ft[0]
+    description: 'CITY AND ZIP CODE:'
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-21 14:06:12'
+      geometry: widget
+      name_from: page text (left of the box)
+      caption: CITY AND ZIP CODE
+    x_petey_identifiers:
+      subject: city_zip_code
+  branch_name:
+    x_petey_id: '1_77'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 111.46700286865234
+      - 184.3079833984375
+      - 391.50201416015625
+      - 194.30902099609375
+      widget_type: text
+      path: FL-100[0].Page1[0].CaptionP1_sf[0].CourtInfo[0].Branch_ft[0]
+    description: 'BRANCH NAME:'
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-21 14:06:12'
+      geometry: widget
+      name_from: page text (left of the box)
+      caption: BRANCH NAME
+    x_petey_identifiers:
+      subject: branch_name
   attorney_email_address_txt:
     x_petey_id: '1_10'
     type: string
@@ -621,195 +716,6 @@ fields:
     x_petey_identifiers:
       subject: attorney_state_bar
       suffix: nbr
-  court_county_nm:
-    x_petey_id: '1_12'
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 230.39500427246094
-      - 143.5009765625
-      - 391.50201416015625
-      - 153.50201416015625
-      widget_type: text
-      path: FL-100[0].Page1[0].CaptionP1_sf[0].CourtInfo[0].CrtCounty_ft[0]
-    description: SUPERIOR COURT OF CALIFORNIA, COUNTY OF
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_review:
-      model: claude-opus-5
-      changed:
-      - -semantic_type
-      reason: Caption 'SUPERIOR COURT OF CALIFORNIA, COUNTY OF' means a county name,
-        not a person name.
-      before:
-        type: string
-        semantic_type: person_name
-        description: SUPERIOR COURT OF CALIFORNIA, COUNTY OF
-      judged: 'kept: 0 -> 0'
-    x_petey_hand_edit:
-      when: '2026-10-15 11:04:17'
-      from:
-        name: court_county_name
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: court_county_nm
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: name -> nm'
-    x_petey_identifiers:
-      subject: court_county
-      suffix: nm
-  court_branch_nm:
-    x_petey_id: '1_16'
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 111.46700286865234
-      - 184.3079833984375
-      - 391.50201416015625
-      - 194.30902099609375
-      widget_type: text
-      path: FL-100[0].Page1[0].CaptionP1_sf[0].CourtInfo[0].Branch_ft[0]
-    description: 'BRANCH NAME:'
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_review:
-      model: claude-opus-5
-      changed:
-      - -semantic_type
-      reason: Caption 'BRANCH NAME:' is a court branch, not a person's name.
-      before:
-        type: string
-        semantic_type: person_name
-        description: 'BRANCH NAME:'
-      judged: 'kept: 0 -> 0'
-    x_petey_hand_edit:
-      when: '2026-10-15 11:04:17'
-      from:
-        name: court_branch_name
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: court_branch_nm
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: name -> nm'
-    x_petey_identifiers:
-      subject: court_branch
-      suffix: nm
-  court_city_and_zip_cd:
-    x_petey_id: '1_15'
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 111.55500030517578
-      - 174.10400390625
-      - 391.50201416015625
-      - 184.10498046875
-      widget_type: text
-      path: FL-100[0].Page1[0].CaptionP1_sf[0].CourtInfo[0].CityZip_ft[0]
-    description: 'CITY AND ZIP CODE:'
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_review:
-      model: claude-opus-5
-      changed:
-      - -semantic_type
-      - -pattern
-      reason: Box holds free text combining city and ZIP per caption 'CITY AND ZIP
-        CODE:'; the zip semantic type and 5-digit pattern reject valid entries.
-      before:
-        type: string
-        semantic_type: zip
-        pattern: ^\d{5}(-\d{4})?$
-        description: 'CITY AND ZIP CODE:'
-      judged: 'kept: 0 -> 0'
-    x_petey_identifiers:
-      subject: court_city_and_zip
-      suffix: cd
-  court_street_address_txt:
-    x_petey_id: '1_13'
-    type: string
-    semantic_type: street_address
-    widget:
-      page: 1
-      rect:
-      - 111.56600189208984
-      - 153.7030029296875
-      - 391.50201416015625
-      - 163.7039794921875
-      widget_type: text
-      path: FL-100[0].Page1[0].CaptionP1_sf[0].CourtInfo[0].Street_ft[0]
-    description: 'STREET ADDRESS:'
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 11:04:17'
-      from:
-        name: court_street_address
-        type: string
-        semantic_type: street_address
-        pattern: null
-      to:
-        name: court_street_address_txt
-        type: string
-        semantic_type: street_address
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: address -> address_txt'
-    x_petey_identifiers:
-      subject: court_street_address
-      suffix: txt
-  court_mailing_address_txt:
-    x_petey_id: '1_14'
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 111.33999633789062
-      - 163.9019775390625
-      - 391.50201416015625
-      - 173.90301513671875
-      widget_type: text
-      path: FL-100[0].Page1[0].CaptionP1_sf[0].CourtInfo[0].MailingAdd_ft[0]
-    description: 'MAILING ADDRESS:'
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-15 11:04:17'
-      from:
-        name: court_mailing_address
-        type: string
-        semantic_type: null
-        pattern: null
-      to:
-        name: court_mailing_address_txt
-        type: string
-        semantic_type: null
-        pattern: null
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: address -> address_txt'
-    x_petey_identifiers:
-      subject: court_mailing_address
-      suffix: txt
   respondent_nm_1:
     x_petey_id: '1_18'
     type: string
@@ -970,6 +876,8 @@ fields:
     values:
     - residence_requirement_petitioner_ind
     - residence_requirement_respondent_ind
+    - residence_requirement_ca_domestic_partnership_ind
+    - residence_requirement_same_sex_married_ca_ind
     widgets:
       residence_requirement_petitioner_ind:
         page: 1
@@ -995,12 +903,38 @@ fields:
         on_state: '1'
         caption: Respondent
         x_petey_caption_source: page_choice
+      residence_requirement_ca_domestic_partnership_ind:
+        page: 1
+        rect:
+        - 71.10099792480469
+        - 389.78900146484375
+        - 80.10099792480469
+        - 398.78900146484375
+        widget_type: checkbox
+        path: FL-100[0].Page1[0].DPNOTEstablishedinCA_cb[1]
+        on_state: '1'
+        caption: b
+        x_petey_caption_source: page_text
+      residence_requirement_same_sex_married_ca_ind:
+        page: 1
+        rect:
+        - 71.10099792480469
+        - 413.6600036621094
+        - 80.10099792480469
+        - 422.6600036621094
+        widget_type: checkbox
+        path: FL-100[0].Page1[0].SameSexMarriedInCA_cb[0]
+        on_state: '1'
+        caption: c
+        x_petey_caption_source: page_text
     x_petey_grouping:
       source: group_review
-      when: '2026-10-15 14:44:25'
+      when: '2026-11-21 14:06:49'
       from:
       - residence_requirement::residence_requirement_petitioner_ind
       - residence_requirement::residence_requirement_respondent_ind
+      - residence_requirement_ca_domestic_partnership_ind
+      - residence_requirement_same_sex_married_ca_ind
     x_petey_identifiers:
       subject: residence_requirement
   marriage_dt:
@@ -1083,40 +1017,45 @@ fields:
     x_petey_identifiers:
       subject: marriage_duration_years
       suffix: txt
-  statistical_facts_marriage_ind:
-    x_petey_id: '1_39'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 71.10099792480469
-      - 466.2619934082031
-      - 80.10099792480469
-      - 475.2619934082031
-      widget_type: checkbox
-      path: FL-100[0].Page1[0].CheckBox61[0]
-    label_source: llm
+  statistical_facts:
+    x_petey_id: '1_78'
+    type: category
+    values:
+    - statistical_facts_marriage_ind
+    - statistical_facts_domestic_partnership_ind
+    widgets:
+      statistical_facts_marriage_ind:
+        page: 1
+        rect:
+        - 71.10099792480469
+        - 466.2619934082031
+        - 80.10099792480469
+        - 475.2619934082031
+        widget_type: checkbox
+        path: FL-100[0].Page1[0].CheckBox61[0]
+        on_state: '1'
+        caption: (1) Date of marriage (specify)
+        x_petey_caption_source: page_text
+      statistical_facts_domestic_partnership_ind:
+        page: 1
+        rect:
+        - 71.10099792480469
+        - 490.6860046386719
+        - 80.10099792480469
+        - 499.6860046386719
+        widget_type: checkbox
+        path: FL-100[0].Page1[0].CheckBox61[1]
+        on_state: '1'
+        caption: b
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-21 14:06:49'
+      from:
+      - statistical_facts_marriage_ind
+      - statistical_facts_domestic_partnership_ind
     x_petey_identifiers:
-      subject: statistical_facts_marriage
-      suffix: ind
-  statistical_facts_domestic_partnership_ind:
-    x_petey_id: '1_44'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 71.10099792480469
-      - 490.6860046386719
-      - 80.10099792480469
-      - 499.6860046386719
-      widget_type: checkbox
-      path: FL-100[0].Page1[0].CheckBox61[1]
-    label_source: llm
-    x_petey_identifiers:
-      subject: statistical_facts_domestic_partnership
-      suffix: ind
+      subject: statistical_facts
   domestic_partnership_separation_dt:
     x_petey_id: '1_46'
     type: date
@@ -1163,44 +1102,60 @@ fields:
     x_petey_identifiers:
       subject: domestic_partnership_registration
       suffix: dt
-  no_minor_children_ind:
-    x_petey_id: '1_49'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 71.10099792480469
-      - 547.7269897460938
-      - 80.10099792480469
-      - 556.7269897460938
-      widget_type: checkbox
-      path: FL-100[0].Page1[0].ThereAreNoMinorChildren_cb[0]
-    description: There are no minor children.
-    x_petey_description_source: tooltip
-    label_source: llm
+  group_p1_2:
+    x_petey_id: '1_79'
+    type: category
+    values:
+    - no_minor_children_ind
+    - minor_children_are_ind
+    - voluntary_declaration_parentage_signed_ind
+    widgets:
+      no_minor_children_ind:
+        page: 1
+        rect:
+        - 71.10099792480469
+        - 547.7269897460938
+        - 80.10099792480469
+        - 556.7269897460938
+        widget_type: checkbox
+        path: FL-100[0].Page1[0].ThereAreNoMinorChildren_cb[0]
+        on_state: '1'
+        caption: There are no minor children.
+        x_petey_caption_source: tooltip
+      minor_children_are_ind:
+        page: 1
+        rect:
+        - 71.10099792480469
+        - 559.8399658203125
+        - 80.10099792480469
+        - 568.8399658203125
+        widget_type: checkbox
+        path: FL-100[0].Page1[0].MinorChildren_sf[0].MinorChildrenList_cb[0]
+        on_state: '1'
+        caption: 'The minor children are:'
+        x_petey_caption_source: tooltip
+      voluntary_declaration_parentage_signed_ind:
+        page: 1
+        rect:
+        - 71.10099792480469
+        - 699.5590209960938
+        - 80.10099792480469
+        - 708.5590209960938
+        widget_type: checkbox
+        path: FL-100[0].Page1[0].PartiesSignedVoluntaryPaternityDec_cb[0]
+        on_state: '1'
+        caption: e
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-21 14:06:49'
+      from:
+      - no_minor_children_ind
+      - minor_children_are_ind
+      - voluntary_declaration_parentage_signed_ind
     x_petey_identifiers:
-      subject: no_minor_children
-      suffix: ind
-  minor_children_are_ind:
-    x_petey_id: '1_50'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 71.10099792480469
-      - 559.8399658203125
-      - 80.10099792480469
-      - 568.8399658203125
-      widget_type: checkbox
-      path: FL-100[0].Page1[0].MinorChildren_sf[0].MinorChildrenList_cb[0]
-    description: 'The minor children are:'
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: minor_children_are
-      suffix: ind
+      iteration: '2'
+      subject: group_p1
   child_nm_1:
     x_petey_id: '1_51'
     type: string
@@ -1585,86 +1540,45 @@ fields:
       subject: birth
       suffix: dt
       grid: p1-G1
-  child_not_yet_born_ind:
-    x_petey_id: '1_64'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 343.31201171875
-      - 641.6959838867188
-      - 352.31201171875
-      - 650.6959838867188
-      widget_type: checkbox
-      path: FL-100[0].Page1[0].MinorChildren_sf[0].UnbornChild_cb[0]
-    description: a child who is not yet born.
-    x_petey_description_source: tooltip
-    label_source: llm
+  group_p1:
+    x_petey_id: '1_80'
+    type: category
+    values:
+    - minor_children_attachment_4b_ind
+    - child_not_yet_born_ind
+    widgets:
+      minor_children_attachment_4b_ind:
+        page: 1
+        rect:
+        - 109.48500061035156
+        - 641.6710205078125
+        - 118.48500061035156
+        - 650.6710205078125
+        widget_type: checkbox
+        path: FL-100[0].Page1[0].MinorChildren_sf[0].Attachment4b[0]
+        on_state: '1'
+        caption: continued on Attachment 4b.
+        x_petey_caption_source: tooltip
+      child_not_yet_born_ind:
+        page: 1
+        rect:
+        - 343.31201171875
+        - 641.6959838867188
+        - 352.31201171875
+        - 650.6959838867188
+        widget_type: checkbox
+        path: FL-100[0].Page1[0].MinorChildren_sf[0].UnbornChild_cb[0]
+        on_state: '1'
+        caption: a child who is not yet born.
+        x_petey_caption_source: tooltip
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-21 14:06:49'
+      from:
+      - minor_children_attachment_4b_ind
+      - child_not_yet_born_ind
     x_petey_identifiers:
-      subject: child_not_yet_born
-      suffix: ind
-  minor_children_attachment_4b_ind:
-    x_petey_id: '1_63'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 109.48500061035156
-      - 641.6710205078125
-      - 118.48500061035156
-      - 650.6710205078125
-      widget_type: checkbox
-      path: FL-100[0].Page1[0].MinorChildren_sf[0].Attachment4b[0]
-    description: continued on Attachment 4b.
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: minor_children_attachment_4b
-      suffix: ind
-  residence_requirement_ca_domestic_partnership_ind:
-    x_petey_id: '1_35'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 71.10099792480469
-      - 389.78900146484375
-      - 80.10099792480469
-      - 398.78900146484375
-      widget_type: checkbox
-      path: FL-100[0].Page1[0].DPNOTEstablishedinCA_cb[1]
-    description: Our domestic partnership was established in California. Neither of
-      us has to be a resident or have a domicile in California to dissolve our partnership
-      here.
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: residence_requirement_ca_domestic_partnership
-      suffix: ind
-  residence_requirement_same_sex_married_ca_ind:
-    x_petey_id: '1_36'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 1
-      rect:
-      - 71.10099792480469
-      - 413.6600036621094
-      - 80.10099792480469
-      - 422.6600036621094
-      widget_type: checkbox
-      path: FL-100[0].Page1[0].SameSexMarriedInCA_cb[0]
-    description: We are the same sex, were married in California, but currently live
-      in a jurisdiction that does not recognize, and will not dissolve, our marriage.This
-      Petition is filed in the county where we married.
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: residence_requirement_same_sex_married_ca
-      suffix: ind
+      subject: group_p1
   respondent_residence_specify_txt:
     x_petey_id: '1_38'
     type: string
@@ -3127,6 +3041,32 @@ fields:
     x_petey_identifiers:
       subject: petitioner_printed
       suffix: nm
+  p3_text_330_483:
+    x_petey_id: '3_22'
+    type: string
+    semantic_type: text
+    widget:
+      page: 3
+      rect:
+      - 330.69
+      - 483.08
+      - 576.0
+      - 497.08
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-21 14:07:26'
+    label_source: placeholder
+    needs_review: true
+    x_petey_added:
+      source: field_add
+      when: '2026-11-21 14:07:26'
+      geometry: underline
+      name_from: placeholder
+      caption: (SIGNATURE OF PETITIONER)
+    x_petey_identifiers:
+      subject: p3_text_330_483
   community_property_none_ind:
     x_petey_id: '3_4'
     type: boolean
@@ -3151,21 +3091,10 @@ fields:
     x_petey_id: '3_21'
     type: category
     values:
-    - community_property_attachment_10b_ind
     - community_property_fl_160_ind
+    - community_property_attachment_10b_ind
+    - community_property_as_follows_ind
     widgets:
-      community_property_attachment_10b_ind:
-        page: 3
-        rect:
-        - 312.50201416015625
-        - 130.68597412109375
-        - 321.50201416015625
-        - 139.68597412109375
-        widget_type: checkbox
-        path: FL-100[0].Page3[0].CommQuasiProperty_sf[0].WhereCPListed_cb[0]
-        on_state: '2'
-        caption: in Attachment 10b.
-        x_petey_caption_source: tooltip
       community_property_fl_160_ind:
         page: 3
         rect:
@@ -3178,12 +3107,37 @@ fields:
         on_state: '1'
         caption: in Property Declaration (form FL-160)
         x_petey_caption_source: page_choice
+      community_property_attachment_10b_ind:
+        page: 3
+        rect:
+        - 312.50201416015625
+        - 130.68597412109375
+        - 321.50201416015625
+        - 139.68597412109375
+        widget_type: checkbox
+        path: FL-100[0].Page3[0].CommQuasiProperty_sf[0].WhereCPListed_cb[0]
+        on_state: '2'
+        caption: in Attachment 10b.
+        x_petey_caption_source: tooltip
+      community_property_as_follows_ind:
+        page: 3
+        rect:
+        - 97.48899841308594
+        - 145.61602783203125
+        - 106.48899841308594
+        - 154.61602783203125
+        widget_type: checkbox
+        path: FL-100[0].Page3[0].CommQuasiProperty_sf[0].WhereCPListed_cb[2]
+        on_state: '3'
+        caption: 'as follows (specify):'
+        x_petey_caption_source: tooltip
     x_petey_grouping:
       source: group_review
-      when: '2026-10-15 14:18:47'
+      when: '2026-11-21 14:07:14'
       from:
-      - community_property::community_property_attachment_10b_ind
       - community_property::community_property_fl_160_ind
+      - community_property::community_property_attachment_10b_ind
+      - community_property_as_follows_ind
     x_petey_identifiers:
       subject: community_property
   determine_community_property_rights_ind:
@@ -3225,25 +3179,6 @@ fields:
     x_petey_identifiers:
       subject: community_property_specify
       suffix: txt
-  community_property_as_follows_ind:
-    x_petey_id: '3_8'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 3
-      rect:
-      - 97.48899841308594
-      - 145.61602783203125
-      - 106.48899841308594
-      - 154.61602783203125
-      widget_type: checkbox
-      path: FL-100[0].Page3[0].CommQuasiProperty_sf[0].WhereCPListed_cb[2]
-    description: 'as follows (specify):'
-    x_petey_description_source: tooltip
-    label_source: llm
-    x_petey_identifiers:
-      subject: community_property_as_follows
-      suffix: ind
   attorney_fees_costs_payable_ind:
     x_petey_id: '3_10'
     type: boolean
@@ -3393,6 +3328,32 @@ fields:
     x_petey_identifiers:
       subject: attorney_signature
       suffix: dt
+  p3_text_330_523:
+    x_petey_id: '3_23'
+    type: string
+    semantic_type: text
+    widget:
+      page: 3
+      rect:
+      - 330.69
+      - 523.56
+      - 576.0
+      - 537.56
+      widget_type: text
+      path: null
+    x_petey_printed:
+      source: field_add
+      when: '2026-11-21 14:07:26'
+    label_source: placeholder
+    needs_review: true
+    x_petey_added:
+      source: field_add
+      when: '2026-11-21 14:07:26'
+      geometry: underline
+      name_from: placeholder
+      caption: (SIGNATURE OF ATTORNEY FOR PETITIONER)
+    x_petey_identifiers:
+      subject: p3_text_330_523
   attorney_printed_nm:
     x_petey_id: '3_20'
     type: string
