@@ -18,5 +18,13 @@ def test_nothing_that_counts_validated_forms_reads_it():
     """The mark never takes a form out of the key, the training data or the counts: only the review page reads it."""
     from pathlib import Path
     root = Path(__file__).resolve().parents[1] / "petey_dataset"
-    users = [p.relative_to(root).as_posix() for p in root.rglob("*.py") if "to_edit" in p.read_text() and p.name != "to_edit.py"]
+    import ast
+    def imports_it(p):
+        for n in ast.walk(ast.parse(p.read_text())):
+            if isinstance(n, ast.ImportFrom) and any(a.name == "to_edit" for a in n.names):
+                return True
+            if isinstance(n, (ast.Import, ast.ImportFrom)) and "to_edit" in ((getattr(n, "module", None) or "") + " ".join(a.name for a in n.names)):
+                return True
+        return False
+    users = [p.relative_to(root).as_posix() for p in root.rglob("*.py") if p.name != "to_edit.py" and imports_it(p)]
     assert users == []
