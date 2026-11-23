@@ -19,54 +19,114 @@ authoring:
   labels: llm
   when: '2026-10-07 00:39:54'
 fields:
-  transportation_letter_ind:
-    x_petey_id: '1_19'
-    type: boolean
-    semantic_type: indicator
+  for_uscis:
+    x_petey_id: '1_23'
+    type: string
     widget:
       page: 1
       rect:
-      - 83.5
-      - 191.53
-      - 90.5
-      - 198.53
-      widget_type: checkbox
+      - 78.72
+      - 110.4
+      - 365.28
+      - 167.04
+      widget_type: text
       path: null
-    description: Transportation Letter
     label_source: page_caption
     x_petey_added:
-      source: field_add
-      when: '2026-11-02 23:16:32'
-      geometry: selection
-      name_from: option caption
-      caption: Transportation Letter
+      source: missing_sweep
+      when: '2026-11-02 23:52:40'
+      geometry: 'finder; missing sweep: candidate finder'
+      name_from: page text (left of the box)
+      caption: For USCIS
+      finder: step2flat-3
+      sweep: missing_fields_2026-11-02
     x_petey_identifiers:
-      suffix: ind
-      subject: transportation_letter
-  boarding_foil_ind:
-    x_petey_id: '1_20'
-    type: boolean
-    semantic_type: indicator
+      subject: for_uscis
+  p1_text_366_108:
+    x_petey_id: '1_24'
+    type: string
+    semantic_type: text
     widget:
       page: 1
       rect:
-      - 185.5
-      - 191.66
-      - 192.5
-      - 198.66
-      widget_type: checkbox
+      - 366.72
+      - 108.0
+      - 575.04
+      - 256.8
+      widget_type: text
       path: null
-    description: Boarding Foil
+    label_source: placeholder
+    needs_review: true
+    x_petey_added:
+      source: missing_sweep
+      when: '2026-11-02 23:52:40'
+      geometry: 'finder; missing sweep: candidate finder'
+      name_from: placeholder
+      caption: (mm/dd/yyyy)
+      finder: step2flat-3
+      sweep: missing_fields_2026-11-02
+    x_petey_identifiers:
+      subject: p1_text_366_108
+  group_p1:
+    x_petey_id: '1_26'
+    type: category
+    values:
+    - transportation_letter_ind
+    - boarding_foil_ind
+    widgets:
+      transportation_letter_ind:
+        page: 1
+        rect:
+        - 83.5
+        - 191.53
+        - 90.5
+        - 198.53
+        widget_type: checkbox
+        path: null
+        caption: Transportation Letter
+        x_petey_caption_source: page_text
+      boarding_foil_ind:
+        page: 1
+        rect:
+        - 185.5
+        - 191.66
+        - 192.5
+        - 198.66
+        widget_type: checkbox
+        path: null
+        caption: Boarding Foil
+        x_petey_caption_source: page_text
+    x_petey_grouping:
+      source: group_review
+      when: '2026-11-22 19:53:51'
+      from:
+      - transportation_letter_ind
+      - boarding_foil_ind
+    x_petey_identifiers:
+      subject: group_p1
+  document_hand_delivered:
+    x_petey_id: '1_25'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 199.68
+      - 204.96
+      - 365.28
+      - 221.28
+      widget_type: text
+      path: null
     label_source: page_caption
     x_petey_added:
-      source: field_add
-      when: '2026-11-02 23:16:32'
-      geometry: selection
-      name_from: option caption
-      caption: Boarding Foil
+      source: missing_sweep
+      when: '2026-11-02 23:52:40'
+      geometry: 'finder; missing sweep: candidate finder'
+      name_from: page text (left of the box)
+      caption: Document Hand Delivered
+      finder: step2flat-3
+      sweep: missing_fields_2026-11-02
     x_petey_identifiers:
-      suffix: ind
-      subject: boarding_foil
+      subject: document_hand_delivered
   by:
     x_petey_id: '1_21'
     type: string
@@ -110,52 +170,6 @@ fields:
       caption: Date
     x_petey_identifiers:
       subject: date
-  attorney_uscis_online_acct_nbr:
-    x_petey_id: '1_3'
-    type: string
-    widget:
-      page: 1
-      rect:
-      - 396.0
-      - 294.0010070800781
-      - 570.010009765625
-      - 312.0010070800781
-      widget_type: text
-      path: form1[0].#subform[0].attorneyBox[0].attorneyUSCISacct[0].USCISOnlineAcctNumber[0]
-    description: To be completed by an attorney or accredited representative (if any).
-      Enter Attorney or Accredited Representative Number U S C I S Online Account
-      Number (if any).
-    x_petey_description_source: tooltip
-    pattern: ^\d{12}$
-    x_petey_validation_source: xfa
-    x_petey_xfa:
-      kind: text
-      picture: null{}|zero{}|text{999999999999}
-      pictures:
-        format:
-        - null{}|zero{}|text{999999999999}
-        ui:
-        - null{}|zero{}|text{999999999999}
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 13:06:39'
-      from:
-        name: attorney_uscis_online_acct_num
-        type: string
-        semantic_type: null
-        pattern: ^\d{12}$
-      to:
-        name: attorney_uscis_online_acct_nbr
-        type: string
-        semantic_type: null
-        pattern: ^\d{12}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: num -> nbr'
-    x_petey_identifiers:
-      subject: attorney_uscis_online_acct
-      suffix: nbr
   attorney_state_bar_nbr:
     x_petey_id: '1_2'
     type: string
@@ -193,6 +207,378 @@ fields:
     x_petey_identifiers:
       subject: attorney_state_bar
       suffix: nbr
+  attorney_uscis_online_acct_nbr_1:
+    x_petey_id: '1_27'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 396.0
+      - 294.0
+      - 410.88
+      - 312.0
+      widget_type: text
+      path: null
+    description: To be completed by an attorney or accredited representative (if any).
+      Enter Attorney or Accredited Representative Number U S C I S Online Account
+      Number (if any).
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:54'
+      geometry: 'split at cell lines: ''no label'', part 1 of 12 of attorney_uscis_online_acct_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '1'
+      suffix: nbr
+      subject: attorney_uscis_online_acct
+    x_petey_entity:
+      name: attorney_uscis_online_acct_nbr
+      entity_type: id_number
+      n: 1
+      source: group_review
+      when: '2026-11-22 19:54:45'
+  attorney_uscis_online_acct_nbr_2:
+    x_petey_id: '1_28'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 410.88
+      - 294.0
+      - 425.31
+      - 312.0
+      widget_type: text
+      path: null
+    description: To be completed by an attorney or accredited representative (if any).
+      Enter Attorney or Accredited Representative Number U S C I S Online Account
+      Number (if any).
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:54'
+      geometry: 'split at cell lines: ''no label'', part 2 of 12 of attorney_uscis_online_acct_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '2'
+      suffix: nbr
+      subject: attorney_uscis_online_acct
+    x_petey_entity:
+      name: attorney_uscis_online_acct_nbr
+      entity_type: id_number
+      n: 2
+      source: group_review
+      when: '2026-11-22 19:54:45'
+  attorney_uscis_online_acct_nbr_3:
+    x_petey_id: '1_29'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 425.31
+      - 294.0
+      - 439.74
+      - 312.0
+      widget_type: text
+      path: null
+    description: To be completed by an attorney or accredited representative (if any).
+      Enter Attorney or Accredited Representative Number U S C I S Online Account
+      Number (if any).
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:54'
+      geometry: 'split at cell lines: ''no label'', part 3 of 12 of attorney_uscis_online_acct_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '3'
+      suffix: nbr
+      subject: attorney_uscis_online_acct
+    x_petey_entity:
+      name: attorney_uscis_online_acct_nbr
+      entity_type: id_number
+      n: 3
+      source: group_review
+      when: '2026-11-22 19:54:45'
+  attorney_uscis_online_acct_nbr_4:
+    x_petey_id: '1_30'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 439.74
+      - 294.0
+      - 454.17
+      - 312.0
+      widget_type: text
+      path: null
+    description: To be completed by an attorney or accredited representative (if any).
+      Enter Attorney or Accredited Representative Number U S C I S Online Account
+      Number (if any).
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:54'
+      geometry: 'split at cell lines: ''no label'', part 4 of 12 of attorney_uscis_online_acct_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '4'
+      suffix: nbr
+      subject: attorney_uscis_online_acct
+    x_petey_entity:
+      name: attorney_uscis_online_acct_nbr
+      entity_type: id_number
+      n: 4
+      source: group_review
+      when: '2026-11-22 19:54:45'
+  attorney_uscis_online_acct_nbr_5:
+    x_petey_id: '1_31'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 454.17
+      - 294.0
+      - 468.6
+      - 312.0
+      widget_type: text
+      path: null
+    description: To be completed by an attorney or accredited representative (if any).
+      Enter Attorney or Accredited Representative Number U S C I S Online Account
+      Number (if any).
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:54'
+      geometry: 'split at cell lines: ''no label'', part 5 of 12 of attorney_uscis_online_acct_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '5'
+      suffix: nbr
+      subject: attorney_uscis_online_acct
+    x_petey_entity:
+      name: attorney_uscis_online_acct_nbr
+      entity_type: id_number
+      n: 5
+      source: group_review
+      when: '2026-11-22 19:54:45'
+  attorney_uscis_online_acct_nbr_uscis_online_account_number:
+    x_petey_id: '1_32'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 468.6
+      - 294.0
+      - 483.03
+      - 312.0
+      widget_type: text
+      path: null
+    description: 'To be completed by an attorney or accredited representative (if
+      any). Enter Attorney or Accredited Representative Number U S C I S Online Account
+      Number (if any).: USCIS Online Account Number (if any)'
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:54'
+      geometry: 'split at cell lines: ''USCIS Online Account Number (if any)'', part
+        6 of 12 of attorney_uscis_online_acct_nbr'
+      name_from: page caption
+      caption: USCIS Online Account Number (if any)
+    x_petey_identifiers:
+      subject: attorney_uscis_online_acct_nbr_uscis_online_account_number
+    x_petey_entity:
+      name: attorney_uscis_online_acct_nbr
+      entity_type: id_number
+      n: 6
+      source: group_review
+      when: '2026-11-22 19:54:45'
+  attorney_uscis_online_acct_nbr_7:
+    x_petey_id: '1_33'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 483.03
+      - 294.0
+      - 497.46
+      - 312.0
+      widget_type: text
+      path: null
+    description: To be completed by an attorney or accredited representative (if any).
+      Enter Attorney or Accredited Representative Number U S C I S Online Account
+      Number (if any).
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:54'
+      geometry: 'split at cell lines: ''no label'', part 7 of 12 of attorney_uscis_online_acct_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '7'
+      suffix: nbr
+      subject: attorney_uscis_online_acct
+    x_petey_entity:
+      name: attorney_uscis_online_acct_nbr
+      entity_type: id_number
+      n: 7
+      source: group_review
+      when: '2026-11-22 19:54:45'
+  attorney_uscis_online_acct_nbr_8:
+    x_petey_id: '1_34'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 497.46
+      - 294.0
+      - 511.89
+      - 312.0
+      widget_type: text
+      path: null
+    description: To be completed by an attorney or accredited representative (if any).
+      Enter Attorney or Accredited Representative Number U S C I S Online Account
+      Number (if any).
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:54'
+      geometry: 'split at cell lines: ''no label'', part 8 of 12 of attorney_uscis_online_acct_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '8'
+      suffix: nbr
+      subject: attorney_uscis_online_acct
+    x_petey_entity:
+      name: attorney_uscis_online_acct_nbr
+      entity_type: id_number
+      n: 8
+      source: group_review
+      when: '2026-11-22 19:54:45'
+  attorney_uscis_online_acct_nbr_9:
+    x_petey_id: '1_35'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 511.89
+      - 294.0
+      - 526.32
+      - 312.0
+      widget_type: text
+      path: null
+    description: To be completed by an attorney or accredited representative (if any).
+      Enter Attorney or Accredited Representative Number U S C I S Online Account
+      Number (if any).
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:54'
+      geometry: 'split at cell lines: ''no label'', part 9 of 12 of attorney_uscis_online_acct_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '9'
+      suffix: nbr
+      subject: attorney_uscis_online_acct
+    x_petey_entity:
+      name: attorney_uscis_online_acct_nbr
+      entity_type: id_number
+      n: 9
+      source: group_review
+      when: '2026-11-22 19:54:45'
+  attorney_uscis_online_acct_nbr_10:
+    x_petey_id: '1_36'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 526.32
+      - 294.0
+      - 540.75
+      - 312.0
+      widget_type: text
+      path: null
+    description: To be completed by an attorney or accredited representative (if any).
+      Enter Attorney or Accredited Representative Number U S C I S Online Account
+      Number (if any).
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:54'
+      geometry: 'split at cell lines: ''no label'', part 10 of 12 of attorney_uscis_online_acct_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '10'
+      suffix: nbr
+      subject: attorney_uscis_online_acct
+    x_petey_entity:
+      name: attorney_uscis_online_acct_nbr
+      entity_type: id_number
+      n: 10
+      source: group_review
+      when: '2026-11-22 19:54:45'
+  attorney_uscis_online_acct_nbr_11:
+    x_petey_id: '1_37'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 540.75
+      - 294.0
+      - 555.18
+      - 312.0
+      widget_type: text
+      path: null
+    description: To be completed by an attorney or accredited representative (if any).
+      Enter Attorney or Accredited Representative Number U S C I S Online Account
+      Number (if any).
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:54'
+      geometry: 'split at cell lines: ''no label'', part 11 of 12 of attorney_uscis_online_acct_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '11'
+      suffix: nbr
+      subject: attorney_uscis_online_acct
+    x_petey_entity:
+      name: attorney_uscis_online_acct_nbr
+      entity_type: id_number
+      n: 11
+      source: group_review
+      when: '2026-11-22 19:54:45'
+  attorney_uscis_online_acct_nbr_12:
+    x_petey_id: '1_38'
+    type: string
+    widget:
+      page: 1
+      rect:
+      - 555.18
+      - 294.0
+      - 570.01
+      - 312.0
+      widget_type: text
+      path: null
+    description: To be completed by an attorney or accredited representative (if any).
+      Enter Attorney or Accredited Representative Number U S C I S Online Account
+      Number (if any).
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:54'
+      geometry: 'split at cell lines: ''no label'', part 12 of 12 of attorney_uscis_online_acct_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '12'
+      suffix: nbr
+      subject: attorney_uscis_online_acct
+    x_petey_entity:
+      name: attorney_uscis_online_acct_nbr
+      entity_type: id_number
+      n: 12
+      source: group_review
+      when: '2026-11-22 19:54:45'
   g28_attached_ind:
     x_petey_id: '1_1'
     type: boolean
@@ -1225,130 +1611,6 @@ fields:
     x_petey_identifiers:
       subject: zip
       suffix: cd
-  alien_registration_nbr_1:
-    x_petey_id: '2_10'
-    type: string
-    widget:
-      page: 2
-      rect:
-      - 164.39199829101562
-      - 240.0009765625
-      - 293.4020080566406
-      - 258.08001708984375
-      widget_type: text
-      path: form1[0].#subform[3].#area[0].Pt1_Line6_AlienNumber[0]
-    description: Part 1. Information About You. Other Information. 6. Enter your Alien
-      Registration Number (A-Number) if any
-    x_petey_description_source: tooltip
-    pattern: ^\d{9}$
-    x_petey_validation_source: xfa
-    x_petey_xfa:
-      kind: text
-      join: shape
-      picture: null{}|zero{}|text{999999999}
-      pictures:
-        format:
-        - null{}|zero{}|text{999999999}
-        ui:
-        - null{}|zero{}|text{999999999}
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 13:06:39'
-      from:
-        name: alien_registration_number
-        type: string
-        semantic_type: null
-        pattern: ^\d{9}$
-      to:
-        name: alien_registration_1_nbr
-        type: string
-        semantic_type: null
-        pattern: ^\d{9}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number -> nbr; first of a numbered set gets 1'
-    x_petey_identifiers:
-      subject: alien_registration
-      suffix: nbr
-      iteration: '1'
-  uscis_online_account_nbr:
-    x_petey_id: '2_12'
-    type: string
-    semantic_type: account_number
-    pattern: ^\d{12}$
-    widget:
-      page: 2
-      rect:
-      - 119.9990005493164
-      - 276.0009765625
-      - 294.0090026855469
-      - 294.0010070800781
-      widget_type: text
-      path: form1[0].#subform[3].Pt1_Line7_USCISOnlineAcctNumber[0]
-    description: Part 1. Information About You. 7. Enter U S C I S Online Account
-      Number, if any.
-    x_petey_description_source: tooltip
-    x_petey_validation_source: xfa
-    x_petey_xfa:
-      kind: text
-      join: shape
-      picture: null{}|zero{}|text{999999999999}
-      pictures:
-        format:
-        - null{}|zero{}|text{999999999999}
-        ui:
-        - null{}|zero{}|text{999999999999}
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 13:06:39'
-      from:
-        name: uscis_online_account_number
-        type: string
-        semantic_type: account_number
-        pattern: ^\d{12}$
-      to:
-        name: uscis_online_account_nbr
-        type: string
-        semantic_type: account_number
-        pattern: ^\d{12}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number -> nbr'
-    x_petey_identifiers:
-      subject: uscis_online_account
-      suffix: nbr
-  ssn:
-    x_petey_id: '2_14'
-    type: string
-    semantic_type: ssn
-    pattern: ^\d{9}$
-    widget:
-      page: 2
-      rect:
-      - 164.947998046875
-      - 312.0010070800781
-      - 293.9580078125
-      - 330.0010070800781
-      widget_type: text
-      path: form1[0].#subform[3].Pt1_Line8_SSN[0]
-    description: Part 1. Information About You 8. Enter your U.S. Social Security
-      Number If any.
-    x_petey_description_source: tooltip
-    x_petey_validation_source: xfa
-    x_petey_xfa:
-      kind: text
-      join: shape
-      picture: null{}|zero{}|text{999999999}
-      pictures:
-        format:
-        - null{}|zero{}|text{999999999}
-        ui:
-        - null{}|zero{}|text{999999999}
-    label_source: llm
-    x_petey_identifiers:
-      suffix: ssn
   birth_dt:
     x_petey_id: '2_16'
     type: date
@@ -1546,6 +1808,260 @@ fields:
     x_petey_identifiers:
       subject: intended_travel_to_us
       suffix: dt
+  alien_registration_nbr_1_1:
+    x_petey_id: '2_27'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 164.39
+      - 240.0
+      - 178.3
+      - 258.08
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. Other Information. 6. Enter your Alien
+      Registration Number (A-Number) if any
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:58'
+      geometry: 'split at cell lines: ''no label'', part 1 of 9 of alien_registration_nbr_1'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_1_1
+    x_petey_entity:
+      name: alien_registration_nbr
+      entity_type: id_number
+      n: 1
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  alien_registration_nbr_1_2:
+    x_petey_id: '2_28'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 178.3
+      - 240.0
+      - 192.73
+      - 258.08
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. Other Information. 6. Enter your Alien
+      Registration Number (A-Number) if any
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:58'
+      geometry: 'split at cell lines: ''no label'', part 2 of 9 of alien_registration_nbr_1'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_1_2
+    x_petey_entity:
+      name: alien_registration_nbr
+      entity_type: id_number
+      n: 2
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  alien_registration_nbr_1_number_a_number_if:
+    x_petey_id: '2_29'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 192.73
+      - 240.0
+      - 207.16
+      - 258.08
+      widget_type: text
+      path: null
+    description: 'Part 1. Information About You. Other Information. 6. Enter your
+      Alien Registration Number (A-Number) if any: Number (A-Number) (if any)'
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:58'
+      geometry: 'split at cell lines: ''Number (A-Number) (if any)'', part 3 of 9
+        of alien_registration_nbr_1'
+      name_from: page caption
+      caption: Number (A-Number) (if any)
+    x_petey_identifiers:
+      subject: alien_registration_nbr_1_number_a_number_if
+    x_petey_entity:
+      name: alien_registration_nbr
+      entity_type: id_number
+      n: 3
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  alien_registration_nbr_1_4:
+    x_petey_id: '2_30'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 207.16
+      - 240.0
+      - 221.59
+      - 258.08
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. Other Information. 6. Enter your Alien
+      Registration Number (A-Number) if any
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:58'
+      geometry: 'split at cell lines: ''no label'', part 4 of 9 of alien_registration_nbr_1'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_1_4
+    x_petey_entity:
+      name: alien_registration_nbr
+      entity_type: id_number
+      n: 4
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  alien_registration_nbr_1_5:
+    x_petey_id: '2_31'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 221.59
+      - 240.0
+      - 236.02
+      - 258.08
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. Other Information. 6. Enter your Alien
+      Registration Number (A-Number) if any
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:58'
+      geometry: 'split at cell lines: ''no label'', part 5 of 9 of alien_registration_nbr_1'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_1_5
+    x_petey_entity:
+      name: alien_registration_nbr
+      entity_type: id_number
+      n: 5
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  alien_registration_nbr_1_6:
+    x_petey_id: '2_32'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 236.02
+      - 240.0
+      - 250.45
+      - 258.08
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. Other Information. 6. Enter your Alien
+      Registration Number (A-Number) if any
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:58'
+      geometry: 'split at cell lines: ''no label'', part 6 of 9 of alien_registration_nbr_1'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_1_6
+    x_petey_entity:
+      name: alien_registration_nbr
+      entity_type: id_number
+      n: 6
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  alien_registration_nbr_1_7:
+    x_petey_id: '2_33'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 250.45
+      - 240.0
+      - 264.88
+      - 258.08
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. Other Information. 6. Enter your Alien
+      Registration Number (A-Number) if any
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:58'
+      geometry: 'split at cell lines: ''no label'', part 7 of 9 of alien_registration_nbr_1'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_1_7
+    x_petey_entity:
+      name: alien_registration_nbr
+      entity_type: id_number
+      n: 7
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  alien_registration_nbr_1_8:
+    x_petey_id: '2_34'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 264.88
+      - 240.0
+      - 279.31
+      - 258.08
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. Other Information. 6. Enter your Alien
+      Registration Number (A-Number) if any
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:58'
+      geometry: 'split at cell lines: ''no label'', part 8 of 9 of alien_registration_nbr_1'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_1_8
+    x_petey_entity:
+      name: alien_registration_nbr
+      entity_type: id_number
+      n: 8
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  alien_registration_nbr_1_9:
+    x_petey_id: '2_35'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 279.31
+      - 240.0
+      - 293.4
+      - 258.08
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. Other Information. 6. Enter your Alien
+      Registration Number (A-Number) if any
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:53:58'
+      geometry: 'split at cell lines: ''no label'', part 9 of 9 of alien_registration_nbr_1'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_1_9
+    x_petey_entity:
+      name: alien_registration_nbr
+      entity_type: id_number
+      n: 9
+      source: group_review
+      when: '2026-11-22 19:55:05'
   permanent_resident_card_expiration_dt:
     x_petey_id: '2_11'
     type: date
@@ -1574,6 +2090,366 @@ fields:
     x_petey_identifiers:
       subject: permanent_resident_card_expiration
       suffix: dt
+  uscis_online_account_nbr_1:
+    x_petey_id: '2_36'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 120.0
+      - 276.0
+      - 134.88
+      - 294.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. 7. Enter U S C I S Online Account
+      Number, if any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:04'
+      geometry: 'split at cell lines: ''no label'', part 1 of 12 of uscis_online_account_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '1'
+      suffix: nbr
+      subject: uscis_online_account
+    x_petey_entity:
+      name: uscis_online_account_nbr
+      entity_type: id_number
+      n: 1
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  uscis_online_account_nbr_2:
+    x_petey_id: '2_37'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 134.88
+      - 276.0
+      - 149.31
+      - 294.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. 7. Enter U S C I S Online Account
+      Number, if any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:04'
+      geometry: 'split at cell lines: ''no label'', part 2 of 12 of uscis_online_account_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '2'
+      suffix: nbr
+      subject: uscis_online_account
+    x_petey_entity:
+      name: uscis_online_account_nbr
+      entity_type: id_number
+      n: 2
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  uscis_online_account_nbr_3:
+    x_petey_id: '2_38'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 149.31
+      - 276.0
+      - 163.74
+      - 294.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. 7. Enter U S C I S Online Account
+      Number, if any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:04'
+      geometry: 'split at cell lines: ''no label'', part 3 of 12 of uscis_online_account_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '3'
+      suffix: nbr
+      subject: uscis_online_account
+    x_petey_entity:
+      name: uscis_online_account_nbr
+      entity_type: id_number
+      n: 3
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  uscis_online_account_nbr_account_number_if_any:
+    x_petey_id: '2_39'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 163.74
+      - 276.0
+      - 178.17
+      - 294.0
+      widget_type: text
+      path: null
+    description: 'Part 1. Information About You. 7. Enter U S C I S Online Account
+      Number, if any.: Account Number (if any)'
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:04'
+      geometry: 'split at cell lines: ''Account Number (if any)'', part 4 of 12 of
+        uscis_online_account_nbr'
+      name_from: page caption
+      caption: Account Number (if any)
+    x_petey_identifiers:
+      subject: uscis_online_account_nbr_account_number_if_any
+    x_petey_entity:
+      name: uscis_online_account_nbr
+      entity_type: id_number
+      n: 4
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  uscis_online_account_nbr_5:
+    x_petey_id: '2_40'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 178.17
+      - 276.0
+      - 192.6
+      - 294.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. 7. Enter U S C I S Online Account
+      Number, if any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:04'
+      geometry: 'split at cell lines: ''no label'', part 5 of 12 of uscis_online_account_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '5'
+      suffix: nbr
+      subject: uscis_online_account
+    x_petey_entity:
+      name: uscis_online_account_nbr
+      entity_type: id_number
+      n: 5
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  uscis_online_account_nbr_6:
+    x_petey_id: '2_41'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 192.6
+      - 276.0
+      - 207.03
+      - 294.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. 7. Enter U S C I S Online Account
+      Number, if any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:04'
+      geometry: 'split at cell lines: ''no label'', part 6 of 12 of uscis_online_account_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '6'
+      suffix: nbr
+      subject: uscis_online_account
+    x_petey_entity:
+      name: uscis_online_account_nbr
+      entity_type: id_number
+      n: 6
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  uscis_online_account_nbr_7:
+    x_petey_id: '2_42'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 207.03
+      - 276.0
+      - 221.46
+      - 294.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. 7. Enter U S C I S Online Account
+      Number, if any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:04'
+      geometry: 'split at cell lines: ''no label'', part 7 of 12 of uscis_online_account_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '7'
+      suffix: nbr
+      subject: uscis_online_account
+    x_petey_entity:
+      name: uscis_online_account_nbr
+      entity_type: id_number
+      n: 7
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  uscis_online_account_nbr_8:
+    x_petey_id: '2_43'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 221.46
+      - 276.0
+      - 235.89
+      - 294.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. 7. Enter U S C I S Online Account
+      Number, if any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:04'
+      geometry: 'split at cell lines: ''no label'', part 8 of 12 of uscis_online_account_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '8'
+      suffix: nbr
+      subject: uscis_online_account
+    x_petey_entity:
+      name: uscis_online_account_nbr
+      entity_type: id_number
+      n: 8
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  uscis_online_account_nbr_9:
+    x_petey_id: '2_44'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 235.89
+      - 276.0
+      - 250.32
+      - 294.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. 7. Enter U S C I S Online Account
+      Number, if any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:04'
+      geometry: 'split at cell lines: ''no label'', part 9 of 12 of uscis_online_account_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '9'
+      suffix: nbr
+      subject: uscis_online_account
+    x_petey_entity:
+      name: uscis_online_account_nbr
+      entity_type: id_number
+      n: 9
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  uscis_online_account_nbr_10:
+    x_petey_id: '2_45'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 250.32
+      - 276.0
+      - 264.75
+      - 294.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. 7. Enter U S C I S Online Account
+      Number, if any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:04'
+      geometry: 'split at cell lines: ''no label'', part 10 of 12 of uscis_online_account_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '10'
+      suffix: nbr
+      subject: uscis_online_account
+    x_petey_entity:
+      name: uscis_online_account_nbr
+      entity_type: id_number
+      n: 10
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  uscis_online_account_nbr_11:
+    x_petey_id: '2_46'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 264.75
+      - 276.0
+      - 279.18
+      - 294.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. 7. Enter U S C I S Online Account
+      Number, if any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:04'
+      geometry: 'split at cell lines: ''no label'', part 11 of 12 of uscis_online_account_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '11'
+      suffix: nbr
+      subject: uscis_online_account
+    x_petey_entity:
+      name: uscis_online_account_nbr
+      entity_type: id_number
+      n: 11
+      source: group_review
+      when: '2026-11-22 19:55:05'
+  uscis_online_account_nbr_12:
+    x_petey_id: '2_47'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 279.18
+      - 276.0
+      - 294.01
+      - 294.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You. 7. Enter U S C I S Online Account
+      Number, if any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:04'
+      geometry: 'split at cell lines: ''no label'', part 12 of 12 of uscis_online_account_nbr'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '12'
+      suffix: nbr
+      subject: uscis_online_account
+    x_petey_entity:
+      name: uscis_online_account_nbr
+      entity_type: id_number
+      n: 12
+      source: group_review
+      when: '2026-11-22 19:55:05'
   reentry_permit_expiration_dt:
     x_petey_id: '2_13'
     type: date
@@ -1602,6 +2478,267 @@ fields:
     x_petey_identifiers:
       subject: reentry_permit_expiration
       suffix: dt
+  ssn_number_if_any:
+    x_petey_id: '2_48'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 164.95
+      - 312.0
+      - 178.05
+      - 330.0
+      widget_type: text
+      path: null
+    description: 'Part 1. Information About You 8. Enter your U.S. Social Security
+      Number If any.: Number (if any)'
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:55:09'
+      geometry: 'split at cell lines: ''Number (if any)'', part 1 of 9 of ssn'
+      name_from: page caption
+      caption: Number (if any)
+    x_petey_identifiers:
+      subject: ssn_number_if_any
+    x_petey_entity:
+      name: ssn
+      entity_type: id_number
+      n: 1
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  ssn_2:
+    x_petey_id: '2_49'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 178.05
+      - 312.0
+      - 192.48
+      - 330.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You 8. Enter your U.S. Social Security
+      Number If any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:55:09'
+      geometry: 'split at cell lines: ''no label'', part 2 of 9 of ssn'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '2'
+      subject: ssn
+    x_petey_entity:
+      name: ssn
+      entity_type: id_number
+      n: 2
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  ssn_3:
+    x_petey_id: '2_50'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 192.48
+      - 312.0
+      - 206.91
+      - 330.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You 8. Enter your U.S. Social Security
+      Number If any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:55:09'
+      geometry: 'split at cell lines: ''no label'', part 3 of 9 of ssn'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '3'
+      subject: ssn
+    x_petey_entity:
+      name: ssn
+      entity_type: id_number
+      n: 3
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  ssn_4:
+    x_petey_id: '2_51'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 206.91
+      - 312.0
+      - 221.34
+      - 330.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You 8. Enter your U.S. Social Security
+      Number If any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:55:09'
+      geometry: 'split at cell lines: ''no label'', part 4 of 9 of ssn'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '4'
+      subject: ssn
+    x_petey_entity:
+      name: ssn
+      entity_type: id_number
+      n: 4
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  ssn_5:
+    x_petey_id: '2_52'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 221.34
+      - 312.0
+      - 235.77
+      - 330.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You 8. Enter your U.S. Social Security
+      Number If any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:55:09'
+      geometry: 'split at cell lines: ''no label'', part 5 of 9 of ssn'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '5'
+      subject: ssn
+    x_petey_entity:
+      name: ssn
+      entity_type: id_number
+      n: 5
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  ssn_6:
+    x_petey_id: '2_53'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 235.77
+      - 312.0
+      - 250.2
+      - 330.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You 8. Enter your U.S. Social Security
+      Number If any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:55:09'
+      geometry: 'split at cell lines: ''no label'', part 6 of 9 of ssn'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '6'
+      subject: ssn
+    x_petey_entity:
+      name: ssn
+      entity_type: id_number
+      n: 6
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  ssn_7:
+    x_petey_id: '2_54'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 250.2
+      - 312.0
+      - 264.63
+      - 330.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You 8. Enter your U.S. Social Security
+      Number If any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:55:09'
+      geometry: 'split at cell lines: ''no label'', part 7 of 9 of ssn'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '7'
+      subject: ssn
+    x_petey_entity:
+      name: ssn
+      entity_type: id_number
+      n: 7
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  ssn_8:
+    x_petey_id: '2_55'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 264.63
+      - 312.0
+      - 279.07
+      - 330.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You 8. Enter your U.S. Social Security
+      Number If any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:55:09'
+      geometry: 'split at cell lines: ''no label'', part 8 of 9 of ssn'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '8'
+      subject: ssn
+    x_petey_entity:
+      name: ssn
+      entity_type: id_number
+      n: 8
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  ssn_9:
+    x_petey_id: '2_56'
+    type: string
+    widget:
+      page: 2
+      rect:
+      - 279.07
+      - 312.0
+      - 293.96
+      - 330.0
+      widget_type: text
+      path: null
+    description: Part 1. Information About You 8. Enter your U.S. Social Security
+      Number If any.
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:55:09'
+      geometry: 'split at cell lines: ''no label'', part 9 of 9 of ssn'
+      name_from: page caption
+    x_petey_identifiers:
+      iteration: '9'
+      subject: ssn
+    x_petey_entity:
+      name: ssn
+      entity_type: id_number
+      n: 9
+      source: group_review
+      when: '2026-11-22 19:55:30'
   form_i_512_or_i_766_expiration_dt:
     x_petey_id: '2_15'
     type: date
@@ -3764,59 +4901,6 @@ fields:
     x_petey_identifiers:
       subject: preparer_signature
       suffix: dt
-  alien_registration_nbr_2:
-    x_petey_id: '6_8'
-    type: string
-    widget:
-      page: 6
-      rect:
-      - 164.947998046875
-      - 252.0
-      - 293.9580078125
-      - 270.0
-      widget_type: text
-      path: form1[0].#subform[7].Pt1_Line6_AlienNumber[1]
-    description: Part 8. Additional Information. If you need extra space to provide
-      any additional information within this application, use the space below or attach
-      a separate sheet of paper. If you need more space than what is provided, you
-      may make copies of this page to complete and file with this application. Include
-      your name and A-Number (if any) at the top of each sheet; indicate the Page
-      Number, Part Number, and Item Number to which your answer refers; and sign and
-      date each sheet. 2. Alien Registration Number (A Number) (if any). (This field
-      is pre-populated from Part 1.)
-    x_petey_description_source: tooltip
-    pattern: ^\d{9}$
-    x_petey_validation_source: xfa
-    x_petey_xfa:
-      kind: text
-      join: shape
-      picture: null{}|zero{}|text{999999999}
-      pictures:
-        format:
-        - null{}|zero{}|text{999999999}
-        ui:
-        - null{}|zero{}|text{999999999}
-    label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 13:06:39'
-      from:
-        name: alien_registration_number_2
-        type: string
-        semantic_type: null
-        pattern: ^\d{9}$
-      to:
-        name: alien_registration_2_nbr
-        type: string
-        semantic_type: null
-        pattern: ^\d{9}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: number -> nbr; number moved before the suffix'
-    x_petey_identifiers:
-      subject: alien_registration
-      suffix: nbr
-      iteration: '2'
   item_1_page_nbr:
     x_petey_id: '6_12'
     type: string
@@ -5988,6 +7072,312 @@ fields:
       replaces: item_3_additional_information_txt
     x_petey_identifiers:
       subject: item_3_additional_information_txt_line_9
+  alien_registration_nbr_2_1:
+    x_petey_id: '6_71'
+    type: string
+    widget:
+      page: 6
+      rect:
+      - 164.95
+      - 252.0
+      - 178.12
+      - 270.0
+      widget_type: text
+      path: null
+    description: Part 8. Additional Information. If you need extra space to provide
+      any additional information within this application, use the space below or attach
+      a separate sheet of paper. If you need more space than what is provided, you
+      may make copies of this page to complete and file with this application. Include
+      your name and A-Number (if any) at the top of each sheet; indicate the Page
+      Number, Part Number, and Item Number to which your answer refers; and sign and
+      date each sheet. 2. Alien Registration Number (A Number) (if any). (This field
+      is pre-populated from Part 1.)
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:22'
+      geometry: 'split at cell lines: ''no label'', part 1 of 9 of alien_registration_nbr_2'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_2_1
+    x_petey_entity:
+      name: alien_registration_nbr_2
+      entity_type: id_number
+      n: 1
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  alien_registration_nbr_2_2:
+    x_petey_id: '6_72'
+    type: string
+    widget:
+      page: 6
+      rect:
+      - 178.12
+      - 252.0
+      - 192.55
+      - 270.0
+      widget_type: text
+      path: null
+    description: Part 8. Additional Information. If you need extra space to provide
+      any additional information within this application, use the space below or attach
+      a separate sheet of paper. If you need more space than what is provided, you
+      may make copies of this page to complete and file with this application. Include
+      your name and A-Number (if any) at the top of each sheet; indicate the Page
+      Number, Part Number, and Item Number to which your answer refers; and sign and
+      date each sheet. 2. Alien Registration Number (A Number) (if any). (This field
+      is pre-populated from Part 1.)
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:22'
+      geometry: 'split at cell lines: ''no label'', part 2 of 9 of alien_registration_nbr_2'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_2_2
+    x_petey_entity:
+      name: alien_registration_nbr_2
+      entity_type: id_number
+      n: 2
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  alien_registration_nbr_2_3:
+    x_petey_id: '6_73'
+    type: string
+    widget:
+      page: 6
+      rect:
+      - 192.55
+      - 252.0
+      - 206.99
+      - 270.0
+      widget_type: text
+      path: null
+    description: Part 8. Additional Information. If you need extra space to provide
+      any additional information within this application, use the space below or attach
+      a separate sheet of paper. If you need more space than what is provided, you
+      may make copies of this page to complete and file with this application. Include
+      your name and A-Number (if any) at the top of each sheet; indicate the Page
+      Number, Part Number, and Item Number to which your answer refers; and sign and
+      date each sheet. 2. Alien Registration Number (A Number) (if any). (This field
+      is pre-populated from Part 1.)
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:22'
+      geometry: 'split at cell lines: ''no label'', part 3 of 9 of alien_registration_nbr_2'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_2_3
+    x_petey_entity:
+      name: alien_registration_nbr_2
+      entity_type: id_number
+      n: 3
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  alien_registration_nbr_2_4:
+    x_petey_id: '6_74'
+    type: string
+    widget:
+      page: 6
+      rect:
+      - 206.99
+      - 252.0
+      - 221.41
+      - 270.0
+      widget_type: text
+      path: null
+    description: Part 8. Additional Information. If you need extra space to provide
+      any additional information within this application, use the space below or attach
+      a separate sheet of paper. If you need more space than what is provided, you
+      may make copies of this page to complete and file with this application. Include
+      your name and A-Number (if any) at the top of each sheet; indicate the Page
+      Number, Part Number, and Item Number to which your answer refers; and sign and
+      date each sheet. 2. Alien Registration Number (A Number) (if any). (This field
+      is pre-populated from Part 1.)
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:22'
+      geometry: 'split at cell lines: ''no label'', part 4 of 9 of alien_registration_nbr_2'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_2_4
+    x_petey_entity:
+      name: alien_registration_nbr_2
+      entity_type: id_number
+      n: 4
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  alien_registration_nbr_2_5:
+    x_petey_id: '6_75'
+    type: string
+    widget:
+      page: 6
+      rect:
+      - 221.41
+      - 252.0
+      - 235.85
+      - 270.0
+      widget_type: text
+      path: null
+    description: Part 8. Additional Information. If you need extra space to provide
+      any additional information within this application, use the space below or attach
+      a separate sheet of paper. If you need more space than what is provided, you
+      may make copies of this page to complete and file with this application. Include
+      your name and A-Number (if any) at the top of each sheet; indicate the Page
+      Number, Part Number, and Item Number to which your answer refers; and sign and
+      date each sheet. 2. Alien Registration Number (A Number) (if any). (This field
+      is pre-populated from Part 1.)
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:22'
+      geometry: 'split at cell lines: ''no label'', part 5 of 9 of alien_registration_nbr_2'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_2_5
+    x_petey_entity:
+      name: alien_registration_nbr_2
+      entity_type: id_number
+      n: 5
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  alien_registration_nbr_2_6:
+    x_petey_id: '6_76'
+    type: string
+    widget:
+      page: 6
+      rect:
+      - 235.85
+      - 252.0
+      - 250.27
+      - 270.0
+      widget_type: text
+      path: null
+    description: Part 8. Additional Information. If you need extra space to provide
+      any additional information within this application, use the space below or attach
+      a separate sheet of paper. If you need more space than what is provided, you
+      may make copies of this page to complete and file with this application. Include
+      your name and A-Number (if any) at the top of each sheet; indicate the Page
+      Number, Part Number, and Item Number to which your answer refers; and sign and
+      date each sheet. 2. Alien Registration Number (A Number) (if any). (This field
+      is pre-populated from Part 1.)
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:22'
+      geometry: 'split at cell lines: ''no label'', part 6 of 9 of alien_registration_nbr_2'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_2_6
+    x_petey_entity:
+      name: alien_registration_nbr_2
+      entity_type: id_number
+      n: 6
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  alien_registration_nbr_2_7:
+    x_petey_id: '6_77'
+    type: string
+    widget:
+      page: 6
+      rect:
+      - 250.27
+      - 252.0
+      - 264.7
+      - 270.0
+      widget_type: text
+      path: null
+    description: Part 8. Additional Information. If you need extra space to provide
+      any additional information within this application, use the space below or attach
+      a separate sheet of paper. If you need more space than what is provided, you
+      may make copies of this page to complete and file with this application. Include
+      your name and A-Number (if any) at the top of each sheet; indicate the Page
+      Number, Part Number, and Item Number to which your answer refers; and sign and
+      date each sheet. 2. Alien Registration Number (A Number) (if any). (This field
+      is pre-populated from Part 1.)
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:22'
+      geometry: 'split at cell lines: ''no label'', part 7 of 9 of alien_registration_nbr_2'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_2_7
+    x_petey_entity:
+      name: alien_registration_nbr_2
+      entity_type: id_number
+      n: 7
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  alien_registration_nbr_2_8:
+    x_petey_id: '6_78'
+    type: string
+    widget:
+      page: 6
+      rect:
+      - 264.7
+      - 252.0
+      - 279.14
+      - 270.0
+      widget_type: text
+      path: null
+    description: Part 8. Additional Information. If you need extra space to provide
+      any additional information within this application, use the space below or attach
+      a separate sheet of paper. If you need more space than what is provided, you
+      may make copies of this page to complete and file with this application. Include
+      your name and A-Number (if any) at the top of each sheet; indicate the Page
+      Number, Part Number, and Item Number to which your answer refers; and sign and
+      date each sheet. 2. Alien Registration Number (A Number) (if any). (This field
+      is pre-populated from Part 1.)
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:22'
+      geometry: 'split at cell lines: ''no label'', part 8 of 9 of alien_registration_nbr_2'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_2_8
+    x_petey_entity:
+      name: alien_registration_nbr_2
+      entity_type: id_number
+      n: 8
+      source: group_review
+      when: '2026-11-22 19:55:30'
+  alien_registration_nbr_2_9:
+    x_petey_id: '6_79'
+    type: string
+    widget:
+      page: 6
+      rect:
+      - 279.14
+      - 252.0
+      - 293.96
+      - 270.0
+      widget_type: text
+      path: null
+    description: Part 8. Additional Information. If you need extra space to provide
+      any additional information within this application, use the space below or attach
+      a separate sheet of paper. If you need more space than what is provided, you
+      may make copies of this page to complete and file with this application. Include
+      your name and A-Number (if any) at the top of each sheet; indicate the Page
+      Number, Part Number, and Item Number to which your answer refers; and sign and
+      date each sheet. 2. Alien Registration Number (A Number) (if any). (This field
+      is pre-populated from Part 1.)
+    label_source: page_caption
+    x_petey_added:
+      source: field_add
+      when: '2026-11-22 19:54:22'
+      geometry: 'split at cell lines: ''no label'', part 9 of 9 of alien_registration_nbr_2'
+      name_from: page caption
+    x_petey_identifiers:
+      subject: alien_registration_nbr_2_9
+    x_petey_entity:
+      name: alien_registration_nbr_2
+      entity_type: id_number
+      n: 9
+      source: group_review
+      when: '2026-11-22 19:55:30'
   name_changed:
     x_petey_id: '1_14'
     type: category
