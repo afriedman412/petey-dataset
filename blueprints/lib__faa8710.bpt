@@ -249,10 +249,10 @@ fields:
       Choice1:
         page: 5
         rect:
-        - 396.94500732421875
-        - 186.93701171875
-        - 412.4750061035156
-        - 199.9439697265625
+        - 398.25
+        - 188.44
+        - 411.25
+        - 198.94
         widget_type: radiobutton
         path: F. Citizenship/Nationality
         on_state: Choice1
@@ -1230,10 +1230,10 @@ fields:
       '1':
         page: 5
         rect:
-        - 532.6420288085938
-        - 387.2760009765625
-        - 543.2839965820312
-        - 396.9200134277344
+        - 534.0
+        - 388.6
+        - 542.0
+        - 395.85
         widget_type: radiobutton
         path: Part 142?
         on_state: '1'
@@ -7232,6 +7232,7 @@ fields:
     - military_competency_ind
     - foreign_license_ind
     - special_medical_test_conducted_ind
+    - special_test_reexamination_44709_ind
     widgets:
       approved_faa_qualification_criteria_not_on_page1_ind:
         page: 6
@@ -7282,16 +7283,28 @@ fields:
         on_state: 'On'
         caption: Special Medical Test
         x_petey_caption_source: hand
+      special_test_reexamination_44709_ind:
+        page: 6
+        rect:
+        - 424.55999755859375
+        - 549.1199951171875
+        - 431.1600036621094
+        - 557.280029296875
+        widget_type: checkbox
+        path: Special Test-Reexamination (44709) conducted
+        on_state: 'On'
+        caption: Special Test-Reexamination (44709) conducted
+        x_petey_caption_source: tooltip
     label_source: llm
     x_petey_grouping:
       source: group_review
-      when: '2026-10-13 11:53:41'
+      when: '2026-11-22 23:06:53'
       from:
-      - approved_faa_qualification_criteria_not_on_page1_ind
-      - military_competency_ind
-      - foreign_license_ind
-      - special_medical_test_conducted_ind
-      name_from: labeler
+      - certificate_or_rating_based_on::approved_faa_qualification_criteria_not_on_page1_ind
+      - certificate_or_rating_based_on::military_competency_ind
+      - certificate_or_rating_based_on::foreign_license_ind
+      - certificate_or_rating_based_on::special_medical_test_conducted_ind
+      - special_test_reexamination_44709_ind
     x_petey_hand_edit:
       when: '2026-10-13 11:56:41'
       from:
@@ -7315,26 +7328,6 @@ fields:
       record: runs/hand_review/lib__faa8710.json
     x_petey_identifiers:
       subject: certificate_or_rating_based_on
-  special_test_reexamination_44709_ind:
-    x_petey_id: '6_81'
-    type: boolean
-    semantic_type: indicator
-    widget:
-      page: 6
-      rect:
-      - 424.55999755859375
-      - 549.1199951171875
-      - 431.1600036621094
-      - 557.280029296875
-      widget_type: checkbox
-      path: Special Test-Reexamination (44709) conducted
-    description: Special Test-Reexamination (44709) conducted
-    x_petey_description_source: tooltip
-    x_petey_retype:
-    - description_from_tooltip
-    x_petey_identifiers:
-      subject: special_test_reexamination_44709
-      suffix: ind
   special_test_reexamination_result:
     x_petey_id: '6_119'
     type: category
