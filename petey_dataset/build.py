@@ -21,7 +21,10 @@ only the checksum-listed blanks (registry/pdfs/source_pdfs.json), and runs `run`
     manifest.json              the commit, the inputs per form (blueprint, verdicts, blank), the shared inputs, the
                                code, tool versions, settings, and a checksum of every image and label row
 
-Noise and speckle are training randomness, never saved here. Bulk pages (the second half) are not built yet.
+    labels/bulk.jsonl, coco/both  with --bulk: the bulk half (petey_dataset.bulk), its pages beside the manual ones in
+                               images/; both = the train side and the bulk pages, valid = the val side
+
+Noise and speckle are training randomness, never saved here.
 """
 from __future__ import annotations
 
@@ -230,7 +233,45 @@ def compare_key(built: Path, committed: Path) -> dict:
 
 # ---- the build ----
 
-def run(out: Path, *, classes: int = 1, fold_seed: int = FOLD_SEED, workers: int = 6, log=print) -> dict:
+def build_bulk(out: Path, forms: Iterable[str], images: Path, workers: int, log=print) -> tuple[list[dict], dict]:
+    """The bulk half (petey_dataset.bulk): rows written to labels/bulk.jsonl, images beside the manual ones. Returns
+    (rows, counts)."""
+    from petey_dataset import bulk as BK, ignored_forms, pdfs as P
+    excluded = set(json.loads(BK.EXCLUDED.read_text())["forms"])
+    todo, left = BK.pages(set(forms), set(ignored_forms.load()), excluded)
+    paint, sigs = BK.paint_areas(), BK.signature_boxes()
+    per_form = collections.defaultdict(list)
+    for p in todo:
+        per_form[p["form"]].append(p)
+    jobs = []
+    for form, ps in sorted(per_form.items()):
+        p0 = ps[0]
+        pids = [f"{form}__p{p['page']}" for p in ps]
+        jobs.append((form, str(P.AREAS[p0["area"]][0] / p0["file"]), sorted((p["page"], p["negative"]) for p in ps),
+                     {i: paint[i] for i in pids if i in paint}, {i: sigs[i] for i in pids if i in sigs}, str(images),
+                     SCALE, JPEG_Q, {"area": p0["area"], "site": p0["site"], "sector": p0["sector"]}))
+    log(f"bulk: {len(todo)} pages on {len(jobs)} forms; left out {dict(left)}")
+    rows, errors = [], {}
+    with Pool(workers) as pool:
+        for i, (rs, err) in enumerate(pool.imap_unordered(BK.build_form, jobs, chunksize=4), 1):
+            rows += rs
+            if err:
+                errors[err.split(":", 1)[0]] = err
+            if i % 1000 == 0:
+                log(f"  {i} / {len(jobs)} bulk forms")
+    rows.sort(key=lambda r: r["pid"])
+    with (out / "labels" / "bulk.jsonl").open("w") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+    counts = {"pages": len(rows), "forms": len({r["form"] for r in rows}), "boxes": sum(len(r["boxes"]) for r in rows),
+              "printed": sum(k == "printed" for r in rows for _, k in r["boxes"]),
+              "painted pages": sum(bool(r["ignore"]) for r in rows), "negatives kept": sum(r["train_negative"] for r in rows),
+              "left out": dict(left), "errors": errors}
+    return rows, counts
+
+
+def run(out: Path, *, classes: int = 1, fold_seed: int = FOLD_SEED, workers: int = 6, bulk: bool = False,
+        log=print) -> dict:
     """Build into `out` from the dataset at D.ROOT (a clean checkout of one commit). Returns the manifest."""
     from petey_dataset import split as SP
     from petey_dataset.benchmark import sides as SD
@@ -304,6 +345,11 @@ def run(out: Path, *, classes: int = 1, fold_seed: int = FOLD_SEED, workers: int
         by_side[r["side"]].append(r)
     arms = {"ours": write_arm(out / "coco" / "ours", [r for r in by_side["train"] if trainable(r)],
                               [r for r in by_side["val"] if trainable(r)], images, classes)}
+    bulk_rows, bulk_counts = [], None
+    if bulk:
+        bulk_rows, bulk_counts = build_bulk(out, forms, images, workers, log)
+        arms["both"] = write_arm(out / "coco" / "both", [r for r in by_side["train"] + bulk_rows if trainable(r)],
+                                 [r for r in by_side["val"] if trainable(r)], images, classes)
 
     about = publisher_about(D.HAND_REVIEW / "form_about.json")
     group_of = groups(side_of, split, about)
@@ -353,19 +399,23 @@ def run(out: Path, *, classes: int = 1, fold_seed: int = FOLD_SEED, workers: int
         inputs[bid] = {"blueprint": [bp_rel, blobs.get(bp_rel)], "verdicts": [v_rel, blobs.get(v_rel)],
                        "blank": [b_rel, (files.get(b_rel) or [None])[0]]}
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
+    from petey_dataset import bulk as BK
+    shared = SHARED + ([p.relative_to(root).as_posix() for p in (BK.SCREEN, BK.EXCLUDED, BK.PAINT, BK.SIGNATURES)]
+                       + ["registry/pdfs/wild_gov.json", "registry/pdfs/wild_private.json"] if bulk else [])
     manifest = {
-        "commit": commit, "half": "manual",
+        "commit": commit, "half": "manual + bulk" if bulk else "manual",
         "settings": {"scale": SCALE, "jpeg_quality": JPEG_Q, "neg_keep": NEG_KEEP, "folds": FOLDS, "fold_seed": fold_seed,
                      "valid_share": VALID_SHARE, "classes": classes},
         "tools": have,
-        "inputs": {"forms": inputs, "shared": git_blobs(root, SHARED), "code": git_blobs(root, CODE)},
+        "inputs": {"forms": inputs, "shared": git_blobs(root, shared), "code": git_blobs(root, CODE)},
         "counts": {"forms": len(forms), "pages": len(pages), "images": len(geo), "render errors": errors,
                    "key": key_counts, "rows": len(rows), "boxes": sum(len(r["boxes"]) for r in rows),
+                   **({"bulk": bulk_counts} if bulk else {}),
                    "arms": arms, "groups split by the test side": split_by_test},
         "key vs committed": {s: {k: (v if isinstance(v, int) else len(v)) for k, v in d.items()} for s, d in key_diff.items()},
         "key differences": {s: {k: v[:50] for k, v in d.items() if not isinstance(v, int) and v} for s, d in key_diff.items()},
-        "checksums": {"images": {pid: file_sha(images / f"{pid}.jpg") for pid in sorted(geo)},
-                      "labels": {r["pid"]: row_sha(r) for r in rows}},
+        "checksums": {"images": {pid: file_sha(images / f"{pid}.jpg") for pid in sorted(set(geo) | {r["pid"] for r in bulk_rows})},
+                      "labels": {r["pid"]: row_sha(r) for r in rows + bulk_rows}},
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
     return manifest
@@ -378,7 +428,9 @@ if __name__ == "__main__":
     ap.add_argument("--classes", type=int, default=1, choices=sorted(CLASSES))
     ap.add_argument("--fold-seed", type=int, default=FOLD_SEED)
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--bulk", action="store_true", help="the bulk half too (petey_dataset.bulk) and the both arm")
     a = ap.parse_args()
-    m = run(a.out, classes=a.classes, fold_seed=a.fold_seed, workers=a.workers, log=lambda s: print(s, flush=True))
+    m = run(a.out, classes=a.classes, fold_seed=a.fold_seed, workers=a.workers, bulk=a.bulk,
+            log=lambda s: print(s, flush=True))
     print(json.dumps({"commit": m["commit"], "counts": {k: v for k, v in m["counts"].items() if k != "key"},
                       "key vs committed": m["key vs committed"]}, indent=1))
