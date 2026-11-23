@@ -91,7 +91,7 @@ def structure_ok(v: dict, p: Path, bp: dict) -> bool:
 def stamp_structure(bid: str, p: Path, real: Path, by: str = "accept structure") -> dict:
     """The form's structure validated against the file the page reads (`p`, its working copy if open)."""
     with LOCK:
-        rec = load_verdicts(bid) or {"blueprint": str(real), "form": real.stem, "verdicts": {}}
+        rec = load_verdicts(bid) or {"blueprint": str(real), "form": bid.split("__", 1)[-1], "verdicts": {}}
         s = sha(p)
         rec.setdefault("blueprint_sha", s)
         rec["structure"] = {"when": time.strftime("%Y-%m-%d %H:%M:%S"), "blueprint_sha": s, "by": by}

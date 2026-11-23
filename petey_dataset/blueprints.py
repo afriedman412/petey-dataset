@@ -1,4 +1,4 @@
-"""The blueprints: where each section keeps them, a form's working copy, parsed loading, and what the dataset reads
+"""The blueprints: where they are (one folder, a file a review id), a form's working copy, parsed loading, and what the dataset reads
 off a blueprint without any model: the boxes with a page, the printed tag, the Split Field tags, the page sizes.
 Lifted from the review page's `hand_review` and `draft` (2026-11-05), so the benchmark runner reads them without the
 petey package."""
@@ -15,54 +15,54 @@ from typing import Optional
 
 import yaml
 
-from petey_dataset import BENCHMARK, BLUEPRINTS, DRAFTS, HAND_REVIEW, ROOT, RUNS, SOURCE_PDFS, split_types
+from petey_dataset import BENCHMARK, BLUEPRINTS, DRAFTS, HAND_REVIEW, ROOT, SOURCE_PDFS, split_types
 
 _LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)     # libyaml when present: 10x faster over 229 blueprints
 
-# the sections, in the review page's order: the id of a blueprint is `<tag>__<file stem>`
-SOURCES = {"lib": BLUEPRINTS, "je": RUNS / "judge_eval" / "blueprints", "rl": RUNS / "relabel" / "blueprints",
-           "fl": RUNS / "flat" / "blueprints",      # flat forms: page-made blueprints, path-less widgets
-           # the flat-structure benchmark's forms (Andrew, 2026-10-27: "can you load the benchmark pdfs under a new
-           # section in the review app?"): the business-like corpus set, runs/acquisition/safedocs/business_set.json
-           "bm": RUNS / "benchmark" / "blueprints",
-           # forms Andrew downloaded by hand for the benchmark (source_pdfs/manual_grabs), their own section (Andrew,
-           # 2026-10-28: "if so, can you put them in their own section?")
-           "mg": RUNS / "manual_grabs" / "blueprints",
-           # the finance forms scraped 2026-10-29 from banks', brokerages' and insurers' forms pages, their own section
-           # (Andrew, 2026-10-29: "can you put the new downloads in their own section" ... "just today's batch")
-           "fin": RUNS / "finance" / "blueprints",
-           # private-sector forms (Andrew, 2026-11-02: "can you create a new section called 'private' in the review
-           # app?"): the benchmark is about 78% government pages, and the goal is government at most 60-65%
-           "pv": RUNS / "private" / "blueprints",
-           # the forms added the evening of 2026-11-03 in one section (Andrew, 2026-11-04: "can you put all the forms
-           # added last night (11/3 pm) in one section"): 26 hand-picked (source_pdfs/manual_dl_110326) and 129 big
-           # publishers', moved from mg / bm; later stagings go to their usual sections
-           "nov3": RUNS / "nov3" / "blueprints",
-           # a sample of the training-set scrape of 2026-11-08, drafts made from the publishers' own fields (Andrew,
-           # 2026-11-08: "let's ingest a couple hundred (put them under a new section)"): the .gov sites, ids
-           # wild__wg_<sha12>; the SafeDocs non-government forms in their own section ("can you pull some from the
-           # safedocs and give them their own section?" ... "50 is fine"), ids safe__wp_<corpus id>
-           "wild": RUNS / "wild" / "blueprints",
-           "safe": RUNS / "wild_safedocs" / "blueprints",
-           # bulk (scraped) forms the training run takes whole: every page with fields passed the training screen, no
-           # duplicates (Andrew, 2026-11-11: "can you add some of the bulk fields into the review app under their own
-           # section?" ... "200, half and half"), ids bulk__wg_<sha12> / bulk__wp_<corpus id>
-           "bulk": RUNS / "bulk" / "blueprints",
-           # the library before the naming standard's renames, kept to check against (Andrew, 2026-10-24: "let's keep
-           # the old copies around so I can do a little more validation against old versions before we let them slide")
-           "old": RUNS / "naming_2026-10-24" / "before"}
+# Every blueprint is one file in blueprints/, named by its review id `<tag>__<form>` (Andrew, 2026-11-22: "we don't
+# need to physically segregate forms by source anymore -- that info is encoded elsewhere. let's put all the
+# blueprints in a single directory"). Until then each section had its own folder; the tag stays in the id, so every
+# record keyed by id (verdicts, the split, the key, drafts) is unchanged. The tags, in the review page's order:
+SECTIONS = {
+    "lib": "the library",
+    "je": "judge-eval runs of library forms",
+    "rl": "relabel side copies",
+    "fl": "flat forms: page-made blueprints, path-less widgets",
+    # Andrew, 2026-10-27: "can you load the benchmark pdfs under a new section in the review app?": the business-like
+    # corpus set, runs/acquisition/safedocs/business_set.json
+    "bm": "the flat-structure benchmark's forms",
+    # 2026-10-28: "if so, can you put them in their own section?" (source_pdfs/manual_grabs)
+    "mg": "forms Andrew downloaded by hand for the benchmark",
+    # 2026-10-29: "can you put the new downloads in their own section" ... "just today's batch"
+    "fin": "finance forms scraped 2026-10-29 from banks', brokerages' and insurers' forms pages",
+    # 2026-11-02: "can you create a new section called 'private' in the review app?"
+    "pv": "private-sector forms",
+    # 2026-11-04: "can you put all the forms added last night (11/3 pm) in one section": 26 hand-picked
+    # (source_pdfs/manual_dl_110326) and 129 big publishers'
+    "nov3": "the forms added the evening of 2026-11-03",
+    # 2026-11-08: "let's ingest a couple hundred (put them under a new section)": ids wild__wg_<sha12>; the SafeDocs
+    # non-government forms ("can you pull some from the safedocs and give them their own section?"), safe__wp_<id>
+    "wild": "a sample of the 2026-11-08 training-set scrape (.gov sites), publishers' own fields",
+    "safe": "a sample of the SafeDocs non-government forms",
+    # 2026-11-11: "can you add some of the bulk fields into the review app under their own section?", ids
+    # bulk__wg_<sha12> / bulk__wp_<corpus id>
+    "bulk": "bulk (scraped) forms the training run takes whole",
+}
+
+
+def blueprint_path(bid: str, root: Path = None) -> Path:
+    """Where a blueprint with this review id lives (or will)."""
+    return (root or BLUEPRINTS) / f"{bid}.bpt"
+
+
+def form_name(bid: str) -> str:
+    """The form's name: the review id without its section tag."""
+    return bid.split("__", 1)[1] if "__" in bid else bid
 
 
 def blueprint_paths() -> dict[str, Path]:
-    out: dict[str, Path] = {}
-    for tag, d in SOURCES.items():
-        if not d.exists():
-            continue
-        for p in sorted(d.glob("*.bpt")):
-            if tag == "je" and p.stem.endswith(("_v0", "_run1", "_prev")):
-                continue
-            out[f"{tag}__{p.stem}"] = p
-    return out
+    """{review id: file} of every blueprint (blueprints/<id>.bpt)."""
+    return {p.stem: p for p in sorted(BLUEPRINTS.glob("*.bpt")) if "__" in p.stem}
 
 
 def launch_tiers() -> dict[str, str]:

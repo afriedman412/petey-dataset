@@ -6,10 +6,9 @@ the scorer, which must run without the petey package: they judge any method's pr
 imports nothing from petey.
 
 The root is the directory holding `blueprints/`, `runs/` and `source_pdfs/`: `PETEY_DATASET` in the environment,
-else the directory this package sits in (the repo). The layout under it is unchanged from the single repo:
+else the directory this package sits in (the repo). The layout under it:
 
-    blueprints/                     the library (lib__ on the review page)
-    runs/<section>/blueprints/      the other sections (judge_eval, flat, benchmark, manual_grabs, finance, ...)
+    blueprints/<review id>.bpt      every blueprint, named by its review id (<section tag>__<form>); one folder since 2026-11-22
     runs/drafts/<id>/               a form's working copy while the review page has it open
     runs/hand_review/<id>.json      a form's verdicts and its structure stamp
     runs/hand_review/ignored_forms.json, runs/benchmark/ignored_pages.json, ignored_fields.json
@@ -35,7 +34,7 @@ PICKS = BENCHMARK / "picks.json"
 
 from petey_dataset import split_types  # noqa: E402,F401
 from petey_dataset.blueprints import (  # noqa: E402,F401
-    FIELD_TYPES, PRINTED_CANDIDATES, PRINTED_TAG, SOURCES, blueprint_paths, is_printed, is_text, launch_tiers, load, page_sizes, printed_record, resolve_blank,
+    FIELD_TYPES, PRINTED_CANDIDATES, PRINTED_TAG, SECTIONS, blueprint_path, blueprint_paths, form_name, is_printed, is_text, launch_tiers, load, page_sizes, printed_record, resolve_blank,
     reviewable, sha, split_values, stale, warm_parsed, widgets, working, working_path)
 from petey_dataset.verdicts import (  # noqa: E402,F401
     FORM_NOTES, LOCK, checked, form_notes, load_verdicts, set_form_note, new_to_check, reset_verdicts, stamp_structure, structure, structure_ok,

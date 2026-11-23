@@ -29,10 +29,9 @@ from petey_dataset import pdfs as P  # noqa: E402
 BUILDS = D.RUNS / "builds"
 BLANKS = BUILDS / ".blanks"
 # what a build reads; uncommitted changes under any of these stop a build of HEAD
-INPUTS = sorted({p.relative_to(D.ROOT).as_posix() for p in D.SOURCES.values()}
-                | {"runs/hand_review", "runs/benchmark/split.json", "runs/benchmark/ignored_pages.json",
-                   "runs/benchmark/ignored_fields.json", "runs/benchmark/train", "runs/benchmark/val",
-                   "runs/benchmark/test", "registry", "petey_dataset", "scripts/build_dataset.py", "pyproject.toml"})
+INPUTS = ["blueprints", "runs/hand_review", "runs/benchmark/split.json", "runs/benchmark/ignored_pages.json",
+          "runs/benchmark/ignored_fields.json", "runs/benchmark/train", "runs/benchmark/val", "runs/benchmark/test",
+          "registry", "petey_dataset", "scripts/build_dataset.py", "pyproject.toml"]
 
 
 def git(*args, cwd=ROOT, check=True) -> str:
