@@ -87,3 +87,16 @@ IP, then checked against the home build by checksum. setup.sh's pip pulls a newe
     runs/training/res_watch.sh <ip> "1344 1" "1568 1" "1344 2" "1568 2"     # at home: pulls and scores each -> res_results.txt
 
 Predictions: `rfdetr_build_r<res>_s<seed>_all`; checkpoints `remote_out/res_f3b20fb1/r<res>_s<seed>/`.
+
+## Painting on / off, short test (2026-11-23 / 24)
+
+Andrew: test dropping the bulk painting "in a way that doesn't involve the 17-hour training run". Two arms on
+petey-probe (g5.xlarge, A10G): the manual train pages plus the same 8,003 bulk pages, painted (build 89386fa0's own
+images) or rendered again with no paint; 6 passes, seed 1, one after the other (~2.3 h each). Scripts and results in
+`runs/training/paint_test_2026-11-23/` (paint_copy.sh fills the box from petey-train; paint_render.py, paint_box.sh on
+the box; paint_watch.sh + paint_eval.py at home -> results.txt). Result: F1 88.5 both, recall +0.6 without painting;
+painting is out of the build (77c343e1).
+
+Two things that bit: a box script whose stop step is `sleep 1800; shutdown` shuts the box down the moment the sleep is
+killed (kill the script's own process first), and the probe box's venv needed `"rfdetr[train,loggers]==1.12.0"` (with
+the torch 2.7.0 pins) before train.py would run. With a VPN on, the Mac's address rotates and the SSH rules refuse it.
