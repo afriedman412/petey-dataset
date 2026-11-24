@@ -38,8 +38,9 @@ line and its date. The reason and Andrew's words are kept where they exist. DRAF
 - **Bulk forms** are scraped. Their labels are the publisher's boxes, improved by automatic passes: stacked duplicates
   and thin slivers removed, places where FFDNet sees a field with no publisher box painted out (so the model never
   learns a real field as empty paper), signatures typed by the signature judge. Publisher boxes are incomplete and
-  inconsistent: on 156 validated bulk forms, 97.4% of publisher boxes are real fields and 93.8% of real fields have
-  one, and box geometry is a few pixels off here and there (most of all underline heights). FFDNet is not perfect
+  inconsistent: on 192 validated bulk forms (2026-11-23), 96.1% of publisher boxes are real fields and 90.5% of real
+  fields have one, and about one box in ten had to be moved or reshaped; across all 1,851 checked forms with
+  publisher widgets, 13% of fields needed a fix (petey/docs/RESULTS_PUBLISHER_WIDGETS_2026-11-23.md). FFDNet is not perfect
   either (93.0 on our test pages). So bulk labels are trusted for training, never for testing.
 - **Validation is per form.** A bulk form that gets validated becomes a manual form, and takes a side like any other.
 - **An automatic labelling pass is checked before training on it** (2026-11-13): scored against the validated bulk
