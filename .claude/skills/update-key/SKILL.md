@@ -26,6 +26,10 @@ furthest below its share of fields) and writes them to the side file (`runs/benc
 check; builds every page of every structure-checked form on its side, empty pages included, page PDFs too; compares
 with the last build; saves the report to `runs/benchmark/builds/<date>.json`.
 
+**If any publisher has forms on more than one side, the command stops before building** and lists them with their
+sides' form counts. Settling them moves forms, a re-split (a new split version), so it is Andrew's call: show him the
+publishers and their forms as links, and don't rebuild until he says.
+
 **If the leakage check fails, the command stops before building** and names the report
 (`runs/leakage/benchmark_split_<date>/report.md`). Read its "Over a bar" table and show Andrew the flagged pages and
 the training pages they match, as links. Don't rebuild until he says how to settle them.
@@ -40,10 +44,8 @@ Short and plain, no command lines ([[feedback-no-cli-flags]]), structure counts 
    link (`http://localhost:5005/#review/<id>`, per `docs/LINKS.md`).
 3. The leakage check: pass, or the flagged pages (step 1).
 4. Forms in and out per side, pages changed on forms already in (fields before -> after), forms left out of the build.
-5. Publishers: how many have forms on more than one side (the rule says never), the biggest few with their sides'
-   form counts, and the forms with no known publisher, as links. Settling a straddle moves forms, so it is Andrew's
-   call; the build does not stop on it yet (plan step 8, PLAN_PUBLISHERS_2026-11-22). Also the spelling variants
-   merged, if he asks.
+5. The split version used, the forms with no known publisher (as links) and the bulk forms left out of training.
+   Also the names merged (spelling variants, divisions), if he asks.
 6. What waits outside: structure checks out of date, forms reviewed with no structure check, forms ignored.
 7. One line: the new pages have no predictions yet (the scorer counts them as empty answers until a method runs on
    them).
