@@ -9,10 +9,12 @@ only the checksum-listed blanks (registry/pdfs/source_pdfs.json), and runs `run`
                                at 144 dpi, saved once as JPEG
     labels/ours.jsonl          a row a page: the blueprint's boxes in pixels (every box, the fields the key ignores
                                included: Andrew, 2026-11-09, "we are training a model, there's no reason to exclude
-                               them now"), side, negative (no boxes), train_negative (the 1 in NEG_KEEP empty pages
-                               kept for training, chosen by the page id's hash, so a new form moves no other page)
+                               them now"), its text groups (indices into the boxes; 2026-11-24), side, negative (no
+                               boxes), train_negative (the 1 in NEG_KEEP empty pages kept for training, chosen by the
+                               page id's hash, so a new form moves no other page)
     key_pages/                 manifest.json + links to the images: what remote/predict.py reads
-    coco/ours/                 train = the train side, valid = the val side (test: a link to valid, rfdetr wants one)
+    coco/ours/                 train = the train side, valid = the val side (test: a link to valid, rfdetr wants one);
+                               --classes 4 draws each text group's outline as a fourth class beside the boxes
     coco/fold<k>/, folds.json, kfold_pids/
                                the manual-only k-fold (Andrew, 2026-11-22): k = 7, fold 0 IS the test side (trained
                                on the train side, valid = the val side); folds 1-6 split the other forms, groups kept
@@ -48,10 +50,15 @@ FOLDS = 7
 FOLD_SEED = 7
 VALID_SHARE = 10                             # a fold's valid: 1 in VALID_SHARE of its training groups
 CLASSES = {1: {"text": 1, "choice": 1, "checkbox": 1, "radio": 1, "printed": 1, "signature": 1},
-           3: {"text": 1, "choice": 2, "checkbox": 2, "radio": 2, "printed": 3, "signature": 3}}
+           3: {"text": 1, "choice": 2, "checkbox": 2, "radio": 2, "printed": 3, "signature": 3},
+           # 4 (2026-11-24, petey/docs/PLAN_GROUPING_2026-11-24.md step 5): the three classes and a text group's
+           # outline (the box around a comb's cells, a date's three boxes) as a fourth; a found box belongs to the
+           # outline it sits in. Choice groups are not drawn (grouping is text groups only, Andrew 2026-11-24)
+           4: {"text": 1, "choice": 2, "checkbox": 2, "radio": 2, "printed": 3, "signature": 3, "group": 4}}
 CATEGORIES = {1: [{"id": 1, "name": "field", "supercategory": "none"}],
               3: [{"id": 1, "name": "text", "supercategory": "field"}, {"id": 2, "name": "choice", "supercategory": "field"},
                   {"id": 3, "name": "printed", "supercategory": "field"}]}
+CATEGORIES[4] = CATEGORIES[3] + [{"id": 4, "name": "group", "supercategory": "group"}]
 SIDES = ("train", "val", "test")
 PINNED = ("pymupdf", "pillow")               # pyproject.toml pins them; a build refuses other versions
 # what a build reads besides the forms' own files (their blueprints, verdicts and blanks)
@@ -65,6 +72,24 @@ CODE = ["petey_dataset", "scripts/build_dataset.py", "pyproject.toml"]
 def train_negative(pid: str) -> bool:
     """An empty page kept for training: 1 in NEG_KEEP, by the page id alone."""
     return int(hashlib.sha1(pid.encode()).hexdigest(), 16) % NEG_KEEP == 0
+
+
+def text_groups(fields: list[dict]) -> list[list[int]]:
+    """The groups of a key page whose fields are all text or printed (a comb's cells, a date in boxes), as indices
+    into `fields`; a choice group is not a text group. `fields` is a key page's {fields, groups} dict."""
+    at = {f["id"]: i for i, f in enumerate(fields["fields"])}
+    out = []
+    for g in fields.get("groups") or []:
+        idx = [at[i] for i in g if i in at]
+        if len(idx) >= 2 and all(fields["fields"][i]["kind"] != "choice" for i in idx):
+            out.append(sorted(idx))
+    return out
+
+
+def outline(boxes: list, idx: list[int]) -> list[float]:
+    """The box around the boxes at `idx` ([[x0, y0, x1, y1], kind] rows)."""
+    rs = [boxes[i][0] for i in idx]
+    return [min(r[0] for r in rs), min(r[1] for r in rs), max(r[2] for r in rs), max(r[3] for r in rs)]
 
 
 def to_px(r, origin) -> list[float]:
@@ -196,7 +221,10 @@ def write_coco(d: Path, rows: list[dict], images: Path, classes: int) -> dict:
         os.symlink(os.path.relpath(images / name, d), d / name)
         imgs.append({"id": i, "file_name": name, "width": r["px"][0], "height": r["px"][1], "form": r["form"],
                      "page": r["page"], "side": r["side"]})
-        for (x0, y0, x1, y1), kind in r["boxes"]:
+        drawn = list(r["boxes"])
+        if classes == 4:
+            drawn += [[outline(r["boxes"], g), "group"] for g in r.get("groups") or []]
+        for (x0, y0, x1, y1), kind in drawn:
             w, h = max(1.0, x1 - x0), max(1.0, y1 - y0)
             anns.append({"id": len(anns), "image_id": i, "category_id": CLASSES[classes].get(kind, 1),
                          "bbox": [round(x0, 1), round(y0, 1), round(w, 1), round(h, 1)], "area": round(w * h, 1),
@@ -320,11 +348,11 @@ def run(out: Path, *, classes: int = 1, fold_seed: int = FOLD_SEED, workers: int
         if pid not in geo:
             continue
         g = geo[pid]
-        fields = (enc[bid]["keys"].get(pg) or {}).get("fields", [])
-        boxes = [[to_px(f["rect"], g["origin"]), f["kind"]] for f in fields]
+        page = enc[bid]["keys"].get(pg) or {"fields": [], "groups": []}
+        boxes = [[to_px(f["rect"], g["origin"]), f["kind"]] for f in page["fields"]]
         rows.append({"pid": pid, "form": bid, "page": pg, "side": side, "negative": not boxes,
                      "train_negative": (not boxes) and train_negative(pid), **g, "scale": SCALE, "boxes": boxes,
-                     "img": f"images/{pid}.jpg"})
+                     "groups": text_groups(page), "img": f"images/{pid}.jpg"})
     (out / "labels").mkdir()
     with (out / "labels" / "ours.jsonl").open("w") as f:
         for r in rows:

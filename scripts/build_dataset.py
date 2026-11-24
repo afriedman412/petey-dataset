@@ -10,7 +10,7 @@ forms are not going to change and the blueprints are versioned in git"), so a ne
        source_pdfs/ itself is never written)
     4. petey_dataset.build in that checkout, then the checkout removed
 
-    PYTHONPATH=. venv/bin/python scripts/build_dataset.py [--commit REV] [--classes 1|3] [--fold-seed N] [--bulk]
+    PYTHONPATH=. venv/bin/python scripts/build_dataset.py [--commit REV] [--classes 1|3|4] [--fold-seed N] [--bulk]
 
     --bulk: the bulk half too (petey_dataset.bulk): the scraped PDFs linked in from registry/pdfs/<area>.json
     (checked against their checksums, fetched from the bucket when not here), and a `both` arm.
@@ -102,7 +102,7 @@ def link_bulk(work: Path, log=print) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--commit", default="HEAD")
-    ap.add_argument("--classes", type=int, default=1, choices=[1, 3])
+    ap.add_argument("--classes", type=int, default=1, choices=[1, 3, 4])
     ap.add_argument("--fold-seed", type=int)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--bulk", action="store_true", help="the bulk half too (petey_dataset.bulk) and the both arm")

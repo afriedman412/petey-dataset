@@ -100,3 +100,27 @@ def test_pins_read_from_pyproject(tmp_path):
 def test_to_px():
     assert B.to_px([10, 20, 30, 40], [0, 0]) == [20.0, 40.0, 60.0, 80.0]
     assert B.to_px([10, 20, 30, 40], [5, 10]) == [10.0, 20.0, 50.0, 60.0]
+
+
+def test_text_groups_and_outline_class(tmp_path):
+    """--classes 4 (2026-11-24): a text group's outline is one more COCO box of class 4; a choice group draws none;
+    the label row's groups index the page's boxes."""
+    page = {"fields": [{"id": "a", "rect": [10, 10, 20, 20], "kind": "text"}, {"id": "b", "rect": [22, 10, 32, 20], "kind": "text"},
+                       {"id": "c", "rect": [50, 50, 60, 60], "kind": "choice"}, {"id": "d", "rect": [70, 50, 80, 60], "kind": "choice"},
+                       {"id": "e", "rect": [10, 30, 20, 40], "kind": "printed"}],
+            "groups": [["a", "b"], ["c", "d"], ["a", "zzz"]]}
+    assert B.text_groups(page) == [[0, 1]]
+    boxes = [[[20.0, 20.0, 40.0, 40.0], "text"], [[44.0, 20.0, 64.0, 42.0], "text"], [[100.0, 100.0, 120.0, 120.0], "choice"]]
+    assert B.outline(boxes, [0, 1]) == [20.0, 20.0, 64.0, 42.0]
+    images = tmp_path / "images"
+    images.mkdir()
+    (images / "f__p1.jpg").write_bytes(b"")
+    row = {"pid": "f__p1", "form": "f", "page": 1, "side": "train", "px": [200, 200], "boxes": boxes, "groups": [[0, 1]],
+           "train_negative": False}
+    c3 = B.write_coco(tmp_path / "c3", [row], images, 3)
+    c4 = B.write_coco(tmp_path / "c4", [row], images, 4)
+    assert (c3["boxes"], c4["boxes"]) == (3, 4)
+    anns = json.loads((tmp_path / "c4" / "_annotations.coco.json").read_text())
+    assert [c["name"] for c in anns["categories"]] == ["text", "choice", "printed", "group"]
+    g = [a for a in anns["annotations"] if a["category_id"] == 4]
+    assert len(g) == 1 and g[0]["bbox"] == [20.0, 20.0, 44.0, 22.0] and g[0]["kind"] == "group"
