@@ -200,10 +200,10 @@ fields:
     widget:
       page: 1
       rect:
-      - 398.97698974609375
-      - 498.5920104980469
-      - 574.7999877929688
-      - 516.47998046875
+      - 393.0
+      - 492.0
+      - 576.25
+      - 517.0
       widget_type: text
       path: SSN
     description: Social Security Number
@@ -219,10 +219,10 @@ fields:
     widget:
       page: 1
       rect:
-      - 38.02479934692383
-      - 523.64404296875
-      - 574.7999877929688
-      - 540.47998046875
+      - 35.75
+      - 516.0
+      - 576.25
+      - 541.0
       widget_type: text
       path: Home address number and street apartment number suite number PO Box
     description: Home address (number and street, apartment number, suite number,
@@ -308,10 +308,10 @@ fields:
     widget:
       page: 1
       rect:
-      - 419.16900634765625
-      - 597.4559936523438
-      - 574.7999877929688
-      - 617.6400146484375
+      - 393.0
+      - 592.0
+      - 576.25
+      - 618.25
       widget_type: text
       path: Date
     label_source: llm
@@ -325,9 +325,9 @@ fields:
       page: 1
       rect:
       - 35.75
-      - 603.16
-      - 394.25
-      - 618.48
+      - 592.0
+      - 394.0
+      - 618.25
       widget_type: text
       path: null
     x_petey_printed:
@@ -406,10 +406,10 @@ fields:
     widget:
       page: 1
       rect:
-      - 137.6929931640625
-      - 662.8890380859375
-      - 388.5979919433594
-      - 684.8889770507812
+      - 35.75
+      - 660.25
+      - 394.0
+      - 686.0
       widget_type: text
       path: Text3
     label_source: llm
@@ -440,10 +440,10 @@ fields:
     widget:
       page: 1
       rect:
-      - 395.5610046386719
-      - 668.8460083007812
-      - 545.5609741210938
-      - 686.291015625
+      - 393.0
+      - 660.25
+      - 576.25
+      - 686.0
       widget_type: text
       path: Text4
     label_source: llm
@@ -457,10 +457,10 @@ fields:
     widget:
       page: 1
       rect:
-      - 144.0
-      - 686.4000244140625
-      - 574.7999877929688
-      - 709.3200073242188
+      - 35.75
+      - 685.0
+      - 576.25
+      - 710.0
       widget_type: text
       path: Employers business address
     description: Employer’s business address
@@ -544,10 +544,10 @@ fields:
     widget:
       page: 1
       rect:
-      - 36.96
-      - 743.04
-      - 392.64
-      - 755.04
+      - 35.75
+      - 733.0
+      - 394.0
+      - 756.5
       widget_type: text
       path: null
     label_source: classifier_caption
@@ -562,32 +562,47 @@ fields:
       finder: step2flat-3
     x_petey_identifiers:
       subject: contact_person
-  telephone_number:
-    x_petey_id: '1_29'
+  telephone_number_1:
+    x_petey_id: '1_32'
     type: string
     semantic_type: phone
     pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    label_source: classifier_caption
+    x_petey_identifiers: &id001
+      subject: telephone_number
     widget:
       page: 1
       rect:
       - 394.56
       - 743.04
-      - 575.04
+      - 453.39
       - 755.04
       widget_type: text
       path: null
-    label_source: classifier_caption
     x_petey_added:
-      source: field_add
-      when: '2026-11-16 17:57:29'
-      geometry: finder
-      name_from: classifier caption
-      caption: Telephone number
-      page_class: phone
-      entity: employer
-      finder: step2flat-3
-    x_petey_identifiers:
-      subject: telephone_number
+      source: rule_split
+      from: telephone_number
+      when: '2026-11-24 13:46:49'
+  telephone_number_2:
+    x_petey_id: '1_31'
+    type: string
+    semantic_type: phone
+    pattern: ^(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}$
+    label_source: classifier_caption
+    x_petey_identifiers: *id001
+    widget:
+      page: 1
+      rect:
+      - 393.0
+      - 733.0
+      - 576.25
+      - 756.5
+      widget_type: text
+      path: null
+    x_petey_added:
+      source: rule_split
+      from: telephone_number
+      when: '2026-11-24 13:46:49'
 x_petey_dropped_widgets:
   count: 2
   widgets:

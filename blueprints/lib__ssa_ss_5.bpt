@@ -25,10 +25,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 201.8350067138672
-      - 75.71099853515625
-      - 331.2139892578125
-      - 90.04901123046875
+      - 202.0
+      - 66.5
+      - 332.25
+      - 90.5
       widget_type: text
       path: topmostSubform[0].Page5[0].P5_firstname_FLD[0]
     description: 'Item 1 — Name to be shown on card: first name'
@@ -57,10 +57,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 331.9849853515625
-      - 75.71099853515625
-      - 466.3330078125
-      - 90.04901123046875
+      - 331.5
+      - 66.5
+      - 466.75
+      - 90.5
       widget_type: text
       path: topmostSubform[0].Page5[0].P5_Middlename_FLD[0]
     description: 'Item 1 — Name to be shown on card: full middle name'
@@ -103,10 +103,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 466.1319885253906
-      - 75.71099853515625
-      - 594.0
-      - 90.04901123046875
+      - 466.0
+      - 66.5
+      - 595.0
+      - 90.5
       widget_type: text
       path: topmostSubform[0].Page5[0].P5_LastName_FLD[0]
     label_source: llm
@@ -120,10 +120,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 201.8350067138672
-      - 99.7030029296875
-      - 331.9339904785156
-      - 114.041015625
+      - 202.0
+      - 89.75
+      - 332.25
+      - 114.5
       widget_type: text
       path: topmostSubform[0].Page5[0].P5_firstdiffname_FLD[0]
     description: FULL NAME AT BIRTH IF OTHER THAN ABOVE. First.
@@ -138,10 +138,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 331.9849853515625
-      - 99.7030029296875
-      - 466.3330078125
-      - 114.041015625
+      - 331.5
+      - 89.75
+      - 466.75
+      - 114.5
       widget_type: text
       path: topmostSubform[0].Page5[0].P5_Middlediffname_FLD[0]
     description: 'Item 2 — Full name at birth if other than above: full middle name'
@@ -185,10 +185,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 466.1319885253906
-      - 99.7030029296875
-      - 594.0
-      - 114.041015625
+      - 466.0
+      - 89.5
+      - 595.0
+      - 114.5
       widget_type: text
       path: topmostSubform[0].Page5[0].P5_Lastdiffname_FLD[0]
     label_source: llm
@@ -229,162 +229,225 @@ fields:
     x_petey_identifiers:
       subject: other_names_used
       suffix: txt
-  previous_ssn_1:
-    x_petey_id: '5_8'
+  previous_ssn_1_1:
+    x_petey_id: '5_74'
     type: string
-    semantic_type: id_part
-    pattern: ^\d{1,5}$
     widget:
       page: 5
       rect:
-      - 323.2149963378906
-      - 135.29998779296875
-      - 399.0050048828125
-      - 161.8070068359375
+      - 323.21
+      - 135.3
+      - 348.48
+      - 161.81
       widget_type: text
-      path: topmostSubform[0].Page5[0].P5_oldssnXXX_FLD[0]
+      path: null
     description: 2. Social Security number previously assigned to the person listed
-      in item 1. First three digits of SSN.
-    x_petey_description_source: tooltip
+      in item 1. First three digits of SSN. (box 1 of 3)
     label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 12:51:27'
-      from:
-        name: previous_ssn_part_1
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      to:
-        name: previous_ssn_1
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: part ''1'' of one ssn value after the suffix'
-    x_petey_identifiers:
-      subject: previous
-      suffix: ssn
-      part: '1'
+    x_petey_added:
+      source: comb_split
+      from: previous_ssn_1
+      when: '2026-11-24 11:41:06'
     x_petey_entity:
       name: p5
       entity_type: id_number
       n: 1
-      source: claude
-      when: '2026-10-30 20:35:12'
-  previous_ssn_2:
-    x_petey_id: '5_9'
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  previous_ssn_1_2:
+    x_petey_id: '5_75'
     type: string
-    semantic_type: id_part
-    pattern: ^\d{2}$
     widget:
       page: 5
       rect:
-      - 414.3489990234375
-      - 135.29998779296875
-      - 454.35400390625
-      - 161.8070068359375
+      - 348.48
+      - 135.3
+      - 373.74
+      - 161.81
       widget_type: text
-      path: topmostSubform[0].Page5[0].P5_oldssnXX_FLD[0]
-    description: Second two digits of SSN
-    x_petey_description_source: tooltip
+      path: null
+    description: 2. Social Security number previously assigned to the person listed
+      in item 1. First three digits of SSN. (box 2 of 3)
     label_source: llm
-    x_petey_review:
-      model: claude-opus-5
-      changed:
-      - pattern
-      reason: 'Comb box of max length 2 holding the middle two digits of the previously
-        assigned SSN; pattern allowing 1-5 digits contradicts the box.
-
-        (name correct)'
-      before:
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-        description: Second two digits of SSN
-      judged: 'kept: 3 -> 3'
-    x_petey_hand_edit:
-      when: '2026-10-16 12:51:27'
-      from:
-        name: previous_ssn_part_2
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{2}$
-      to:
-        name: previous_ssn_2
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{2}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: part ''2'' of one ssn value after the suffix'
-    x_petey_identifiers:
-      subject: previous
-      suffix: ssn
-      part: '2'
+    x_petey_added:
+      source: comb_split
+      from: previous_ssn_1
+      when: '2026-11-24 11:41:06'
     x_petey_entity:
       name: p5
       entity_type: id_number
       n: 2
-      source: claude
-      when: '2026-10-30 20:35:12'
-  previous_ssn_3:
-    x_petey_id: '5_10'
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  previous_ssn_1_3:
+    x_petey_id: '5_76'
     type: string
-    semantic_type: id_part
-    pattern: ^\d{4}$
     widget:
       page: 5
       rect:
-      - 470.15399169921875
-      - 135.29998779296875
-      - 574.3560180664062
-      - 161.8070068359375
+      - 373.74
+      - 135.3
+      - 399.01
+      - 161.81
       widget_type: text
-      path: topmostSubform[0].Page5[0].P5_oldssnXXXX_FLD[0]
-    description: Last four digits of SSN
-    x_petey_description_source: tooltip
+      path: null
+    description: 2. Social Security number previously assigned to the person listed
+      in item 1. First three digits of SSN. (box 3 of 3)
     label_source: llm
-    x_petey_review:
-      model: claude-opus-5
-      changed:
-      - pattern
-      reason: Comb box of max length 4 holding the last four digits of the previously
-        assigned SSN; pattern must be exactly four digits.
-      before:
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-        description: Last four digits of SSN
-      judged: 'kept: 3 -> 3'
-    x_petey_hand_edit:
-      when: '2026-10-16 12:51:27'
-      from:
-        name: previous_ssn_part_3
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{4}$
-      to:
-        name: previous_ssn_3
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{4}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: part ''3'' of one ssn value after the suffix'
-    x_petey_identifiers:
-      subject: previous
-      suffix: ssn
-      part: '3'
+    x_petey_added:
+      source: comb_split
+      from: previous_ssn_1
+      when: '2026-11-24 11:41:06'
     x_petey_entity:
       name: p5
       entity_type: id_number
       n: 3
-      source: claude
-      when: '2026-10-30 20:35:12'
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  previous_ssn_2_1:
+    x_petey_id: '5_77'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 414.35
+      - 135.3
+      - 434.35
+      - 161.81
+      widget_type: text
+      path: null
+    description: Second two digits of SSN (box 1 of 2)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: previous_ssn_2
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5
+      entity_type: id_number
+      n: 4
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  previous_ssn_2_2:
+    x_petey_id: '5_78'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 434.35
+      - 135.3
+      - 454.35
+      - 161.81
+      widget_type: text
+      path: null
+    description: Second two digits of SSN (box 2 of 2)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: previous_ssn_2
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5
+      entity_type: id_number
+      n: 5
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  previous_ssn_3_1:
+    x_petey_id: '5_79'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 470.15
+      - 135.3
+      - 496.2
+      - 161.81
+      widget_type: text
+      path: null
+    description: Last four digits of SSN (box 1 of 4)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: previous_ssn_3
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5
+      entity_type: id_number
+      n: 6
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  previous_ssn_3_2:
+    x_petey_id: '5_80'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 496.2
+      - 135.3
+      - 522.26
+      - 161.81
+      widget_type: text
+      path: null
+    description: Last four digits of SSN (box 2 of 4)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: previous_ssn_3
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5
+      entity_type: id_number
+      n: 7
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  previous_ssn_3_3:
+    x_petey_id: '5_81'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 522.26
+      - 135.3
+      - 548.31
+      - 161.81
+      widget_type: text
+      path: null
+    description: Last four digits of SSN (box 3 of 4)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: previous_ssn_3
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5
+      entity_type: id_number
+      n: 8
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  previous_ssn_3_4:
+    x_petey_id: '5_82'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 548.31
+      - 135.3
+      - 574.36
+      - 161.81
+      widget_type: text
+      path: null
+    description: Last four digits of SSN (box 4 of 4)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: previous_ssn_3
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5
+      entity_type: id_number
+      n: 9
+      source: comb_split
+      when: '2026-11-24 11:41:06'
   birth_city_nm:
     x_petey_id: '5_11'
     type: string
@@ -535,136 +598,225 @@ fields:
     x_petey_identifiers:
       subject: mother_birth_last
       suffix: nm
-  mother_ssn_1:
-    x_petey_id: '5_21'
+  mother_ssn_1_1:
+    x_petey_id: '5_83'
     type: string
-    semantic_type: id_part
-    pattern: ^\d{1,5}$
     widget:
       page: 5
       rect:
-      - 323.45599365234375
-      - 347.8479919433594
-      - 376.7669982910156
-      - 372.2090148925781
+      - 323.46
+      - 347.85
+      - 341.23
+      - 372.21
       widget_type: text
-      path: topmostSubform[0].Page5[0].P5_9bfirst3num_FLD[0]
+      path: null
     description: B. PARENT/ MOTHER'S SOCIAL SECURITY NUMBER (See instructions for
-      9 B on Page 3). First three digits of Social Security Number.
-    x_petey_description_source: tooltip
+      9 B on Page 3). First three digits of Social Security Number. (box 1 of 3)
     label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 12:51:27'
-      from:
-        name: mother_ssn_part_1
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      to:
-        name: mother_ssn_1
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: part ''1'' of one ssn value after the suffix'
-    x_petey_identifiers:
-      subject: mother
-      suffix: ssn
-      part: '1'
+    x_petey_added:
+      source: comb_split
+      from: mother_ssn_1
+      when: '2026-11-24 11:41:06'
     x_petey_entity:
       name: p5_2
       entity_type: id_number
       n: 1
-      source: claude
-      when: '2026-10-30 20:35:12'
-  mother_ssn_2:
-    x_petey_id: '5_22'
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  mother_ssn_1_2:
+    x_petey_id: '5_84'
     type: string
-    semantic_type: id_part
-    pattern: ^\d{1,5}$
     widget:
       page: 5
       rect:
-      - 392.44000244140625
-      - 347.8479919433594
-      - 425.3840026855469
-      - 372.2090148925781
+      - 341.23
+      - 347.85
+      - 359.0
+      - 372.21
       widget_type: text
-      path: topmostSubform[0].Page5[0].P5_9bsecond2num_FLD[0]
-    description: Second 2 digits of Social Security Number
-    x_petey_description_source: tooltip
+      path: null
+    description: B. PARENT/ MOTHER'S SOCIAL SECURITY NUMBER (See instructions for
+      9 B on Page 3). First three digits of Social Security Number. (box 2 of 3)
     label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 12:51:27'
-      from:
-        name: mother_ssn_part_2
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      to:
-        name: mother_ssn_2
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: part ''2'' of one ssn value after the suffix'
-    x_petey_identifiers:
-      subject: mother
-      suffix: ssn
-      part: '2'
+    x_petey_added:
+      source: comb_split
+      from: mother_ssn_1
+      when: '2026-11-24 11:41:06'
     x_petey_entity:
       name: p5_2
       entity_type: id_number
       n: 2
-      source: claude
-      when: '2026-10-30 20:35:12'
-  mother_ssn_3:
-    x_petey_id: '5_23'
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  mother_ssn_1_3:
+    x_petey_id: '5_85'
     type: string
-    semantic_type: id_part
-    pattern: ^\d{1,5}$
     widget:
       page: 5
       rect:
-      - 441.8080139160156
-      - 347.8479919433594
-      - 511.5769958496094
-      - 372.2090148925781
+      - 359.0
+      - 347.85
+      - 376.77
+      - 372.21
       widget_type: text
-      path: topmostSubform[0].Page5[0].P5_9blast4num_FLD[0]
-    description: Last 4 digits of Social Security Number
-    x_petey_description_source: tooltip
+      path: null
+    description: B. PARENT/ MOTHER'S SOCIAL SECURITY NUMBER (See instructions for
+      9 B on Page 3). First three digits of Social Security Number. (box 3 of 3)
     label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 12:51:27'
-      from:
-        name: mother_ssn_part_3
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      to:
-        name: mother_ssn_3
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: part ''3'' of one ssn value after the suffix'
-    x_petey_identifiers:
-      subject: mother
-      suffix: ssn
-      part: '3'
+    x_petey_added:
+      source: comb_split
+      from: mother_ssn_1
+      when: '2026-11-24 11:41:06'
     x_petey_entity:
       name: p5_2
       entity_type: id_number
       n: 3
-      source: claude
-      when: '2026-10-30 20:35:12'
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  mother_ssn_2_1:
+    x_petey_id: '5_86'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 392.44
+      - 347.85
+      - 408.91
+      - 372.21
+      widget_type: text
+      path: null
+    description: Second 2 digits of Social Security Number (box 1 of 2)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: mother_ssn_2
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5_2
+      entity_type: id_number
+      n: 4
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  mother_ssn_2_2:
+    x_petey_id: '5_87'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 408.91
+      - 347.85
+      - 425.38
+      - 372.21
+      widget_type: text
+      path: null
+    description: Second 2 digits of Social Security Number (box 2 of 2)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: mother_ssn_2
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5_2
+      entity_type: id_number
+      n: 5
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  mother_ssn_3_1:
+    x_petey_id: '5_88'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 441.81
+      - 347.85
+      - 459.25
+      - 372.21
+      widget_type: text
+      path: null
+    description: Last 4 digits of Social Security Number (box 1 of 4)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: mother_ssn_3
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5_2
+      entity_type: id_number
+      n: 6
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  mother_ssn_3_2:
+    x_petey_id: '5_89'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 459.25
+      - 347.85
+      - 476.69
+      - 372.21
+      widget_type: text
+      path: null
+    description: Last 4 digits of Social Security Number (box 2 of 4)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: mother_ssn_3
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5_2
+      entity_type: id_number
+      n: 7
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  mother_ssn_3_3:
+    x_petey_id: '5_90'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 476.69
+      - 347.85
+      - 494.13
+      - 372.21
+      widget_type: text
+      path: null
+    description: Last 4 digits of Social Security Number (box 3 of 4)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: mother_ssn_3
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5_2
+      entity_type: id_number
+      n: 8
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  mother_ssn_3_4:
+    x_petey_id: '5_91'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 494.13
+      - 347.85
+      - 511.58
+      - 372.21
+      widget_type: text
+      path: null
+    description: Last 4 digits of Social Security Number (box 4 of 4)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: mother_ssn_3
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5_2
+      entity_type: id_number
+      n: 9
+      source: comb_split
+      when: '2026-11-24 11:41:06'
   mother_ssn_unknown_ind:
     x_petey_id: '5_24'
     type: boolean
@@ -763,136 +915,225 @@ fields:
     x_petey_identifiers:
       subject: father_last
       suffix: nm
-  father_ssn_1:
-    x_petey_id: '5_28'
+  father_ssn_1_1:
+    x_petey_id: '5_92'
     type: string
-    semantic_type: id_part
-    pattern: ^\d{1,5}$
     widget:
       page: 5
       rect:
-      - 323.45599365234375
-      - 405.2409973144531
-      - 376.7669982910156
-      - 429.40899658203125
+      - 323.46
+      - 405.24
+      - 341.23
+      - 429.41
       widget_type: text
-      path: topmostSubform[0].Page5[0].P5_10Bfirst3num_FLD[0]
+      path: null
     description: B. PARENT/ FATHER'S SOCIAL SECURITY NUMBER (See instructions for
-      10B on Page 3). First three digits of Social Security Number.
-    x_petey_description_source: tooltip
+      10B on Page 3). First three digits of Social Security Number. (box 1 of 3)
     label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 12:51:27'
-      from:
-        name: father_ssn_part_1
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      to:
-        name: father_ssn_1
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: part ''1'' of one ssn value after the suffix'
-    x_petey_identifiers:
-      subject: father
-      suffix: ssn
-      part: '1'
+    x_petey_added:
+      source: comb_split
+      from: father_ssn_1
+      when: '2026-11-24 11:41:06'
     x_petey_entity:
       name: p5_3
       entity_type: id_number
       n: 1
-      source: claude
-      when: '2026-10-30 20:35:12'
-  father_ssn_2:
-    x_petey_id: '5_29'
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  father_ssn_1_2:
+    x_petey_id: '5_93'
     type: string
-    semantic_type: id_part
-    pattern: ^\d{1,5}$
     widget:
       page: 5
       rect:
-      - 392.44000244140625
-      - 405.2409973144531
-      - 425.3840026855469
-      - 429.40899658203125
+      - 341.23
+      - 405.24
+      - 359.0
+      - 429.41
       widget_type: text
-      path: topmostSubform[0].Page5[0].P5_10Bsecnum_FLD[0]
-    description: Second 2 digits of Social Security Number
-    x_petey_description_source: tooltip
+      path: null
+    description: B. PARENT/ FATHER'S SOCIAL SECURITY NUMBER (See instructions for
+      10B on Page 3). First three digits of Social Security Number. (box 2 of 3)
     label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 12:51:27'
-      from:
-        name: father_ssn_part_2
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      to:
-        name: father_ssn_2
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: part ''2'' of one ssn value after the suffix'
-    x_petey_identifiers:
-      subject: father
-      suffix: ssn
-      part: '2'
+    x_petey_added:
+      source: comb_split
+      from: father_ssn_1
+      when: '2026-11-24 11:41:06'
     x_petey_entity:
       name: p5_3
       entity_type: id_number
       n: 2
-      source: claude
-      when: '2026-10-30 20:35:12'
-  father_ssn_3:
-    x_petey_id: '5_30'
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  father_ssn_1_3:
+    x_petey_id: '5_94'
     type: string
-    semantic_type: id_part
-    pattern: ^\d{1,5}$
     widget:
       page: 5
       rect:
-      - 441.8080139160156
-      - 405.2409973144531
-      - 511.5769958496094
-      - 429.40899658203125
+      - 359.0
+      - 405.24
+      - 376.77
+      - 429.41
       widget_type: text
-      path: topmostSubform[0].Page5[0].P5_10Blast4_FLD[0]
-    description: Last 4 digits of Social Security Number
-    x_petey_description_source: tooltip
+      path: null
+    description: B. PARENT/ FATHER'S SOCIAL SECURITY NUMBER (See instructions for
+      10B on Page 3). First three digits of Social Security Number. (box 3 of 3)
     label_source: llm
-    x_petey_hand_edit:
-      when: '2026-10-16 12:51:27'
-      from:
-        name: father_ssn_part_3
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      to:
-        name: father_ssn_3
-        type: string
-        semantic_type: id_part
-        pattern: ^\d{1,5}$
-      record: eval/standardize_names.py
-      by: claude
-      kind: name
-      why: 'naming standard: part ''3'' of one ssn value after the suffix'
-    x_petey_identifiers:
-      subject: father
-      suffix: ssn
-      part: '3'
+    x_petey_added:
+      source: comb_split
+      from: father_ssn_1
+      when: '2026-11-24 11:41:06'
     x_petey_entity:
       name: p5_3
       entity_type: id_number
       n: 3
-      source: claude
-      when: '2026-10-30 20:35:12'
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  father_ssn_2_1:
+    x_petey_id: '5_95'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 392.44
+      - 405.24
+      - 408.91
+      - 429.41
+      widget_type: text
+      path: null
+    description: Second 2 digits of Social Security Number (box 1 of 2)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: father_ssn_2
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5_3
+      entity_type: id_number
+      n: 4
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  father_ssn_2_2:
+    x_petey_id: '5_96'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 408.91
+      - 405.24
+      - 425.38
+      - 429.41
+      widget_type: text
+      path: null
+    description: Second 2 digits of Social Security Number (box 2 of 2)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: father_ssn_2
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5_3
+      entity_type: id_number
+      n: 5
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  father_ssn_3_1:
+    x_petey_id: '5_97'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 441.81
+      - 405.24
+      - 459.25
+      - 429.41
+      widget_type: text
+      path: null
+    description: Last 4 digits of Social Security Number (box 1 of 4)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: father_ssn_3
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5_3
+      entity_type: id_number
+      n: 6
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  father_ssn_3_2:
+    x_petey_id: '5_98'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 459.25
+      - 405.24
+      - 476.69
+      - 429.41
+      widget_type: text
+      path: null
+    description: Last 4 digits of Social Security Number (box 2 of 4)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: father_ssn_3
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5_3
+      entity_type: id_number
+      n: 7
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  father_ssn_3_3:
+    x_petey_id: '5_99'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 476.69
+      - 405.24
+      - 494.13
+      - 429.41
+      widget_type: text
+      path: null
+    description: Last 4 digits of Social Security Number (box 3 of 4)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: father_ssn_3
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5_3
+      entity_type: id_number
+      n: 8
+      source: comb_split
+      when: '2026-11-24 11:41:06'
+  father_ssn_3_4:
+    x_petey_id: '5_100'
+    type: string
+    widget:
+      page: 5
+      rect:
+      - 494.13
+      - 405.24
+      - 511.58
+      - 429.41
+      widget_type: text
+      path: null
+    description: Last 4 digits of Social Security Number (box 4 of 4)
+    label_source: llm
+    x_petey_added:
+      source: comb_split
+      from: father_ssn_3
+      when: '2026-11-24 11:41:06'
+    x_petey_entity:
+      name: p5_3
+      entity_type: id_number
+      n: 9
+      source: comb_split
+      when: '2026-11-24 11:41:06'
   father_ssn_unknown_ind:
     x_petey_id: '5_31'
     type: boolean
@@ -1013,10 +1254,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 124.6989974975586
-      - 526.7540283203125
-      - 232.52000427246094
-      - 540.3599853515625
+      - 45.0
+      - 526.25
+      - 233.25
+      - 552.25
       widget_type: text
       path: topmostSubform[0].Page5[0].P5_14date_Date[0]
     description: 14. Today's Date M M/D D/ Y Y Y Y
@@ -1165,10 +1406,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 192.94000244140625
-      - 562.2999877929688
-      - 593.6909790039062
-      - 575.2540283203125
+      - 192.0
+      - 551.53
+      - 594.75
+      - 575.53
       widget_type: text
       path: topmostSubform[0].Page5[0].P5_streetaddress_FLD[0]
     description: 16. Mailing address. (do not abbreviate). street address, Apartment
@@ -1255,10 +1496,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 46.88
-      - 629.21
-      - 232.5
-      - 653.59
+      - 45.0
+      - 618.0
+      - 231.75
+      - 654.0
       widget_type: text
       path: null
     x_petey_printed:
@@ -1313,10 +1554,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 241.44
-      - 668.64
-      - 286.56
-      - 681.12
+      - 214.25
+      - 667.5
+      - 287.75
+      - 682.5
       widget_type: text
       path: null
     label_source: page_caption
@@ -1336,10 +1577,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 306.72
-      - 668.64
-      - 358.56
-      - 681.12
+      - 287.0
+      - 667.5
+      - 359.75
+      - 682.5
       widget_type: text
       path: null
     label_source: page_caption
@@ -1359,10 +1600,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 384.0
-      - 668.64
-      - 502.56
-      - 681.12
+      - 359.0
+      - 667.5
+      - 504.0
+      - 682.5
       widget_type: text
       path: null
     label_source: page_caption
@@ -1382,10 +1623,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 522.72
-      - 668.64
-      - 592.32
-      - 681.12
+      - 503.25
+      - 667.5
+      - 593.5
+      - 682.5
       widget_type: text
       path: null
     label_source: page_caption
@@ -1405,10 +1646,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 45.12
-      - 669.12
-      - 214.08
-      - 681.12
+      - 19.0
+      - 667.5
+      - 215.25
+      - 682.75
       widget_type: text
       path: null
     label_source: page_caption
@@ -1428,10 +1669,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 44.16
-      - 683.04
-      - 93.6
-      - 696.96
+      - 19.0
+      - 681.75
+      - 95.0
+      - 698.25
       widget_type: text
       path: null
     label_source: page_caption
@@ -1451,10 +1692,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 113.28
-      - 683.04
-      - 160.32
-      - 696.96
+      - 94.0
+      - 681.75
+      - 161.75
+      - 698.25
       widget_type: text
       path: null
     label_source: page_caption
@@ -1474,10 +1715,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 185.28
-      - 683.04
-      - 228.0
-      - 696.96
+      - 161.0
+      - 681.75
+      - 229.25
+      - 698.25
       widget_type: text
       path: null
     label_source: page_caption
@@ -1497,10 +1738,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 252.96
-      - 683.04
-      - 295.68
-      - 696.96
+      - 228.5
+      - 681.75
+      - 297.0
+      - 698.25
       widget_type: text
       path: null
     label_source: page_caption
@@ -1520,10 +1761,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 321.12
-      - 683.04
-      - 358.56
-      - 696.96
+      - 296.25
+      - 681.75
+      - 359.75
+      - 698.25
       widget_type: text
       path: null
     label_source: page_caption
@@ -1543,10 +1784,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 386.88
-      - 683.04
-      - 426.24
-      - 696.96
+      - 359.0
+      - 681.75
+      - 427.25
+      - 698.25
       widget_type: text
       path: null
     label_source: page_caption
@@ -1566,10 +1807,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 452.16
-      - 683.04
-      - 489.12
-      - 696.96
+      - 426.5
+      - 681.75
+      - 490.5
+      - 698.25
       widget_type: text
       path: null
     label_source: page_caption
@@ -1589,10 +1830,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 517.5
-      - 682.96
-      - 592.5
-      - 697.34
+      - 489.75
+      - 681.75
+      - 593.5
+      - 698.25
       widget_type: text
       path: null
     label_source: page_caption
@@ -1610,10 +1851,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 20.63
-      - 711.09
-      - 342.5
-      - 770.46
+      - 19.0
+      - 697.5
+      - 359.75
+      - 773.25
       widget_type: text
       path: null
     label_source: page_caption
@@ -1683,10 +1924,10 @@ fields:
     widget:
       page: 5
       rect:
-      - 360.48
-      - 750.24
-      - 592.32
-      - 762.24
+      - 359.0
+      - 741.0
+      - 593.5
+      - 763.75
       widget_type: text
       path: null
     label_source: page_caption
