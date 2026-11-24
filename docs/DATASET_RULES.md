@@ -36,8 +36,11 @@ line and its date. The reason and Andrew's words are kept where they exist. DRAF
   2026-11-22: "the 'every field checked' rule was for when naming was the focus. since FFD is the main goal now,
   structure is all that matters"). The saved blueprint is the answer, for tests and for training.
 - **Bulk forms** are scraped. Their labels are the publisher's boxes, improved by automatic passes: stacked duplicates
-  and thin slivers removed, places where FFDNet sees a field with no publisher box painted out (so the model never
-  learns a real field as empty paper), signatures typed by the signature judge. Publisher boxes are incomplete and
+  and thin slivers removed, publisher text boxes that are signature places typed printed (the signature judge and Jev,
+  2026-11-13), and signature places the publisher drew no box for added as printed fields (the 2026-11-23 signature
+  pass, 7,520 on 4,855 pages, `registry/recorded/signatures_bulk_added.json`). No painting since 2026-11-23 (Andrew:
+  "ambiguity in the training data is normal, painting is adding to the problem"): the page trains as the PDF shows it,
+  other fields the publisher left unboxed included. Publisher boxes are incomplete and
   inconsistent: on 192 validated bulk forms (2026-11-23), 96.1% of publisher boxes are real fields and 90.5% of real
   fields have one, and about one box in ten had to be moved or reshaped; across all 1,851 checked forms with
   publisher widgets, 13% of fields needed a fix (petey/docs/RESULTS_PUBLISHER_WIDGETS_2026-11-23.md). FFDNet is not perfect
