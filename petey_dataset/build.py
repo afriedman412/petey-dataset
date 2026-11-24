@@ -239,7 +239,7 @@ def build_bulk(out: Path, forms: Iterable[str], images: Path, workers: int, log=
     from petey_dataset import bulk as BK, ignored_forms, pdfs as P
     excluded = set(json.loads(BK.EXCLUDED.read_text())["forms"])
     todo, left = BK.pages(set(forms), set(ignored_forms.load()), excluded)
-    paint, sigs = BK.paint_areas(), BK.signature_boxes()
+    sigs, adds = BK.signature_boxes(), BK.added_signatures()
     per_form = collections.defaultdict(list)
     for p in todo:
         per_form[p["form"]].append(p)
@@ -248,8 +248,9 @@ def build_bulk(out: Path, forms: Iterable[str], images: Path, workers: int, log=
         p0 = ps[0]
         pids = [f"{form}__p{p['page']}" for p in ps]
         jobs.append((form, str(P.AREAS[p0["area"]][0] / p0["file"]), sorted((p["page"], p["negative"]) for p in ps),
-                     {i: paint[i] for i in pids if i in paint}, {i: sigs[i] for i in pids if i in sigs}, str(images),
-                     SCALE, JPEG_Q, {"area": p0["area"], "site": p0["site"], "sector": p0["sector"]}))
+                     {i: sigs[i] for i in pids if i in sigs}, str(images),
+                     SCALE, JPEG_Q, {"area": p0["area"], "site": p0["site"], "sector": p0["sector"]},
+                     {i: adds[i] for i in pids if i in adds}))
     log(f"bulk: {len(todo)} pages on {len(jobs)} forms; left out {dict(left)}")
     rows, errors = [], {}
     with Pool(workers) as pool:
@@ -265,7 +266,7 @@ def build_bulk(out: Path, forms: Iterable[str], images: Path, workers: int, log=
             f.write(json.dumps(r) + "\n")
     counts = {"pages": len(rows), "forms": len({r["form"] for r in rows}), "boxes": sum(len(r["boxes"]) for r in rows),
               "printed": sum(k == "printed" for r in rows for _, k in r["boxes"]),
-              "painted pages": sum(bool(r["ignore"]) for r in rows), "negatives kept": sum(r["train_negative"] for r in rows),
+              "negatives kept": sum(r["train_negative"] for r in rows),
               "left out": dict(left), "errors": errors}
     return rows, counts
 
@@ -400,7 +401,7 @@ def run(out: Path, *, classes: int = 1, fold_seed: int = FOLD_SEED, workers: int
                        "blank": [b_rel, (files.get(b_rel) or [None])[0]]}
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True).stdout.strip()
     from petey_dataset import bulk as BK
-    shared = SHARED + ([p.relative_to(root).as_posix() for p in (BK.SCREEN, BK.EXCLUDED, BK.PAINT, BK.SIGNATURES)]
+    shared = SHARED + ([p.relative_to(root).as_posix() for p in (BK.SCREEN, BK.EXCLUDED, BK.SIGNATURES, BK.SIGNATURES_ADDED)]
                        + ["registry/pdfs/wild_gov.json", "registry/pdfs/wild_private.json"] if bulk else [])
     manifest = {
         "commit": commit, "half": "manual + bulk" if bulk else "manual",

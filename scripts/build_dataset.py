@@ -37,7 +37,7 @@ INPUTS = ["blueprints", "runs/hand_review", "runs/benchmark/split.json", "runs/b
           "runs/benchmark/ignored_fields.json", "runs/benchmark/train", "runs/benchmark/val", "runs/benchmark/test",
           "registry", "petey_dataset", "scripts/build_dataset.py", "pyproject.toml",
           # the bulk half's recorded passes (petey_dataset.bulk)
-          "runs/training/screen/decide.json", "runs/benchmark/bulk_excluded.json", "runs/training/v1/ffd_ignore.json"]
+          "runs/training/screen/decide.json", "runs/benchmark/bulk_excluded.json"]
 BULK_FILES = BUILDS / ".bulk"
 
 

@@ -1,5 +1,5 @@
 """The bulk half of the dataset build (petey_dataset.bulk, 2026-11-23): the publishers' boxes, the pages kept, the
-painting and the signature typing."""
+unpainted page and the signature typing."""
 import json
 from pathlib import Path
 
@@ -48,21 +48,37 @@ def test_pages_leave_out_manual_ignored_excluded_and_unlisted_forms():
                     "no PDF in the checksum list": 1}
 
 
-def test_a_page_is_painted_before_its_one_save_and_signatures_are_typed(tmp_path):
+def test_a_page_is_rendered_unpainted_and_signatures_are_typed(tmp_path):
+    # Andrew, 2026-11-23: no painting; an unboxed printed field stays on the page as the PDF shows it
     pdf = _form(tmp_path)
     pid = "wild__wg_a1__p1"
-    paint = {pid: [[190.0, 590.0, 810.0, 610.0]]}                 # pixels at 144 dpi: over the printed line at y 300
     sigs = {pid: [[100.0, 400.0, 300.0, 420.0]]}
     images = tmp_path / "images"
     images.mkdir()
-    rows, err = BK.build_form(("wild__wg_a1", str(pdf), [(1, False)], paint, sigs, str(images), 2.0, 85,
+    rows, err = BK.build_form(("wild__wg_a1", str(pdf), [(1, False)], sigs, str(images), 2.0, 85,
                                {"area": "wild_gov", "site": "x.gov", "sector": "city"}))
     assert err is None and len(rows) == 1
     r = rows[0]
     kinds = sorted(k for _, k in r["boxes"])
     assert kinds == ["checkbox", "printed", "text"]                 # the sliver out, the signature box typed printed
-    assert r["ignore"] == [[[190.0, 590.0, 810.0, 610.0], "ffd"]]
+    assert "ignore" not in r
     im = Image.open(images / f"{pid}.jpg").convert("L")
-    assert im.getpixel((500, 600)) > 245                           # the printed line under the paint is gone
+    assert min(im.getpixel((x, y)) for x in range(495, 506) for y in range(597, 604)) < 200   # the unboxed line is kept
     assert r["px"] == [1224, 1584] and r["train_negative"] is False and r["side"] == "train"
     json.dumps(r)
+
+
+def test_recorded_signatures_with_no_publisher_box_are_added_as_printed(tmp_path):
+    # 2026-11-23 signature pass: signature lines publishers drew no box for become printed fields; one recorded on a
+    # spot a publisher box already holds is that box, not a second field
+    pdf = _form(tmp_path)
+    pid = "wild__wg_a1__p1"
+    adds = {pid: [[100.0, 500.0, 300.0, 520.0],          # open space: added
+                  [100.5, 100.0, 300.0, 120.0]]}         # on the publisher's "name" box: not added
+    images = tmp_path / "images"
+    images.mkdir()
+    rows, err = BK.build_form(("wild__wg_a1", str(pdf), [(1, False)], {}, str(images), 2.0, 85, {}, adds))
+    assert err is None
+    boxes = rows[0]["boxes"]
+    assert [b for b in boxes if b[1] == "printed"] == [[[200.0, 1000.0, 600.0, 1040.0], "printed"]]
+    assert sorted(k for _, k in boxes) == ["checkbox", "printed", "text", "text"]

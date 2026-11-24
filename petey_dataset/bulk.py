@@ -10,9 +10,12 @@ recorded passes, never rerun at build time:
   (runs/benchmark/bulk_excluded.json, written by every key update);
 - boxes: stacked duplicates and text slivers out (under SLIVER pt on the smaller side and SLIVER_ASPECT times as long);
   text boxes the signature pass called hand-written typed printed (registry/recorded/signatures_bulk.json, PDF points);
-- painting: FFDNet-L's boxes with no publisher box under them (runs/training/v1/ffd_ignore.json, pixels of the
-  144 dpi page, made 2026-11-09 at score 0.3) painted white on the page before it is rendered, so the image is
-  saved once (the old export painted the saved JPEG and saved it again), and kept on the row as ignore areas.
+- signature fields the publishers drew no box for added as printed fields (registry/recorded/signatures_bulk_added.json,
+  the 2026-11-23 signature pass: 7,520 on 4,855 pages), unless a publisher box is already on the spot;
+
+No painting (Andrew, 2026-11-23: "ambiguity in the training data is normal, painting is adding to the problem"): the
+page is rendered as the PDF shows it, fields the publisher left unboxed included. Builds before then painted
+FFDNet-L's boxes with no publisher box under them white (runs/training/v1/ffd_ignore.json, kept as history).
 """
 from __future__ import annotations
 
@@ -29,9 +32,9 @@ SLIVER, SLIVER_ASPECT = 4, 3   # pt: a text box thinner than SLIVER and SLIVER_A
 SIG_TOL = 0.6                  # pt: a recorded signature box and a publisher box this close on every edge are one
 SCREEN = D.RUNS / "training" / "screen" / "decide.json"
 EXCLUDED = D.BENCHMARK / "bulk_excluded.json"
-PAINT = D.RUNS / "training" / "v1" / "ffd_ignore.json"
 SIGNATURES = D.ROOT / "registry" / "recorded" / "signatures_bulk.json"
-PAINT_SCALE = 2.0              # the pixels of ffd_ignore.json: the 144 dpi render
+SIGNATURES_ADDED = D.ROOT / "registry" / "recorded" / "signatures_bulk_added.json"
+ADD_COVER = 0.5                # a recorded added box this much on a publisher box (either way) is that box, not added
 
 
 def iou(a, b) -> float:
@@ -126,9 +129,11 @@ def signature_boxes(rec: Optional[dict] = None) -> dict[str, list]:
     return rec["pages"]
 
 
-def paint_areas(rec: Optional[dict] = None) -> dict[str, list]:
-    """{page id: [[x0, y0, x1, y1] in pixels of the 144 dpi page]}."""
-    return rec if rec is not None else json.loads(PAINT.read_text())
+def added_signatures(rec: Optional[dict] = None) -> dict[str, list]:
+    """{page id: [rect in PDF points]}: signature fields the publishers drew no box for, added as printed fields (the
+    2026-11-23 signature pass; Andrew looked the sample over 2026-11-24: "looks pretty good")."""
+    rec = rec if rec is not None else json.loads(SIGNATURES_ADDED.read_text())
+    return rec["pages"]
 
 
 def _bake(doc) -> None:
@@ -143,10 +148,12 @@ def _bake(doc) -> None:
 
 
 def build_form(job: tuple) -> tuple[list[dict], Optional[str]]:
-    """One scraped form -> its rows. job = (form id, pdf path, [(page, negative)], {page id: paint px}, {page id:
-    signature pt}, images folder, scale, jpeg quality, meta). Each page: publisher boxes (slivers out, signatures
-    typed), the paint areas drawn white in page points, rendered once, saved once."""
-    form, pdf, pgs, paint, sigs, images, scale, q, meta = job
+    """One scraped form -> its rows. job = (form id, pdf path, [(page, negative)], {page id: signature pt}, images
+    folder, scale, jpeg quality, meta[, {page id: added signature pt}]). Each page: publisher boxes (slivers out,
+    signatures typed), the recorded added signatures as printed fields (unless a publisher box is already there), the
+    page rendered as the PDF shows it and saved once."""
+    form, pdf, pgs, sigs, images, scale, q, meta, *rest = job
+    adds = rest[0] if rest else {}
     try:
         import pymupdf
         pymupdf.TOOLS.mupdf_display_errors(False)
@@ -165,10 +172,6 @@ def build_form(job: tuple) -> tuple[list[dict], Optional[str]]:
                 pid = f"{form}__p{pg}"
                 page = doc[pg - 1]
                 x0, y0 = page.rect.x0, page.rect.y0
-                areas = [[a[0] / PAINT_SCALE + x0, a[1] / PAINT_SCALE + y0, a[2] / PAINT_SCALE + x0, a[3] / PAINT_SCALE + y0]
-                         for a in paint.get(pid, [])]
-                for r in areas:
-                    page.draw_rect(pymupdf.Rect(r), color=(1, 1, 1), fill=(1, 1, 1), width=0)
                 pix = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), colorspace=pymupdf.csRGB, alpha=False)
                 (Path(images) / f"{pid}.jpg").write_bytes(pix.tobytes("jpeg", jpg_quality=q))
                 sig = sigs.get(pid, [])
@@ -180,11 +183,17 @@ def build_form(job: tuple) -> tuple[list[dict], Optional[str]]:
                     if k == "text" and any(all(abs(u - v) <= SIG_TOL for u, v in zip(b["rect"], s)) for s in sig):
                         k = "printed"
                     lab.append([px(b["rect"]), k])
+                pub = [b["rect"] for b in by_page.get(pg, [])]
+                for r in adds.get(pid, []):
+                    area = lambda a: max(1e-6, (a[2] - a[0]) * (a[3] - a[1]))
+                    on = lambda p: max(0.0, min(r[2], p[2]) - max(r[0], p[0])) * max(0.0, min(r[3], p[3]) - max(r[1], p[1]))
+                    if not any(on(p) >= ADD_COVER * area(r) or on(p) >= ADD_COVER * area(p) for p in pub):
+                        lab.append([px(r), "printed"])
                 rows.append({"pid": pid, "form": form, "page": pg, "side": "train", "set": "bulk",
                              "negative": not lab, "train_negative": bool(neg), **meta,
                              "pt": [round(page.rect.width, 2), round(page.rect.height, 2)], "px": [pix.width, pix.height],
                              "origin": [round(x0, 2), round(y0, 2)], "scale": scale, "boxes": lab,
-                             "ignore": [[px(r), "ffd"] for r in areas], "img": f"images/{pid}.jpg"})
+                             "img": f"images/{pid}.jpg"})
         return rows, None
     except Exception as e:  # noqa: BLE001  (one bad form must not stop the build; reported)
         return [], f"{form}: {type(e).__name__}: {e}"
