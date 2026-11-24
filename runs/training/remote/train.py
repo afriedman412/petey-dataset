@@ -208,7 +208,7 @@ if __name__ == "__main__":
     ap.add_argument("--dataset-root", default="/data/ds", help="the petey-dataset checkout (PYTHONPATH for the scorer)")
     a = ap.parse_args()
     from rfdetr import RFDETRMedium
-    if a.aug in ("light", "medium"):
+    if AUG[a.aug] and "SaltAndPepper" in AUG[a.aug]:        # light, medium, speckle_noise (2026-11-24: speckle_noise was left out)
         register_speckle()
     out = Path(a.out) / a.arm
     out.mkdir(parents=True, exist_ok=True)
