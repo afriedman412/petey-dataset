@@ -277,12 +277,15 @@ def is_printed(spec: dict) -> bool:
 
 
 ENTITY_TAG = "x_petey_entity"
+COMB_SOURCE = "comb_split"          # the tags of a group the 2026-11-24 comb split made
 
 
 def split_values(bp: dict, counted_only: bool = True) -> list[dict]:
     """The Split Fields tagged on the Groups tab: `[{kind, page, fields: [code, ...]}]`, each the text fields that
     hold one value (a date in three boxes), in reading order. `kind` is the entity type from the taxonomy
-    (`split_types`), None when none was picked or "other"; `counted_only` keeps the kinds the benchmark scores."""
+    (`split_types`), None when none was picked or "other"; `counted_only` keeps the kinds the benchmark scores, and
+    every comb's group whatever its kind (2026-11-24, Andrew: combs split into their boxes and grouped, the boxes one
+    answer; a group the comb split made carries `source: comb_split` on its tags). `comb` says which."""
     by: dict[str, list] = {}
     for name, spec in (bp.get("fields") or {}).items():
         if not isinstance(spec, dict) or spec.get("widgets") or spec.get("x_petey_id") is None:
@@ -294,7 +297,8 @@ def split_values(bp: dict, counted_only: bool = True) -> list[dict]:
         if w.get("widget_type") != "text" or not w.get("rect") or not w.get("page"):
             continue
         by.setdefault(tag["name"], []).append((str(spec["x_petey_id"]), int(w["page"]),
-                                               [float(c) for c in w["rect"]], tag.get("entity_type")))
+                                               [float(c) for c in w["rect"]], tag.get("entity_type"),
+                                               tag.get("source") == COMB_SOURCE))
     out = []
     for ms in by.values():
         if len(ms) < 2:
@@ -302,10 +306,11 @@ def split_values(bp: dict, counted_only: bool = True) -> list[dict]:
         kind = next((m[3] for m in ms if m[3] in split_types.TYPES), None)
         if kind == "other":
             kind = None
-        if counted_only and not split_types.counts(kind):
+        comb = any(m[4] for m in ms)
+        if counted_only and not (split_types.counts(kind) or comb):
             continue
         ms.sort(key=lambda m: (round(m[2][1] / 3), m[2][0]))
-        out.append({"kind": kind, "page": ms[0][1], "fields": [m[0] for m in ms]})
+        out.append({"kind": kind, "page": ms[0][1], "fields": [m[0] for m in ms], "comb": comb})
     return out
 
 
