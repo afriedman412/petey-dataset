@@ -26,6 +26,9 @@ combining splits"; not blocks or grids):
                       box handed in as joined pieces costs the extra pieces
     typed right      text / choice / printed right, of the fields found; and a line a type, found and typed it
                       end to end (precision over the system's fields of that type, recall over the key's)
+    text groups       (2026-11-24, combs split into their boxes and grouped): B-cubed and exact groups over the key's
+                      text and printed boxes found as boxes, each box labelled by its key text group and by the
+                      found group of the box that found it; choice groups stay apart ("a different type of logic")
     grouped           option groups (docs/GROUPING_METRICS.md; 2026-11-20): B-cubed (the headline), joins (MUC) and
                       exact groups, each over the boxes found as choice boxes and with finding (missed boxes left
                       alone, unmatched boxes junk); by group size, joins by distance, boxes proximity misleads. The
@@ -219,6 +222,16 @@ def score_page(key: dict, pred: Optional[dict], at: float = IOU) -> collections.
     c.update(_group_scores(k_grp, p_grp, k_rect, junk={f: p_unit[f] for f in p_rect if p_kind[f] == "choice"
                                                          and not (f in m and m[f] in k_grp)}))
 
+    # text grouping (2026-11-24, PLAN_GROUPING step 3: combs, dates / phones / IDs in boxes; choice groups apart):
+    # B-cubed and exact groups over the key's text and printed boxes found as boxes, groups ignored in the matching
+    bm = match(k_rect, p_rect, at, loose=False, line=line)                       # found box -> key box
+    k_txt = {f: k_unit[f] for f in k_rect if k_kind[f] != "choice"}
+    p_txt = {k: p_unit[f] for f, k in bm.items() if k in k_txt and p_kind[f] != "choice"}
+    t_size = collections.Counter(k_txt.values())
+    c["txt_key_boxes"] = sum(1 for f in k_txt if t_size[k_txt[f]] >= 2)
+    c["txt_key_groups"] = sum(1 for u, n in t_size.items() if n >= 2)
+    c.update(_cluster_counts({f: k_txt[f] for f in p_txt}, p_txt, "txt_", key_size=t_size))
+
     # combining splits: the key's text values of two or more fields, found whole (a found value over the same area:
     # its parts combined, or one box over the whole); the found combinations that are a key value
     k_parts = collections.Counter(k_unit[f] for f in k_rect if k_kind[f] != "choice")
@@ -386,6 +399,16 @@ def group_report(c: collections.Counter) -> list[str]:
             f"question; B-cubed, boxes found)"]
 
 
+def text_group_report(c: collections.Counter) -> list[str]:
+    """Text groups (2026-11-24): B-cubed and exact groups over the key's text boxes found as boxes."""
+    sizes = "  ".join(f"{name}: R {_ratio(c, f'txt_size_{name}_b3_r_sum', f'txt_size_{name}_b3_r_n'):.0%} "
+                      f"P {_ratio(c, f'txt_size_{name}_b3_p_sum', f'txt_size_{name}_b3_p_n'):.0%}" for _, name in SIZE_BANDS)
+    return [f"  grouped (text)    B-cubed {_b3(c, 'txt_')}   ({c['txt_key_boxes']} boxes in {c['txt_key_groups']} key text "
+            f"groups, {c['txt_b3_r_n']} of the boxes found)",
+            f"    exact groups    {_exact(c, 'txt_')}",
+            f"    by group size   {sizes}"]
+
+
 def report(c: collections.Counter) -> list[str]:
     tp = c["group_tp"]
     return [f"  fields found      {_pr(c['found_hit'], c['found_found'], c['found_key'])}   ({c['found_key']} in the key)",
@@ -395,6 +418,7 @@ def report(c: collections.Counter) -> list[str]:
             f"  typed right       {c['kind_right'] / max(c['found_hit'], 1):6.1%} of those found",
             *(f"    {t:15} {_pr(c[f'type_{t}_hit'], c[f'type_{t}_found'], c[f'type_{t}_key'])}   "
               f"({c[f'type_{t}_key']} in the key)" for t in KINDS),
+            *text_group_report(c),
             *group_report(c),
             f"  grouped (pairs)   {_pr(tp, tp + c['group_fp'], tp + c['group_fn'])}   "
             f"groups rebuilt exactly {c['group_exact']} of {c['group_key']}",

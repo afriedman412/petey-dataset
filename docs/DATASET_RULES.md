@@ -8,7 +8,9 @@ line and its date. The reason and Andrew's words are kept where they exist. DRAF
 
 - **Field detection first.** The primary goal is finding every field on a page (FFD). Field names do not matter for
   this as long as each is unique within its form; the naming standard (2026-10-24) still applies, for consistency.
-- **Grouping is a stretch goal** (2026-11-21): option groups and split values are kept and scored as information, but
+- **Grouping is part of field detection since 2026-11-24** (text groups: a comb's value is only right when its boxes
+  are found and grouped; "answers found" is the number closest to extraction, and decides which checkpoint is kept).
+  Before that: **grouping was a stretch goal** (2026-11-21): option groups and split values are kept and scored as information, but
   nothing trained so far comes near the frontier models on them. How best to score grouping (`GROUPING_METRICS.md`,
   the 2026-11-16 discussion) is saved for later work.
 - **Inputs are clean digital PDFs.** Scans are out of scope, mainly because of handwriting. Resilience to tilt and
@@ -24,8 +26,18 @@ line and its date. The reason and Andrew's words are kept where they exist. DRAF
 - **Where the page and the widget metadata disagree, the page wins** (a YES / NO text box is a yes / no pair).
 - **A checkbox or radio button is its printed box or circle**, not the publisher's widget inside or around it
   (2026-11-22: the k-fold's misses showed both; `runs/sweeps/checkbox_snap_2026-11-22`).
-- **Dollars and cents are one field** (Andrew, 2026-11-22: "it makes the most sense to just say they will be one
-  field"). Dates and SSNs printed in parts stay parts, joined by text grouping (split values).
+- **A comb is its printed boxes, one field a box, the boxes one text group** (Andrew, 2026-11-24: every system draws
+  combs differently and the line between a comb and a standalone field is unclear, "so the most parsimonious
+  solution is to just try to construct logical groups as part of the FFD process"). Dollars | cents are a comb of
+  two (this replaces "dollars and cents are one field" of 2026-11-22). Pre-filled boxes count as boxes. A field
+  divided at its labels on the review page is left as cut. A group's kind comes from the taxonomy
+  (`petey_dataset/split_types.py`: date, phone, ID, currency, postal code, state, unit, quantity, text, time;
+  unclear is ID). Dates and SSNs printed in parts stay parts, joined the same way. Neighbouring chunks of one value
+  that were never grouped (ZIP+4) stay as they are: linking them by rule made things worse.
+- **A date written into a sentence is not a group** (Andrew, 2026-11-24: "anywhere where the date is expressed in
+  text", the notary "this ___ day of ___, 20___"): each blank is its own field.
+- **Grouping is text groups only** (2026-11-24): combs, dates / phones / IDs in boxes. Choice groups are kept in the
+  key and scored as information but are "a different type of logic" and stay out of grouping.
 - **A field in a table cell is the whole cell, its caption included** (Andrew, 2026-11-22: "a cell field should contain
   its caption. the field should be the entire cell"). Open: where that is ambiguous (several answers sharing one cell
   with no rule between them, a caption above the cell rather than in it).

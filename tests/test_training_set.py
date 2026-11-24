@@ -38,7 +38,7 @@ def test_three_classes_in_coco():
 
 def test_predicted_class_numbers_start_at_zero():
     # rfdetr numbers classes from 0 (2026-11-14: mapping 1-3 mislabelled every three-class prediction)
-    assert 'KIND = {0: "text", 1: "choice", 2: "printed"}' in (T / "remote" / "predict.py").read_text()
+    assert 'KIND = {0: "text", 1: "choice", 2: "printed", 3: "group"}' in (T / "remote" / "predict.py").read_text()
 
 
 def test_merge_maps_kinds_to_three_classes():

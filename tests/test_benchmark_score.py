@@ -399,3 +399,20 @@ def test_default_key_is_the_datasets():
     (2026-11-05: the move into the package left it pointing at petey_dataset/runs/benchmark/key)."""
     import petey_dataset as D
     assert S.KEY == D.KEY and (S.KEY / "index.json").exists()
+
+
+def test_text_groups_scored_apart_from_choice_groups():
+    """2026-11-24: a comb's boxes grouped right score as one text group; grouped wrong they still count as boxes found."""
+    from petey_dataset.benchmark.score import score_page, report
+    key = {"fields": [{"id": "a", "rect": [0, 0, 10, 10], "kind": "text"}, {"id": "b", "rect": [12, 0, 22, 10], "kind": "text"},
+                      {"id": "c", "rect": [24, 0, 34, 10], "kind": "text"}, {"id": "x", "rect": [0, 50, 10, 60], "kind": "choice"},
+                      {"id": "y", "rect": [12, 50, 22, 60], "kind": "choice"}],
+           "groups": [["a", "b", "c"], ["x", "y"]]}
+    right = {"fields": [dict(f) for f in key["fields"]], "groups": [["a", "b", "c"]]}
+    c = score_page(key, right)
+    assert c["txt_key_groups"] == 1 and c["txt_key_boxes"] == 3 and c["txt_exact_hit"] == 1
+    assert c["txt_b3_r_sum"] == 3 and c["txt_b3_p_sum"] == 3 and c["found_hit"] == 3           # the comb, x and y
+    loose = {"fields": [dict(f) for f in key["fields"]], "groups": []}
+    c = score_page(key, loose)
+    assert c["txt_exact_hit"] == 0 and c["txt_b3_r_sum"] == 1 and c["found_hit"] == 2 and c["box_hit"] == 5
+    assert any(l.strip().startswith("grouped (text)") for l in report(c))

@@ -9,27 +9,44 @@
 #     nohup ~/train_build.sh <seed> [arm=ours] [build=/data/build] [classes=1] > /data/out/train_build_<arm>_s<seed>.nohup 2>&1 < /dev/null &
 #
 # classes 3: the three-class detector (text / choice / printed; the build made with --classes 3), named <arm>3c.
+# classes 4 (2026-11-24): plus the text group outline class, named <arm>4c.
+#
+# Settings by environment (2026-11-24, PLAN_NEXT_TRAIN_2026-11-23 "train_build.sh takes the damage setting, the
+# number of passes and the cap"): AUG (none | speckle_noise | ...), EPOCHS (15), NQ (300: the box cap), SCORE (0;
+# 1 = keep and stop by our val score, train.py --score-val, the prediction then from checkpoint_best_ours.pth),
+# TAG (a suffix on the run's name), NOSTOP (1 = leave the box running).
+#
+#     AUG=speckle_noise EPOCHS=30 NQ=500 SCORE=1 nohup ~/train_build.sh 1 ours /data/ds/runs/builds/<commit> 4 > ... &
 set -u
 s=$1; arm=${2:-ours}; build=${3:-/data/build}; classes=${4:-1}
+AUG=${AUG:-none}; EPOCHS=${EPOCHS:-15}; NQ=${NQ:-300}; SCORE=${SCORE:-0}; TAG=${TAG:-}; NOSTOP=${NOSTOP:-0}
 . ~/venv/bin/activate
 cd ~
 LOG=/data/out/train_build.log
 mkdir -p /data/out
 commit=$(basename $build); [ -f $build/COMMIT ] && commit=$(cat $build/COMMIT)
-c3=; [ $classes = 3 ] && c3=3c
+c3=; [ $classes = 3 ] && c3=3c; [ $classes = 4 ] && c3=4c
 tag=${arm}${c3}_s$s; [ $arm = ours ] && [ -z "$c3" ] && tag=s$s   # the 11-23 manual-only run's names kept
-echo "start $arm$c3 seed $s $(date -u +%FT%H:%M) build $commit" >> $LOG
-python ~/train.py --arm $arm --data $build --out /data/out_build_$tag --resolution 1120 --batch 2 --grad-accum 8 \
-  --workers 2 --aug-backend kornia --weights rf-detr-medium.pth --epochs 15 --aug none --seed $s --classes $classes \
-  > /data/out/train_build_$tag.log 2>&1
-echo "train-done $arm$c3 seed $s $(date -u +%FT%H:%M)" >> $LOG
+tag=$tag$TAG
+echo "start $arm$c3 seed $s $(date -u +%FT%H:%M) build $commit aug $AUG epochs $EPOCHS nq $NQ score $SCORE" >> $LOG
 python - <<PY
 import json
 man = json.load(open("$build/key_pages/manifest.json"))
 json.dump([m["pid"] for m in man if m["side"] in ("val", "test")], open("/data/out/build_valtest_pids.json", "w"))
+json.dump([m["pid"] for m in man if m["side"] == "val"], open("/data/out/build_val_pids.json", "w"))
 PY
-python ~/predict.py --checkpoint /data/out_build_$tag/$arm/checkpoint_best_total.pth --name rfdetr_build_$tag \
+score_args=
+[ "$SCORE" = 1 ] && score_args="--score-val $build --val-pids /data/out/build_val_pids.json"
+python ~/train.py --arm $arm --data $build --out /data/out_build_$tag --resolution 1120 --batch 2 --grad-accum 8 \
+  --workers 2 --aug-backend kornia --weights rf-detr-medium.pth --epochs $EPOCHS --aug $AUG --seed $s --classes $classes \
+  --num-queries $NQ $score_args > /data/out/train_build_$tag.log 2>&1
+echo "train-done $arm$c3 seed $s $(date -u +%FT%H:%M)" >> $LOG
+ck=/data/out_build_$tag/$arm/checkpoint_best_total.pth
+[ "$SCORE" = 1 ] && [ -f /data/out_build_$tag/$arm/checkpoint_best_ours.pth ] && ck=/data/out_build_$tag/$arm/checkpoint_best_ours.pth
+echo "predicting from $ck" >> $LOG
+python ~/predict.py --checkpoint $ck --name rfdetr_build_$tag \
   --data $build --out /data/out --resolution 1120 --pids /data/out/build_valtest_pids.json --classes $classes \
-  > /data/out/predict_build_$tag.log 2>&1
+  --num-select $NQ > /data/out/predict_build_$tag.log 2>&1
 echo "predict-done $arm$c3 seed $s $(date -u +%FT%H:%M)" >> $LOG
+[ "$NOSTOP" = 1 ] && exit 0
 sleep 1800; sudo shutdown -h now
