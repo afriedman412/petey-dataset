@@ -24,6 +24,13 @@ TYPES: dict[str, dict] = {
     "id_number": {"parts": (), "counts": True},           # 1 / 2 / 3 ... (SSN, EIN, routing, account numbers)
     "money": {"parts": ("dollars", "cents"), "counts": False},
     "name": {"parts": ("first", "middle", "last", "suffix"), "counts": False},
+    # the kinds of a comb's group (2026-11-24, Andrew: combs split into their cells and grouped; Jev picks the kind,
+    # "currency" stored as money; cells, not named parts)
+    "postal_code": {"parts": (), "counts": False},
+    "state": {"parts": (), "counts": False},
+    "unit": {"parts": (), "counts": False},           # apartment, suite, unit or flat number
+    "quantity": {"parts": (), "counts": False},       # a count, measurement or percentage, not money
+    "text": {"parts": (), "counts": False},           # words written one character a box
     "other": {"parts": (), "counts": False},
 }
 

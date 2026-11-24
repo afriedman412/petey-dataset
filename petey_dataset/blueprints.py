@@ -168,6 +168,43 @@ def _warm_one(p: str) -> None:
     load(Path(p))
 
 
+# Pruning (Andrew, 2026-11-24: "make some rules for regular pruning"): a copy is kept by its file's path and
+# overwritten when the file changes, so what builds up is copies of paths that are gone (saved or discarded working
+# copies, the section folders before the one-folder move, scratch copies): 18,434 copies, 734 MB on 2026-11-24.
+# Two rules: a working copy's copy goes when the copy is saved or discarded (`drop_parsed`, from draft.py), and the
+# review server's start keeps only the copies of the files it serves (`prune_parsed`).
+TMP_AGE = 3600        # s: a half-written copy older than this was left by a process that stopped
+
+
+def drop_parsed(p: Path) -> None:
+    """Forget one file's parsed copy (its file is going away)."""
+    cp = _parsed_path(Path(p))
+    if cp is not None:
+        try:
+            cp.unlink()
+        except OSError:
+            pass
+
+
+def prune_parsed(keep, folder: Optional[Path] = None) -> int:
+    """Delete every parsed copy but those of the files in `keep`, and half-written ones older than TMP_AGE; how many.
+    A copy deleted wrongly costs one parse the next time its file is read."""
+    import time
+    folder = folder or PARSED
+    if not folder.exists():
+        return 0
+    names = {cp.name for cp in (_parsed_path(Path(p)) for p in keep) if cp is not None}
+    now, n = time.time(), 0
+    for f in folder.iterdir():
+        try:
+            if (f.suffix == ".pickle" and f.name not in names) or (f.suffix == ".tmp" and now - f.stat().st_mtime > TMP_AGE):
+                f.unlink()
+                n += 1
+        except OSError:
+            pass
+    return n
+
+
 def stale(p: Path) -> bool:
     cp = _parsed_path(p)
     if cp is None or not cp.exists():
