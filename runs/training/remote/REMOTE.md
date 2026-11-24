@@ -44,3 +44,46 @@ RF-DETR's early stopping (patience 5) watches mAP, not the F1 we report: the thr
 a mAP best at pass 16 while val F1 was still level (2026-11-14). `checkpoint_best_total.pth` is the mAP best.
 
 Nothing here is started without Andrew: paid compute.
+
+## Training from a dataset build (2026-11-23)
+
+The data comes from a dataset build of one commit (`scripts/build_dataset.py`, petey/docs/PLAN_DATASET_BUILD_2026-11-22.md),
+not from the hand-made v1 / v2 exports. The box builds it itself: `petey-train` has the instance role
+`petey-train-pdfs-read` (read and list on the PDF bucket only), so it pulls the PDFs straight from S3.
+
+Once a box (repeat for a fresh one; `petey-train` has both already):
+
+    rsync -a .git/ <box>:/data/ds/.git/ && ssh <box> 'cd /data/ds && rm -f .git/index && git reset -q --hard <commit>'
+    ssh <box> 'python3.12 -m venv ~/venv_build && ~/venv_build/bin/pip install pyyaml pymupdf==1.28.2 numpy scipy \
+        pillow==12.3.0 pot boto3 opencv-python-headless==5.0.0.93'
+
+A run (the bulk + manual one; `bulk_chain.sh` syncs the PDFs, builds with `--bulk`, trains the `both` arm, predicts
+val + test and stops the box; a failed step stops it too, and `/data/out/bulk_chain.log` says which):
+
+    scp bulk_chain.sh train_build.sh <box>:~ && ssh <box> 'nohup ~/bulk_chain.sh <commit> > /data/out/bulk_chain.nohup 2>&1 < /dev/null &'
+
+A manual-only run on a build already on the box: `~/train_build.sh <seed> ours <build folder>`. Predictions land in
+`/data/out/predictions/rfdetr_build_<arm>_s<seed>_all` (the manual-only run of 11-23: `rfdetr_build_s<seed>_all`);
+bring them home into `runs/benchmark/predictions/` and score with `runs/training/build_eval.py --names ...`.
+
+The box gets a new public IP each time it starts: look it up (`aws ec2 describe-instances`) and add the SSH rule for
+this Mac's address. To stop a run, kill its processes by id: `pkill -f` on a script's name also matches the ssh
+command that carries it.
+
+## Resolution test, manual only (2026-11-23)
+
+Andrew: "a manual-only experiment to evaluate training at an even higher resolution than we are currently using".
+The 11-23 manual-only recipe on build f3b20fb1 at 1344 and 1568 px against the two 1120 px seeds (89.1 / 88.8 on the
+by-side test); only the resolution changes (batch 2 x 8 still fits the L4: 1120 used about 7 GB). The pages are 144 dpi
+(1224 x 1584 for letter), so 1568 is about their full height; past that needs a build rendered at a higher dpi. Box
+`petey-res` (g6.xlarge, launched for it). Its data comes from the box that has it, not from the Mac (the security
+group lets its members reach each other): petey-train's /data/build (f3b20fb1) rsynced to /data/f3b20fb1 over the private
+IP, then checked against the home build by checksum. setup.sh's pip pulls a newer torch: pin it to petey-train's.
+
+    scp setup.sh train.py predict.py res_chain.sh <box>:~ && ssh <box> 'bash ~/setup.sh && ~/venv/bin/pip install -q \
+        torch==2.7.0 torchvision==0.22.0 rfdetr==1.12.0 kornia==0.9.0 transformers==5.22.2'
+    ssh -A petey-train 'rsync -a /data/build/ ubuntu@<box private ip>:/data/f3b20fb1/'
+    ssh <box> 'nohup ~/res_chain.sh /data/f3b20fb1 "1344 1" "1568 1" "1344 2" "1568 2" > /data/out/res_chain.nohup 2>&1 < /dev/null &'
+    runs/training/res_watch.sh <ip> "1344 1" "1568 1" "1344 2" "1568 2"     # at home: pulls and scores each -> res_results.txt
+
+Predictions: `rfdetr_build_r<res>_s<seed>_all`; checkpoints `remote_out/res_f3b20fb1/r<res>_s<seed>/`.

@@ -71,6 +71,16 @@ def test_train_aug_settings_never_flip():
     assert train.AUG["light"]["Rotate"]["limit"] < train.AUG["medium"]["Rotate"]["limit"]
 
 
+def test_the_next_train_damage_is_speckle_and_noise_without_tilt():
+    # Andrew, 2026-11-23: the pilots' pick for the next full train: medium's noise and speckle, no tilt, no flip
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("train", ROOT / "runs" / "training" / "remote" / "train.py")
+    train = importlib.util.module_from_spec(spec); spec.loader.exec_module(train)
+    cfg = train.AUG["speckle_noise"]
+    assert set(cfg) == {"GaussNoise", "SaltAndPepper"}
+    assert cfg["GaussNoise"] == train.AUG["medium"]["GaussNoise"] and cfg["SaltAndPepper"] == train.AUG["medium"]["SaltAndPepper"]
+
+
 def test_ignored_forms_stay_out_of_training():
     # Andrew, 2026-11-21: "ignored is ignored, stays out of everything"; a scraped form ignored under one section prefix
     # drops its rows under another

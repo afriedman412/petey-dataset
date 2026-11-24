@@ -22,6 +22,13 @@ line and its date. The reason and Andrew's words are kept where they exist. DRAF
   "print name" box is text, and so is a middle initial or a name's initials (2026-11-21).
 - **A blueprint is built from the blank form**, never from a filled copy (2026-11-16).
 - **Where the page and the widget metadata disagree, the page wins** (a YES / NO text box is a yes / no pair).
+- **A checkbox or radio button is its printed box or circle**, not the publisher's widget inside or around it
+  (2026-11-22: the k-fold's misses showed both; `runs/sweeps/checkbox_snap_2026-11-22`).
+- **Dollars and cents are one field** (Andrew, 2026-11-22: "it makes the most sense to just say they will be one
+  field"). Dates and SSNs printed in parts stay parts, joined by text grouping (split values).
+- **A field in a table cell is the whole cell, its caption included** (Andrew, 2026-11-22: "a cell field should contain
+  its caption. the field should be the entire cell"). Open: where that is ambiguous (several answers sharing one cell
+  with no rule between them, a caption above the cell rather than in it).
 
 ## Manual and bulk forms
 

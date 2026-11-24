@@ -25,6 +25,10 @@ AUG = {
               "SaltAndPepper": {"amount": (0.002, 0.005), "p": 0.25}},
     "medium": {"Rotate": {"limit": 1.0, "p": 0.33}, "GaussNoise": {"std_range": (0.08, 0.08), "p": 0.33},
                "SaltAndPepper": {"amount": (0.004, 0.01), "p": 0.33}},
+    # the pilots' pick (2026-11-21 results: speckle +3 to +7 on damaged val pages at no clean cost, tilt -3 to -4):
+    # medium's noise and speckle, no tilt, no flip; the next full train's setting (Andrew, 2026-11-23)
+    "speckle_noise": {"GaussNoise": {"std_range": (0.08, 0.08), "p": 0.33},
+                      "SaltAndPepper": {"amount": (0.004, 0.01), "p": 0.33}},
 }
 
 
