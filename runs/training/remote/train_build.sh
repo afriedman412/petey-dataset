@@ -14,12 +14,12 @@
 # Settings by environment (2026-11-24, PLAN_NEXT_TRAIN_2026-11-23 "train_build.sh takes the damage setting, the
 # number of passes and the cap"): AUG (none | speckle_noise | ...), EPOCHS (15), NQ (300: the box cap), SCORE (0;
 # 1 = keep and stop by our val score, train.py --score-val, the prediction then from checkpoint_best_ours.pth),
-# TAG (a suffix on the run's name), NOSTOP (1 = leave the box running).
+# TAG (a suffix on the run's name), NOSTOP (1 = leave the box running), RESUME (a last.ckpt to carry on from).
 #
 #     AUG=speckle_noise EPOCHS=30 NQ=500 SCORE=1 nohup ~/train_build.sh 1 ours /data/ds/runs/builds/<commit> 4 > ... &
 set -u
 s=$1; arm=${2:-ours}; build=${3:-/data/build}; classes=${4:-1}
-AUG=${AUG:-none}; EPOCHS=${EPOCHS:-15}; NQ=${NQ:-300}; SCORE=${SCORE:-0}; TAG=${TAG:-}; NOSTOP=${NOSTOP:-0}
+AUG=${AUG:-none}; EPOCHS=${EPOCHS:-15}; NQ=${NQ:-300}; SCORE=${SCORE:-0}; TAG=${TAG:-}; NOSTOP=${NOSTOP:-0}; WORKERS=${WORKERS:-2}; RESUME=${RESUME:-}
 . ~/venv/bin/activate
 cd ~
 LOG=/data/out/train_build.log
@@ -37,8 +37,9 @@ json.dump([m["pid"] for m in man if m["side"] == "val"], open("/data/out/build_v
 PY
 score_args=
 [ "$SCORE" = 1 ] && score_args="--score-val $build --val-pids /data/out/build_val_pids.json"
+[ -n "$RESUME" ] && score_args="$score_args --resume $RESUME"      # RESUME=<last.ckpt>: carry a stopped run on to EPOCHS in total
 python ~/train.py --arm $arm --data $build --out /data/out_build_$tag --resolution 1120 --batch 2 --grad-accum 8 \
-  --workers 2 --aug-backend kornia --weights rf-detr-medium.pth --epochs $EPOCHS --aug $AUG --seed $s --classes $classes \
+  --workers $WORKERS --aug-backend kornia --weights rf-detr-medium.pth --epochs $EPOCHS --aug $AUG --seed $s --classes $classes \
   --num-queries $NQ $score_args > /data/out/train_build_$tag.log 2>&1
 echo "train-done $arm$c3 seed $s $(date -u +%FT%H:%M)" >> $LOG
 ck=/data/out_build_$tag/$arm/checkpoint_best_total.pth

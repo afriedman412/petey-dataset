@@ -105,7 +105,7 @@ def our_score(a, out: Path):
     class OurScore(pl.Callback):
         def __init__(self):
             self.best, self.best_file, self.since, self.pending = -1.0, None, 0, None
-            self.log = out / "ours_scores.jsonl"
+            self.log_path = out / "ours_scores.jsonl"     # not `log`: Lightning callbacks have a log method
 
         @staticmethod
         def _ema(trainer, pl_module):
@@ -148,7 +148,7 @@ def our_score(a, out: Path):
                     self.since += 1
             if ck != self.best_file:
                 ck.unlink(missing_ok=True)
-            with self.log.open("a") as fh:
+            with self.log_path.open("a") as fh:
                 fh.write(json.dumps(rec) + "\n")
             print(f"[ours] {rec}", flush=True)
             if self.since >= a.score_patience and trainer is not None:
