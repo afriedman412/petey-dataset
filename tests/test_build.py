@@ -1,6 +1,7 @@
 """The dataset build (petey_dataset.build, scripts/build_dataset.py, 2026-11-22): a build of HEAD refuses on
-uncommitted inputs and names them; a page renders to the same bytes twice; folds put the test side in fold 0 and
-never split a group; the empty pages kept for training depend on the page id alone; the key comparison."""
+uncommitted inputs and names them; a page renders to the same bytes twice; folds put the test side in fold 0,
+never split a group and are balanced on every STRATIFY target (2026-11-25), a group too big for the band named;
+the empty pages kept for training depend on the page id alone; the key comparison."""
 import json
 import subprocess
 import sys
@@ -44,7 +45,7 @@ def test_a_page_renders_to_the_same_bytes_twice(tmp_path):
     doc.save(page)
     a = B.render(("x__p1", str(page), str(tmp_path / "a.jpg")))
     b = B.render(("x__p1", str(page), str(tmp_path / "b.jpg")))
-    assert a[2] is None and a[1] == b[1] and a[1]["px"] == [round(a[1]["pt"][0] * 2), round(a[1]["pt"][1] * 2)]
+    assert a[3] is None and a[2] == 3 and a[1] == b[1] and a[1]["px"] == [round(a[1]["pt"][0] * 2), round(a[1]["pt"][1] * 2)]
     assert B.file_sha(tmp_path / "a.jpg") == B.file_sha(tmp_path / "b.jpg")
 
 
@@ -62,23 +63,70 @@ def test_groups_join_split_groups_and_publishers():
     assert g["a"] == g["b"] == g["c"] and len({g["a"], g["d"], g["e"]}) == 3
 
 
+def _forms(n=420, seed=0):
+    """Synthetic forms in groups of three: a seventh on the test side; comb cells on one form in five, heavy."""
+    import random
+    rng = random.Random(seed)
+    side_of = {f"f{i}": ("test" if i % 7 == 0 else "val" if i % 7 == 1 else "train") for i in range(n)}
+    group_of = {f: f"g{int(f[1:]) // 3}" for f in side_of}
+    measures = {}
+    for f in side_of:
+        boxes = rng.randint(10, 80)
+        comb = rng.randint(20, 60) if rng.random() < 0.2 else 0
+        measures[f] = {"boxes": boxes + comb, "comb_cells": comb, "text_groups": comb // 8, "printed": rng.randint(0, 3),
+                       "open": rng.randint(0, boxes // 2), "choice": rng.randint(0, boxes // 3), "pages": rng.randint(1, 3)}
+    return side_of, group_of, measures
+
+
 def test_folds_test_side_is_fold_0_and_groups_stay_whole():
-    side_of = {f"f{i}": ("test" if i % 7 == 0 else "val" if i % 7 == 1 else "train") for i in range(140)}
-    group_of = {f: f"g{int(f[1:]) // 3}" for f in side_of}            # groups of three
-    weight = {f: 10 + int(f[1:]) % 13 for f in side_of}
-    fold = B.make_folds(side_of, group_of, weight, k=7, seed=3)
+    side_of, group_of, measures = _forms()
+    fold = B.make_folds(side_of, group_of, measures, k=7, seed=3)
     assert {f for f, k in fold.items() if k == 0} == {f for f, s in side_of.items() if s == "test"}
-    assert set(fold.values()) == set(range(7))
+    assert set(fold.values()) == set(range(7)) and set(fold) == set(side_of)
     for g in set(group_of.values()):
         rest = {fold[f] for f in side_of if group_of[f] == g and side_of[f] != "test"}
         assert len(rest) <= 1
-    assert fold == B.make_folds(side_of, group_of, weight, k=7, seed=3)
-    loads = [sum(weight[f] for f, k in fold.items() if k == i) for i in range(1, 7)]
-    assert max(loads) - min(loads) <= 30
+    assert fold == B.make_folds(side_of, group_of, measures, k=7, seed=3)
+    assert fold != B.make_folds(side_of, group_of, measures, k=7, seed=4)
     v = B.fold_valid(sorted(side_of), group_of, 3, 1)
     assert v and v == B.fold_valid(sorted(side_of), group_of, 3, 1)
     for g in set(group_of.values()):                                  # a group is all valid or none
         assert len({f in v for f in side_of if group_of[f] == g}) == 1
+
+
+def test_folds_balanced_on_every_target():
+    side_of, group_of, measures = _forms()
+    fold = B.make_folds(side_of, group_of, measures, k=7, seed=3)
+    check = B.fold_check(fold, measures, group_of, k=7)
+    assert set(check) == set(range(1, 7)) and set(check[1]) == set(B.STRATIFY)
+    assert all(x["ok"] for ts in check.values() for x in ts.values()), check
+    # balancing on boxes alone leaves the comb cells far worse
+    only = B.make_folds(side_of, group_of, measures, k=7, seed=3, targets=("boxes",))
+    off = lambda fo: max(abs(x["comb_cells"]["off"]) for x in B.fold_check(fo, measures, group_of, k=7).values())  # noqa: E731
+    assert off(fold) < off(only)
+
+
+def test_fold_check_names_a_group_too_big_for_the_band():
+    side_of, group_of, measures = _forms()
+    for f in ("f2", "f3", "f4"):                                     # one group holds most of the comb cells
+        measures[f] = dict(measures[f], comb_cells=3000, boxes=3000)
+    fold = B.make_folds(side_of, group_of, measures, k=7, seed=3)
+    check = B.fold_check(fold, measures, group_of, k=7)
+    bad = [(i, x) for i, ts in check.items() for t, x in ts.items() if t == "comb_cells" and not x["ok"]]
+    assert bad and any(x["group"] == group_of["f2"] for _, x in bad)
+    assert any("never split" in line for line in B.composition_table(B.composition(fold, measures, k=7), check))
+
+
+def test_form_measures():
+    rows = [{"pid": "a__p1", "form": "a", "boxes": [[[0, 0, 1, 1], "text"]] * 4 + [[[0, 0, 1, 1], "choice"],
+                                                                             [[0, 0, 1, 1], "printed"]],
+             "groups": [[0, 1, 2]]},
+            {"pid": "a__p2", "form": "a", "boxes": [], "groups": []},
+            {"pid": "b__p1", "form": "b", "boxes": [[[0, 0, 1, 1], "signature"]], "groups": []}]
+    m = B.form_measures(rows, {"a__p1": 2}, {"a__p1": 50, "a__p2": 900, "b__p1": 7})
+    assert m["a"] == {"boxes": 6, "comb_cells": 3, "text_groups": 1, "printed": 1, "choice": 1, "open": 2, "pages": 1,
+                      "words": 50}
+    assert m["b"]["printed"] == 1 and m["b"]["pages"] == 1 and m["b"]["words"] == 7
 
 
 def test_compare_key(tmp_path):

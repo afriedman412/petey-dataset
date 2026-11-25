@@ -18,8 +18,11 @@ only the checksum-listed blanks (registry/pdfs/source_pdfs.json), and runs `run`
     coco/fold<k>/, folds.json, kfold_pids/
                                the manual-only k-fold (Andrew, 2026-11-22): k = 7, fold 0 IS the test side (trained
                                on the train side, valid = the val side); folds 1-6 split the other forms, groups kept
-                               whole (split group and publisher), balanced by box count; each trains on every other
-                               fold less a tenth of their groups (its valid)
+                               whole (split group and publisher), stratified (2026-11-25,
+                               petey/docs/PLAN_FOLD_STRATIFICATION_2026-11-25.md): balanced at once on boxes, comb
+                               cells, text groups, printed, open lines, choice fields and pages with boxes, each fold's composition
+                               and a check against STRATIFY's bands in folds.json; each trains on every other fold less
+                               a tenth of their groups (its valid)
     manifest.json              the commit, the inputs per form (blueprint, verdicts, blank), the shared inputs, the
                                code, tool versions, settings, and a checksum of every image and label row
 
@@ -49,6 +52,10 @@ NEG_KEEP = 4
 FOLDS = 7
 FOLD_SEED = 7
 VALID_SHARE = 10                             # a fold's valid: 1 in VALID_SHARE of its training groups
+# what folds 1-6 are balanced on, each with the band its fold total should sit in around the folds' mean (2026-11-25,
+# petey/docs/PLAN_FOLD_STRATIFICATION_2026-11-25.md); measures come from the labels and the page alone, never a model
+STRATIFY = {"boxes": 0.10, "comb_cells": 0.10, "text_groups": 0.20, "printed": 0.20, "open": 0.20, "choice": 0.10,
+            "pages": 0.10}
 CLASSES = {1: {"text": 1, "choice": 1, "checkbox": 1, "radio": 1, "printed": 1, "signature": 1},
            3: {"text": 1, "choice": 2, "checkbox": 2, "radio": 2, "printed": 3, "signature": 3},
            # 4 (2026-11-24, petey/docs/PLAN_GROUPING_2026-11-24.md step 5): the three classes and a text group's
@@ -105,8 +112,8 @@ def row_sha(row: dict) -> str:
     return hashlib.sha256(json.dumps(row, sort_keys=True).encode()).hexdigest()
 
 
-def render(job: tuple[str, str]) -> tuple[str, Optional[dict], Optional[str]]:
-    """(page id, flat page PDF, JPEG to write) -> (page id, {pt, px, origin}, error)."""
+def render(job: tuple[str, str]) -> tuple[str, Optional[dict], int, Optional[str]]:
+    """(page id, flat page PDF, JPEG to write) -> (page id, {pt, px, origin}, words in the text layer, error)."""
     pid, pdf, dst = job
     try:
         import pymupdf
@@ -116,9 +123,9 @@ def render(job: tuple[str, str]) -> tuple[str, Optional[dict], Optional[str]]:
             pix = page.get_pixmap(matrix=pymupdf.Matrix(SCALE, SCALE), colorspace=pymupdf.csRGB, alpha=False)
             Path(dst).write_bytes(pix.tobytes("jpeg", jpg_quality=JPEG_Q))
             return pid, {"pt": [round(page.rect.width, 2), round(page.rect.height, 2)], "px": [pix.width, pix.height],
-                         "origin": [round(page.rect.x0, 2), round(page.rect.y0, 2)]}, None
+                         "origin": [round(page.rect.x0, 2), round(page.rect.y0, 2)]}, len(page.get_text("words")), None
     except Exception as e:  # noqa
-        return pid, None, f"{type(e).__name__}: {e}"
+        return pid, None, 0, f"{type(e).__name__}: {e}"
 
 
 def tool_versions() -> dict:
@@ -181,25 +188,127 @@ def groups(forms: Iterable[str], split: dict[str, dict], about: dict[str, dict])
     return {f: find(f) for f in forms}
 
 
-def make_folds(side_of: dict[str, str], group_of: dict[str, str], weight: dict[str, int], k: int = FOLDS,
-               seed: int = FOLD_SEED) -> dict[str, int]:
-    """{form: fold}: fold 0 = the test side; the other forms' groups into folds 1..k-1, heaviest first into the
-    lightest fold (ties at random by seed). A group with forms on the test side and elsewhere keeps its test forms
-    in fold 0 (the split decides the test side; only the rest are grouped)."""
+def form_measures(rows: list[dict], open_of: dict[str, int], words: dict[str, int]) -> dict[str, collections.Counter]:
+    """{form: Counter}: boxes, comb cells (boxes in text groups), text groups, printed, choice, open lines (the key's
+    `open` text fields, `open_of` by page id), pages with boxes and the words on them (`words` by page id)."""
+    m = collections.defaultdict(collections.Counter)
+    for r in rows:
+        c, bx = m[r["form"]], r["boxes"]
+        c["boxes"] += len(bx)
+        c["comb_cells"] += sum(len(g) for g in r.get("groups") or [])
+        c["text_groups"] += len(r.get("groups") or [])
+        c["printed"] += sum(k in ("printed", "signature") for _, k in bx)
+        c["choice"] += sum(k in ("choice", "checkbox", "radio") for _, k in bx)
+        c["open"] += open_of.get(r["pid"], 0)
+        if bx:
+            c["pages"] += 1
+            c["words"] += words.get(r["pid"], 0)
+    return m
+
+
+def make_folds(side_of: dict[str, str], group_of: dict[str, str], measures: dict[str, dict], k: int = FOLDS,
+               seed: int = FOLD_SEED, targets: Iterable[str] = tuple(STRATIFY)) -> dict[str, int]:
+    """{form: fold}: fold 0 = the test side; the other forms' groups into folds 1..k-1, balanced on every target at
+    once: the cost is the sum over folds and targets of the squared relative distance from the folds' mean; groups go
+    heaviest first (by their summed share of each target) to the fold that adds least cost, ties at random by seed,
+    then groups are moved and swapped between folds while that lowers the cost. A group with forms on the test side
+    and elsewhere keeps its test forms in fold 0 (the split decides the test side; only the rest are grouped)."""
     rng = random.Random(seed)
     fold = {f: 0 for f, s in side_of.items() if s == "test"}
     rest = collections.defaultdict(list)
     for f, s in side_of.items():
         if s != "test":
             rest[group_of.get(f, f)].append(f)
-    w = {g: sum(weight.get(f, 0) for f in fs) for g, fs in rest.items()}
-    load = [0] * (k - 1)
-    for g in sorted(rest, key=lambda g: (-w[g], g)):
-        i = min(range(k - 1), key=lambda j: (load[j], rng.random()))
-        load[i] += w[g]
+    gs, n = sorted(rest), k - 1
+    vec = {g: [sum((measures.get(f) or {}).get(t, 0) for f in rest[g]) for t in targets] for g in gs}
+    mean = [sum(vec[g][j] for g in gs) / n for j in range(len(targets))]
+    use = [j for j, m in enumerate(mean) if m > 0]
+
+    def cost(load):
+        return sum(((load[j] - mean[j]) / mean[j]) ** 2 for j in use)
+
+    def plus(load, v, sign=1):
+        return [a + sign * b for a, b in zip(load, v)]
+
+    load, at = [[0] * len(targets) for _ in range(n)], {}
+    for g in sorted(gs, key=lambda g: (-sum(vec[g][j] / mean[j] for j in use), rng.random())):
+        i = min(range(n), key=lambda i: (cost(plus(load[i], vec[g])) - cost(load[i]), rng.random()))
+        load[i], at[g] = plus(load[i], vec[g]), i
+    now = [cost(x) for x in load]
+
+    def better(a, b, d):
+        """Moving `d` from fold a to fold b lowers the cost: do it."""
+        la, lb = plus(load[a], d, -1), plus(load[b], d)
+        ca, cb = cost(la), cost(lb)
+        if ca + cb < now[a] + now[b] - 1e-12:
+            load[a], load[b], now[a], now[b] = la, lb, ca, cb
+            return True
+        return False
+
+    for _ in range(50):
+        moved = False
+        for g in gs:                                                   # moves
+            for b in range(n):
+                if b != at[g] and better(at[g], b, vec[g]):
+                    at[g], moved = b, True
+        for x, g in enumerate(gs):                                     # swaps
+            for h in gs[x + 1:]:
+                a, b = at[g], at[h]
+                if a != b and better(a, b, [p - q for p, q in zip(vec[g], vec[h])]):
+                    at[g], at[h], moved = b, a, True
+        if not moved:
+            break
+    for g in gs:
         for f in rest[g]:
-            fold[f] = i + 1
+            fold[f] = at[g] + 1
     return fold
+
+
+def composition(fold_of: dict[str, int], measures: dict[str, dict], k: int = FOLDS) -> dict[int, dict]:
+    """{fold: every measure summed over its forms, with the forms count}."""
+    out = {i: collections.Counter() for i in range(k)}
+    for f, i in fold_of.items():
+        out[i].update(measures.get(f) or {})
+        out[i]["forms"] += 1
+    return {i: dict(c) for i, c in out.items()}
+
+
+def fold_check(fold_of: dict[str, int], measures: dict[str, dict], group_of: dict[str, str],
+               bands: dict[str, float] = STRATIFY, k: int = FOLDS) -> dict[int, dict]:
+    """Folds 1..k-1 against the bands: {fold: {target: {n, off (relative to the folds' mean), ok, group}}}. `group`
+    names a group of the fold that holds more than mean x (1 + band) by itself, when there is one: groups are never
+    split, so that fold cannot sit in the band (the comb-heavy SSA forms, 2026-11-25)."""
+    comp = composition(fold_of, measures, k)
+    per_group = collections.defaultdict(collections.Counter)
+    for f, i in fold_of.items():
+        if i:
+            per_group[(i, group_of.get(f, f))].update(measures.get(f) or {})
+    out = {}
+    for t, band in bands.items():
+        mean = sum(comp[i].get(t, 0) for i in range(1, k)) / (k - 1)
+        for i in range(1, k):
+            v = comp[i].get(t, 0)
+            off = (v - mean) / mean if mean else 0.0
+            big = [g for (j, g), c in per_group.items() if j == i and c[t] > mean * (1 + band)]
+            out.setdefault(i, {})[t] = {"n": v, "off": round(off, 4), "ok": abs(off) <= band,
+                                        "group": max(big, key=lambda g: per_group[(i, g)][t]) if big else None}
+    return out
+
+
+def composition_table(comp: dict[int, dict], check: dict[int, dict]) -> list[str]:
+    """The folds' composition as printed lines, a flag on any target out of its band."""
+    lines = ["fold  forms  pages  boxes  comb cells (share)  text groups  printed  open  choice  boxes/page  words/page"]
+    for i, c in sorted(comp.items()):
+        g = lambda t: c.get(t, 0)                                      # noqa: E731
+        lines.append(f"{i:>4}  {g('forms'):>5}  {g('pages'):>5}  {g('boxes'):>5}  {g('comb_cells'):>6} ({g('comb_cells') / max(g('boxes'), 1):5.1%})"
+                     f"  {g('text_groups'):>11}  {g('printed'):>7}  {g('open'):>4}  {g('choice'):>6}"
+                     f"  {g('boxes') / max(g('pages'), 1):>10.1f}  {g('words') / max(g('pages'), 1):>10.1f}")
+    for i, ts in sorted(check.items()):
+        for t, x in ts.items():
+            if not x["ok"]:
+                lines.append(f"  fold {i}: {t} {x['off']:+.0%} from the folds' mean, outside +-{STRATIFY.get(t, 0):.0%}"
+                             + (f" (group {x['group']} alone is over the band; groups are never split)" if x["group"] else ""))
+    return lines
 
 
 def fold_valid(train_forms: list[str], group_of: dict[str, str], seed: int, k: int) -> set[str]:
@@ -331,13 +440,13 @@ def run(out: Path, *, classes: int = 1, fold_seed: int = FOLD_SEED, workers: int
             pages.append((side, e))
     jobs = [(e["page_id"], str(out / "key" / side / "pages" / f"{e['page_id']}.pdf"), str(images / f"{e['page_id']}.jpg"))
             for side, e in pages if (out / "key" / side / "pages" / f"{e['page_id']}.pdf").exists()]
-    geo, errors = {}, {}
+    geo, words, errors = {}, {}, {}
     with Pool(workers) as pool:
-        for i, (pid, g, err) in enumerate(pool.imap_unordered(render, jobs, chunksize=8), 1):
+        for i, (pid, g, nw, err) in enumerate(pool.imap_unordered(render, jobs, chunksize=8), 1):
             if err:
                 errors[pid] = err
             else:
-                geo[pid] = g
+                geo[pid], words[pid] = g, nw
             if i % 1000 == 0:
                 log(f"  {i} / {len(jobs)} pages")
 
@@ -382,10 +491,15 @@ def run(out: Path, *, classes: int = 1, fold_seed: int = FOLD_SEED, workers: int
 
     about = publisher_about(D.HAND_REVIEW / "form_about.json")
     group_of = groups(side_of, split, about)
-    weight = collections.Counter()
-    for r in rows:
-        weight[r["form"]] += len(r["boxes"])
-    fold_of = make_folds(side_of, group_of, weight, FOLDS, fold_seed)
+    open_of = {}
+    for side, e in pages:
+        k_ = json.loads((out / "key" / side / f"{e['page_id']}.json").read_text())
+        open_of[e["page_id"]] = sum(bool(f.get("open")) for f in k_["fields"])
+    measures = form_measures(rows, open_of, words)
+    fold_of = make_folds(side_of, group_of, measures, FOLDS, fold_seed)
+    comp, check = composition(fold_of, measures), fold_check(fold_of, measures, group_of)
+    for line in composition_table(comp, check):
+        log(line)
     by_form = collections.defaultdict(list)
     for r in rows:
         by_form[r["form"]].append(r)
@@ -411,7 +525,8 @@ def run(out: Path, *, classes: int = 1, fold_seed: int = FOLD_SEED, workers: int
         (kp_dir / f"fold{k}.json").write_text(json.dumps({"test": test_pids, "valid": valid_pids}))
         (kp_dir / f"fold{k}_predict.json").write_text(json.dumps(sorted(set(test_pids) | set(valid_pids))))
         folds[k] = {"forms": held, "valid_forms": sorted(valid_forms), "test_pids": test_pids,
-                    "held_boxes": sum(weight[f] for f in held), **{f"{s}_{n}": v for s, c in counts.items() for n, v in c.items()}}
+                    "held_boxes": comp[k].get("boxes", 0), "measures": comp[k], "check": check.get(k),
+                    **{f"{s}_{n}": v for s, c in counts.items() for n, v in c.items()}}
     (out / "folds.json").write_text(json.dumps(folds))
     split_by_test = sum(1 for g in set(group_of.values())
                         if len({side_of[f] == "test" for f in side_of if group_of[f] == g}) > 1)
@@ -434,7 +549,7 @@ def run(out: Path, *, classes: int = 1, fold_seed: int = FOLD_SEED, workers: int
     manifest = {
         "commit": commit, "half": "manual + bulk" if bulk else "manual",
         "settings": {"scale": SCALE, "jpeg_quality": JPEG_Q, "neg_keep": NEG_KEEP, "folds": FOLDS, "fold_seed": fold_seed,
-                     "valid_share": VALID_SHARE, "classes": classes},
+                     "valid_share": VALID_SHARE, "stratify": STRATIFY, "classes": classes},
         "tools": have,
         "inputs": {"forms": inputs, "shared": git_blobs(root, shared), "code": git_blobs(root, CODE)},
         "counts": {"forms": len(forms), "pages": len(pages), "images": len(geo), "render errors": errors,
