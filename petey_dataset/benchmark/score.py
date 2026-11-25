@@ -39,6 +39,15 @@ combining splits"; not blocks or grids):
 
 What a grouping is (option group, date, address) is not graded (2026-10-30).
 
+Publisher cap (2026-11-25, Andrew; petey/docs/PLAN_FOLD_STRATIFICATION_2026-11-25.md): a few publishers hold a large
+share of some sides' pages (USCIS 400 pages, IRS 256) and swing the score. Beside the plain scores, the headline is
+reported with each publisher counting at most PUBLISHER_CAP pages' worth: a page's counts are weighted so that its
+publisher's pages in the scored set add up to min(pages, PUBLISHER_CAP), shared equally among the publisher's forms
+and within a form equally among its pages (`publisher_weights`). Publishers from runs/hand_review/form_about.json; a
+form with none is its own. On the first three folds this took the fold-to-fold range of answers found from 5.6 to
+1.2 points. The plain score answers "how well on this collection", the capped one "how well on a typical publisher's
+form"; both are reported.
+
 Ignored areas (2026-11-03): where the key leaves fields out (petey_dataset.ignored_fields: stacked in one open area with
 no printed line between them), a system's boxes lying mostly (`IGNORED_SHARE`) inside those fields' boxes are left
 out too, so no method gains or loses there.
@@ -62,6 +71,7 @@ IOU = 0.5
 IGNORED_SHARE = 0.5
 SIZE_BANDS = ((3, "2"), (6, "3-5"), (10, "6-9"), (math.inf, "10+"))         # boxes in a group, upper bound excluded
 GAP_BANDS = ((1, "<1"), (3, "1-3"), (10, "3-10"), (math.inf, "10+"))        # a join's gap in checkbox heights
+PUBLISHER_CAP = 20                                                          # pages' worth a publisher counts at most
 
 
 def iou(a, b) -> float:
@@ -427,12 +437,54 @@ def report(c: collections.Counter) -> list[str]:
             f"{c['split_found']} combined)"]
 
 
+def publisher_weights(pids, cap: int = PUBLISHER_CAP, publisher_of: Optional[dict] = None) -> dict[str, float]:
+    """{page id: weight} for the publisher cap: a publisher's pages in `pids` weigh min(pages, cap) together, shared
+    equally among its forms, each form's share equally among its pages. `publisher_of` {form: publisher} defaults to
+    the recorded publishers; a form with none is its own publisher."""
+    if publisher_of is None:
+        from petey_dataset.publisher import about
+        publisher_of = {f: a.get("publisher") for f, a in about().items()}
+    form = lambda pid: pid.rsplit("__p", 1)[0]                                       # noqa: E731
+    pages = collections.Counter(form(p) for p in pids)
+    forms_of = collections.defaultdict(set)
+    for f in pages:
+        forms_of[publisher_of.get(f) or f].add(f)
+    size = {pub: sum(pages[f] for f in fs) for pub, fs in forms_of.items()}
+    out = {}
+    for p in pids:
+        f = form(p)
+        pub = publisher_of.get(f) or f
+        out[p] = min(size[pub], cap) / len(forms_of[pub]) / pages[f]
+    return out
+
+
+def weighted(per: dict[str, dict], weights: dict[str, float]) -> collections.Counter:
+    """Per-page counts summed with each page's weight (pages without a weight count 1)."""
+    tot = collections.Counter()
+    for pid, c in per.items():
+        w = weights.get(pid, 1.0)
+        for k, v in c.items():
+            tot[k] += v * w
+    return tot
+
+
+def capped_report(c: collections.Counter, cap: int = PUBLISHER_CAP) -> list[str]:
+    """The headline lines of `report` on publisher-capped counts (`weighted` with `publisher_weights`)."""
+    return [f"  publisher-capped (each publisher at most {cap} pages' worth, its forms equal):",
+            f"    fields found    {_pr(c['found_hit'], c['found_found'], c['found_key'])}",
+            f"    boxes found     {_pr(c['box_hit'], c['box_found'], c['box_key'])}",
+            f"    typed right     {c['kind_right'] / max(c['found_hit'], 1):6.1%} of those found",
+            f"    printed         {_pr(c['type_printed_hit'], c['type_printed_found'], c['type_printed_key'])}",
+            f"    grouped (text)  B-cubed {_b3(c, 'txt_')}"]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("pred", type=Path)
     ap.add_argument("--key", type=Path, default=KEY)
     ap.add_argument("--iou", type=float, default=IOU)
     ap.add_argument("--save", type=Path, help="per-page counts as JSON")
+    ap.add_argument("--cap", type=int, default=PUBLISHER_CAP, help="publisher cap in pages (0: not reported)")
     args = ap.parse_args()
     index = json.loads((args.key / "index.json").read_text())
     from petey_dataset import ignored_forms, ignored_pages
@@ -441,7 +493,7 @@ def main() -> int:
     if dropped := [x for x in index if gone(x["page_id"])]:   # pages or whole forms ignored since the key was built
         index = [x for x in index if not gone(x["page_id"])]
         print(f"{len(dropped)} key pages ignored on the review page since the key was built: left out (rebuild the key)")
-    tot, by_set, per = collections.Counter(), collections.defaultdict(collections.Counter), {}
+    tot, by_set, per, set_of = collections.Counter(), collections.defaultdict(collections.Counter), {}, {}
     missing = 0
     for x in index:
         key = json.loads((args.key / f"{x['page_id']}.json").read_text())
@@ -450,13 +502,19 @@ def main() -> int:
         missing += pred is None
         c = score_page(key, pred, args.iou)
         tot.update(c)
-        by_set[x.get("set") or x.get("side") or "all"].update(c)   # the key by side has no sets (2026-11-24)
+        set_of[x["page_id"]] = x.get("set") or x.get("side") or "all"   # the key by side has no sets (2026-11-24)
+        by_set[set_of[x["page_id"]]].update(c)
         per[x["page_id"]] = dict(c)
     print(f"{len(index)} pages ({missing} with no prediction), overlap >= {args.iou}")
     print("\n".join(report(tot)))
+    if args.cap:
+        print("\n".join(capped_report(weighted(per, publisher_weights(per, args.cap)), args.cap)))
     for s, c in sorted(by_set.items()):
         print(f"\n{s}:")
         print("\n".join(report(c)))
+        if args.cap:
+            mine = {p: v for p, v in per.items() if set_of[p] == s}
+            print("\n".join(capped_report(weighted(mine, publisher_weights(mine, args.cap)), args.cap)))
     if args.save:
         args.save.write_text(json.dumps(per, indent=1))
     return 0

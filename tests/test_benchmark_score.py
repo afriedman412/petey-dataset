@@ -416,3 +416,17 @@ def test_text_groups_scored_apart_from_choice_groups():
     c = score_page(key, loose)
     assert c["txt_exact_hit"] == 0 and c["txt_b3_r_sum"] == 1 and c["found_hit"] == 2 and c["box_hit"] == 5
     assert any(l.strip().startswith("grouped (text)") for l in report(c))
+
+
+def test_publisher_cap_weights_each_publisher_at_most_cap_pages_forms_equal():
+    from petey_dataset.benchmark.score import publisher_weights, weighted
+    pub = {"a": "big", "b": "big", "c": "small"}                       # d has no publisher: its own
+    pids = [f"a__p{i}" for i in range(1, 31)] + [f"b__p{i}" for i in range(1, 11)] + ["c__p1", "c__p2", "d__p1"]
+    w = publisher_weights(pids, cap=20, publisher_of=pub)
+    assert abs(sum(w[p] for p in pids if p[0] in "ab") - 20) < 1e-9          # 40 pages of "big" weigh 20
+    assert abs(sum(w[p] for p in pids if p[0] == "a") - 10) < 1e-9           # its two forms equal, whatever their length
+    assert abs(sum(w[p] for p in pids if p[0] == "b") - 10) < 1e-9
+    assert w["c__p1"] == w["c__p2"] == w["d__p1"] == 1.0                    # under the cap: untouched
+    per = {"a__p1": {"found_hit": 2, "found_key": 4}, "c__p1": {"found_hit": 1, "found_key": 1}}
+    tot = weighted(per, {"a__p1": 0.5})
+    assert tot["found_hit"] == 2.0 and tot["found_key"] == 3.0
