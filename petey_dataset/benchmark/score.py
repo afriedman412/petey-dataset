@@ -450,7 +450,7 @@ def main() -> int:
         missing += pred is None
         c = score_page(key, pred, args.iou)
         tot.update(c)
-        by_set[x["set"]].update(c)
+        by_set[x.get("set") or x.get("side") or "all"].update(c)   # the key by side has no sets (2026-11-24)
         per[x["page_id"]] = dict(c)
     print(f"{len(index)} pages ({missing} with no prediction), overlap >= {args.iou}")
     print("\n".join(report(tot)))
