@@ -27,10 +27,21 @@ def main():
     ap.add_argument("--key", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--cuts", default=",".join(map(str, CUTS)))
+    ap.add_argument("--pids", type=Path, help="score these page ids (a fold's valid pages); --key is then the key root with train / val / test")
     a = ap.parse_args()
     cuts = [float(x) for x in a.cuts.split(",")]
-    index = json.loads((a.key / "index.json").read_text())
-    keys = {x["page_id"]: json.loads((a.key / f"{x['page_id']}.json").read_text()) for x in index}
+    if a.pids:
+        pids = json.loads(a.pids.read_text())
+        where = {}
+        for side in ("train", "val", "test"):
+            ix = a.key / side / "index.json"
+            if ix.exists():
+                for x in json.loads(ix.read_text()):
+                    where[x["page_id"]] = a.key / side / f"{x['page_id']}.json"
+        keys = {p: json.loads(where[p].read_text()) for p in pids if p in where}
+    else:
+        index = json.loads((a.key / "index.json").read_text())
+        keys = {x["page_id"]: json.loads((a.key / f"{x['page_id']}.json").read_text()) for x in index}
     preds = {}
     for pid in keys:
         f = a.pred / f"{pid}.json"

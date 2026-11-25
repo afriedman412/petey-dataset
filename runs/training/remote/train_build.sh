@@ -35,8 +35,18 @@ man = json.load(open("$build/key_pages/manifest.json"))
 json.dump([m["pid"] for m in man if m["side"] in ("val", "test")], open("/data/out/build_valtest_pids.json", "w"))
 json.dump([m["pid"] for m in man if m["side"] == "val"], open("/data/out/build_val_pids.json", "w"))
 PY
+predict_pids=/data/out/build_valtest_pids.json; val_pids=/data/out/build_val_pids.json
+if [ -f $build/kfold_pids/$arm.json ]; then        # a fold (2026-11-24): its own valid pages pick and stop; its held-out + valid pages predicted
+  python - <<PY
+import json
+f = json.load(open("$build/kfold_pids/$arm.json"))
+json.dump(f["valid"], open("/data/out/${arm}_val_pids.json", "w"))
+json.dump(sorted(set(f["valid"]) | set(f["test"])), open("/data/out/${arm}_predict_pids.json", "w"))
+PY
+  predict_pids=/data/out/${arm}_predict_pids.json; val_pids=/data/out/${arm}_val_pids.json
+fi
 score_args=
-[ "$SCORE" = 1 ] && score_args="--score-val $build --val-pids /data/out/build_val_pids.json"
+[ "$SCORE" = 1 ] && score_args="--score-val $build --val-pids $val_pids"
 [ -n "$RESUME" ] && score_args="$score_args --resume $RESUME"      # RESUME=<last.ckpt>: carry a stopped run on to EPOCHS in total
 python ~/train.py --arm $arm --data $build --out /data/out_build_$tag --resolution 1120 --batch 2 --grad-accum 8 \
   --workers $WORKERS --aug-backend kornia --weights rf-detr-medium.pth --epochs $EPOCHS --aug $AUG --seed $s --classes $classes \
@@ -46,7 +56,7 @@ ck=/data/out_build_$tag/$arm/checkpoint_best_total.pth
 [ "$SCORE" = 1 ] && [ -f /data/out_build_$tag/$arm/checkpoint_best_ours.pth ] && ck=/data/out_build_$tag/$arm/checkpoint_best_ours.pth
 echo "predicting from $ck" >> $LOG
 python ~/predict.py --checkpoint $ck --name rfdetr_build_$tag \
-  --data $build --out /data/out --resolution 1120 --pids /data/out/build_valtest_pids.json --classes $classes \
+  --data $build --out /data/out --resolution 1120 --pids $predict_pids --classes $classes \
   --num-select $NQ > /data/out/predict_build_$tag.log 2>&1
 echo "predict-done $arm$c3 seed $s $(date -u +%FT%H:%M)" >> $LOG
 [ "$NOSTOP" = 1 ] && exit 0

@@ -121,7 +121,7 @@ def our_score(a, out: Path):
             cmd = (f"{sys.executable} {here / 'predict.py'} --checkpoint {ck} --name {name} --data {a.score_val} --out {sdir} "
                    f"--resolution {a.resolution} --pids {a.val_pids} --classes {a.classes} --num-select {nsel} "
                    f"> {sdir}/predict_{name}.log 2>&1 && PYTHONPATH={a.dataset_root} {a.score_python} {here / 'score_val.py'} "
-                   f"--pred {sdir}/predictions/{name}_all --key {a.score_val}/key/val --out {sdir}/{name}.json "
+                   f"--pred {sdir}/predictions/{name}_all --key {a.score_val}/key --pids {a.val_pids} --out {sdir}/{name}.json "
                    f"> {sdir}/score_{name}.log 2>&1")
             self.pending = (ep, ck, subprocess.Popen(cmd, shell=True), time.time())
 
