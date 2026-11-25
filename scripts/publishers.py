@@ -5,6 +5,8 @@
     which=bulk    the unvalidated bulk pool (runs/training/v2/labels/wild.jsonl): text only (a picture when there is no
                   text layer), -> runs/publishers/bulk.json {form: {title, author, ..., pages, fields}}
     which=<file>  only the forms listed in a file (one id a line, or a JSON list)
+    which=remerge the spelling-variant merges again on the saved record (petey_dataset.publisher.remerge): no model
+                  calls, no key rebuild, sides unchanged; prints what changed and the merges skipped
 
 The model's readings are cached by file (petey_dataset.publisher.READS), so a run that stops picks up where it left
 off and a second run costs nothing.
@@ -105,10 +107,19 @@ def _row(j: dict, r: dict | None) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("which", help="forms | bulk | a file of form ids")
+    ap.add_argument("which", help="forms | bulk | remerge | a file of form ids")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--limit", type=int, default=0, help="bulk: read only the first N (a trial)")
     a = ap.parse_args(argv)
+    if a.which == "remerge":
+        changed, skipped = P.remerge()
+        moves = collections.Counter(changed.values())
+        print(f"-> {P.ABOUT}: {len(changed)} forms' publisher changed")
+        for (old, new), n in sorted(moves.items(), key=lambda x: (-x[1], x[0])):
+            print(f"  {n:>3}  {old} -> {new}")
+        for k, o, sides in skipped:
+            print(f"  skipped (would sit on {' and '.join(sides)}): {k} / {o}")
+        return 0
     load_env()
     if a.which != "bulk":
         only = None

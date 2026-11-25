@@ -345,8 +345,34 @@ def decide(key: Optional[str], host: Optional[str]) -> dict:
     return {"publisher": None, "how": "unknown"}
 
 
-def merge_variants(rec: dict[str, dict]) -> dict[str, str]:
-    """Keys that name one publisher, merged. Two rules, both only between keys of the same kind of issuer and, for a
+_SMALL_WORDS = {"of", "and", "the", "for", "on", "in", "at"}
+_LEGAL_FORMS = {"incorporated", "inc", "llc", "ltd", "limited", "company", "co", "corporation", "corp", "na", "plc"}
+
+
+def _singular(w: str) -> str:
+    if w.endswith("ies") and len(w) > 4:
+        return w[:-3] + "y"
+    return w[:-1] if w.endswith("s") and not w.endswith("ss") and len(w) > 3 else w
+
+
+def same_words(key: str) -> Optional[tuple]:
+    """What two keys of one publisher share when only their wording differs: the words in any order, singular, without
+    of / and / the, a legal form at the end (Inc, LLC, Company, NA) or a place repeated at the end ("ohio supreme court
+    of ohio"). None under two words (too little to go on: "care" / "cares")."""
+    ws = key.split()
+    while len(ws) > 2 and ws[-1] in _LEGAL_FORMS:
+        ws = ws[:-1]
+    for n in (3, 2, 1):
+        if len(ws) > n and " ".join(ws[-n:]) in " ".join(ws[:-n]):
+            ws = ws[:-n]
+            break
+    ws = [_singular(w) for w in ws if w not in _SMALL_WORDS]
+    return tuple(sorted(ws)) if len(ws) >= 2 else None
+
+
+def merge_variants(rec: dict[str, dict], side_of: Optional[dict[str, str]] = None,
+                   skipped: Optional[list] = None) -> dict[str, str]:
+    """Keys that name one publisher, merged. Three rules, all only between keys of the same kind of issuer and, for a
     government, the same place (the federal Office of Personnel Management is not an Arkansas office of that name):
 
     variants   two keys read off forms from the same website, where every word of one is in the other ("navy
@@ -356,6 +382,10 @@ def merge_variants(rec: dict[str, dict]) -> dict[str, str]:
                division's ("new york department of taxation and finance" / "... office of real property tax
                services"; Andrew, 2026-11-22: coarser is fine). Not a bare place ("new york" alone starts every New
                York agency).
+    same words keys that differ only in wording (`same_words`: "bankruptcy court" / "bankruptcy courts", "department
+               of treasury" / "treasury department"; 2026-11-25), on any site; with `side_of` ({form: side}), not
+               when the merge would put one publisher's forms on two sides: the split was checked with its own
+               leakage measures and stands (Andrew, 2026-11-25); such pairs are appended to `skipped`.
 
     Each group takes its shortest key (the parent agency). {read key: merged key}, only the keys that change."""
     import collections
@@ -391,6 +421,25 @@ def merge_variants(rec: dict[str, dict]) -> dict[str, str]:
             if k in count and sig[k] & sig[o] and any(kind in agency and place != k for kind, place in sig[k] & sig[o]):
                 parent[find(o)] = find(k)
                 break
+    sides = collections.defaultdict(set)
+    for f, a in rec.items():
+        if side_of and f in side_of and read[f] in parent:
+            sides[find(read[f])].add(side_of[f])
+    by_words = collections.defaultdict(list)
+    for k in sorted(count):
+        if same_words(k):
+            by_words[same_words(k)].append(k)
+    for ks in by_words.values():
+        for k in ks[1:]:
+            a, b = find(ks[0]), find(k)
+            if a == b or not sig[k] & sig[ks[0]]:
+                continue
+            if len(sides[a] | sides[b]) > 1:
+                if skipped is not None:
+                    skipped.append((ks[0], k, sorted(sides[a] | sides[b])))
+                continue
+            parent[b] = a
+            sides[a] |= sides.pop(b, set())
     groups = collections.defaultdict(list)
     for k in count:
         groups[find(k)].append(k)
@@ -485,13 +534,35 @@ def record(forms: Optional[list[str]] = None, *, paths: Optional[dict] = None, c
         if failed:
             log(f"{failed} forms not read; they are read again next time")
     rec.update(out)
-    merged = merge_variants({**rec, **bulk()})                  # one key for one publisher across the whole pool
-    for a in rec.values():
-        a.setdefault("publisher_read", a.get("publisher"))
-        a["publisher"] = merged.get(a["publisher_read"], a["publisher_read"])
+    apply_merges(rec)
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(dict(sorted(rec.items())), indent=0, ensure_ascii=False) + "\n")
     return out
+
+
+def apply_merges(rec: dict[str, dict], skipped: Optional[list] = None) -> dict[str, tuple]:
+    """Each form's `publisher` from its `publisher_read`, the variants merged (`merge_variants`) across the whole pool
+    (the bulk readings too), the split's sides guarding the same-words rule. In place; {form: (old, new)} that changed."""
+    from petey_dataset import split as SP
+    merged = merge_variants({**rec, **bulk()}, SP.sides(), skipped)   # one key for one publisher across the pool
+    changed = {}
+    for f, a in rec.items():
+        a.setdefault("publisher_read", a.get("publisher"))
+        new = merged.get(a["publisher_read"], a["publisher_read"])
+        if new != a.get("publisher"):
+            changed[f] = (a.get("publisher"), new)
+        a["publisher"] = new
+    return changed
+
+
+def remerge(path: Optional[Path] = None) -> tuple[dict[str, tuple], list]:
+    """`apply_merges` on the saved record, no reading (no model calls) and no key rebuild: the publishers change, the
+    sides do not. ({form: (old, new)}, [merges skipped as they would put a publisher on two sides])."""
+    path = path or ABOUT
+    rec, skipped = about(path), []
+    changed = apply_merges(rec, skipped)
+    Path(path).write_text(json.dumps(dict(sorted(rec.items())), indent=0, ensure_ascii=False) + "\n")
+    return changed, skipped
 
 
 def record_written(blueprints: list, **kw) -> dict[str, dict]:

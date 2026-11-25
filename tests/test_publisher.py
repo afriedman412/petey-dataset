@@ -241,3 +241,26 @@ def test_settle_straddles_moves_each_publisher_to_its_biggest_side():
     moves = P.settle_straddles(rec, side, {"a": 100, "b": 10, "c": 10, "d": 5, "e": 5})
     assert moves == {"b": ("train", "publisher irs on test 2, train 1"), "c": ("train", "publisher irs on test 2, train 1")}
     assert P.straddles(rec, {**side, **{f: s for f, (s, _w) in moves.items()}}) == []
+
+
+def test_same_words_merge_on_any_site_but_never_across_sides():
+    a = lambda key, host, kind="national government", place="United States": {
+        "publisher_read": key, "how": "author", "host": host, "kind": kind, "place": place}
+    rec = {"1": a("bankruptcy court", "uscourts.gov"), "2": a("bankruptcy courts", "pacer.gov"),
+           "3": a("department of treasury", "treasury.gov"), "4": a("treasury department", "irs.gov"),
+           "5": a("citizens bank", "citizens.com", "organization", None),
+           "6": a("citizens bank na", "cb.com", "organization", None),
+           "7": a("georgia superior court", "ga.gov", "state government", "Georgia"),
+           "8": a("georgia superior courts", "gsccca.org", "state government", "Georgia"),
+           "9": a("new york", "ny.gov", "state government", "New York"),
+           "10": a("new york new york", "nyc.gov", "local government", "New York"),
+           "11": a("care", "a.org", "organization", None), "12": a("cares", "b.org", "organization", None)}
+    side_of = {"1": "test", "2": "test", "3": "train", "4": "train", "7": "test", "8": "train"}
+    skipped = []
+    got = P.merge_variants(rec, side_of, skipped)
+    assert got == {"bankruptcy courts": "bankruptcy court", "department of treasury": "treasury department",
+                   "citizens bank na": "citizens bank"}
+    assert skipped == [("georgia superior court", "georgia superior courts", ["test", "train"])]
+    assert P.merge_variants(rec)["georgia superior courts"] == "georgia superior court"     # no sides: merged
+    assert P.same_words("ohio supreme court of ohio") == P.same_words("ohio supreme court")
+    assert P.same_words("care") is None
