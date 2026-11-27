@@ -47,6 +47,9 @@ SECTIONS = {
     # 2026-11-11: "can you add some of the bulk fields into the review app under their own section?", ids
     # bulk__wg_<sha12> / bulk__wp_<corpus id>
     "bulk": "bulk (scraped) forms the training run takes whole",
+    # 2026-11-26: "can you ingest them all into the library and put them in a new review section?": the 2026-11-25
+    # sweep for ACORD-dense / unusually styled non-government forms (web + SafeDocs), ids dense__dw_<sha12>
+    "dense": "the 2026-11-25 sweep: ACORD-dense or unusually styled non-government forms",
 }
 
 

@@ -103,6 +103,9 @@ def _set_of(bid: str, business: set, gov: set) -> Optional[str]:
     # scraped forms Andrew validated (Andrew, 2026-11-12: "lets give them sides"): their val / test pages are scored
     if bid.startswith(("bulk__", "wild__", "safe__")):
         return "scraped"
+    # the 2026-11-25 dense / unusual-style sweep (Andrew, 2026-11-26: "ingest them all ... a new review section")
+    if bid.startswith("dense__"):
+        return "dense sweep"
     return None
 
 
