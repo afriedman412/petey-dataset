@@ -17,7 +17,7 @@ import yaml
 
 from petey_dataset import BENCHMARK, BLUEPRINTS, DRAFTS, HAND_REVIEW, ROOT, SOURCE_PDFS, split_types
 
-_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)     # libyaml when present: 10x faster over 229 blueprints
+_LOADER = yaml.CSafeLoader     # libyaml when present: 10x faster over 229 blueprints
 
 # Every blueprint is one file in blueprints/, named by its review id `<tag>__<form>` (Andrew, 2026-11-22: "we don't
 # need to physically segregate forms by source anymore -- that info is encoded elsewhere. let's put all the
